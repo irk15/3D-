@@ -30,6 +30,7 @@ jobs:
         id: pick
         run: |
           EP="${{ github.event.inputs.episode }}"
+          if [ -n "$EP" ]; then EP="episodes/$(basename "$EP" .json).json"; fi
           if [ -z "$EP" ]; then EP=$(python3 engine/next_episode.py) || { echo "queue empty"; echo "empty=1" >> $GITHUB_OUTPUT; exit 0; }; fi
           echo "ep=$EP" >> $GITHUB_OUTPUT; echo "Episode: $EP"
       - name: Install system + python + node deps

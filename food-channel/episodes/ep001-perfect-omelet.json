@@ -1,0 +1,21 @@
+{
+ "id": "ep001-perfect-omelet",
+ "meta": {"brand": "SIMPLE KITCHEN", "title": "The Perfect Omelet"},
+ "voice": {"name": "af_heart", "speed": 0.96},
+ "scenes": [
+  {"kind": "title", "min": 8.5, "lines": ["The perfect omelet.", "Three eggs, one pan, ninety seconds.", "Soft, golden, and never rubbery."]},
+  {"kind": "ingredients", "min": 12, "lines": ["You need just five things.", "Three fresh eggs.", "A tablespoon of butter.", "A pinch of salt.", "A few chives.", "And, if you like, a little cheese."]},
+  {"kind": "whisk", "min": 12, "lines": ["Step one. Crack the eggs into a bowl, and add the salt.", "Whisk for thirty seconds, until no streaks of white are left."],
+   "cues": {"e1": 0.08, "e2": 0.17, "e3": 0.26, "salt": 0.38, "w0": 0.46, "w1": 0.94}},
+  {"kind": "heat", "min": 11, "lines": ["Step two. Melt the butter in a nonstick pan, over medium-low heat.", "When the foam settles, the pan is ready. If it browns, it is too hot."],
+   "cues": {"drop": 0.08, "melt": 0.22, "foam": 0.55, "settle": 0.82}},
+  {"kind": "pour", "min": 12, "lines": ["Step three. Pour in the eggs.", "Stir gently with a spatula, pushing the edges to the middle, until you see soft, wet curds."],
+   "cues": {"p0": 0.05, "p1": 0.22, "s0": 0.26, "s1": 0.92}},
+  {"kind": "fold", "min": 10, "lines": ["Step four. When the top is just set, add the cheese.", "Fold the omelet in half, and let it rest for ten seconds."],
+   "cues": {"ch": 0.10, "f0": 0.36, "f1": 0.60, "rest": 0.75}},
+  {"kind": "plate", "min": 10, "lines": ["Slide it onto a warm plate, and finish with chives.", "Pale gold. Soft in the middle. Never browned."],
+   "cues": {"slide": 0.08, "chives": 0.40, "spark": 0.72}},
+  {"kind": "tips", "min": 11, "lines": ["Three things to remember.", "Keep the heat low.", "Take it off early, because the eggs keep cooking on the plate.", "And salt early, for a more tender bite."]},
+  {"kind": "outro", "min": 7, "lines": ["That is the perfect omelet.", "Try it tonight, and tell me what you want to cook next."]}
+ ]
+}

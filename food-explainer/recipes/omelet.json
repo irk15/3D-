@@ -1,0 +1,48 @@
+{
+  "title": "Omelet",
+  "style_prefix": "high-end editorial food illustration, soft gouache texture, warm palette, single subject centered, isolated on a pure white background, no shadow, no text",
+  "steps": [
+    {
+      "id": "step-01",
+      "prompt": "three fresh brown eggs, one cracked open showing the golden yolk",
+      "narration": "Start with three fresh eggs at room temperature.",
+      "background": "marble",
+      "duration": 5
+    },
+    {
+      "id": "step-02",
+      "prompt": "a glass bowl of beaten eggs with a metal whisk resting in it",
+      "narration": "Whisk them with a pinch of salt until the yolks and whites are fully blended.",
+      "background": "wood",
+      "duration": 5
+    },
+    {
+      "id": "step-03",
+      "prompt": "a black non-stick frying pan with a small pat of melting butter",
+      "narration": "Heat a non-stick pan on medium-low and melt a little butter.",
+      "background": "paper",
+      "duration": 5
+    },
+    {
+      "id": "step-04",
+      "prompt": "beaten egg being poured from a bowl into a frying pan",
+      "narration": "Pour in the eggs and let them set gently at the edges.",
+      "background": "gradient",
+      "duration": 5
+    },
+    {
+      "id": "step-05",
+      "prompt": "a golden omelet in a frying pan being folded in half with a spatula",
+      "narration": "Fold the omelet in half while the center is still soft.",
+      "background": "linen",
+      "duration": 5
+    },
+    {
+      "id": "step-06",
+      "prompt": "a finished golden folded omelet on a round white plate garnished with fresh chives",
+      "narration": "Slide it onto a plate, add chives, and serve right away.",
+      "background": "marble",
+      "duration": 5
+    }
+  ]
+}

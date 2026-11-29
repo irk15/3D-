@@ -1,0 +1,30 @@
+name: render-food-video
+on:
+  push:
+    paths:
+      - 'food-explainer/inbox/**'
+      - 'food-explainer/recipes/**'
+  workflow_dispatch:
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: food-explainer
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: sudo apt-get update && sudo apt-get install -y ffmpeg
+      - run: pip install rembg pillow onnxruntime moviepy
+      - run: python scripts/remove_bg.py
+      - run: |
+          for f in recipes/*.json; do
+            python scripts/compose.py "$f"
+            python scripts/render.py "$f"
+          done
+      - uses: actions/upload-artifact@v4
+        with:
+          name: videos
+          path: food-explainer/output/*.mp4

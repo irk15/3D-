@@ -27,3 +27,5 @@ Static HTML, CSS, and JavaScript. Three.js is bundled; its license is included i
 - [Penthouse Walkthrough](https://irk15.github.io/3D-/penthouse-walkthrough/): walkable high-end penthouse for phone and laptop — foyer, living, dining, kitchen, bedroom, bath; guided tour, room jumps, day/dusk. Concept visualization recreated from listing photography.
 - [Penthouse Photo Walkthrough](https://irk15.github.io/3D-/penthouse-photo-tour/): photographic walk-through of a luxury penthouse using the real listing photos — hotspots between rooms, forward-walk transitions, drag to look around, auto walk. Works on phone and laptop.
 - [Penthouse Real Walk (photo-projected 3D)](https://irk15.github.io/3D-/penthouse-real/): walk freely through a 3D model of the penthouse with the 14 listing photos projected onto the walls, floors and furniture. Experimental: sharpest near the original photo positions. Needs a decent GPU.
+
+- [Bumper Brawl](https://irk15.github.io/3D-/bumper-brawl/): online rooftop bumper-car brawl for up to 8 players with room codes, voice chat, bots and touch controls. Three.js and PeerJS vendored in the folder.

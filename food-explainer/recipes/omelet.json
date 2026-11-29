@@ -1,48 +1,87 @@
 {
   "title": "Omelet",
-  "style_prefix": "high-end editorial food illustration, soft gouache texture, warm palette, single subject centered, isolated on a pure white background, no shadow, no text",
-  "steps": [
+  "style_prefix": "high-end editorial food illustration, soft gouache texture, warm palette, single object centered, isolated on a pure white background, no shadow, no text",
+  "assets": {
+    "eggs": "three whole fresh brown eggs grouped together",
+    "cracked-egg": "a single cracked brown egg half-shell with a golden yolk",
+    "bowl": "a clear glass mixing bowl of beaten golden egg mixture",
+    "whisk": "a stainless steel balloon whisk",
+    "salt": "a small white ceramic salt cellar",
+    "pan": "a black non-stick frying pan, three-quarter angle view",
+    "butter": "a small pat of yellow butter",
+    "spatula": "a silicone kitchen spatula",
+    "omelet": "a golden folded omelet",
+    "plate": "an empty round white ceramic plate",
+    "chives": "a small bunch of fresh green chives"
+  },
+  "scenes": [
     {
-      "id": "step-01",
-      "prompt": "three fresh brown eggs, one cracked open showing the golden yolk",
+      "id": "scene-01",
+      "title": "1  Crack three eggs",
       "narration": "Start with three fresh eggs at room temperature.",
       "background": "marble",
-      "duration": 5
+      "duration": 5,
+      "elements": [
+        { "asset": "eggs", "x": 0.36, "y": 0.58, "scale": 0.38, "enter": "pop", "at": 0.4 },
+        { "asset": "cracked-egg", "x": 0.66, "y": 0.56, "scale": 0.3, "enter": "slide-right", "at": 1.1 }
+      ]
     },
     {
-      "id": "step-02",
-      "prompt": "a glass bowl of beaten eggs with a metal whisk resting in it",
+      "id": "scene-02",
+      "title": "2  Whisk with a pinch of salt",
       "narration": "Whisk them with a pinch of salt until the yolks and whites are fully blended.",
       "background": "wood",
-      "duration": 5
+      "duration": 5,
+      "elements": [
+        { "asset": "bowl", "x": 0.5, "y": 0.6, "scale": 0.42, "enter": "pop", "at": 0.3 },
+        { "asset": "whisk", "x": 0.72, "y": 0.45, "scale": 0.4, "enter": "drop", "at": 1.0 },
+        { "asset": "salt", "x": 0.25, "y": 0.62, "scale": 0.22, "enter": "slide-left", "at": 1.6 }
+      ]
     },
     {
-      "id": "step-03",
-      "prompt": "a black non-stick frying pan with a small pat of melting butter",
+      "id": "scene-03",
+      "title": "3  Melt the butter",
       "narration": "Heat a non-stick pan on medium-low and melt a little butter.",
       "background": "paper",
-      "duration": 5
+      "duration": 5,
+      "elements": [
+        { "asset": "pan", "x": 0.46, "y": 0.6, "scale": 0.48, "enter": "slide-left", "at": 0.3 },
+        { "asset": "butter", "x": 0.68, "y": 0.4, "scale": 0.18, "enter": "drop", "at": 1.2 }
+      ]
     },
     {
-      "id": "step-04",
-      "prompt": "beaten egg being poured from a bowl into a frying pan",
+      "id": "scene-04",
+      "title": "4  Pour in the eggs",
       "narration": "Pour in the eggs and let them set gently at the edges.",
       "background": "gradient",
-      "duration": 5
+      "duration": 5,
+      "elements": [
+        { "asset": "bowl", "x": 0.28, "y": 0.5, "scale": 0.36, "enter": "slide-left", "at": 0.3 },
+        { "asset": "pan", "x": 0.66, "y": 0.62, "scale": 0.46, "enter": "pop", "at": 0.9 }
+      ]
     },
     {
-      "id": "step-05",
-      "prompt": "a golden omelet in a frying pan being folded in half with a spatula",
+      "id": "scene-05",
+      "title": "5  Fold while soft",
       "narration": "Fold the omelet in half while the center is still soft.",
       "background": "linen",
-      "duration": 5
+      "duration": 5,
+      "elements": [
+        { "asset": "pan", "x": 0.44, "y": 0.6, "scale": 0.46, "enter": "fade", "at": 0.2 },
+        { "asset": "spatula", "x": 0.72, "y": 0.5, "scale": 0.4, "enter": "slide-up", "at": 1.0 }
+      ]
     },
     {
-      "id": "step-06",
-      "prompt": "a finished golden folded omelet on a round white plate garnished with fresh chives",
+      "id": "scene-06",
+      "title": "6  Plate and serve",
       "narration": "Slide it onto a plate, add chives, and serve right away.",
       "background": "marble",
-      "duration": 5
+      "duration": 6,
+      "elements": [
+        { "asset": "plate", "x": 0.5, "y": 0.64, "scale": 0.48, "enter": "pop", "at": 0.3 },
+        { "asset": "omelet", "x": 0.5, "y": 0.58, "scale": 0.32, "enter": "drop", "at": 1.0 },
+        { "asset": "chives", "x": 0.72, "y": 0.42, "scale": 0.2, "enter": "pop", "at": 2.0 }
+      ]
     }
   ]
 }

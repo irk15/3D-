@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<title>Neon Alley Air Hockey</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;overflow:hidden;background:#07030f;color:#fff;font-family:system-ui,sans-serif;user-select:none;-webkit-user-select:none}
+canvas{display:block;touch-action:none}
+.hide{display:none!important}
+#menu{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;padding:20px;background:radial-gradient(circle at 50% 30%,#2a0f55cc,#07030fee 70%);overflow:auto}
+.card{width:min(380px,100%);display:flex;flex-direction:column;gap:12px;text-align:center}
+h1{font-size:40px;font-style:italic;line-height:1;text-shadow:0 0 18px #ff2bd6,0 0 40px #7a2bff;margin-bottom:8px}
+h1 small{display:block;font-size:17px;letter-spacing:6px;color:#2bf3ff;text-shadow:0 0 12px #2bf3ff;margin-top:8px;font-style:normal}
+input{width:100%;padding:13px;border-radius:12px;border:1px solid #6d4bb0;background:#150a2b;color:#fff;font-size:16px;text-align:center}
+button{padding:13px 18px;border-radius:12px;border:0;background:linear-gradient(90deg,#ff2bd6,#7a2bff);color:#fff;font-size:16px;font-weight:700;cursor:pointer}
+button.alt{background:#1c1038;border:1px solid #2bf3ff;color:#2bf3ff}
+.row{display:flex;gap:8px}.row input{text-transform:uppercase;letter-spacing:6px;flex:1;min-width:0}
+#msg{min-height:20px;color:#ffd166;font-size:14px}
+#hud{position:fixed;left:0;right:0;top:env(safe-area-inset-top);padding:10px;display:flex;flex-direction:column;align-items:center;gap:6px;pointer-events:none}
+#score{display:flex;gap:18px;align-items:center;font-size:34px;font-weight:900;background:#000a;border:1px solid #6d4bb0;border-radius:14px;padding:4px 20px}
+#me{color:#2bf3ff}#them{color:#ff2bd6}#score span.s{font-size:12px;color:#aaa;font-weight:600}
+#players{display:flex;gap:6px;flex-wrap:wrap;justify-content:center}
+.chip{font-size:12px;padding:4px 10px;border-radius:20px;background:#000a;border:2px solid #444;transition:box-shadow .1s}
+.chip.talk{box-shadow:0 0 12px 3px #5dff9b;border-color:#5dff9b!important}
+#bar{position:fixed;left:0;right:0;justify-content:center;bottom:calc(8px + env(safe-area-inset-bottom));display:flex;gap:8px}
+#bar button{padding:10px 12px;font-size:13px}
+#banner{position:fixed;left:0;right:0;top:42%;text-align:center;font-size:42px;font-weight:900;font-style:italic;text-shadow:0 0 20px #ff2bd6,0 0 6px #000;pointer-events:none;padding:0 12px}
+#again{position:fixed;left:50%;top:56%;transform:translateX(-50%)}
+</style>
+</head>
+<body>
+<div id="menu"><div class="card">
+  <h1>NEON ALLEY<small>AIR HOCKEY</small></h1>
+  <input id="name" maxlength="12" placeholder="Your name">
+  <button id="create">Create room</button>
+  <div class="row"><input id="code" maxlength="4" placeholder="CODE" autocapitalize="characters"><button id="join">Join</button></div>
+  <button id="bot" class="alt">Practice vs computer</button>
+  <div id="msg"></div>
+</div></div>
+<div id="hud" class="hide">
+  <div id="score"><span class="s">YOUR TEAM</span><b id="me">0</b><b id="them">0</b><span class="s">RIVALS</span></div>
+  <div id="players"></div>
+</div>
+<div id="bar" class="hide">
+  <button id="invite" class="alt">Invite</button>
+  <button id="mic" class="alt">Mic on</button>
+  <button id="leave" class="alt">Leave</button>
+</div>
+<div id="banner"></div>
+<button id="again" class="hide">Play again</button>
+<script type="importmap">{"imports":{"three":"./vendor/three.js","peerjs":"./vendor/peerjs.js"}}</script>
+<script type="module" src="./main.js"></script>
+</body>
+</html>

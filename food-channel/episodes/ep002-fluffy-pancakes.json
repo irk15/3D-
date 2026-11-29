@@ -1,0 +1,21 @@
+{
+ "id": "ep002-fluffy-pancakes",
+ "meta": {"brand": "SIMPLE KITCHEN", "title": "Fluffy Pancakes", "page": "page_pancakes.html", "theme": "fun"},
+ "voice": {"name": "af_heart", "speed": 1.03},
+ "scenes": [
+  {"kind": "title", "min": 7.5, "lines": ["Tall. Fluffy. Dangerously good.", "Let's make pancakes!"]},
+  {"kind": "ingredients", "min": 14, "lines": ["Grab your dry stuff: flour, sugar, baking powder, and a pinch of salt.", "Then the wet: milk, one egg, melted butter, and vanilla.", "And for the good part: butter, berries, and lots of syrup."]},
+  {"kind": "mixdry", "min": 10, "lines": ["Step one. Whisk the dry ingredients together.", "Flour, sugar, baking powder, salt. Easy."],
+   "cues": {"i1": 0.12, "i2": 0.24, "i3": 0.36, "i4": 0.48, "w0": 0.56, "w1": 0.93}},
+  {"kind": "mixwet", "min": 13, "lines": ["Step two. Whisk the milk, egg, butter and vanilla, then pour it into the dry.", "Stir just until combined. Lumps are good. Lumps mean fluffy!"],
+   "cues": {"milk": 0.08, "egg": 0.22, "butter": 0.36, "m0": 0.50, "m1": 0.90, "st": 0.74}},
+  {"kind": "rest", "min": 9, "lines": ["Step three. Let the batter rest for five minutes.", "Tiny bubbles mean the magic is happening."],
+   "cues": {"r0": 0.10, "r1": 0.90}},
+  {"kind": "cook", "min": 15, "lines": ["Step four. Heat a buttered pan over medium heat, and pour in a quarter cup of batter.", "Wait for the bubbles to pop on top, about two minutes.", "Then flip once, and cook until golden."],
+   "cues": {"pour": 0.06, "b0": 0.30, "flip": 0.60, "gold": 0.86}},
+  {"kind": "stack", "min": 17, "lines": ["Step five. Stack them high.", "A pat of butter on top. Then pour the syrup, nice and slow.", "Add berries, and dig in."],
+   "cues": {"p1": 0.05, "p2": 0.11, "p3": 0.17, "p4": 0.23, "p5": 0.29, "butter": 0.40, "s0": 0.50, "s1": 0.72, "berry": 0.78, "spark": 0.88}},
+  {"kind": "tips", "min": 10, "lines": ["Quick rules.", "Don't overmix.", "Keep the heat at medium.", "And flip only once."]},
+  {"kind": "outro", "min": 8, "lines": ["Stack it. Drown it. Eat it.", "What should we cook next?"]}
+ ]
+}

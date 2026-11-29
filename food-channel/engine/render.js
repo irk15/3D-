@@ -7,7 +7,7 @@ const CHROME = process.env.CHROME_PATH || ['/usr/bin/google-chrome','/usr/bin/go
   const browser = await puppeteer.launch({executablePath:CHROME, args:['--no-sandbox','--font-render-hinting=none','--disable-gpu'], headless:'new'});
   const page = await browser.newPage(); await page.setViewport({width:1920,height:1080,deviceScaleFactor:1});
   await page.evaluateOnNewDocument(t=>{window.T=t}, J);
-  await page.goto('file://'+path.join(__dirname,'page.html')); await page.evaluate(()=>window.ready);
+  await page.goto('file://'+path.join(__dirname,(J.meta&&J.meta.page)||'page.html')); await page.evaluate(()=>window.ready);
   if (mode==='test'){
     fs.mkdirSync(`${WD}/test`,{recursive:true});
     for (const [i,t] of JSON.parse(process.argv[4])){ await page.evaluate((i,t)=>window.draw(i,t), i, t); await page.screenshot({path:`${WD}/test/s${i}_${t}.jpg`, type:'jpeg', quality:92}); }

@@ -1,4 +1,4 @@
-import { Peer } from 'peerjs';
+import { Peer, makeKey, keyFromLink } from '../lib/relaypeer.js';
 import { makeScene, COLORS } from './scene.js';
 import { newState, step, botThink, bound, home, side, team, WIN, MR, PR } from './physics.js';
 
@@ -8,6 +8,7 @@ const params = new URLSearchParams(location.search);
 const PREFIX = 'neonalley-hockey-';
 // ?server=host:port points at your own PeerServer; otherwise the free PeerJS cloud is used.
 const own = params.get('server')?.split(':');
+let relayKey = '';
 const peerOpts = own ? { host: own[0], port: +own[1], path: '/', secure: false } : {};
 
 let mode = null, S = newState(), slot = 0, code = '', peer, hostConn, loop, last = 0;
@@ -81,12 +82,13 @@ addEventListener('pointerdown', () => { ac?.resume(); document.querySelectorAll(
 // ---------- rooms ----------
 function openPeer(id) {
   return new Promise((res, rej) => {
-    const p = id ? new Peer(id, peerOpts) : new Peer(peerOpts);
+    const opts = { ...peerOpts, ...(window.__PEER_OPTS || {}), relayKey };
+    const p = id ? new Peer(id, opts) : new Peer(opts);
     const timer = setTimeout(() => { p.destroy(); rej({ type: 'timeout' }); }, 12000);
     p.on('open', () => { clearTimeout(timer); res(p); });
     p.on('error', e => {
       clearTimeout(timer); rej(e);
-      if (e.type === 'peer-unavailable') leave('No room with that code. Check it and try again.');
+      if (e.type === 'peer-unavailable') leave(relayKey ? 'Could not connect. Ask for a fresh invite link.' : 'Could not connect. Check the code, or join with the full invite link.');
     });
     p.on('call', c => { c.answer(stream); wireCall(c); });
     p.on('disconnected', () => { if (!p.destroyed) p.reconnect(); });
@@ -97,6 +99,7 @@ function busy(b) { for (const id of ['create', 'join', 'bot']) $(id).disabled = 
 async function create() {
   busy(true); audio(); say('Opening your room…');
   await getMic();
+  relayKey = makeKey();
   for (let tries = 0; tries < 3; tries++) {
     code = Array.from({ length: 4 }, () => 'ABCDEFGHJKMNPQRSTUVWXYZ23456789'[Math.random() * 31 | 0]).join('');
     try { peer = await openPeer(PREFIX + code); break; }
@@ -143,10 +146,12 @@ async function join() {
   if (code.length !== 4) return say('Enter the 4-character room code.');
   busy(true); audio(); say('Joining…');
   await getMic();
+  // the relay key from the invite link only applies to the room it was made for
+  relayKey = code === params.get('room')?.toUpperCase() ? keyFromLink() : '';
   try { peer = await openPeer(); } catch { return leave('Could not reach the connection server. Try again.'); }
   watchLevel(peer.id, stream);
   hostConn = peer.connect(PREFIX + code, { reliable: false });
-  const timer = setTimeout(() => { if (mode !== 'guest') leave('Could not connect. Check the code, or try another network.'); }, 15000);
+  const timer = setTimeout(() => { if (mode !== 'guest') leave(relayKey ? 'Could not connect. Ask for a fresh invite link.' : 'Could not connect. Join with the full invite link instead of the code.'); }, 25000);
   hostConn.on('open', () => hostConn.send({ t: 'hello', name: myName() }));
   hostConn.on('data', d => {
     if (d.t === 'full') leave('That room is full (4 players).');
@@ -185,13 +190,14 @@ function start() {
   clearInterval(loop); last = performance.now(); let n = 0;
   loop = setInterval(() => {
     const now = performance.now(), dt = Math.min(0.05, (now - last) / 1000); last = now; n++;
-    if (mode === 'guest') { if (hostConn.open && n % 2 === 0) hostConn.send({ t: 'move', x: target.x, z: target.z }); return; }
+    if (mode === 'guest') { if (hostConn.open && n % (hostConn.relay ? 4 : 2) === 0) hostConn.send({ t: 'move', x: target.x, z: target.z }); return; }
     S.mallets[0].tx = target.x; S.mallets[0].tz = target.z;
     if (mode === 'bot') botThink(S, 1, dt);
     step(S, dt, emit);
     if (mode === 'host' && n % 2 === 0) {
       const msg = { t: 'state', n, puck: S.puck, m: S.mallets.map(m => [m.x, m.z, m.on]), score: S.score, winner: S.winner, pause: S.pause };
-      for (const c of Object.values(conns)) if (c.open) c.send(msg);
+      // relayed players get half as many updates, to go easy on the free relay
+      for (const c of Object.values(conns)) if (c.open && !(c.relay && n % 4)) c.send(msg);
     }
   }, 1000 / 60);
 }
@@ -199,7 +205,7 @@ function start() {
 function chips() {
   $('players').replaceChildren(...Object.entries(roster).map(([s, p]) => {
     const e = document.createElement('div'); e.className = 'chip'; e.style.borderColor = '#' + COLORS[s].toString(16).padStart(6, '0');
-    e.textContent = p.name + (+s === slot ? ' (you)' : team(+s) === team(slot) ? ' · mate' : ' · rival'); e.dataset.id = p.id || ''; return e;
+    e.textContent = p.name + (+s === slot ? ' (you)' + (hostConn?.relay ? ' · relay' : '') : team(+s) === team(slot) ? ' · mate' : ' · rival'); e.dataset.id = p.id || ''; return e;
   }));
 }
 
@@ -231,7 +237,7 @@ $('mic').onclick = () => {
   micOn = !micOn; stream.getAudioTracks().forEach(t => t.enabled = micOn); $('mic').textContent = micOn ? 'Mic on' : 'Mic off';
 };
 $('invite').onclick = async () => {
-  const u = new URL(location.href); u.searchParams.set('room', code);
+  const u = new URL(location.href); u.searchParams.set('room', code); u.hash = relayKey ? 'k=' + relayKey : '';
   try {
     if (navigator.share) await navigator.share({ title: 'Air hockey', text: 'Room ' + code, url: u.href });
     else { await navigator.clipboard.writeText(u.href); $('invite').textContent = 'Link copied'; setTimeout(() => $('invite').textContent = 'Invite', 1500); }
@@ -243,7 +249,7 @@ function frame(now) {
   const dt = Math.min(0.05, (now - prev) / 1000); prev = now;
   if (mode === 'guest' && snap) {
     S.score = snap.score; S.winner = snap.winner; S.pause = snap.pause;
-    const age = snap.pause > 0 ? 0 : Math.min(0.08, (now - snap.at) / 1000), k = 1 - Math.exp(-dt * 30), p = snap.puck;
+    const age = snap.pause > 0 ? 0 : Math.min(hostConn.relay ? 0.18 : 0.08, (now - snap.at) / 1000), k = 1 - Math.exp(-dt * 30), p = snap.puck;
     const px = Math.max(-5 + PR, Math.min(5 - PR, p.x + p.vx * age)), pz = p.z + p.vz * age;
     const jump = Math.hypot(px - S.puck.x, pz - S.puck.z) > 4;
     S.puck.x += (px - S.puck.x) * (jump ? 1 : k); S.puck.z += (pz - S.puck.z) * (jump ? 1 : k);

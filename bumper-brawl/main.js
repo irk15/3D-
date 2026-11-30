@@ -3,6 +3,7 @@ import { Gfx } from './gfx.js';
 import { Sound } from './audio.js';
 import { hostRoom, joinRoom, cleanName } from './net.js';
 import { Voice } from './voice.js';
+import { keyFromLink } from '../lib/relaypeer.js';
 
 const $ = id => document.getElementById(id);
 const store = { get:k => { try { return localStorage.getItem(k); } catch { return null; } }, set:(k,v) => { try { localStorage.setItem(k,v); } catch {} } };
@@ -62,6 +63,7 @@ function fillBots(humans, bots) {
 }
 function beginMatch(list, myId) {
   roster = list; me = myId; inGame = true; state = null; buffer = []; lastBeep = 0;
+  for (const g of guests) g.events = []; pending = [];
   gfx.setRoster(roster, me); $('feed').textContent = ''; banner(''); show('hud'); buildBoard();
 }
 function startSolo() { mode = 'solo'; const list = fillBots([{ name:myName() }], 5); sim = new Sim(list); beginMatch(list, 0); }
@@ -123,10 +125,11 @@ $('join').onclick = async () => {
   if (code.length !== 4) { $('err').textContent = 'Enter the 4-letter room code.'; return; }
   snd.unlock(); busy(true); $('err').textContent = 'Joining…'; const my = ++session;
   try {
-    const r = await joinRoom(code, {
+    // the relay key from the invite link only applies to the room it was made for
+    const r = await joinRoom(code, code === q?.toUpperCase() ? keyFromLink() : '', {
       onData(d) {
         if (my !== session) return;
-        if (d.t === 'lobby') { lobbyList(d.names.map(cleanName)); if (!inGame) $('lobbyMsg').textContent = d.playing ? 'Match in progress. You join the next one.' : 'Waiting for the host to start…'; }
+        if (d.t === 'lobby') { lobbyList(d.names.map(cleanName)); if (!inGame) $('lobbyMsg').textContent = (d.playing ? 'Match in progress. You join the next one.' : 'Waiting for the host to start…') + (room?.relay ? ' (Backup relay in use.)' : ''); }
         else if (d.t === 'start') beginMatch(d.roster.map(p => ({ name:cleanName(p.name), bot:!!p.bot })), d.you);
         else if (d.t === 'snap' && inGame) { buffer.push({ at:performance.now(), s:d.s }); if (buffer.length > 30) buffer.shift(); d.e.forEach(onEvent); }
         else if (d.t === 'tolobby') { inGame = false; gfx.setRoster([], -1); state = null; buffer = []; show('lobby'); }
@@ -152,7 +155,7 @@ $('again').onclick = () => {
 };
 $('toLobby').onclick = () => { inGame = false; sim = null; gfx.setRoster([], -1); state = null; show('lobby'); for (const g of guests) { g.id = -1; g.conn.send({ t:'tolobby' }); } syncLobby(); };
 $('share').onclick = async () => {
-  const url = location.origin + location.pathname + '?room=' + $('code').textContent;
+  const url = location.origin + location.pathname + '?room=' + $('code').textContent + '#k=' + room.key;
   try { if (navigator.share && touch) await navigator.share({ title:'Bumper Brawl', text:'Join my Bumper Brawl room', url }); else { await navigator.clipboard.writeText(url); $('lobbyMsg').textContent = 'Invite link copied.'; } }
   catch { $('lobbyMsg').textContent = url; }
 };
@@ -218,7 +221,7 @@ function readInput() {
 }
 
 // ---------- loop ----------
-let acc = 0, last = performance.now(), netT = 0, inT = 0, pending = [], held = 0;
+let acc = 0, beat = 0, last = performance.now(), netT = 0, inT = 0, pending = [], held = 0;
 function tick() {
   const now = performance.now(), dt = Math.min(.25, (now-last)/1000); last = now;
   if (!inGame) return;
@@ -228,17 +231,23 @@ function tick() {
     const i = readInput(); sim.setInput(me, i.x, i.y, i.b);
     acc += dt; while (acc >= DT) { sim.step(DT); acc -= DT; if (sim.events.length) { const ev = sim.events.splice(0); ev.forEach(onEvent); if (guests.length) pending.push(...ev); } }
     state = sim.snapshot();
-    netT += dt; if (mode === 'host' && netT >= 1/30) { netT = 0; const msg = { t:'snap', s:state, e:pending.splice(0) };
-      // skip guests whose connection is backed up so they do not fall further behind
-      for (const g of guests) if (g.id > 0 && g.conn.open && ((g.conn.dataChannel?.bufferedAmount || 0) < 120000 || msg.e.length)) g.conn.send(msg); }
+    netT += dt; if (mode === 'host' && netT >= 1/30) { netT = 0; const events = pending.splice(0); beat++;
+      for (const g of guests) {
+        if (!(g.id > 0 && g.conn.open)) continue;
+        (g.events ||= []).push(...events);
+        // relayed guests get half as many updates, to go easy on the free relay
+        if (g.conn.relay && beat % 2) continue;
+        // skip guests whose connection is backed up so they do not fall further behind
+        if ((g.conn.dataChannel?.bufferedAmount || 0) < 120000 || g.events.length) g.conn.send({ t:'snap', s:state, e:g.events.splice(0) });
+      } }
   } else if (mode === 'client') {
     const i = readInput(); held ||= i.b; inT += dt;
-    if (inT >= 1/30 || i.b) { inT = 0; room.send({ t:'in', x:+i.x.toFixed(2), y:+i.y.toFixed(2), b:held }); held = 0; }
+    if (inT >= (room.relay ? 1/15 : 1/30) || i.b) { inT = 0; room.send({ t:'in', x:+i.x.toFixed(2), y:+i.y.toFixed(2), b:held }); held = 0; }
   }
 }
 function interpolated() {
   if (!buffer.length) return null;
-  const t = performance.now() - 90;
+  const t = performance.now() - (room?.relay ? 220 : 90);
   while (buffer.length > 2 && buffer[1].at <= t) buffer.shift();
   const a = buffer[0], b = buffer[1]; if (!b || a.s.n !== b.s.n) return (b || a).s;
   const k = Math.max(0, Math.min(1, (t-a.at)/Math.max(1, b.at-a.at)));

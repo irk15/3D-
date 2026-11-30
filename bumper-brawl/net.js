@@ -1,16 +1,16 @@
-import { Peer } from 'peerjs';
+import { Peer, makeKey } from '../lib/relaypeer.js';
 const PREFIX = 'bumperbrawl-irk-', ABC = 'ABCDEFGHJKLMNPQRSTUVWXYZ';
 const opts = () => ({ debug:0, ...(window.__PEER_OPTS || {}) });
 export const cleanName = s => String(s ?? '').replace(/[^\p{L}\p{N} _.-]/gu,'').trim().slice(0,10) || 'Player';
 
 export function hostRoom({ onJoin, onData, onLeave, onError }) {
   return new Promise((resolve, reject) => {
-    let tries = 0;
+    let tries = 0; const key = makeKey();
     const open = () => {
       const code = Array.from({length:4}, () => ABC[Math.random()*ABC.length|0]).join('');
-      const peer = new Peer(PREFIX+code, opts()); let ready = false;
+      const peer = new Peer(PREFIX+code, { ...opts(), relayKey:key }); let ready = false;
       const timer = setTimeout(() => { peer.destroy(); reject(new Error('Could not reach the matchmaking server.')); }, 12000);
-      peer.on('open', () => { ready = true; clearTimeout(timer); resolve({ code, peer, close:() => peer.destroy() }); });
+      peer.on('open', () => { ready = true; clearTimeout(timer); resolve({ code, key, peer, close:() => peer.destroy() }); });
       peer.on('connection', conn => {
         conn.on('data', d => { if (d && typeof d === 'object') onData(conn, d, onJoin); });
         conn.on('close', () => onLeave(conn));
@@ -26,15 +26,15 @@ export function hostRoom({ onJoin, onData, onLeave, onError }) {
     open();
   });
 }
-export function joinRoom(code, { onData, onClose }) {
+export function joinRoom(code, key, { onData, onClose }) {
   return new Promise((resolve, reject) => {
-    const peer = new Peer(undefined, opts()); let done = false;
+    const peer = new Peer(undefined, { ...opts(), relayKey:key }); let done = false;
     const fail = msg => { if (done) return; done = true; clearTimeout(timer); peer.destroy(); reject(new Error(msg)); };
-    const timer = setTimeout(() => fail('Could not connect. Check the code, or try the same Wi-Fi.'), 15000);
-    peer.on('error', e => fail(e.type === 'peer-unavailable' ? 'No room found with that code.' : 'Connection problem. Please try again.'));
+    const timer = setTimeout(() => fail(key ? 'Could not connect. Ask the host for a fresh invite link.' : 'Could not connect. Join with the full invite link instead of the code.'), 25000);
+    peer.on('error', e => fail(e.type === 'peer-unavailable' ? (key ? 'No room found. Ask the host for a fresh invite link.' : 'Could not connect. Check the code, or join with the full invite link.') : 'Connection problem. Please try again.'));
     peer.on('open', () => {
       const conn = peer.connect(PREFIX+code, { reliable:true, serialization:'json' });
-      conn.on('open', () => { done = true; clearTimeout(timer); resolve({ peer, send:d => conn.open && conn.send(d), close:() => peer.destroy() }); });
+      conn.on('open', () => { done = true; clearTimeout(timer); resolve({ peer, get relay() { return conn.relay; }, send:d => conn.open && conn.send(d), close:() => peer.destroy() }); });
       conn.on('data', d => { if (d && typeof d === 'object') onData(d); });
       conn.on('close', onClose);
       conn.on('iceStateChanged', s => { if (s === 'failed') onClose(); });

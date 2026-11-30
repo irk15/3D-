@@ -1,0 +1,59 @@
+{
+  "name": "Hearth & Co.",
+  "note": "Fictional demo brand. Replace this file (or load your own on the Brand tab) to onboard a real brand.",
+  "tagline": "Furniture for slow evenings.",
+  "colors": {
+    "forest": "#1F3A34",
+    "cream": "#F6F1E7",
+    "brass": "#D9A441",
+    "clay": "#B5573B",
+    "ink": "#1B1B1B"
+  },
+  "approvedPairs": [
+    { "name": "Forest", "bg": "forest", "fg": "cream", "accent": "brass" },
+    { "name": "Cream", "bg": "cream", "fg": "forest", "accent": "clay" },
+    { "name": "Brass", "bg": "brass", "fg": "ink", "accent": "forest" }
+  ],
+  "fonts": {
+    "heading": { "family": "Fraunces", "weight": 600, "google": "Fraunces:opsz,wght@9..144,600", "fallback": "Georgia, serif" },
+    "body": { "family": "Inter", "weight": 400, "google": "Inter:wght@400;600", "fallback": "system-ui, sans-serif" }
+  },
+  "logo": {
+    "wordmark": "HEARTH",
+    "ampersand": "&",
+    "suffix": "CO.",
+    "position": "bottom-left",
+    "minWidthRatio": 0.2,
+    "clearSpaceRatio": 0.5,
+    "forbidden": [
+      "Stretching or skewing the wordmark",
+      "Colours outside the approved pairs",
+      "Drop shadows or outlines",
+      "Placing on a busy photo without a solid panel"
+    ]
+  },
+  "layout": {
+    "marginRatio": 0.07,
+    "textOnPhotos": false,
+    "formats": {
+      "post": { "w": 1080, "h": 1080 },
+      "story": { "w": 1080, "h": 1920 },
+      "banner": { "w": 1200, "h": 628 }
+    }
+  },
+  "voice": {
+    "tone": "warm, calm, plain-spoken",
+    "maxHeadlineWords": 8,
+    "maxExclamations": 0,
+    "allCaps": false,
+    "maxCtaWords": 3,
+    "bannedWords": ["cheap", "amazing", "revolutionary", "hurry", "best ever", "unbeatable", "blowout", "must-have"],
+    "preferred": ["slow", "home", "evening", "made to last"]
+  },
+  "checker": {
+    "deltaE": 14,
+    "minDominantShare": 0.04,
+    "approvedAspectRatios": [1, 0.5625, 0.8, 1.91],
+    "minWidth": 1080
+  }
+}

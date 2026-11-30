@@ -11,9 +11,13 @@ A living brand system: the brand is a file (`brand.json`), and three tools read 
 
 Everything works without a key. With a Claude API key (top right, kept in session storage only, sent only to api.anthropic.com) you also get AI-written copy inside the voice rules, and an AI design review in the Checker for logo, typography and layout. The AI calls are not covered by the offline tests.
 
-## Onboarding a real brand
+## Brands
 
-Edit `brand.json` (or load one on the Brand tab). The demo brand, Hearth & Co., is fictional. The logo is a code-drawn wordmark; a real logo file would replace `drawLogo` in `studio.js`.
+`brand.json` is the default and is **Leon's, provisional**: only the yellow (#FBD90C, from leons.ca), the tagline and the warm, family-run tone come from public sources. The other colours, the font (Inter), the voice limits and the text wordmark are placeholders until the real brand guide values are filled in.
+
+`brand-hearth.json` is a fictional demo brand; open any page with `?brand=hearth` to use it.
+
+To finish Leon's: fix the hex values, fonts and voice rules in `brand.json`, drop the real logo file(s) in this folder and set `logo.image` (and `logo.imageOnDark` for dark backgrounds). Templates, checker and the 3D world pick them up automatically. You can also load any brand file on the Brand tab.
 
 ## Limits
 

@@ -1,32 +1,62 @@
 {
-  "name": "Hearth & Co.",
-  "note": "Fictional demo brand. Replace this file (or load your own on the Brand tab) to onboard a real brand.",
-  "tagline": "Furniture for slow evenings.",
+  "name": "Leon's",
+  "note": "PROVISIONAL. Only the yellow (#FBD90C, the theme colour on leons.ca), the tagline and the warm, family-run tone come from public sources. The other colours, the font, the text wordmark and the voice limits are placeholders until Leon's brand guide values are filled in. To use the real logo, add the file next to this one and set logo.image (and logo.imageOnDark) in brand.json.",
+  "tagline": "Bring comfort closer to you.",
   "colors": {
-    "forest": "#1F3A34",
-    "cream": "#F6F1E7",
-    "brass": "#D9A441",
-    "clay": "#B5573B",
-    "ink": "#1B1B1B"
+    "yellow": "#FBD90C",
+    "ink": "#111111",
+    "white": "#FFFFFF",
+    "stone": "#F2F0EA"
+  },
+  "roles": {
+    "ink": "ink",
+    "dark": "ink",
+    "light": "white",
+    "accent": "yellow",
+    "warm": "yellow"
   },
   "approvedPairs": [
-    { "name": "Forest", "bg": "forest", "fg": "cream", "accent": "brass" },
-    { "name": "Cream", "bg": "cream", "fg": "forest", "accent": "clay" },
-    { "name": "Brass", "bg": "brass", "fg": "ink", "accent": "forest" }
+    {
+      "name": "Yellow",
+      "bg": "yellow",
+      "fg": "ink",
+      "accent": "ink"
+    },
+    {
+      "name": "Black",
+      "bg": "ink",
+      "fg": "white",
+      "accent": "yellow"
+    },
+    {
+      "name": "White",
+      "bg": "white",
+      "fg": "ink",
+      "accent": "yellow"
+    }
   ],
   "fonts": {
-    "heading": { "family": "Fraunces", "weight": 600, "google": "Fraunces:opsz,wght@9..144,600", "fallback": "Georgia, serif" },
-    "body": { "family": "Inter", "weight": 400, "google": "Inter:wght@400;600", "fallback": "system-ui, sans-serif" }
+    "heading": {
+      "family": "Inter",
+      "weight": 700,
+      "google": "Inter:wght@400;700",
+      "fallback": "system-ui, sans-serif"
+    },
+    "body": {
+      "family": "Inter",
+      "weight": 400,
+      "fallback": "system-ui, sans-serif"
+    }
   },
   "logo": {
-    "wordmark": "HEARTH",
-    "ampersand": "&",
-    "suffix": "CO.",
+    "wordmark": "LEON'S",
+    "ampersand": "",
+    "suffix": "",
     "position": "bottom-left",
     "minWidthRatio": 0.2,
     "clearSpaceRatio": 0.5,
     "forbidden": [
-      "Stretching or skewing the wordmark",
+      "Stretching or skewing the logo",
       "Colours outside the approved pairs",
       "Drop shadows or outlines",
       "Placing on a busy photo without a solid panel"
@@ -36,24 +66,102 @@
     "marginRatio": 0.07,
     "textOnPhotos": false,
     "formats": {
-      "post": { "w": 1080, "h": 1080 },
-      "story": { "w": 1080, "h": 1920 },
-      "banner": { "w": 1200, "h": 628 }
+      "post": {
+        "w": 1080,
+        "h": 1080
+      },
+      "story": {
+        "w": 1080,
+        "h": 1920
+      },
+      "banner": {
+        "w": 1200,
+        "h": 628
+      }
     }
   },
   "voice": {
-    "tone": "warm, calm, plain-spoken",
+    "tone": "warm, reassuring, plain-spoken, family-run since 1909",
     "maxHeadlineWords": 8,
-    "maxExclamations": 0,
+    "maxExclamations": 1,
     "allCaps": false,
     "maxCtaWords": 3,
-    "bannedWords": ["cheap", "amazing", "revolutionary", "hurry", "best ever", "unbeatable", "blowout", "must-have"],
-    "preferred": ["slow", "home", "evening", "made to last"]
+    "bannedWords": [
+      "cheap"
+    ],
+    "preferred": [
+      "comfort",
+      "home",
+      "family",
+      "since 1909"
+    ]
   },
   "checker": {
     "deltaE": 14,
     "minDominantShare": 0.04,
-    "approvedAspectRatios": [1, 0.5625, 0.8, 1.91],
+    "approvedAspectRatios": [
+      1,
+      0.5625,
+      0.8,
+      1.91
+    ],
     "minWidth": 1080
+  },
+  "samples": {
+    "studio": {
+      "headline": "Bring comfort closer to you",
+      "subline": "Sofas, sectionals and mattresses for every room in your home.",
+      "cta": "Shop now"
+    },
+    "pieces": [
+      {
+        "format": "post",
+        "pair": 0,
+        "art": 1,
+        "headline": "Bring comfort closer to you",
+        "subline": "Sofas, sectionals and mattresses for every room.",
+        "cta": "Shop now"
+      },
+      {
+        "format": "story",
+        "pair": 1,
+        "art": 2,
+        "headline": "Comfort that fits your family",
+        "subline": "Family-run since 1909.",
+        "cta": "Visit us"
+      },
+      {
+        "format": "banner",
+        "pair": 2,
+        "art": 3,
+        "headline": "A sofa for every kind of Sunday",
+        "subline": "Find the one that feels like yours.",
+        "cta": "Find a sofa"
+      },
+      {
+        "format": "post",
+        "pair": 1,
+        "art": 4,
+        "headline": "Rest easier tonight",
+        "subline": "Mattresses for every kind of sleeper.",
+        "cta": "Shop mattresses"
+      },
+      {
+        "format": "banner",
+        "pair": 0,
+        "art": 5,
+        "headline": "Make the living room yours",
+        "subline": "Sectionals, recliners and tables.",
+        "cta": "Browse"
+      },
+      {
+        "format": "story",
+        "pair": 2,
+        "art": 6,
+        "headline": "Home is where comfort lives",
+        "subline": "Furniture for every room.",
+        "cta": "Explore"
+      }
+    ]
   }
 }

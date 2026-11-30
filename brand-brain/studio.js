@@ -1,5 +1,5 @@
 // Brand Brain Studio: locked templates. Colours, fonts, margins, and logo all come from brand.json.
-import { fontStack, contrast, bestText, validateCopy, draftCopy, hasKey } from './brand.js';
+import { fontStack, contrast, bestText, validateCopy, draftCopy, hasKey, roles, logoParts, getLogoImg } from './brand.js';
 
 const rr = (ctx, x, y, w, h, r) => {
   ctx.beginPath();
@@ -37,19 +37,25 @@ function fit(ctx, text, font, maxW, maxH, maxSize, minSize, lh, maxLines) {
   return { size: Math.round(minSize), lines: wrap(ctx, text, maxW).slice(0, maxLines), ok: false };
 }
 
-export function drawLogo(ctx, brand, x, baseline, targetW, fg, accent) {
-  const f = brand.fonts.heading, L = brand.logo, stack = fontStack(f);
-  const parts = [L.wordmark, ' ' + L.ampersand + ' ', L.suffix];
+export function drawLogo(ctx, brand, x, baseline, targetW, fg, accent, bg, centerY) {
+  const img = bg ? getLogoImg(brand, bg) : null;
+  if (img) {
+    const h = targetW * img.naturalHeight / img.naturalWidth;
+    ctx.drawImage(img, x, centerY != null ? centerY - h / 2 : baseline - h, targetW, h);
+    return { w: targetW, size: h, cap: h };
+  }
+  const f = brand.fonts.heading, stack = fontStack(f), parts = logoParts(brand);
   ctx.save();
   ctx.textBaseline = 'alphabetic';
   ctx.font = `${f.weight} 100px ${stack}`;
-  const total = parts.reduce((s, p) => s + ctx.measureText(p).width, 0);
-  const size = 100 * targetW / total;
+  const total = parts.reduce((s, p) => s + ctx.measureText(p.text).width, 0);
+  const size = 100 * targetW / total, cap = size * 0.7;
+  if (centerY != null) baseline = centerY + cap / 2;
   ctx.font = `${f.weight} ${size}px ${stack}`;
   let cx = x;
-  parts.forEach((p, i) => { ctx.fillStyle = i === 1 ? accent : fg; ctx.fillText(p, cx, baseline); cx += ctx.measureText(p).width; });
+  parts.forEach(p => { ctx.fillStyle = p.accent ? accent : fg; ctx.fillText(p.text, cx, baseline); cx += ctx.measureText(p.text).width; });
   ctx.restore();
-  return { w: targetW, size, cap: size * 0.7 };
+  return { w: targetW, size, cap };
 }
 
 // Abstract furniture illustration drawn only with brand colours, so templates have an image without external assets.
@@ -57,12 +63,15 @@ export function makeSampleArt(brand, seed, w, h, avoidHex) {
   const c = document.createElement('canvas');
   c.width = Math.max(2, Math.round(w)); c.height = Math.max(2, Math.round(h));
   const x = c.getContext('2d');
-  const col = brand.colors;
-  const bgs = ['clay', 'brass', 'forest', 'cream'].filter(k => col[k].toLowerCase() !== (avoidHex || '').toLowerCase());
-  const bgName = bgs[Math.abs(seed) % bgs.length];
-  const bg = col[bgName];
-  const ink = bestText(bg, [col.cream, col.forest, col.ink]);
-  const soft = bestText(bg, [col.cream, col.brass, col.clay]);
+  const col = brand.colors, R = roles(brand);
+  let names = Object.keys(col).filter(k => col[k].toLowerCase() !== (avoidHex || '').toLowerCase());
+  const noInk = names.filter(k => col[k] !== R.ink);
+  if (noInk.length >= 2) names = noInk;
+  const bg = col[names[Math.abs(seed) % names.length]];
+  const all = Object.values(col);
+  const ink = bestText(bg, all);
+  const others = all.filter(h => h.toLowerCase() !== bg.toLowerCase() && h.toLowerCase() !== ink.toLowerCase());
+  const soft = others.length ? others.sort((a, b) => Math.abs(contrast(bg, a) - 2) - Math.abs(contrast(bg, b) - 2))[0] : ink;
   x.fillStyle = bg; x.fillRect(0, 0, c.width, c.height);
   const W = c.width, H = c.height;
   // floor band
@@ -100,6 +109,7 @@ export function renderTemplate(brand, opts) {
   const ac = contrast(brand.colors[P.accent], bg) >= 3 ? brand.colors[P.accent] : fg;
   const hStack = fontStack(brand.fonts.heading), bStack = fontStack(brand.fonts.body);
   const warnings = [];
+  const R = roles(brand);
 
   ctx.fillStyle = bg; ctx.fillRect(0, 0, W, H);
   const m = Math.round(W * brand.layout.marginRatio);
@@ -159,7 +169,7 @@ export function renderTemplate(brand, opts) {
 
   // bottom row: logo left, button right
   const logoW = Math.round(W * Math.max(brand.logo.minWidthRatio, 0.2));
-  const logo = drawLogo(ctx, brand, m, bottomY, logoW, fg, ac);
+  const logo = drawLogo(ctx, brand, m, bottomY, logoW, fg, ac, bg);
   if (cta) {
     const size = ctaSize;
     ctx.font = `600 ${size}px ${bStack}`;
@@ -168,7 +178,7 @@ export function renderTemplate(brand, opts) {
     const cy = stackCta ? pillBottom - h / 2 : bottomY - logo.cap / 2, y = cy - h / 2;
     const fill = contrast(brand.colors[P.accent], bg) >= 3 ? brand.colors[P.accent] : fg;
     ctx.fillStyle = fill; rr(ctx, x, y, w, h, h / 2); ctx.fill();
-    ctx.fillStyle = bestText(fill, [bg, fg, brand.colors.cream, brand.colors.ink]);
+    ctx.fillStyle = bestText(fill, [bg, fg, R.light, R.ink]);
     ctx.textBaseline = 'middle'; ctx.fillText(cta, x + padX, cy + size * 0.05); ctx.textBaseline = 'alphabetic';
     if (!stackCta && x < m + logoW + m * 0.5) warnings.push('Button is too close to the logo; shorten the button text.');
   }
@@ -177,9 +187,10 @@ export function renderTemplate(brand, opts) {
 
 export function initStudio(brand, root) {
   const formats = Object.keys(brand.layout.formats);
+  const sm = (brand.samples && brand.samples.studio) || { headline: brand.tagline, subline: brand.name, cta: 'Learn more' };
   const state = {
     format: 'post', pair: 0,
-    headline: 'Slow evenings start at home', subline: 'Sofas, lamps and tables made to last.', cta: 'Shop the range',
+    headline: sm.headline, subline: sm.subline, cta: sm.cta,
     image: null, art: 1
   };
   const c = brand.colors;

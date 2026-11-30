@@ -1,6 +1,6 @@
 // Brand Brain Checker: scores any design against brand.json.
 // Runs entirely in the browser. The optional AI review adds logo, type and layout judgement.
-import { rgbToLab, deltaE, hexToRgb, rgbToHex, validateCopy, hasKey, askClaude, parseJSON, fontStack } from './brand.js';
+import { rgbToLab, deltaE, hexToRgb, rgbToHex, validateCopy, hasKey, askClaude, parseJSON, fontStack, logoParts } from './brand.js';
 
 const sizeOf = s => ({ w: s.naturalWidth || s.width, h: s.naturalHeight || s.height });
 
@@ -118,7 +118,7 @@ export function makeOffBrandDemo(brand) {
   x.fillStyle = '#00ff88'; x.fillRect(320, 640, 440, 120);
   x.fillStyle = '#000'; x.font = '700 48px Arial'; x.fillText('BUY NOW', 540, 718);
   x.save(); x.translate(540, 960); x.scale(1.7, 0.8); x.fillStyle = '#00e5ff'; x.font = `600 56px ${fontStack(brand.fonts.heading)}`;
-  x.shadowColor = '#000'; x.shadowBlur = 14; x.fillText(`${brand.logo.wordmark} ${brand.logo.ampersand} ${brand.logo.suffix}`, 0, 0); x.restore();
+  x.shadowColor = '#000'; x.shadowBlur = 14; x.fillText(logoParts(brand).map(p => p.text).join(''), 0, 0); x.restore();
   return { canvas: c, copy: 'AMAZING DEAL!!!\nCheap sofas, hurry while stocks last!' };
 }
 

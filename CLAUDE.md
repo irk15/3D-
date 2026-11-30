@@ -12,7 +12,7 @@ Most cities run on desktop and on Meta Quest 3 (WebXR).
 - las-vegas-live/ : high-end endless Las Vegas. Split into app.js, city.js, motion.js, style.css. Opens directly on the view, NO Earth/fly-in intro.
 - bangalore/ : 3D Bengaluru city (single index.html).
 - wealth-city/ : 3D SIP dashboard for NJ Funds clients.
-- brand-brain/ : Brand Brain. brand.json drives locked canvas templates (studio.js), an off-brand checker (checker.js) and a Three.js brand world (world.html + world.js). Demo brand is fictional (Hearth & Co.). Optional Claude API key is session-only; everything else is static.
+- brand-brain/ : Brand Brain. brand.json drives locked canvas templates (studio.js), an off-brand checker (checker.js) and a Three.js brand world (world.html + world.js). Default brand.json is Leon's, PROVISIONAL (only yellow #FBD90C, tagline and tone are from public sources); brand-hearth.json is the fictional demo, reached with ?brand=hearth. Optional Claude API key is session-only; everything else is static.
 
 ## Other folders (unrelated scenes and tools; leave alone unless asked)
 cala-rosa, dua-lipa, french, harbour, house, little-red-corner, manifest, pagoda-of-the-floating-garden, penthouse-*, skyline-penthouse*, sofa-on-the-tracks, tiny-town, uber-ad, routine.

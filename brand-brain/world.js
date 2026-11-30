@@ -1,7 +1,7 @@
 // Brand Brain World: the brand as a walkable space. Rooms are read from brand.json.
 import * as THREE from 'three';
-import { loadBrand, applyTheme, loadFonts, fontStack, draftCopy, heuristicCopy, validateCopy, mountKeyControl } from './brand.js';
-import { renderTemplate } from './studio.js';
+import { loadBrand, applyTheme, loadFonts, loadLogo, fontStack, draftCopy, heuristicCopy, validateCopy, mountKeyControl, roles, getLogoImg } from './brand.js';
+import { renderTemplate, drawLogo } from './studio.js';
 
 const $ = s => document.querySelector(s);
 
@@ -9,9 +9,13 @@ async function main() {
   const brand = await loadBrand();
   applyTheme(brand);
   await loadFonts(brand);
+  await loadLogo(brand);
+  $('#topr a').href = 'index.html' + location.search;
   mountKeyControl($('#keyctl'));
 
-  const col = n => new THREE.Color(brand.colors[n]);
+  const R = roles(brand);
+  const hexOf = n => ({ ink: R.ink, forest: R.dark, cream: R.light, brass: R.accent, clay: R.warm })[n];
+  const col = n => new THREE.Color(hexOf(n));
   const hS = fontStack(brand.fonts.heading), bS = fontStack(brand.fonts.body);
   const hw = brand.fonts.heading.weight, bw = brand.fonts.body.weight;
 
@@ -80,19 +84,16 @@ async function main() {
   // ---------- Logo Hall ----------
   const L = brand.logo, P0 = brand.approvedPairs[0];
   const wm = mk(2048, 512, brand.colors[P0.bg], (x, w, h) => {
-    x.textBaseline = 'middle';
-    x.font = `${hw} 230px ${hS}`;
-    const parts = [L.wordmark, ' ' + L.ampersand + ' ', L.suffix];
-    const total = parts.reduce((s, p) => s + x.measureText(p).width, 0);
-    let cx = (w - total) / 2;
-    parts.forEach((p, i) => { x.fillStyle = i === 1 ? brand.colors[P0.accent] : brand.colors[P0.fg]; x.fillText(p, cx, h / 2 + 8); cx += x.measureText(p).width; });
+    const img = getLogoImg(brand, brand.colors[P0.bg]);
+    const tw = img ? Math.min(w * 0.64, h * 0.72 * img.naturalWidth / img.naturalHeight) : w * 0.64;
+    drawLogo(x, brand, (w - tw) / 2, 0, tw, brand.colors[P0.fg], brand.colors[P0.accent], brand.colors[P0.bg], h / 2);
   });
   const wmMesh = plane(9, 2.25, new THREE.MeshBasicMaterial({ map: tex(wm) })); wmMesh.rotation.y = -Math.PI / 2; wmMesh.position.set(HALF - 0.02, 2.4, -7); add(wmMesh);
-  const tag = mk(1536, 512, brand.colors.cream, (x, w, h) => {
-    x.fillStyle = brand.colors.forest; x.font = `${hw} 96px ${hS}`; x.textBaseline = 'top';
+  const tag = mk(1536, 512, R.light, (x, w, h) => {
+    x.fillStyle = R.dark; x.font = `${hw} 96px ${hS}`; x.textBaseline = 'top';
     const lines = wrapLines(x, brand.tagline, w - 160);
     lines.forEach((l, i) => x.fillText(l, 80, 90 + i * 112));
-    x.fillStyle = brand.colors.clay; x.font = `${bw} 34px ${bS}`; x.fillText(brand.voice.tone, 80, h - 90);
+    x.fillStyle = R.warm; x.font = `${bw} 34px ${bS}`; x.fillText(brand.voice.tone, 80, h - 90);
   });
   const tagMesh = plane(6, 2, new THREE.MeshBasicMaterial({ map: tex(tag) })); tagMesh.rotation.y = Math.PI / 2; tagMesh.position.set(-HALF + 0.02, 2.4, -7); add(tagMesh);
   const ring = new THREE.Mesh(new THREE.TorusGeometry(0.5, 0.035, 16, 64), new THREE.MeshStandardMaterial({ color: col('brass'), metalness: 0.6, roughness: 0.3 }));
@@ -111,7 +112,7 @@ async function main() {
     obstacles.push({ x, z, r: 1.15 });
     const lab = mk(512, 256, null, (c, w, h) => {
       c.fillStyle = hex; c.fillRect(0, 0, w, h);
-      const tc = [brand.colors.cream, brand.colors.ink].sort((a, b) => lum(b, hex) - lum(a, hex))[0];
+      const tc = [R.light, R.ink].sort((a, b) => lum(b, hex) - lum(a, hex))[0];
       c.fillStyle = tc; c.textBaseline = 'middle'; c.font = `${hw} 64px ${hS}`; c.fillText(name, 36, h / 2 - 28);
       c.font = `${bw} 34px ${bS}`; c.fillText(hex.toUpperCase(), 36, h / 2 + 36);
     });
@@ -140,8 +141,8 @@ async function main() {
   let ringPtr = 0, pairPtr = 0;
 
   function plaqueCanvas(approved) {
-    return mk(512, 128, approved ? brand.colors.forest : brand.colors.clay, (x, w, h) => {
-      x.fillStyle = approved ? brand.colors.brass : brand.colors.cream; x.font = `600 34px ${bS}`; x.textBaseline = 'middle'; x.textAlign = 'center';
+    return mk(512, 128, approved ? R.dark : R.warm, (x, w, h) => {
+      x.fillStyle = approved ? R.accent : R.light; x.font = `600 34px ${bS}`; x.textBaseline = 'middle'; x.textAlign = 'center';
       x.fillText(approved ? 'APPROVED' : 'PENDING: click to approve', w / 2, h / 2);
     });
   }
@@ -178,14 +179,7 @@ async function main() {
     toast(f.approved ? 'Approved. This piece is cleared to publish.' : 'Moved back to pending.');
   }
 
-  const seedPieces = [
-    { format: 'post', pair: 0, art: 1, headline: 'Slow evenings start at home', subline: 'Sofas, lamps and tables made to last.', cta: 'Shop the range' },
-    { format: 'story', pair: 1, art: 2, headline: 'Made to last, made for you', subline: 'Solid oak, built to be handed down.', cta: 'See the oak' },
-    { format: 'banner', pair: 2, art: 3, headline: 'A lamp for the quiet hour', subline: 'Warm light, low glare.', cta: 'Shop lamps' },
-    { format: 'post', pair: 1, art: 4, headline: 'Home is a slow word', subline: 'Take your time choosing.', cta: 'Browse' },
-    { format: 'banner', pair: 0, art: 5, headline: 'Winter, softly', subline: 'Throws and textiles are in.', cta: 'Browse' },
-    { format: 'story', pair: 2, art: 6, headline: 'Sit down. Stay a while.', subline: 'Find the sofa that feels like yours.', cta: 'Find a sofa' }
-  ];
+  const seedPieces = (brand.samples && brand.samples.pieces) || [{ format: 'post', pair: 0, art: 1, headline: brand.tagline, subline: brand.name, cta: 'Learn more' }];
   seedPieces.forEach((s, i) => placeFrame(slots[i], renderTemplate(brand, s).canvas, true));
   pairPtr = seedPieces.length;
 
@@ -203,9 +197,9 @@ async function main() {
   const dontLines = [`Never say: ${V.bannedWords.join(', ')}.`, ...L.forbidden, 'Text never sits on a photo.'];
   const vm = plane(2.8, 3.5, new THREE.MeshBasicMaterial({ map: tex(panel('Voice', voiceLines, brand.approvedPairs[1])) })); vm.rotation.y = Math.PI / 2; vm.position.set(-HALF + 0.02, 2.4, -55); add(vm);
   const dm = plane(2.8, 3.5, new THREE.MeshBasicMaterial({ map: tex(panel('Never', dontLines, brand.approvedPairs[0])) })); dm.rotation.y = -Math.PI / 2; dm.position.set(HALF - 0.02, 2.4, -55); add(dm);
-  const askTex = mk(2048, 700, brand.colors.forest, (x, w, h) => {
-    x.fillStyle = brand.colors.cream; x.font = `${hw} 200px ${hS}`; x.textBaseline = 'middle'; x.fillText('Ask the brand.', 120, h / 2 - 50);
-    x.fillStyle = brand.colors.brass; x.font = `${bw} 56px ${bS}`; x.fillText('Describe a post below. It is written, laid out and hung in the gallery for approval.', 120, h / 2 + 130);
+  const askTex = mk(2048, 700, R.dark, (x, w, h) => {
+    x.fillStyle = R.light; x.font = `${hw} 200px ${hS}`; x.textBaseline = 'middle'; x.fillText('Ask the brand.', 120, h / 2 - 50);
+    x.fillStyle = R.accent; x.font = `${bw} 56px ${bS}`; x.fillText('Describe a post below. It is written, laid out and hung in the gallery for approval.', 120, h / 2 + 130);
   });
   const am = plane(9, 9 * 700 / 2048, new THREE.MeshBasicMaterial({ map: tex(askTex) })); am.position.set(0, 2.6, END_Z + 0.03); add(am);
 

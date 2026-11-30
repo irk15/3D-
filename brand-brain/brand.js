@@ -5,6 +5,11 @@ const API_KEY_KEY = 'brandbrain.apikey';
 
 // ---------- Loading ----------
 export async function loadBrand() {
+  const q = new URLSearchParams(location.search).get('brand');
+  if (q && /^[a-z0-9-]+$/i.test(q)) {
+    const r = await fetch(`brand-${q}.json`, { cache: 'no-cache' });
+    if (r.ok) return r.json();
+  }
   try {
     const o = localStorage.getItem(OVERRIDE_KEY);
     if (o) return JSON.parse(o);
@@ -194,4 +199,41 @@ export function mountKeyControl(container) {
   });
   refresh();
   container.append(btn, dlg);
+}
+
+// ---------- Roles, logo ----------
+// Which palette colour plays which part (dark panels, light panels, accent). brand.roles wins; otherwise guessed.
+export function roles(brand) {
+  const c = brand.colors, r = brand.roles || {};
+  const pick = k => c[r[k]] || null;
+  const list = Object.values(c);
+  const sat = h => { const [x, y, z] = hexToRgb(h); return Math.max(x, y, z) - Math.min(x, y, z); };
+  const byLum = [...list].sort((a, b) => luminance(a) - luminance(b));
+  const bySat = [...list].sort((a, b) => sat(b) - sat(a));
+  const ink = pick('ink') || byLum[0];
+  return { ink, dark: pick('dark') || ink, light: pick('light') || byLum[byLum.length - 1], accent: pick('accent') || bySat[0], warm: pick('warm') || pick('accent') || bySat[0] };
+}
+
+// Text wordmark pieces. The ampersand and suffix are optional.
+export function logoParts(brand) {
+  const L = brand.logo, out = [{ text: L.wordmark }];
+  if (L.ampersand) out.push({ text: ' ' + L.ampersand + ' ', accent: true });
+  if (L.suffix) out.push({ text: L.ampersand ? L.suffix : ' ' + L.suffix });
+  return out;
+}
+
+// Optional real logo files: logo.image (for light backgrounds) and logo.imageOnDark.
+const logoCache = new WeakMap();
+export async function loadLogo(brand) {
+  const imgs = {};
+  for (const k of ['image', 'imageOnDark']) {
+    if (!brand.logo[k]) continue;
+    try { imgs[k] = await new Promise((res, rej) => { const i = new Image(); i.onload = () => res(i); i.onerror = rej; i.src = brand.logo[k]; }); } catch (e) { /* missing file: fall back to the text wordmark */ }
+  }
+  logoCache.set(brand, imgs);
+}
+export function getLogoImg(brand, bgHex) {
+  const imgs = logoCache.get(brand) || {};
+  if (bgHex && luminance(bgHex) < 0.35 && imgs.imageOnDark) return imgs.imageOnDark;
+  return imgs.image || null;
 }

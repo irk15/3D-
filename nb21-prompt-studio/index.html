@@ -317,7 +317,7 @@ button{font-family:inherit;}
   <div class="col">
     <div class="f4">
       <div class="fld"><label>Subject</label><textarea id="fSubject" rows="2"></textarea></div>
-      <div class="fld"><label>Outfit</label><textarea id="fOutfit" rows="2"></textarea></div>
+      <div class="fld"><label>Outfit <span id="outfitHint" style="text-transform:none;letter-spacing:0;opacity:.7;font-weight:400">· one per line, Endless picks a different one each prompt</span></label><textarea id="fOutfit" rows="3"></textarea></div>
       <div class="fld"><label>Scene detail</label><textarea id="fScene" rows="2"></textarea></div>
       <div class="fld"><label>Expression</label><textarea id="fExpr" rows="2"></textarea></div>
     </div>
@@ -1528,7 +1528,7 @@ function refSpec(){
 
 /* ================= PROMPT ================= */
 function makePrompt(shotId,angTxt,beat){
-  const c=C(),v={subject:$('fSubject').value.trim(),outfit:$('fOutfit').value.trim(),
+  const c=C(),v={subject:$('fSubject').value.trim(),outfit:curOutfit(),
     scene:$('fScene').value.trim(),expr:$('fExpr').value.trim()};
   const G=groupInfo(v,beat);
   const who=G?G.who:(v.subject||'the subject');
@@ -1862,6 +1862,13 @@ $('btnGen').onclick=()=>{
   if(OUT==='single'&&L[0])pushHist(L[0].p);
 };
 $('btnFlow').onclick=pingBridge;
+/* ================= MULTI-OUTFIT: one outfit per line; Endless rotates through them ================= */
+let OUTFIT_CUR=null;
+function outfitList(){return $('fOutfit').value.split('\n').map(s=>s.trim()).filter(Boolean);}
+function curOutfit(){const L=outfitList();if(!L.length)return '';return(OUTFIT_CUR&&L.includes(OUTFIT_CUR))?OUTFIT_CUR:L[0];}
+function outfitHint(){const n=outfitList().length;$('outfitHint').textContent=n>1?`· ${n} outfits, Endless picks a different one each prompt`:'· one per line, Endless picks a different one each prompt';}
+$('fOutfit').addEventListener('input',outfitHint);outfitHint();
+
 /* ================= ENDLESS: new prompt on a timer, sent to Flow one at a time ================= */
 let ENDT=null,ENDK=null,ENDAT=0,ENDN=0;
 const ENDDECK={};
@@ -1878,6 +1885,7 @@ function endPick(key,arr){
 }
 function endShuffle(){
   const c=C(),V=k=>$('ev_'+k)&&$('ev_'+k).checked;
+  const ol=outfitList();if(ol.length>1){const o=endPick('outfit',ol.map(t=>({id:t})));if(o)OUTFIT_CUR=o.id;}else OUTFIT_CUR=null;
   const set=(k,arr)=>{if(S[k]==='__own')return;const o=endPick(k+M,arr);if(o)S[k]=o.id;};
   if(V('where')&&S.where!=='__own'){const o=endPick('where'+M,c.WHERE);if(o){S.where=o.id;if(o.light&&S.light!=='__own')S.light=o.light;}}
   if(V('light'))set('light',c.LIGHT);
@@ -1899,7 +1907,7 @@ function endFire(){
   ENDAT=Date.now()+sec*1000;
 }
 function endStop(){
-  clearInterval(ENDT);clearInterval(ENDK);ENDT=ENDK=null;
+  clearInterval(ENDT);clearInterval(ENDK);ENDT=ENDK=null;OUTFIT_CUR=null;
   $('btnEndless').textContent='♾ Endless';$('btnEndless').classList.remove('stop');
 }
 $('btnEndless').onclick=()=>{

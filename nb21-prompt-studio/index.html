@@ -317,7 +317,7 @@ button{font-family:inherit;}
   <div class="col">
     <div class="f4">
       <div class="fld"><label>Subject</label><textarea id="fSubject" rows="2"></textarea></div>
-      <div class="fld"><label>Outfit <span id="outfitHint" style="text-transform:none;letter-spacing:0;opacity:.7;font-weight:400">· one per line, Endless picks a different one each prompt</span></label><textarea id="fOutfit" rows="3"></textarea></div>
+      <div class="fld"><label>Outfit <span id="outfitHint" style="text-transform:none;letter-spacing:0;opacity:.7;font-weight:400">· separate with a new line or /, Endless uses one at a time</span></label><textarea id="fOutfit" rows="3"></textarea></div>
       <div class="fld"><label>Scene detail</label><textarea id="fScene" rows="2"></textarea></div>
       <div class="fld"><label>Expression</label><textarea id="fExpr" rows="2"></textarea></div>
     </div>
@@ -1864,9 +1864,9 @@ $('btnGen').onclick=()=>{
 $('btnFlow').onclick=pingBridge;
 /* ================= MULTI-OUTFIT: one outfit per line; Endless rotates through them ================= */
 let OUTFIT_CUR=null;
-function outfitList(){return $('fOutfit').value.split('\n').map(s=>s.trim()).filter(Boolean);}
+function outfitList(){return $('fOutfit').value.split(/[\n\/|]+/).map(s=>s.trim()).filter(Boolean);}
 function curOutfit(){const L=outfitList();if(!L.length)return '';return(OUTFIT_CUR&&L.includes(OUTFIT_CUR))?OUTFIT_CUR:L[0];}
-function outfitHint(){const n=outfitList().length;$('outfitHint').textContent=n>1?`· ${n} outfits, Endless picks a different one each prompt`:'· one per line, Endless picks a different one each prompt';}
+function outfitHint(){const n=outfitList().length;$('outfitHint').textContent=n>1?`· ${n} outfits, Endless uses one at a time`:'· separate with a new line or /, Endless uses one at a time';}
 $('fOutfit').addEventListener('input',outfitHint);outfitHint();
 
 /* ================= ENDLESS: new prompt on a timer, sent to Flow one at a time ================= */

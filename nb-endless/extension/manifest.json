@@ -1,0 +1,13 @@
+{
+  "manifest_version": 3,
+  "name": "NB Flow Bridge",
+  "version": "2.0.0",
+  "description": "Feeds prompts into Google Flow (Nano Banana) one after another: types each prompt with real keystrokes, clicks Create, checks it was accepted, waits, repeats.",
+  "permissions": ["storage", "debugger"],
+  "background": { "service_worker": "background.js" },
+  "content_scripts": [
+    { "matches": ["https://labs.google/*"], "js": ["flow.js"], "run_at": "document_idle" },
+    { "matches": ["https://irk15.github.io/3D-/nb-endless/*", "https://irk15.github.io/3D-/soul-studio/*", "http://localhost/*", "http://127.0.0.1/*", "file:///*"],
+      "js": ["page.js"], "run_at": "document_start" }
+  ]
+}

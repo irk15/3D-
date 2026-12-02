@@ -1,0 +1,163 @@
+/* Phone layout only. Everything visual sits inside the max-width query; desktop is untouched. */
+.buybar{display:none}
+@media (max-width:760px){
+:root{--gut:20px;--head:60px}
+body{font-size:16px}
+h2{font-size:32px;line-height:1.1}
+h3{font-size:20px}
+a,button,summary,label{-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+body>div:first-child:not([class]){font-size:12px!important;line-height:1.45;padding:6px 12px!important}
+.sec{padding:56px var(--gut)}
+.head{margin-bottom:24px}
+.btn{min-height:48px;padding:12px 22px}
+[id],section{scroll-margin-top:var(--head)}
+
+/* header and full-screen menu, 52px rows */
+header{height:var(--head);padding:0 var(--gut);padding-left:max(var(--gut),env(safe-area-inset-left));backdrop-filter:none;background:var(--mist)}
+header .logo img{height:36px}
+#menu{min-height:44px;min-width:84px;font-weight:600}
+nav,body.dk nav.open{position:fixed;left:0;right:0;top:var(--menu-top,60px);bottom:0;overflow-y:auto;gap:0;align-items:stretch;padding:8px var(--gut) calc(24px + env(safe-area-inset-bottom));border:0}
+nav>a:not(.btn),.drop>a{display:flex;align-items:center;min-height:52px;font-size:20px;border:0;border-bottom:1px solid var(--line)}
+body.dk nav>a:not(.btn),body.dk .drop>a{border-color:rgba(255,255,255,.14)}
+nav a.on{font-weight:700;color:var(--breeze)}body.dk nav a.on{color:var(--ice)}
+.drop ul,body.dk nav .drop ul{min-width:0;left:0;padding:0 0 0 16px}
+.drop li a{min-height:48px;display:flex;align-items:center;padding:0;font-size:17px}
+nav .btn{margin-top:24px;min-height:52px}
+body.menu-open{overflow:hidden}
+
+/* opening */
+.hero{padding-top:36px}
+.hero-top{gap:20px;margin-bottom:32px}
+.hero .hero-top h1{font-size:clamp(36px,11.2vw,58px);line-height:1.04;letter-spacing:-.03em}
+.hero h1 .ln{padding-bottom:.1em}
+.hero-top>div{display:block}
+.hero p{font-size:16px;margin-bottom:24px}
+.hero .row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.hero .row .btn{padding:12px 8px}
+.film{clip-path:none;aspect-ratio:16/10}
+.film button{left:10px;bottom:10px;min-height:44px;min-width:72px;font-size:14px}
+
+/* showroom: one clear stack, nothing overlaps */
+.show{height:calc(var(--n)*60svh + 100svh)}
+.pin{height:calc(100svh - var(--head));top:var(--head)}
+.pin h2{top:16px;font-size:20px}
+.slide{display:flex;flex-direction:column;padding:52px var(--gut) calc(44px + env(safe-area-inset-bottom))}
+.giant,.pin .giant{top:64px;font-size:17vw}
+.slide .unit{position:relative;order:1;flex:1;min-height:0;left:auto;bottom:auto;height:auto;translate:none;display:flex;justify-content:center;margin:8px 0 12px}
+.slide .unit img{position:absolute;top:0;height:100%;width:100%;object-fit:contain}
+.slide .tank{position:static;order:2;display:flex;align-items:baseline;gap:10px;text-align:left;border-bottom:1px solid rgba(255,255,255,.18);padding-bottom:10px;margin-bottom:12px}
+.tank b{font-size:36px;line-height:1}.tank span{font-size:12px}
+.slide .info{position:static;order:3;max-width:none}
+.slide .info h3{font-size:20px;margin-bottom:4px}
+.slide .info ul{margin-bottom:14px}
+.slide .info ul li{display:none}
+.slide .info ul li:first-child{display:block;border:0;padding:0}
+.slide .info{display:grid;grid-template-columns:1fr 1fr;column-gap:10px}
+.info h3,.info ul{grid-column:1/-1}
+.info .btn{margin:0;padding:10px}
+.dots{bottom:env(safe-area-inset-bottom);gap:0}
+.dots button{width:44px;height:44px;padding:0 5px}
+
+/* category tiles and finder */
+.cats{gap:12px}
+.cat{height:320px;border-radius:20px}
+.cat h3{top:20px;left:20px;font-size:26px}
+.finder .tabs{margin-bottom:12px}
+.tabs{flex-wrap:nowrap;overflow-x:auto;gap:8px;margin:0 calc(-1*var(--gut)) 16px;padding:2px var(--gut) 4px;scrollbar-width:none}
+.tabs::-webkit-scrollbar{display:none}
+.tabs a,.tabs button{flex:none;display:inline-flex;align-items:center;min-height:44px;padding:0 18px;white-space:nowrap}
+.lineup{margin:0 calc(-1*var(--gut));padding:12px var(--gut) 4px;scroll-snap-type:x proximity;scroll-padding:0 var(--gut);scrollbar-width:thin}
+.floor{padding-left:34px}.names{padding-left:34px;font-size:12px}
+.unit-s{scroll-snap-align:start}
+.finder p::after{content:" Swipe to see more."}
+
+/* home sections */
+.flow .sec{padding:56px var(--gut) 8px}
+.flow h2{font-size:28px}
+.flow canvas{height:220px;touch-action:pan-y}
+.steps{grid-template-columns:1fr;gap:0;padding:8px var(--gut) 48px}
+.steps li{display:grid;grid-template-columns:36px 1fr;align-items:baseline;padding:14px 0}
+.steps li::before{font-size:24px}
+.believe{gap:10px}
+.believe figure{display:grid;grid-template-columns:42% 1fr;align-items:center;gap:14px;padding:14px;text-align:left;border-radius:18px}
+.believe figcaption{font-size:clamp(17px,5vw,22px);padding:0}
+.stats{grid-template-columns:1fr 1fr;gap:28px 16px}
+.stat b{font-size:clamp(48px,15vw,68px)}.stat span{font-size:15px;margin-top:8px;padding-top:8px}
+.diff{grid-template-columns:1fr 1fr}
+.diff div{padding:22px 14px;text-align:center;border-left:0}
+.diff div:nth-child(even){border-left:1px solid var(--line)}
+.diff div:nth-child(n+3){border-top:1px solid var(--line)}
+.diff .ico{display:block;width:44px;height:44px;margin:0 auto 12px}
+.diff h3{font-size:16px}
+.blogs{gap:36px}
+.blog img{border-radius:16px;margin-bottom:14px}
+.blog p{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+
+/* product list: two per row */
+.banner{height:200px}
+section.sec h1.head{font-size:34px!important}
+.grid{grid-template-columns:1fr 1fr;gap:10px;margin:0 -8px}
+.card{border-radius:16px;min-width:0}
+.card h3{font-size:15px;padding:12px 12px 4px;line-height:1.25}
+.card .meta{flex-direction:column;align-items:flex-start;justify-content:flex-end;padding:0 12px 4px;font-size:13px;min-height:0}
+.card label{margin:0;min-height:44px;gap:8px}
+.card input{width:18px;height:18px}
+.tray{left:12px;right:12px;translate:none;bottom:calc(12px + env(safe-area-inset-bottom));border-radius:18px;padding:10px 10px 10px 16px;gap:8px;font-size:14px}
+.tray span{margin-right:auto}.tray .btn{min-height:44px;padding:8px 16px}
+dialog{width:calc(100vw - 16px);padding:14px}
+dialog table{table-layout:fixed;font-size:12px;min-width:340px}
+dialog th,dialog td{padding:10px 6px;overflow-wrap:anywhere}
+dialog th{font-size:10px}dialog td img{width:100%!important;max-width:88px}
+dialog td b{display:block}
+
+/* product page */
+.crumb{padding-top:14px;font-size:14px}
+.pdp{gap:20px;padding:12px var(--gut) 40px}
+.gal{margin:0 calc(-1*var(--gut))}
+.stage{border-radius:0;cursor:default;touch-action:pan-y}
+.thumbs{padding:4px var(--gut);gap:8px;scrollbar-width:none}
+.thumbs::-webkit-scrollbar{display:none}
+.thumbs button{flex-basis:64px;height:64px;border-radius:12px}
+.pdp h1{font-size:30px;margin-bottom:12px}
+.bul{margin-bottom:20px}.bul li{font-size:15px;padding:9px 0 9px 20px}.bul li::before{top:17px;width:6px;height:6px}
+.badges{grid-template-columns:repeat(3,1fr);gap:8px}
+.badges div{font-size:12px;padding:14px 4px}
+.pdp .btn{width:100%}
+.feats{grid-template-columns:1fr 1fr;gap:10px}
+.feats div{padding:20px 8px;border-radius:16px}
+.feats .ico{width:48px;height:48px;margin-bottom:10px}.feats h3{font-size:15px}
+.feats+h2{margin:48px 0 12px!important}
+.scroll th,.scroll td{padding:12px 0}
+.scroll th{width:55%;font-size:13px;padding-right:12px}
+.scroll td{text-align:right;font-size:15px}
+/* the blower table has headings across: turn it into label / value rows */
+.sec .scroll table:has(tr:first-child th+th) tbody{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:repeat(7,auto);grid-auto-flow:column}
+.sec .scroll table:has(tr:first-child th+th) tr{display:contents}
+.sec .scroll table:has(tr:first-child th+th) th{width:auto}
+.buybar{position:fixed;z-index:35;left:0;right:0;bottom:0;display:flex;align-items:center;gap:12px;padding:10px var(--gut) calc(10px + env(safe-area-inset-bottom));background:#fff;border-top:1px solid var(--line);transform:translateY(110%);visibility:hidden;transition:transform .3s,visibility .3s}
+.buybar.show-bar{transform:none;visibility:visible}
+.buybar b{flex:1;min-width:0;font-size:14px;line-height:1.3}
+body.has-bar footer{padding-bottom:110px}
+
+/* about, contact, blog, footer */
+.split{gap:20px}
+.split h1{font-size:40px!important}
+.lead{font-size:19px;line-height:1.5}
+.why{gap:10px}
+.why article{display:grid;grid-template-columns:44px 1fr;align-items:center;column-gap:14px;padding:22px 18px;border-radius:18px}
+.why img{width:44px;height:44px;margin:0}.why h3{margin:0}
+.why p{grid-column:1/-1;margin-top:14px;font-size:15px}
+.why~h2,.sec h2[style]{margin-top:48px!important}
+summary{font-size:17px;padding:18px 36px 18px 0}summary::after{top:12px}
+form{grid-template-columns:1fr;gap:10px;margin:20px 0}
+input:not([type=checkbox]),textarea{font-size:16px;min-height:52px;background:#fff}
+.contact input,.contact textarea{background:var(--mist)}
+.contact{min-height:0}.contact>img{height:260px;min-height:0}
+.contact>div{padding:36px var(--gut) 48px}
+.reach a{display:inline-flex;align-items:center;min-height:48px;font-size:17px}
+.article{padding:32px var(--gut) 56px}
+.article h1{font-size:32px!important}
+footer{padding:32px var(--gut) calc(32px + env(safe-area-inset-bottom))}
+footer .links{display:grid;grid-template-columns:1fr 1fr;gap:0 16px;margin-bottom:32px}
+footer .links a{display:flex;align-items:center;min-height:48px;border-bottom:1px solid rgba(255,255,255,.14)}
+}

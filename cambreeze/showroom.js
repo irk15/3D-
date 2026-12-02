@@ -17,10 +17,10 @@ const finder=()=>`<section class="sec white finder"><h2 class="head">Any home si
 
 /* give each name the same width as the cooler above it */
 function alignNames(){const u=$$('.unit-s'),n=$$('.names span');if(!u.length)return;
-/* size one inch so the whole range fits the screen; small screens keep 6.4px and scroll sideways */
+/* size one inch so the whole range fits the screen; small screens keep a readable size and scroll sideways */
 const box=$('.lineup'),gap=parseFloat(getComputedStyle($('.floor')).columnGap)||16;
 const inches=u.reduce((t,a)=>{const[,, ,w,h,inch]=CUT[a.hash.split('/')[2]];return t+inch*w/h},0);
-const k=Math.max(6.4,Math.min(11,(box.clientWidth-72-gap*(u.length-1))/inches));$('.floor').style.setProperty('--in',k+'px');
+const k=Math.max(innerWidth>1000?5.2:6.4,Math.min(11,(box.clientWidth-72-gap*(u.length-1))/inches));$('.floor').style.setProperty('--in',k+'px');
 u.forEach((a,i)=>{const[,, ,w,h,inch]=CUT[a.hash.split('/')[2]];const px=Math.max(64,inch*k*w/h);a.style.width=n[i].style.width=px+'px';a.style.display='flex';a.style.justifyContent='center'})}
 
 function frame(){const home=!!$('.hero');

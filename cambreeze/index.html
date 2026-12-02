@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Cambreeze redesign concept</title><meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..700&family=Figtree:wght@400..700&display=swap" rel="stylesheet">
+<style>:root{--ink:#07242e;--mist:#eef4f4;--white:#fff;--breeze:#0b7f98;--ice:#c4e8ee;--pad:#d08a34;--line:#cfdedf;--mute:#4a646c;
+--d:"Bricolage Grotesque","Avenir Next",system-ui,sans-serif;--b:"Figtree",system-ui,sans-serif;--gut:clamp(20px,5vw,80px)}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:var(--b);background:var(--mist);color:var(--ink);font-size:17px;line-height:1.65;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+img,video{max-width:100%;display:block}
+a{color:inherit;text-decoration:none}
+button,input,textarea{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--breeze);outline-offset:3px}
+h1,h2,h3{font-family:var(--d);font-weight:600;line-height:1.04;letter-spacing:-.025em;text-wrap:balance}
+h1{font-size:clamp(42px,7.4vw,112px)}
+.hero h1{font-size:clamp(40px,5.7vw,92px)}
+h2{font-size:clamp(34px,4.6vw,68px)}
+h3{font-size:clamp(21px,2vw,28px);line-height:1.15}
+p{max-width:68ch}
+.sec{padding:clamp(72px,10vw,150px) var(--gut)}
+.head{margin-bottom:clamp(32px,4vw,60px)}
+.white{background:var(--white)}
+.dark{background:var(--ink);color:#fff}
+.btn{display:inline-flex;align-items:center;justify-content:center;border:1.5px solid var(--ink);border-radius:99px;padding:13px 28px;font-weight:600;background:transparent;cursor:pointer;transition:background .25s,color .25s}
+.btn:hover{background:var(--ink);color:#fff}
+.btn.solid{background:var(--ink);color:#fff}.btn.solid:hover{background:var(--breeze);border-color:var(--breeze)}
+header{position:sticky;top:0;z-index:40;display:flex;align-items:center;justify-content:space-between;padding:12px var(--gut);background:rgba(238,244,244,.86);backdrop-filter:blur(16px);border-bottom:1px solid var(--line)}
+header .logo img{height:44px;width:auto}
+nav{display:flex;align-items:center;gap:34px}
+nav>a:not(.btn),.drop>a{font-weight:500;padding:8px 0;border-bottom:2px solid transparent}
+nav a.on{border-color:var(--breeze)}
+nav .btn{padding:9px 22px}
+.drop{position:relative}
+.drop ul{position:absolute;top:100%;left:-20px;list-style:none;background:#fff;border:1px solid var(--line);border-radius:14px;padding:10px;min-width:220px;opacity:0;visibility:hidden;transition:.2s}
+.drop:hover ul,.drop:focus-within ul{opacity:1;visibility:visible}
+.drop li a{display:block;padding:9px 12px;border-radius:8px}.drop li a:hover{background:var(--mist)}
+#menu{display:none;background:none;border:1.5px solid var(--ink);border-radius:99px;padding:6px 18px}
+.hero{padding:clamp(44px,6vw,88px) var(--gut) 0}
+.hero-top{display:grid;grid-template-columns:2fr 1fr;gap:48px;align-items:end;margin-bottom:48px}
+.hero p{color:var(--mute);font-size:19px;margin-bottom:26px}
+.row{display:flex;gap:12px;flex-wrap:wrap}
+.film{position:relative;aspect-ratio:16/9;border-radius:28px;overflow:hidden;background:#000;transform:scale(var(--s,1));transform-origin:50% 0}
+.film video{width:100%;height:100%;object-fit:cover}
+.film button{position:absolute;left:18px;bottom:18px;border:0;border-radius:99px;padding:8px 18px;background:rgba(255,255,255,.85);color:var(--ink);cursor:pointer}
+.cats{display:grid;grid-template-columns:1.35fr 1fr;gap:20px}
+.cat{position:relative;border-radius:24px;overflow:hidden;height:clamp(380px,46vw,640px);background:#222;color:#fff;isolation:isolate}
+.cat .bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-1;transition:transform .8s}
+.cat .obj{position:absolute;bottom:6%;left:50%;translate:-50% 0;height:70%;width:auto;object-fit:contain;transition:transform .8s;filter:drop-shadow(0 30px 26px rgba(0,0,0,.55))}
+.cat .obj.fan{height:auto;width:68%;bottom:14%}
+.cat:hover .obj{transform:translateY(-12px)}.cat:hover .bg{transform:scale(1.05)}
+.cat h3{position:absolute;top:30px;left:32px;font-size:clamp(28px,3vw,46px);text-shadow:0 2px 18px rgba(0,0,0,.7)}
+.flow{padding-bottom:0}
+.flow canvas{display:block;width:100%;height:clamp(300px,38vw,500px);cursor:crosshair}
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:28px;list-style:none;padding:36px var(--gut) 90px;counter-reset:s}
+.steps li{counter-increment:s;border-top:1px solid rgba(255,255,255,.22);padding-top:18px;color:#cfe3e8}
+.steps li::before{content:counter(s);display:block;font:600 34px var(--d);color:var(--ice)}
+.believe{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.believe figure{background:#fff;border-radius:24px;padding:24px;text-align:center}
+.believe img{aspect-ratio:16/9;width:100%;object-fit:contain}
+.believe figcaption{font:700 clamp(22px,2.6vw,40px)/1.05 var(--d);padding:18px 0 10px;white-space:pre-line}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:24px}
+.stat b{display:block;font:600 clamp(60px,8.4vw,138px)/1 var(--d);letter-spacing:-.05em;font-variant-numeric:tabular-nums}
+.stat span{display:block;color:var(--ice);font-size:20px;white-space:pre-line;border-top:2px solid var(--breeze);padding-top:12px;margin-top:12px;line-height:1.3}
+.diff{display:grid;grid-template-columns:repeat(4,1fr);border-block:1px solid var(--line)}
+.diff div{padding:38px 24px;border-left:1px solid var(--line)}.diff div:first-child{border:0}
+.ico{width:58px;height:58px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round;color:var(--breeze);margin-bottom:22px}
+.rail{display:flex;gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:18px;scrollbar-width:thin}
+.rail .card{flex:0 0 min(320px,80vw);scroll-snap-align:start}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:20px}
+.card{background:#fff;border-radius:20px;overflow:hidden;display:flex;flex-direction:column}
+.card .pic{aspect-ratio:300/288;overflow:hidden}
+.card .pic img{width:100%;height:100%;object-fit:cover;transition:transform .6s}
+.card:hover .pic img{transform:scale(1.07)}
+.card h3{padding:18px 20px 8px;font-size:21px}
+.card .meta{display:flex;justify-content:space-between;align-items:center;padding:0 20px 18px;color:var(--mute);font-size:15px;margin-top:auto;min-height:48px}
+.card label{display:flex;gap:7px;align-items:center;cursor:pointer;margin-left:auto}
+.blogs{display:grid;grid-template-columns:1fr 1fr;gap:32px}
+.blog img{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:20px;margin-bottom:22px}
+.blog h3{margin-bottom:12px}.blog p{color:var(--mute)}
+.banner{width:100%;height:clamp(220px,34vw,500px);object-fit:cover}
+.tabs{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:22px}
+.tabs a,.tabs button{border:1.5px solid var(--line);border-radius:99px;padding:8px 20px;background:#fff;cursor:pointer}
+.tabs .on{background:var(--ink);border-color:var(--ink);color:#fff}
+.tray{position:fixed;z-index:30;left:50%;translate:-50% 0;bottom:18px;background:var(--ink);color:#fff;border-radius:99px;padding:10px 12px 10px 24px;display:flex;gap:14px;align-items:center;white-space:nowrap}
+.tray .btn{border-color:#fff;padding:7px 18px}.tray .btn:hover{background:#fff;color:var(--ink)}
+dialog{margin:auto;border:0;border-radius:20px;padding:28px;width:min(960px,94vw);max-height:90vh;color:var(--ink)}
+dialog::backdrop{background:rgba(7,36,46,.7)}
+.scroll{overflow-x:auto}
+table{width:100%;border-collapse:collapse;text-align:left}
+th,td{padding:15px 18px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-weight:600;font-size:15px;color:var(--mute)}
+.crumb{padding:24px var(--gut) 0;color:var(--mute)}
+.pdp{display:grid;grid-template-columns:1.15fr 1fr;gap:clamp(28px,5vw,80px);padding:24px var(--gut) 80px;align-items:start}
+.gal{position:sticky;top:90px;min-width:0}
+.stage{background:#fff;border-radius:28px;overflow:hidden;aspect-ratio:1;cursor:zoom-in}
+.stage img{width:100%;height:100%;object-fit:contain;transition:transform .25s}
+.thumbs{display:flex;gap:10px;margin-top:12px;overflow-x:auto;padding:4px}
+.thumbs button{flex:0 0 82px;height:82px;border:2px solid transparent;border-radius:14px;overflow:hidden;background:#fff;cursor:pointer}
+.thumbs button.on{border-color:var(--breeze)}.thumbs img{width:100%;height:100%;object-fit:cover}
+.pdp h1{font-size:clamp(34px,4vw,60px);margin-bottom:24px}
+.bul{list-style:none;margin-bottom:30px}
+.bul li{padding:10px 0 10px 24px;border-bottom:1px solid var(--line);position:relative}
+.bul li::before{content:"";position:absolute;left:2px;top:19px;width:8px;height:8px;background:var(--breeze);border-radius:50%}
+.badges{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:26px}
+.badges div{background:#fff;border-radius:14px;padding:16px 10px;text-align:center;font-size:14px;font-weight:600}
+.badges .ico{display:block;width:40px;height:40px;margin:0 auto 8px}
+.feats{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;text-align:center}
+.feats div{border:1px solid var(--line);border-radius:20px;padding:34px 14px}.feats .ico{display:block;margin:0 auto 18px;width:76px;height:76px;color:var(--ink)}
+details{border-bottom:1px solid var(--line)}
+summary{cursor:pointer;list-style:none;padding:22px 40px 22px 0;font:600 21px var(--d);position:relative}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";position:absolute;right:6px;top:18px;font-size:28px;color:var(--breeze)}
+details[open] summary::after{content:"−"}
+details>div{padding-bottom:24px}details p{margin-bottom:12px}
+.split{display:grid;grid-template-columns:1fr 1.6fr;gap:clamp(28px,6vw,90px);align-items:start}
+.lead{font-size:clamp(22px,2.4vw,34px);line-height:1.4;max-width:34ch;font-family:var(--d)}
+.prose p{margin-bottom:18px}.prose ul{margin:0 0 20px 20px}.prose li{margin-bottom:6px}
+.prose h2{font-size:clamp(24px,2.4vw,34px);margin:44px 0 16px}
+.prose h3{font-size:20px;margin:30px 0 10px}
+.why{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.why article{background:var(--mist);border-radius:24px;padding:34px}
+.why img{width:64px;height:64px;margin-bottom:26px}.why h3{margin-bottom:14px}
+.side{position:sticky;top:100px}
+.contact{display:grid;grid-template-columns:1fr 1fr;min-height:calc(100vh - 70px)}
+.contact>img{width:100%;height:100%;object-fit:cover;min-height:360px}
+.contact>div{padding:clamp(40px,6vw,100px) var(--gut);background:#fff}
+form{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:30px 0}
+form .full{grid-column:1/-1}
+input:not([type=checkbox]),textarea{width:100%;border:1.5px solid var(--line);border-radius:14px;padding:15px 18px;background:var(--mist)}
+textarea{min-height:150px;resize:vertical}
+.reach a{font-weight:600;font-size:clamp(18px,2vw,24px);text-decoration:underline;text-underline-offset:5px;overflow-wrap:anywhere}
+.article{max-width:760px;margin:auto;padding:60px 24px 100px}
+.article h1{font-size:clamp(36px,5vw,64px);margin:12px 0 28px}
+footer{background:var(--ink);color:#fff;padding:70px var(--gut) 40px;overflow:hidden}
+footer .links{display:flex;flex-wrap:wrap;gap:34px;margin-bottom:60px}
+footer .links a:hover{color:var(--ice)}
+footer .mark{width:100%;filter:invert(1);opacity:.95}
+@media(max-width:960px){
+.hero-top,.cats,.split,.pdp,.contact,.blogs{grid-template-columns:1fr}
+.hero h1{font-size:clamp(40px,9vw,72px)}
+.stats,.diff,.steps,.feats{grid-template-columns:1fr 1fr}.believe,.why{grid-template-columns:1fr}
+.diff div:nth-child(3){border-left:0}.gal,.side{position:static}
+#menu{display:block}
+nav{display:none;position:absolute;top:100%;left:0;right:0;background:var(--mist);flex-direction:column;align-items:flex-start;gap:8px;padding:20px var(--gut) 28px;border-bottom:1px solid var(--line)}
+nav.open{display:flex}.drop ul{position:static;opacity:1;visibility:visible;background:none;border:0;padding:0 0 0 12px}}
+@media(max-width:520px){.steps,form{grid-template-columns:1fr}.badges div{font-size:12px;padding:14px 4px}.stat b{font-size:56px}.tray{font-size:14px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style></head><body>
+<div style="background:#07242e;color:#fff;text-align:center;font-size:14px;padding:8px 16px">Concept redesign by Rohit Kumar. Not the official Cambreeze website. <a href="https://www.cambreezeindia.com/" style="text-decoration:underline">Visit the official site</a></div>
+<header><a class="logo" href="#/"><img src="https://static.wixstatic.com/media/83a502_e27f9decae424ad5b594ba0b1fbe2211~mv2.png/v1/fit/w_600,h_600,q_90/i.png" alt="Cambreeze"></a><button id="menu" aria-expanded="false">Menu</button>
+<nav><a href="#/" data-nav="">Home</a><div class="drop"><a href="#/products" data-nav="products">Product</a><ul><li><a href="#/products">Domestic air coolers</a></li><li><a href="#/fans">Fans</a></li></ul></div><a href="#/about" data-nav="about">About</a><a href="#/contact" data-nav="contact">Contact</a><a class="btn" href="#/contact">Inquire Now</a></nav></header>
+<main></main>
+<footer><div class="links"><a href="#/products">Product</a><a href="#/about">About</a><a href="#/about?terms">Terms and condition</a><a href="#/contact">Contact us</a></div><img class="mark" src="https://static.wixstatic.com/media/83a502_e27f9decae424ad5b594ba0b1fbe2211~mv2.png/v1/fit/w_1800,h_1800,q_90/i.png" alt="Cambreeze"></footer>
+<dialog id="dlg"></dialog>
+<script>const WX='https://static.wixstatic.com/media/';
+const img=(f,w=900)=>{const[h,e]=f.split('.');return `${WX}83a502_${h}~mv2.${e}/v1/fit/w_${w},h_${w},q_90/i.${e}`};
+const crop=(f,c,w,h)=>{const[a,e]=f.split('.');return `${WX}83a502_${a}~mv2.${e}/v1/crop/${c}/fill/w_${w},h_${h},q_90/i.${e}`};
+const LOGO=img('e27f9decae424ad5b594ba0b1fbe2211.png',600);
+const MAIL='cambreezeaircoolers@gmail.com', TEL='+91 9510391970';
+const $=(s,r=document)=>r.querySelector(s), $$=(s,r=document)=>[...r.querySelectorAll(s)];
+const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+const I={cost:'<path d="M8 46h10l16 6 22-12c-2-5-6-4-10-3l-10 3M18 42c8-6 14-2 22-1"/><circle cx="34" cy="20" r="13"/><path d="M34 13v14M38 16h-6a3 3 0 000 6h4a3 3 0 010 5h-7"/>',
+energy:'<path d="M36 6L16 36h14l-4 22 22-32H34z"/>',look:'<path d="M4 32s10-18 28-18 28 18 28 18-10 18-28 18S4 32 4 32z"/><circle cx="32" cy="32" r="9"/>',
+dura:'<path d="M32 6l22 8v16c0 14-10 23-22 28C20 53 10 44 10 30V14zM22 31l7 7 14-15"/>',
+comb:'<path d="M32 6l10 6v12l-10 6-10-6V12zM22 24l10 6v12l-10 6-10-6V30zM42 24l10 6v12l-10 6-10-6V30zM32 42l10 6v10M32 42l-10 6v10"/>',
+swing:'<path d="M20 10v34M28 10v34M36 10v34M44 10v34M6 27h8M6 27l5-5M6 27l5 5M58 27h-8M58 27l-5-5M58 27l-5 5M14 50c10 9 26 9 36 0"/>',
+tank:'<path d="M12 10l6 46h28l6-46M16 34c6-6 10 4 16 0s10-6 16 0"/>',home:'<path d="M6 30L32 8l26 22M12 27v29h40V27M20 42h24M20 42l6-6M20 42l6 6M44 42l-6-6M44 42l-6 6"/>'};
+const ico=k=>`<svg class="ico" viewBox="0 0 64 64" aria-hidden="true">${I[k]}</svg>`;
+
+const g=(s,e)=>s.split(' ').map(x=>x+'.'+e);
+const spec=(t,l,w,h,kg,fan)=>[t+' L',`L=${l} X W=${w} X H=${h}`,kg,fan+'’’ FAN','YES','YES','3 SIDE','YES'];
+const KEYS=['WATER TANK CAPACITY (Liters)','DIMENSIONS (LxBxH) Inches','PRODUCT WEIGHT (Kg)','FAN/BLOWER','AUTO LOUVER MOVEMENT','DRAIN PLUG','HONEYCOMB','ICE CHAMBER'];
+const small=n=>['For rooms upto 64 sq ft.','High efficiency honeycomb pad for superior cooling',`Personal Cooler with Large ${n}L water-tank capacity`,'Auto swing function','Powerful motor for maximum cooling','Consumes 212 watts only'];
+const volt=n=>['For rooms upto 100 sqft','High efficiency honeycomb pad for superior cooling',`Personal Cooler with Large ${n}L water-tank capacity`,'Ice chamber for optimum cooling','4 way auto swing movement','Auto Drain Plug','Consumes 212 watts only'];
+const aura=p=>['For rooms upto 144sqft','Water Level Indicator','ABS collapsible louvers for easy maintenance','Large Ice chamber for chilled cooling','Auto drain for easy maintenance',p];
+const P=[
+{id:'myst-40',n:'MYST 40 Personal Air Cooler',room:64,b:small(40),s:spec(40,17.2,12.2,30.2,'Weight =6.850 Kg (Approx)',12),
+ g:g('751b4f93b662479cabf11b4aef766601 c15b96f9880a46b7a9d5d5510c75f675 d08c549e753849b38dbd44645083f07a b5c949d18e464f8f8101bebaa57ea7cc ba0c09c9dd3941d0ba1332e51679cdb6 4a132e74e55e48c6a8f1c05c59e0d8bb f905e1b8e4fc4843aed3880815f1ec6e 0be66e29ba1d46d1adf4fcf735932b79','jpg')},
+{id:'myst-65',n:'MYST 65 Tower Air Cooler',room:64,b:small(65),s:spec(65,17.2,12.2,37,'-',12),
+ g:[...g('d1a5955f8f284745b80b723a5dcdb718 29cf904996b54d348861b0701f545880 df78312705d74771bf93ad93a706f664','png'),...g('0b83a6c5d4e64ca4b7737a58d4a3ef55 02b930d58b8143e2bcbd2bef77eac121 9de5ecc31e30414db9f1510088f7d556 6e00331909884268954eea6457380af5 987bbfdb46464eab936289d7feb0413e','jpg')]},
+{id:'volt-45',n:'VOLT 45 Personal Air Cooler',room:100,b:volt(45),s:spec(45,19,13,40,'Weight =8.850 Kg (Approx)',12),
+ g:g('db104f88ec49435592ff587bf8c148a4 b5d09465f0a8418aaaf3b4b1ca8c5202 d4b9bfa8de244d6dad9b9dac9e9e8a8a 0509d55b26c342d28d2b3bacb5f56bf7 1b5fedc9e5a842f39ff74e265ffc4c94 4e47f5cecd874772aae43ae41bcc8f62 044380a61eaf4ce39b76cc3c1210b526','jpg')},
+{id:'volt-75',n:'VOLT 75 Tower Air Cooler',room:100,b:volt(75),s:spec(75,19,13,39,'Weight =12kg (Approx)',12),
+ g:g('e0e55e5f956748cda1a602dc51139cfc 4cd4e39d13934b6f92fd9832ab9be7bd 1f9438dcbab84262ac5a1743bc7393c6 584b742ed1dc4a1eb70cfe415b5475c6 c1aaa1890c6a428ea6d5eca03a13bd13 d2d53902b49947dea5048b39777f69d1','png')},
+{id:'java-45',n:'JAVA 45 Personal Air Cooler',room:100,b:['For rooms upto 100sqft','Water Level Indicator','Auto swing movement for organised air flow','Ice chamber for chilled cooling','Auto drain for easy maintenance','Consumes 212 watts only.'],s:spec(45,18,14,30,'Weight =9.340 KG (Approx)',12),
+ g:[...g('47f9317eba3c4c2fa32c14ab44cd72b8 3b3c20daccbf4b5b9c583ccdf94f9bdd f68025080739474b82ca3a1e70f9c8ae','jpg'),...g('8f33265eff4d49cc80f628a7c18a7cb9 3635f65cfae142fb9440d6edc276770f 453433d10baf489ebaf37ff6fff12fc4','png')]},
+{id:'aura-75',n:'AURA 75 Desert Air Cooler',room:144,b:aura('Powerful Cooling'),s:spec(75,24,16,45,'Weight= 15.050 Kg (Approx)',16),
+ g:g('70ce872ef4e84e2cb861bd5dee12a15c 14fd9fe9595a4ec6a44d03cc1ea15fa9 a4accd54955a4542b51c3ffa4a60233f 002304cf63cf482e8b478bb2cf14c2dc 917ce99a5e584c3cab84c2b9665735fd f4d46eaa0b6844768400b77fc5b05606 6016821ec2794f4a9d90f5064098cdf9 ac30bc3bfad5402ab8d57bf04b35cd0c','jpg')},
+{id:'aura-gt-75',n:'AURA GT 75 Desert Air Cooler',room:144,b:aura('Powerful cooling'),s:spec(75,24,16,46,'Weight =16.100 Kg (Approx)',16),
+ g:g('fb17cabd47b94f8a87c3d42a8a19ccb1 6b80bfd7978b455288dce2d8fcb7e6d3 2e58eb2adce2441b92d67de1d405c911 88a47eefdaa14805a98645da70f15fb5 cd3059cb5efe4e18bccf175ab9f40556','png')},
+{id:'aspire-90',n:'ASPIRE 90 Desert Air Cooler',room:144,b:['For rooms upto 144sqft','Water Level Indicator','ABS collapsible louvers for easy maintenance','Large Ice chamber for chilled cooling','Robust Blade for Powerful Cooling','Ideal for Large rooms and Outdoor spaces'],s:spec(90,25,20,46,'Weight =17.540 Kg (Approx)',18),
+ g:g('134816e7a10c4459b7da06f0627e5608 980fa35e845f438684e0f553a6255889 ef8bf547d43d498f8f24fcaed8cf20af 9b2fc78e5f5d447db2808b4ece2d38d7 ed65cd0768c4488ba40ca6e5c3dbd47f','png')},
+{id:'aster',n:'Aster',b:[],g:g('9ec0afebb2b24de9a970a054be7b234d d073c476dcee4bb4b06f9b55f28a5255 b5720f1185af41dc8e15fc52a764c11d 0d1a63ecb1444a649fb6b837d7c62d8d','png')},
+{id:'aster-tower',n:'Aster Tower',b:[],g:g('3d5df7305dbd44988bfd055860655c4e 9d2b91724470409f9a5bd37cc8a52858 ce060dbd868640cf8755643d6b288891','png')},
+{id:'stellar',n:'Stellar blower fan',card:'Stellar Blower Fan',fan:true,b:['Superior air flow with powerful blower.','Swivel function for surround air and uniform air throw.','Air throw up to 15 Ft.','Easy mobility with easy carry handle.','Multipurpose fan convenient for Kitchen, Office, Drawing room & compact spaces.','Light weight & Easy to carry.','Auto swing movement for organized airflow.'],
+ g:['003168a6835d4d6b8354287e9b4e765c.png','4ea0baeefeb6412b9be6f42acec7e118.png','e18fb091ed8f4ebe97269118695b7baf.jpg','7b136c3d543c4e85821a00f64670689b.jpg','f2156998c15f4cf88937abfc9ab3aaee.jpg']}];
+
+const FAQ=[['1. How does an air cooler work?','<p>An evaporative air cooler works by introducing moisture into the air and lowering its temperature. The air cooler takes in dry air, moistens it with water vapour, and releases cooled air into the room. This form of cooling is cheaper and more energy-efficient than traditional refrigeration techniques.</p>'],
+['2. What are the key requirements for efficient cooling?','<p>Dry & Hot Climate: Works best in areas with Low Humidity.</p><p>Good Ventilation: Needs a window or door open to allow airflow and prevent excess humidity indoors.</p><p>Regular Water Refill: The water tank must be kept filled for consistent cooling.</p>'],
+['3. Do air coolers require a lot of electricity to run?','<p>Air cooling is the most energy-efficient cooling technology available. Operating costs for an air cooler are 1/10th of a traditional air conditioner. An air cooler consumes nearly the same amount of energy as a standard ceiling fan.</p><p>Although the energy consumption of a ceiling fan and air cooler is similar, the cooling effect is considerably different. Air coolers can cover a larger area, actually cool the air, and work noiselessly.</p>'],
+['4. Are air coolers effective in a humid environment?','<p>Although air coolers work best in dry, arid conditions, they can still provide a cooling effect as long as the humidity is below the saturation point. In other words, air coolers are effective till the air humidity reaches beyond 50%.</p><p>Air coolers may be less effective in moderately humid areas, but they can still provide ventilation and air circulation. However, air coolers are not recommended in areas with high relative humidity.</p>']];
+const faq=l=>l.map(([q,a])=>`<details><summary>${q}</summary><div>${a}</div></details>`).join('');
+const DISC=['The product colours and shades displayed on this website are only indicative and may vary from the actual colours and shades of the products.','Prices mentioned on this website are for reference purpose only and may vary from product to product for different specifications or functionality.','Prices mentioned are subject to change without prior intimation / change'];
+const STEPS=['The cooler draws in warm air from the surroundings.','This air passes through water-soaked cooling pads.','As the hot air touches the wet pads, water evaporates, absorbing heat from the air.','The result? Cooler, fresher air gets blown out into your room.'];
+
+const BLOG={'hot-day':{img:'df7509bbe3294e639ec8bce4b5ce9781.jpg',t:'Why Does an Air Cooler Cool Better on a Hot Day?',
+ex:'When the summer sun blazes and temperatures soar, your air cooler suddenly feels like a lifesaver. Interestingly, many people notice that their air cooler performs even better on hot, dry days. But why is that? Let’s break down the science behind this refreshing effect.',
+body:`<h2>1. Air Coolers Work on the Principle of Evaporative Cooling</h2><p>Unlike air conditioners, air coolers don’t use refrigerants or compressors. They rely on a natural and eco-friendly process known as evaporative cooling.</p><p>Here’s how it works:</p><ul>${STEPS.map(s=>`<li>${s}</li>`).join('')}</ul><p>Evaporation is the key here — and it’s directly influenced by temperature and humidity.</p>
+<h2>2. Hotter Air = Faster Evaporation</h2><p>On a hot day, the air holds more energy and has a greater capacity to evaporate water. The warmer the air, the faster the evaporation rate. This means your cooler can convert more warm air into cool air, more efficiently.</p><p>Think of it like this: when you step out of a shower on a hot day, your skin dries almost instantly - that’s evaporation in action! The same principle helps your cooler perform better.</p>
+<h2>3. Dry Conditions Make Cooling More Effective</h2><p>Humidity plays a major role too. On dry, hot days, the air has low moisture content, allowing it to absorb more water vapor during the cooling process. In contrast, on humid days, the air is already saturated with moisture, leaving little room for more evaporation - so the cooling effect drops.</p><p>That’s why air coolers are ideal for hot and dry regions - they thrive when humidity is low and temperatures are high.</p>
+<h2>4. Better Air Circulation Boosts Performance</h2><p>Air coolers work best in well-ventilated spaces. On hot days, warm air naturally moves faster, improving air circulation and helping the cooler draw in and push out air more effectively.</p><p>This ensures a steady flow of fresh, cool air — rather than stale, recirculated air like in closed-door AC rooms.</p>
+<h2>5. Pro Tips to Maximize Cooling on Hot Days</h2><p>If you want to make the most of your air cooler during summer, try these quick tips:</p><ul><li>Ensure proper cross-ventilation for faster air exchange.</li><li>Keep the water tank full and use cold water or ice for an extra chill.</li><li>Clean cooling pads regularly for unhindered airflow.</li><li>Position the cooler near an open window or door for best results.</li></ul>
+<h2>In a Nutshell</h2><p>Your air cooler loves hot weather! The higher the temperature and the drier the air, the better it can work its magic through evaporation. So next time the mercury rises, know that your cooler is ready to deliver natural, energy-efficient cooling — just as it was designed to.</p>
+<h2>FAQs</h2>${faq([['1. How much temperature is reduced by a desert cooler?','<p>A desert cooler can reduce the temperature in a room by as much as 15 to 20 degrees Celsius, depending on several factors such as the size of the room, the ambient temperature, and the efficiency of the cooler.</p>'],['2. Why do desert coolers not work on a rainy day?','<p>On a rainy day, the air is already humid, which means that the moisture in the air is high, making it more difficult for the water on the cooling pads to evaporate. This can make the cooling process less effective for a desert cooler.</p>']])}`,next:'sustainability',nl:'NEXT BLOG'},
+sustainability:{img:'79c127f4b75442a0b5f91ac5784935a7.jpeg',t:'Air Coolers and Sustainability: Cooling Without Harming the Planet',
+ex:'As temperatures continue to rise every year, staying cool has become a necessity — not a luxury. But with this growing demand for comfort comes a greater responsibility: how do we keep our homes cool without harming the planet?',
+body:`<p>That’s where air coolers come in — the natural, energy-efficient, and eco-friendly alternative to traditional cooling systems. Let’s explore how air coolers help you beat the heat while staying kind to the Earth.</p>
+<h2>1. Natural Cooling, Inspired by Nature</h2><p>Air coolers work on a simple yet powerful principle: evaporative cooling. They draw in warm air, pass it through water-saturated cooling pads, and release a cool breeze no harmful gases, no chemicals, just pure air and water.</p><p>This natural process mimics what happens when wind blows over a lake or wet surface, making it one of the most environmentally gentle ways to cool indoor spaces.</p>
+<h2>2. Lower Power Consumption = Smaller Carbon Footprint</h2><p>Did you know that an air cooler uses up to 80% less electricity than a conventional air conditioner?<br>Where an AC may consume 1.5 to 2 units of electricity per hour, an air cooler often runs on just 0.2 to 0.3 units.</p><p>This means lower energy bills for you and less strain on the power grid, helping reduce overall greenhouse gas emissions. Over an entire summer, that’s a major win for both your wallet and the environment.</p>
+<h2>3. No Harmful Refrigerants</h2><p>Air conditioners rely on refrigerant gases like CFCs and HFCs, which are known to damage the ozone layer and contribute to global warming.</p><p>Air coolers, on the other hand, use only water as a cooling medium. No chemicals, no ozone-depleting substances — just clean, green cooling that leaves zero toxic trace.</p>
+<h2>4. Recyclable and Long-Lasting Components</h2><p>Modern air coolers are designed using eco-friendly materials, often with recyclable plastic bodies and long-lasting cooling pads.</p><p>They’re built for durability, reducing electronic waste and extending product life cycles — another crucial step toward sustainable living.</p>
+<h2>5. Promotes Healthier, Fresher Air</h2><p>Unlike ACs that recirculate stale indoor air, air coolers draw in fresh outdoor air, cool it, and keep it circulating.</p><p>This ensures a steady flow of oxygen-rich air, preventing dryness, irritation, and stuffiness. You’re not only helping the planet — you’re also creating a healthier environment for yourself and your family.</p>
+<h2>6. Perfect for Solar Integration</h2><p>Because of their low power needs, air coolers can easily run on solar energy. Pairing your air cooler with solar panels creates a 100% renewable cooling system — making your home even more sustainable and future-ready.</p>
+<h2>In a Nutshell</h2><p>Air coolers prove that comfort and sustainability can go hand in hand. They’re energy-efficient, chemical-free, and environmentally safe - offering a simple yet powerful way to stay cool without leaving a heavy carbon footprint.</p><p>So this summer, make the switch to natural cooling and enjoy the breeze that’s as refreshing for you as it is for the planet.</p>`,next:'hot-day',nl:'OTHER BLOG'}};
+
+const card=p=>`<article class="card"><a href="#/p/${p.id}"><div class="pic"><img loading="lazy" src="${img(p.g[0],600)}" alt="${p.n}"></div><h3>${p.card||p.n}</h3></a><div class="meta">${p.room?`<span>${p.room} sq ft</span><label><input type="checkbox" data-cmp="${p.id}" ${CMP.has(p.id)?'checked':''}>Compare</label>`:''}</div></article>`;
+const blogCard=k=>`<a class="blog" href="#/blog/${k}"><img loading="lazy" src="${img(k==='hot-day'?BLOG[k].img:BLOG[k].img,1200)}" alt=""><h3>${BLOG[k].t}</h3><p>${BLOG[k].ex}</p></a>`;
+
+function homeView(){return `
+<section class="hero"><div class="hero-top"><h1>High air delivery, Large water tank & Optimum cooling.</h1><div><p>Cambreeze Air Coolers, founded in 1988, in Ahmedabad, Gujarat, is a leading appliance manufacturer with wide range of air coolers and portable fans.</p><div class="row"><a class="btn solid" href="#/products">Our Products</a><a class="btn" href="#/contact">Inquire Now</a></div></div></div>
+<div class="film"><video muted loop playsinline ${still?'':'autoplay'} preload="metadata" poster="${WX}83a502_ae7908d064da479db717c7d677d5c280f000.jpg" src="https://video.wixstatic.com/video/83a502_ae7908d064da479db717c7d677d5c280/1080p/mp4/file.mp4"></video><button id="play">${still?'Play':'Pause'}</button></div></section>
+<section class="sec"><h2 class="head">Our Products</h2><div class="cats">
+<a class="cat" href="#/products"><img class="bg" src="${img('0ce6e1b5ff4f4a02956ef967e9086acf.jpeg',1300)}" alt=""><img class="obj" src="${crop('10fc8b7ecc984664a3428599152070a0.png','x_0,y_3,w_566,h_1068',500,944)}" alt=""><h3>Domestic air coolers</h3></a>
+<a class="cat" href="#/fans"><img class="bg" src="${img('df198560dfbf440d8bed79d349b7c9c5.jpeg',1300)}" alt=""><img class="obj fan" src="${crop('ef524941c5fa43839168ec3d022bcc80.png','x_533,y_1414,w_1946,h_1228',700,442)}" alt=""><h3>Fans</h3></a></div>
+<div class="rail" style="margin-top:20px">${P.map(card).join('')}</div></section>
+<section class="dark flow"><div class="sec" style="padding-bottom:30px"><h2>Why Does an Air Cooler Cool Better on a Hot Day?</h2></div><canvas id="air" role="img" aria-label="Warm air passes through a wet honeycomb pad and comes out cooler"></canvas><ol class="steps">${STEPS.map(s=>`<li>${s}</li>`).join('')}</ol></section>
+<section class="sec"><h2 class="head">What We Believe</h2><div class="believe">${[['b17907d631c847a9973237f6e6225a41','STRONG\nPARTNERSHIP'],['b5b848607ef940359227b6e6bc0a7d44','SUSTAINABILITY'],['7fe10d94aef648419fc708ddf7bc4060','EVERLASTING\nBOND']].map(([i,t])=>`<figure><img loading="lazy" src="${img(i+'.png',700)}" alt=""><figcaption>${t}</figcaption></figure>`).join('')}</div></section>
+<section class="sec dark"><div class="stats">${[[12,'','States\nCovered'],[100,'K','Satisfied\nCustomer'],[30,'+','Range of\nProducts'],[38,'+','Years of\nExperience']].map(([n,s,l])=>`<div class="stat"><b data-n="${n}" data-s="${s}">${n}${s}</b><span>${l}</span></div>`).join('')}</div></section>
+<section class="sec white"><h2 class="head">What Makes Us Different?</h2><div class="diff">${[['cost','Cost efficient'],['energy','Energy efficient'],['look','Aesthetic look'],['dura','High durability']].map(([k,t])=>`<div>${ico(k)}<h3>${t}</h3></div>`).join('')}</div></section>
+<section class="sec"><h2 class="head">Blogs</h2><div class="blogs">${blogCard('hot-day')}${blogCard('sustainability')}</div></section>`}
+
+let room=0; const CMP=new Set();
+function listView(fan){const l=P.filter(p=>!!p.fan===fan&&(!room||fan||p.room===room));
+return `<img class="banner" src="${img(fan?'65f22f3c5bdd42688318a448a2d9e7fd.png':'9735aa2eb51c465eb6535f831709ccaa.png',2200)}" alt="">
+<section class="sec" style="padding-top:36px"><div class="tabs"><a class="${fan?'':'on'}" href="#/products">Plastic Coolers</a><a class="${fan?'on':''}" href="#/fans">Blower Fans</a></div>
+<h1 class="head" style="font-size:clamp(38px,5vw,72px)">${fan?'Blower Fan':'Domestic Air Coolers'}</h1>
+${fan?'':`<div class="tabs" role="group" aria-label="Filter by room size">${[0,64,100,144].map(r=>`<button class="${room===r?'on':''}" data-room="${r}">${r?`Rooms upto ${r} sq ft`:'All'}</button>`).join('')}</div>`}
+<div class="grid">${l.map(card).join('')}</div></section>`}
+
+function productView(id){const p=P.find(x=>x.id===id); if(!p)return listView(false);
+const specs=p.fan?`<table><tr>${['Blower/Fan','Voltage','Swivel (vertical Louver)','Dimension (L x B x H in mm)','Usage','Weight (Kg)','Material'].map(x=>`<th>${x}</th>`).join('')}</tr><tr>${['Blower','240V 50Hz','Yes','291 x 356 x 152','Indoor and Outdoor','3.9','PP'].map(x=>`<td>${x}</td>`).join('')}</tr></table>`
+:p.s?`<table>${KEYS.map((k,i)=>`<tr><th>${k}</th><td>${p.s[i]}</td></tr>`).join('')}</table>`:'';
+return `<div class="crumb"><a href="#/products">Coolers</a> &gt; <a href="#/products">Plastic coolers</a></div>
+<section class="pdp"><div class="gal"><div class="stage"><img id="big" src="${img(p.g[0],1400)}" alt="${p.n}"></div><div class="thumbs">${p.g.map((f,i)=>`<button class="${i?'':'on'}" data-img="${f}" aria-label="Photo ${i+1}"><img loading="lazy" src="${img(f,200)}" alt=""></button>`).join('')}</div></div>
+<div><h1>${p.n}</h1>${p.b.length?`<ul class="bul">${p.b.map(x=>`<li>${x}</li>`).join('')}</ul>`:''}<div class="badges">${[['cost','Cost efficient'],['energy','Energy efficient'],['dura','High durability']].map(([k,t])=>`<div>${ico(k)}${t}</div>`).join('')}</div><a class="btn solid" href="#/contact?s=${encodeURIComponent(p.n)}">Inquire Now</a></div></section>
+<section class="sec white"><div class="feats">${[['comb','Honeycomb pads'],['swing','Autoswing louvers'],['tank','Large Tank'],['home','Any home size']].map(([k,t])=>`<div>${ico(k)}<h3>${t}</h3></div>`).join('')}</div>
+${specs?`<h2 style="margin:80px 0 28px">Specifications:</h2><div class="scroll">${specs}</div>`:''}</section>
+<section class="sec"><div class="split"><h2>Frequently asked questions</h2><div>${faq(FAQ)}</div></div><div style="margin-top:70px;color:var(--mute);font-size:15px"><p><b>Disclaimer:</b></p>${DISC.map(d=>`<p>${d}</p>`).join('')}</div></section>`}
+
+const formHTML=(subj,first)=>`<form id="enq"><input name="name" placeholder="${first?'First Name':'Name'}" aria-label="Name" required><input name="email" type="email" placeholder="Email" aria-label="Email" required><input class="full" name="subject" placeholder="Subject" aria-label="Subject" value="${subj}"><textarea class="full" name="msg" placeholder="${first?'Leave us a message...':'Type your message here...'}" aria-label="Message" required></textarea><button class="btn solid full">Submit</button><p class="full" id="note" role="status"></p></form>`;
+const reach=`<div class="reach"><p>Reach out to us at:</p><a href="mailto:${MAIL}">${MAIL}</a><br><a href="tel:${TEL.replace(/ /g,'')}">${TEL}</a></div>`;
+
+function aboutView(){return `<img class="banner" src="${img('ce75a5415055405982a59e5e36718165.png',2200)}" alt="">
+<section class="sec white"><div class="split"><h1 style="font-size:clamp(44px,6vw,90px)">About</h1><div class="prose"><p class="lead">Cambreeze Air Coolers, founded in 1988, in Ahmedabad, Gujarat, is a leading appliance manufacturer with wide range of air coolers and portable fans.</p><p>Our expertise lies within the mechanics of an air cooler. We offer air coolers which are suitable for different climates and geographical locations with features like High air delivery, Large water tank & Optimum cooling.</p><p>We have a variety of around 30 Air coolers suitable for cooling Homes, Offices and Workspaces.<br>All our design standards are registered and patented.</p></div></div>
+<h2 style="margin:90px 0 32px">Why Us?</h2><div class="why">${[['a8ca05b14f134362b1bf2bc18f41a581','Innovation','Our Research & Development team focuses on the functionality & Affordability of the product. With appealing exteriors, our prime focus is on the inner side. The functionality of a cooler define its durability. Our team constantly emphasises on triggering growth & building new products.'],['b910b1fe6e5a4821b3d81296ed466606','Technology','Our coolers are fitted with latest in segment robust motors & powerful fans. We aim to provide products which are easy to maintain with the ease of use. With changing climate conditions, we provide products for a comfortable environment & maximum efficiency.'],['0d66e89aeac847759afd7eab0c4d0b68','Network & Goodwill','We have been in the industry since 33 years now. Our quality and goodwill are the USP of our products. Quality over quantity is our main motto. With all our in-house manufacturing units, we have been delivering quality and affordable products PAN India.']].map(([i,t,b])=>`<article><img src="${img(i+'.png',150)}" alt=""><h3>${t}</h3><p>${b}</p></article>`).join('')}</div></section>
+<section class="sec dark"><div class="split"><h2>Our OEM’s</h2><p class="lead">Our OEM services provide inclusive rebranding of our products for your brand and needs. With a range of 30 SKU’s to choose from, we provide the best in segment products with customisations and required standards. With 33 years of expertise in manufacturing, complete in house production facilities and with advancing precision injection moulding machinery, we aim to supply quality products to emerging brands across the globe. We have seen it all, the shift in the the market from traditional products to the minimal ones.</p></div></section>
+<section class="sec"><div class="split"><h2>Warranty:</h2><div class="prose"><ul><li>The product has 2 main components under warranty period; motor and pump. The fan/ blower motor is warranted for 1 year and the submersible pump till 31st December of the same year of the purchase.</li><li>In order to avail the replacement of the product, the defective part shall be sent to our office and that will be replaced and sent back.</li><li>The company does not provide warranty for any other parts and is not liable for replacement.</li></ul><h2>Product Accuracy:</h2><p>The images of the items on the website are for illustrative purposes only. Although we have made every effort to display the colours accurately, we cannot guarantee that your computer's display of the colours accurately reflect the colour of the items. Your items may vary slightly from those images. All sizes and measurements of items are approximate; however we do make every effort to ensure they are accurate as possible. We take all reasonable care to ensure that all details, descriptions and prices of items are as accurate as possible.</p></div></div></section>
+<section class="sec white" id="legal"><div>${faq([['Privacy Policy:',`<p>Cambreeze India respects your privacy. This Privacy Policy provides succinctly the manner your data is collected and used by Cambreeze on the Site. As a visitor to the Site/ Customer you are advised to please read the Privacy Policy carefully. By accessing the services provided by the Site you agree to the collection and use of your data by Cambreeze in the manner provided in this Privacy Policy.</p>`],
+['Terms and Condition',`<p>Access to and use of (www.cambreezeindia.com) and the products and service available through the website are subject to the following terms, conditions and notices (“Terms of Service”). By browsing through these Terms of Service and using the services provided by our website (www.cambreezeindia.com) , you agree to all Terms of Service along with the Privacy Policy on our website, which may be updated by us from time to time. Please check this page regularly to take notice of any changes we may have made to the Terms of Service. We reserve the right to review and withdraw or amend the services without notice. We will not be liable if for any reason this Website is unavailable at any time or for any period. From time to time, we may restrict access to some parts or this entire Website.</p>`],
+['What information is, or may be, collected form you?',`<p>As part of the registration process on the Site, Cambreeze may collect the following personally identifiable information about you: Name including first and last name, email address, alternate email address, mobile phone number and contact details, Postal code, Demographic profile (like your age, gender, occupation, education, address etc.) and information about the pages on the site you visit/access, the links you click on the site, the number of times you access the page and any such browsing information.</p>`],
+['How is information used?',`<p>Cambreeze will use your personal information to provide personalised features to you on the Site and to provide for promotional offers to you through the Site and other channels. Cambreeze will also provide this information to its business associates and partners to get in touch with you when necessary to provide the services requested by you. Cambreeze will use this information to preserve transaction history as governed by existing law or policy. Cambreeze may also use contact information internally to direct its efforts for product improvement, to contact you as a survey respondent and to send you promotional materials. Cambreeze will also use this information to serve various promotional and advertising materials to you via display advertisements through the Google Ad network on third party websites. You can opt out of Google Analytics for Display Advertising and customise Google Display network ads using the Ads Preferences Manager.</p>`],
+['Change in Privacy Policy',`<p>This Privacy Policy may be amended / updated from time to time. Upon amending / updating the Privacy Policy, we will accordingly amend the date above. We suggest that you regularly check this Privacy Policy to apprise yourself of any updates. Your continued use of Website or provision of data or information thereafter will imply your unconditional acceptance of such updates to this Privacy Policy.</p>`]])}</div></section>
+<section class="sec"><div class="split"><div><h2>Enquire Now</h2><p style="margin-top:18px">Please take a moment to fill out the form.</p></div><div>${formHTML('',true)}</div></div></section>`}
+
+const contactView=s=>`<section class="contact"><img src="${img('98e6e86055864800bfb2719c47cf010c.jpg',1400)}" alt="Cambreeze air cooler in a living room"><div><h1 style="font-size:clamp(40px,5vw,72px)">Contact us</h1>${formHTML(s.replace(/[<>"]/g,''),false)}${reach}</div></section>`;
+const blogView=k=>{const b=BLOG[k]||BLOG['hot-day'];return `<article class="article prose"><p>Air Coolers Guide</p><h1>${b.t}</h1><img src="${img(b.img,1500)}" alt="" style="border-radius:20px;margin-bottom:30px;width:100%"><p>${b.ex}</p>${b.body}<h2>${b.nl}</h2>${blogCard(b.next)}</article>`};
+
+/* warm air -> wet honeycomb pad -> cool air */
+let raf;
+function airflow(){const c=$('#air');if(!c)return;const x=c.getContext('2d');let W,H,mx=-1e4,my=-1e4,seen=true;
+const size=()=>{const d=Math.min(devicePixelRatio||1,2);W=c.clientWidth;H=c.clientHeight;c.width=W*d;c.height=H*d;x.setTransform(d,0,0,d,0,0)};size();new ResizeObserver(size).observe(c);
+new IntersectionObserver(e=>seen=e[0].isIntersecting).observe(c);
+c.onpointermove=e=>{const r=c.getBoundingClientRect();mx=e.clientX-r.left;my=e.clientY-r.top};c.onpointerleave=()=>mx=my=-1e4;
+const N=innerWidth<700?150:340,A=Array.from({length:N},()=>({x:Math.random(),y:Math.random(),v:.6+Math.random(),p:Math.random()*7}));
+const hex=(cx,cy,r)=>{x.beginPath();for(let i=0;i<6;i++){const a=Math.PI/3*i+Math.PI/6;x.lineTo(cx+r*Math.cos(a),cy+r*Math.sin(a))}x.closePath();x.stroke()};
+const draw=t=>{raf=requestAnimationFrame(draw);if(!seen)return;x.clearRect(0,0,W,H);const L=W*.43,R=W*.57,r=Math.max(9,W/120),dx=r*1.732;
+x.lineWidth=1.4;x.strokeStyle='rgba(208,138,52,.75)';for(let j=0,y=r;y<H;y+=r*1.5,j++)for(let a=L+(j%2)*dx/2;a<R;a+=dx)hex(a,y,r);
+x.lineCap='round';for(const q of A){const px=q.x*W;let py=q.y*H+Math.sin(t/700+q.p+q.x*9)*(px>R?14:6);
+const d=Math.hypot(px-mx,py-my);if(d<110)py+=(py>my?1:-1)*(110-d)*.5;
+const k=Math.min(1,Math.max(0,(px-L)/(R-L)));x.strokeStyle=`rgba(${240-110*k},${150+75*k},${80+160*k},${.8})`;x.lineWidth=1+q.v;
+x.beginPath();x.moveTo(px,py);x.lineTo(px-(px<L?14:px>R?34:4)*q.v,py);x.stroke();
+if(!still)q.x+=q.v*(px>L&&px<R?.0011:.0028);if(q.x>1.04){q.x=-.02;q.y=Math.random()}}
+if(still)cancelAnimationFrame(raf)};cancelAnimationFrame(raf);raf=requestAnimationFrame(draw)}
+
+function counters(){const o=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;o.unobserve(e.target);if(still)return;const b=e.target,n=+b.dataset.n,s=performance.now();(function f(t){const k=Math.max(0,Math.min(1,(t-s)/1300));b.textContent=Math.round(n*(1-(1-k)**3))+b.dataset.s;if(k<1)requestAnimationFrame(f)})(s)}),{threshold:.6});$$('[data-n]').forEach(b=>o.observe(b))}
+
+function tray(){$('.tray')?.remove();if(!CMP.size||!/^#?\/?($|products|\?)/.test(location.hash))return;document.body.insertAdjacentHTML('beforeend',`<div class="tray"><span>${CMP.size} of 3 selected</span>${CMP.size>1?'<button class="btn" id="do">Compare</button>':''}<button class="btn" id="clr">Clear</button></div>`)}
+function compare(){const l=P.filter(p=>CMP.has(p.id));$('#dlg').innerHTML=`<div class="scroll"><table><tr><th></th>${l.map(p=>`<td><img src="${img(p.g[0],300)}" alt="" style="width:130px"><b>${p.n}</b></td>`).join('')}</tr>${KEYS.map((k,i)=>`<tr><th>${k}</th>${l.map(p=>`<td>${p.s[i]}</td>`).join('')}</tr>`).join('')}</table></div><form method="dialog" style="display:block;margin:20px 0 0"><button class="btn">Close</button></form>`;$('#dlg').showModal()}
+
+function route(keep){const [path,q='']=location.hash.slice(1).split('?');const[,a='',b='']=path.split('/');
+cancelAnimationFrame(raf);
+$('main').innerHTML=a==='products'?listView(false):a==='fans'?listView(true):a==='p'?productView(b):a==='about'?aboutView():a==='contact'?contactView(new URLSearchParams(q).get('s')||''):a==='blog'?blogView(b):homeView();
+$$('[data-nav]').forEach(n=>n.classList.toggle('on',n.dataset.nav===(['fans','p'].includes(a)?'products':a)));
+$('nav').classList.remove('open');if(keep!==true)scrollTo({top:0,behavior:'instant'});
+if(a==='about'&&q==='terms'){$$('#legal details')[1].open=true;$('#legal').scrollIntoView({behavior:'instant'})}
+tray();airflow();counters();grow()}
+function grow(){const f=$('.film');if(!f||still)return;const k=Math.min(1,scrollY/380);f.style.setProperty('--s',.9+.1*k)}
+
+document.addEventListener('click',e=>{const t=e.target.closest('button');if(!t)return;
+if(t.id==='menu'){const o=$('nav').classList.toggle('open');t.setAttribute('aria-expanded',o)}
+if(t.dataset.room!==undefined){room=+t.dataset.room;route(true)}
+if(t.dataset.img){$('#big').src=img(t.dataset.img,1400);$$('.thumbs button').forEach(b=>b.classList.toggle('on',b===t))}
+if(t.id==='play'){const v=$('.film video');v.paused?v.play():v.pause();t.textContent=v.paused?'Play':'Pause';setTimeout(()=>t.textContent=v.paused?'Play':'Pause',60)}
+if(t.id==='do')compare();
+if(t.id==='clr'){CMP.clear();$$('[data-cmp]').forEach(c=>c.checked=false);tray()}});
+document.addEventListener('change',e=>{const id=e.target.dataset?.cmp;if(!id)return;if(e.target.checked){if(CMP.size>=3){e.target.checked=false;return}CMP.add(id)}else CMP.delete(id);$$(`[data-cmp="${id}"]`).forEach(c=>c.checked=CMP.has(id));tray()});
+document.addEventListener('submit',e=>{if(e.target.id!=='enq')return;e.preventDefault();const d=new FormData(e.target);
+location.href=`mailto:${MAIL}?subject=${encodeURIComponent(d.get('subject')||'Enquiry')}&body=${encodeURIComponent(d.get('msg')+'\n\n'+d.get('name')+'\n'+d.get('email'))}`;
+$('#note').textContent='Your email app will open with this message ready to send.'});
+document.addEventListener('pointermove',e=>{const s=e.target.closest('.stage');if(!s||e.pointerType!=='mouse')return;const r=s.getBoundingClientRect(),i=$('img',s);i.style.transformOrigin=`${(e.clientX-r.left)/r.width*100}% ${(e.clientY-r.top)/r.height*100}%`;i.style.transform='scale(2)'});
+document.addEventListener('pointerout',e=>{const s=e.target.closest('.stage');if(s&&!s.contains(e.relatedTarget))$('img',s).style.transform=''});
+addEventListener('scroll',grow,{passive:true});addEventListener('hashchange',route);route();
+</script></body></html>

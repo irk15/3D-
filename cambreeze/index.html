@@ -146,7 +146,7 @@ nav{display:none;position:absolute;top:100%;left:0;right:0;background:var(--mist
 nav.open{display:flex}.drop ul{position:static;opacity:1;visibility:visible;background:none;border:0;padding:0 0 0 12px}}
 @media(max-width:520px){.steps,form{grid-template-columns:1fr}.badges div{font-size:12px;padding:14px 4px}.stat b{font-size:56px}.tray{font-size:14px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
-</style></head><body>
+</style><link rel="stylesheet" href="showroom.css"></head><body>
 <div style="background:#07242e;color:#fff;text-align:center;font-size:14px;padding:8px 16px">Concept redesign by Rohit Kumar. Not the official Cambreeze website. <a href="https://www.cambreezeindia.com/" style="text-decoration:underline">Visit the official site</a></div>
 <header><a class="logo" href="#/"><img src="https://static.wixstatic.com/media/83a502_e27f9decae424ad5b594ba0b1fbe2211~mv2.png/v1/fit/w_600,h_600,q_90/i.png" alt="Cambreeze"></a><button id="menu" aria-expanded="false">Menu</button>
 <nav><a href="#/" data-nav="">Home</a><div class="drop"><a href="#/products" data-nav="products">Product</a><ul><li><a href="#/products">Domestic air coolers</a></li><li><a href="#/fans">Fans</a></li></ul></div><a href="#/about" data-nav="about">About</a><a href="#/contact" data-nav="contact">Contact</a><a class="btn" href="#/contact">Inquire Now</a></nav></header>
@@ -234,7 +234,7 @@ function homeView(){return `
 <section class="sec"><h2 class="head">Our Products</h2><div class="cats">
 <a class="cat" href="#/products"><img class="bg" src="${img('0ce6e1b5ff4f4a02956ef967e9086acf.jpeg',1300)}" alt=""><img class="obj" src="${crop('10fc8b7ecc984664a3428599152070a0.png','x_0,y_3,w_566,h_1068',500,944)}" alt=""><h3>Domestic air coolers</h3></a>
 <a class="cat" href="#/fans"><img class="bg" src="${img('df198560dfbf440d8bed79d349b7c9c5.jpeg',1300)}" alt=""><img class="obj fan" src="${crop('ef524941c5fa43839168ec3d022bcc80.png','x_533,y_1414,w_1946,h_1228',700,442)}" alt=""><h3>Fans</h3></a></div>
-<div class="rail" style="margin-top:20px">${P.map(card).join('')}</div></section>
+</section>
 <section class="dark flow"><div class="sec" style="padding-bottom:30px"><h2>Why Does an Air Cooler Cool Better on a Hot Day?</h2></div><canvas id="air" role="img" aria-label="Warm air passes through a wet honeycomb pad and comes out cooler"></canvas><ol class="steps">${STEPS.map(s=>`<li>${s}</li>`).join('')}</ol></section>
 <section class="sec"><h2 class="head">What We Believe</h2><div class="believe">${[['b17907d631c847a9973237f6e6225a41','STRONG\nPARTNERSHIP'],['b5b848607ef940359227b6e6bc0a7d44','SUSTAINABILITY'],['7fe10d94aef648419fc708ddf7bc4060','EVERLASTING\nBOND']].map(([i,t])=>`<figure><img loading="lazy" src="${img(i+'.png',700)}" alt=""><figcaption>${t}</figcaption></figure>`).join('')}</div></section>
 <section class="sec dark"><div class="stats">${[[12,'','States\nCovered'],[100,'K','Satisfied\nCustomer'],[30,'+','Range of\nProducts'],[38,'+','Years of\nExperience']].map(([n,s,l])=>`<div class="stat"><b data-n="${n}" data-s="${s}">${n}${s}</b><span>${l}</span></div>`).join('')}</div></section>
@@ -305,8 +305,8 @@ $('main').innerHTML=a==='products'?listView(false):a==='fans'?listView(true):a==
 $$('[data-nav]').forEach(n=>n.classList.toggle('on',n.dataset.nav===(['fans','p'].includes(a)?'products':a)));
 $('nav').classList.remove('open');if(keep!==true)scrollTo({top:0,behavior:'instant'});
 if(a==='about'&&q==='terms'){$$('#legal details')[1].open=true;$('#legal').scrollIntoView({behavior:'instant'})}
-tray();airflow();counters();grow()}
-function grow(){const f=$('.film');if(!f||still)return;const k=Math.min(1,scrollY/380);f.style.setProperty('--s',.9+.1*k)}
+tray();airflow();counters();window.enhance?.()}
+function go(){if(!document.startViewTransition||still)return route();document.startViewTransition(()=>{route();const b=$('#big');if(b)b.style.viewTransitionName='prod'})}
 
 document.addEventListener('click',e=>{const t=e.target.closest('button');if(!t)return;
 if(t.id==='menu'){const o=$('nav').classList.toggle('open');t.setAttribute('aria-expanded',o)}
@@ -321,5 +321,5 @@ location.href=`mailto:${MAIL}?subject=${encodeURIComponent(d.get('subject')||'En
 $('#note').textContent='Your email app will open with this message ready to send.'});
 document.addEventListener('pointermove',e=>{const s=e.target.closest('.stage');if(!s||e.pointerType!=='mouse')return;const r=s.getBoundingClientRect(),i=$('img',s);i.style.transformOrigin=`${(e.clientX-r.left)/r.width*100}% ${(e.clientY-r.top)/r.height*100}%`;i.style.transform='scale(2)'});
 document.addEventListener('pointerout',e=>{const s=e.target.closest('.stage');if(s&&!s.contains(e.relatedTarget))$('img',s).style.transform=''});
-addEventListener('scroll',grow,{passive:true});addEventListener('hashchange',route);route();
-</script></body></html>
+addEventListener('hashchange',go);route();
+</script><script src="showroom.js"></script></body></html>

@@ -146,7 +146,7 @@ nav{display:none;position:absolute;top:100%;left:0;right:0;background:var(--mist
 nav.open{display:flex}.drop ul{position:static;opacity:1;visibility:visible;background:none;border:0;padding:0 0 0 12px}}
 @media(max-width:520px){.steps,form{grid-template-columns:1fr}.badges div{font-size:12px;padding:14px 4px}.stat b{font-size:56px}.tray{font-size:14px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
-</style><link rel="stylesheet" href="showroom.css"></head><body>
+</style><link rel="stylesheet" href="showroom.css?v=3"></head><body>
 <div style="background:#07242e;color:#fff;text-align:center;font-size:14px;padding:8px 16px">Concept redesign by Rohit Kumar. Not the official Cambreeze website. <a href="https://www.cambreezeindia.com/" style="text-decoration:underline">Visit the official site</a></div>
 <header><a class="logo" href="#/"><img src="https://static.wixstatic.com/media/83a502_e27f9decae424ad5b594ba0b1fbe2211~mv2.png/v1/fit/w_600,h_600,q_90/i.png" alt="Cambreeze"></a><button id="menu" aria-expanded="false">Menu</button>
 <nav><a href="#/" data-nav="">Home</a><div class="drop"><a href="#/products" data-nav="products">Product</a><ul><li><a href="#/products">Domestic air coolers</a></li><li><a href="#/fans">Fans</a></li></ul></div><a href="#/about" data-nav="about">About</a><a href="#/contact" data-nav="contact">Contact</a><a class="btn" href="#/contact">Inquire Now</a></nav></header>
@@ -322,4 +322,4 @@ $('#note').textContent='Your email app will open with this message ready to send
 document.addEventListener('pointermove',e=>{const s=e.target.closest('.stage');if(!s||e.pointerType!=='mouse')return;const r=s.getBoundingClientRect(),i=$('img',s);i.style.transformOrigin=`${(e.clientX-r.left)/r.width*100}% ${(e.clientY-r.top)/r.height*100}%`;i.style.transform='scale(2)'});
 document.addEventListener('pointerout',e=>{const s=e.target.closest('.stage');if(s&&!s.contains(e.relatedTarget))$('img',s).style.transform=''});
 addEventListener('hashchange',go);route();
-</script><script src="showroom.js"></script></body></html>
+</script><script src="showroom.js?v=3"></script></body></html>

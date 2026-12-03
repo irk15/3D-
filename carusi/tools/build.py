@@ -267,6 +267,15 @@ def _hcol(items):
     return f'    <div class="hw-col"><div class="hw-track">{imgs}{imgs}</div></div>'
 hero_cols = '\n'.join(_hcol(HERO_IMGS[c::3]) for c in range(3))
 
+HOURS = [(1,'Monday','Closed'),(2,'Tuesday','9:30 am – 6 pm'),(3,'Wednesday','9:30 am – 6 pm'),(4,'Thursday','9:30 am – 7 pm'),(5,'Friday','9:30 am – 6 pm'),(6,'Saturday','9 am – 5 pm'),(0,'Sunday','Closed')]
+def hours_card(dark=True):
+    week = ''.join(f'<li data-day="{d}"><span class="hw-d">{n}</span><span class="hw-t">{t}</span></li>' for d, n, t in HOURS)
+    return f'''<div class="hcard{" hc-dark" if dark else ""}" data-hours>
+      <div class="hc-top"><p class="hc-badge" data-open-status></p><p class="hc-today" data-today></p></div>
+      <div class="hc-bar" aria-hidden="true"><div class="hc-track"><span class="hc-fill"></span><span class="hc-dot"></span></div><div class="hc-ends"><span class="hc-o"></span><span class="hc-c"></span></div></div>
+      <ul class="hc-week">{week}</ul>
+    </div>'''
+
 REVIEWS = [
  ('Seventeen years with Nancy, and still happy to drive over an hour for it.', 'Rachael Adams', 'Nancy', 'Client for 17 years'),
  ('A first visit for highlights and evening curls she loved. She’s coming back.', 'Anna Erb', 'Gurminder', 'First-time client'),
@@ -393,12 +402,14 @@ home = f'''<section class="hero2">
 
 <section class="home-visit">
   <div class="hv-copy">
-    <h2>16035 Airport Road, Caledon East</h2>
-    <p class="hv-status" data-open-status></p>
-    <p>Tuesday, Wednesday and Friday 9:30 to 6. Thursday 9:30 to 7. Saturday 9 to 5. Free Wi‑Fi and wheelchair accessible.</p>
-    <div class="hv-btns"><button class="btn btn-ink magnetic" type="button" data-book>Request an appointment</button><a class="link-line" href="{MAP}" target="_blank" rel="noopener">Get directions</a></div>
+    <p class="ph-kicker">Visit us</p>
+    <h2>Come in, we’re close by</h2>
+    <address class="hv-addr">16035 Airport Road<br>Caledon East, ON L7C 1E7</address>
+    <p class="hv-note">Free consultations, free Wi‑Fi and a wheelchair-accessible entrance.</p>
+    <div class="hv-btns"><button class="btn btn-ink magnetic" type="button" data-book>Request an appointment</button><a class="btn btn-line-ink" href="{TEL}">Call 905-584-5950</a></div>
+    <a class="link-line hv-dir" href="{MAP}" target="_blank" rel="noopener">Get directions</a>
   </div>
-  <figure class="hv-img reveal-img"><img src="{im(I['g524'], 900)}" alt="" loading="lazy"></figure>
+  {hours_card(True)}
 </section>
 '''
 page('index.html', 'Carusi Hair Salon | Caledon East, since 2002',
@@ -611,35 +622,19 @@ page('jewellery.html', 'Permanent jewellery and bgbb designs | Carusi Hair Salon
 # ---------------- VISIT ----------------
 visit = f'''<section class="visit">
   <div class="visit-top">
-    <h1 class="rise">Visit the salon</h1>
-    <p class="ph-lede">Call to book an appointment or a free consultation. We’re on Airport Road in Caledon East, with free Wi‑Fi and a wheelchair-accessible entrance.</p>
-    <a class="visit-phone magnetic" href="{TEL}">905-584-5950</a>
-    <p class="v-status" data-open-status></p>
-    <div class="visit-btns"><button class="btn btn-gold magnetic" type="button" data-book>Request an appointment</button><a class="link-line" href="{MAP}" target="_blank" rel="noopener">Get directions</a></div>
-  </div>
-  <div class="visit-grid">
-    <div class="v-block">
-      <h2>Hours</h2>
-      <table class="hours"><tbody>
-        <tr data-day="1"><th>Monday</th><td>Closed</td></tr>
-        <tr data-day="2"><th>Tuesday</th><td>9:30 am – 6:00 pm</td></tr>
-        <tr data-day="3"><th>Wednesday</th><td>9:30 am – 6:00 pm</td></tr>
-        <tr data-day="4"><th>Thursday</th><td>9:30 am – 7:00 pm</td></tr>
-        <tr data-day="5"><th>Friday</th><td>9:30 am – 6:00 pm</td></tr>
-        <tr data-day="6"><th>Saturday</th><td>9:00 am – 5:00 pm</td></tr>
-        <tr data-day="0"><th>Sunday</th><td>Closed</td></tr>
-      </tbody></table>
+    <div class="vt-copy">
+      <p class="ph-kicker">Visit the salon</p>
+      <h1 class="rise">Come see us in Caledon East</h1>
+      <p class="ph-lede">Book an appointment or a free consultation. We’re on Airport Road, with free Wi‑Fi and a wheelchair-accessible entrance.</p>
+      <div class="visit-btns"><button class="btn btn-gold magnetic" type="button" data-book>Request an appointment</button><a class="btn btn-line-ink" href="{TEL}">Call 905-584-5950</a></div>
     </div>
-    <div class="v-block">
-      <h2>Find us</h2>
-      <address>Carusi Hair Salon<br>16035 Airport Rd<br>Caledon East, ON L7C 1E7</address>
-      <a class="link-line" href="{MAP}" target="_blank" rel="noopener">Get directions</a>
-      <a class="link-line" href="mailto:Carusihair@hotmail.com">Carusihair@hotmail.com</a>
-    </div>
-    <div class="v-block">
-      <h2>Good to know</h2>
-      <ul class="v-list"><li>Free consultations</li><li>Free Wi‑Fi</li><li>Wheelchair accessible</li><li>Apple Pay, Visa and Mastercard</li></ul>
-    </div>
+    {hours_card(True)}
+    <dl class="vt-info">
+        <div><dt>Phone</dt><dd><a href="{TEL}">905-584-5950</a></dd></div>
+        <div><dt>Address</dt><dd>16035 Airport Rd, Caledon East, ON L7C 1E7<br><a class="link-line" href="{MAP}" target="_blank" rel="noopener">Get directions</a></dd></div>
+        <div><dt>Email</dt><dd><a href="mailto:Carusihair@hotmail.com">Carusihair@hotmail.com</a></dd></div>
+        <div><dt>Good to know</dt><dd>Free consultations. Free Wi‑Fi. Wheelchair accessible. Apple Pay, Visa and Mastercard.</dd></div>
+      </dl>
   </div>
   <div class="map"><iframe title="Map to Carusi Hair Salon" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://www.google.com/maps?q=16035+Airport+Rd,+Caledon+East,+ON+L7C+1E7&output=embed"></iframe></div>
 </section>

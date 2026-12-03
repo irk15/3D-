@@ -10,47 +10,43 @@
   const name = $('.di-name'), role = $('.di-role'), bio = $('.di-bio'), req = $('.di-req'), idx = $('.di-i');
   let busy = false;
 
-  function layout(animate = true) {
-    order.forEach((ci, depth) => {
-      const c = cards[ci];
-      c.style.transition = animate ? 'transform .7s cubic-bezier(.16,1,.3,1), opacity .5s' : 'none';
-      c.style.zIndex = cards.length - depth;
-      const d = Math.min(depth, 4);
-      c.style.transform = depth === 0 ? 'none' : `translate(${d * 14}px, ${d * -10}px) rotate(${tilt[ci] + d * 2.2}deg) scale(${1 - d * .04})`;
-      c.style.opacity = depth > 4 ? 0 : 1;
-      c.classList.toggle('top', depth === 0);
-    });
-    const top = cards[order[0]];
-    const swap = () => {
-      name.innerHTML = top.dataset.n; role.textContent = top.dataset.r; bio.textContent = top.dataset.b;
-      const first = top.dataset.k === 'David or Joseph' ? 'David or Joseph' : top.dataset.k;
-      req.dataset.stylist = top.dataset.k; req.textContent = `Request with ${first}`;
-      idx.textContent = (cards.indexOf(top) + 1);
-    };
-    if (reduce || !name.animate) swap();
-    else name.parentElement.querySelectorAll('.di-name,.di-role,.di-bio').forEach((el, i) => {
-      el.animate([{ opacity: 1, transform: 'none' }, { opacity: 0, transform: 'translateY(-12px)' }], { duration: 220, fill: 'forwards' }).onfinish = () => {
-        if (i === 0) swap();
-        el.animate([{ opacity: 0, transform: 'translateY(16px)' }, { opacity: 1, transform: 'none' }], { duration: 600, delay: i * 60, easing: 'cubic-bezier(.16,1,.3,1)', fill: 'forwards' });
-      };
-    });
+  function place(ci, depth, animate) {
+    const c = cards[ci];
+    c.style.transition = animate ? 'transform .55s cubic-bezier(.16,1,.3,1), opacity .4s' : 'none';
+    c.style.zIndex = cards.length - depth;
+    const d = Math.min(depth, 4);
+    c.style.transform = depth === 0 ? 'none' : `translate(${d * 14}px, ${d * -10}px) rotate(${tilt[ci] + d * 2.2}deg) scale(${1 - d * .04})`;
+    c.style.opacity = depth > 4 ? 0 : 1;
+    c.classList.toggle('top', depth === 0);
   }
+  function swapInfo() {
+    const top = cards[order[0]];
+    const set = () => {
+      name.innerHTML = top.dataset.n; role.textContent = top.dataset.r; bio.textContent = top.dataset.b;
+      req.dataset.stylist = top.dataset.k; req.textContent = `Request with ${top.dataset.k}`;
+      idx.textContent = cards.indexOf(top) + 1;
+    };
+    if (reduce || !name.animate) return set();
+    const els = [name, role, bio];
+    els.forEach(el => el.getAnimations().forEach(a => a.cancel()));
+    set();
+    els.forEach((el, i) => el.animate([{ opacity: 0, transform: 'translateY(14px)' }, { opacity: 1, transform: 'none' }], { duration: 500, delay: i * 50, easing: 'cubic-bezier(.16,1,.3,1)', fill: 'backwards' }));
+  }
+  function layout(animate = true) { order.forEach((ci, d) => place(ci, d, animate)); swapInfo(); }
 
   function throwTop(dir = 1, fromX = 0, fromY = 0) {
     if (busy) return; busy = true;
-    const c = cards[order[0]];
+    const ci = order[0], c = cards[ci];
     const W = stage.clientWidth;
-    c.style.transition = 'transform .45s cubic-bezier(.3,.6,.4,1)';
-    c.style.transform = `translate(${dir * W * 1.1 + fromX}px, ${fromY + 40}px) rotate(${dir * 28}deg)`;
-    setTimeout(() => {
-      order.push(order.shift());
-      c.style.transition = 'none';
-      c.style.zIndex = 0;
-      c.style.transform = `translate(56px,-40px) rotate(${tilt[order.indexOf(cards.indexOf(c))] + 9}deg) scale(.84)`;
-      c.getBoundingClientRect();
-      layout(true);
-      busy = false;
-    }, 380);
+    // promote the next card right away, while this one flies off
+    order.push(order.shift());
+    c.style.zIndex = cards.length + 2;
+    c.style.transition = 'transform .42s cubic-bezier(.3,.6,.4,1), opacity .42s';
+    c.style.transform = `translate(${dir * W * 1.05 + fromX}px, ${fromY + 30}px) rotate(${dir * 26}deg)`;
+    order.forEach((cj, depth) => { if (cj !== ci) place(cj, depth, true); });
+    swapInfo();
+    setTimeout(() => { busy = false; }, 180);
+    setTimeout(() => { if (order[0] !== ci) place(ci, order.indexOf(ci), false); }, 430);
   }
   function back() {
     if (busy) return; busy = true;
@@ -61,7 +57,7 @@
     c.style.zIndex = cards.length + 1;
     c.getBoundingClientRect();
     layout(true);
-    setTimeout(() => busy = false, 400);
+    setTimeout(() => busy = false, 200);
   }
 
   // drag physics on the top card

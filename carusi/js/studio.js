@@ -106,7 +106,8 @@
 
   function update() {
     root.dataset.tech = st.tech;
-    $('.st-ends-l').textContent = st.tech === 'allover' ? 'Your colour' : st.tech === 'highlights' ? 'Highlight shade' : 'Lightened ends';
+    $('.st-ends-l').innerHTML = (st.tech === 'allover' ? 'Your colour' : st.tech === 'highlights' ? 'Highlight shade' : 'Lightened ends') + `<b>${st.endsName}</b>`;
+    const bl = $('.st-base-row .st-l'); bl.innerHTML = `Your base<b>${st.baseName}</b>`;
     const where = st.melt < .3 ? 'starting near the roots' : st.melt < .56 ? 'starting about halfway down' : 'on the ends only';
     const b = st.baseName.toLowerCase(), e = st.endsName.toLowerCase();
     const name = st.tech === 'balayage' ? `${st.baseName} to ${e} balayage, ${where}` : st.tech === 'highlights' ? `${st.endsName} highlights on ${b} hair` : `All-over ${e}`;

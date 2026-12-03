@@ -49,6 +49,23 @@
     }
     $$('[data-open-status]').forEach(el => { el.textContent = text; el.classList.toggle('is-open', open); });
     $$('.hours tr').forEach(tr => tr.classList.toggle('today', +tr.dataset.day === day));
+    // hours cards: highlight today, show how far through today's hours we are
+    $$('[data-hours]').forEach(card => {
+      card.classList.toggle('is-open', open);
+      card.querySelectorAll('.hc-week li').forEach(li => li.classList.toggle('today', +li.dataset.day === day));
+      const td = card.querySelector('[data-today]');
+      if (td) td.textContent = `Today is ${names[day]}`;
+      const bar = card.querySelector('.hc-bar');
+      if (!t) { bar.classList.add('off'); bar.querySelector('.hc-o').textContent = 'Closed today'; bar.querySelector('.hc-c').textContent = ''; return; }
+      bar.classList.remove('off');
+      const k = Math.max(0, Math.min(1, (now - t[0]) / (t[1] - t[0])));
+      bar.style.setProperty('--k', k);
+      bar.querySelector('.hc-o').textContent = `Opens ${fmt(t[0])}`;
+      bar.querySelector('.hc-c').textContent = `Closes ${fmt(t[1])}`;
+      if (open) { const left = t[1] - now, h = Math.floor(left), m = Math.round((left - h) * 60); card.querySelector('.hc-dot').dataset.left = h ? `${h} h ${m} min left` : `${m} min left`; }
+      else card.querySelector('.hc-dot').dataset.left = '';
+      bar.classList.toggle('shut', !open);
+    });
   }
   status(); setInterval(status, 60000);
 

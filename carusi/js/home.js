@@ -138,20 +138,4 @@
     });
   }
 
-  /* ---------- reviews ---------- */
-  const slidesR = $$('.lv'), barS = $('.lv-bar span'), lcI = $('.lc-i');
-  let ri = 0, timer;
-  function show(n) {
-    slidesR[ri].classList.remove('is-on');
-    ri = (n + slidesR.length) % slidesR.length;
-    slidesR[ri].classList.add('is-on');
-    lcI.textContent = ri + 1;
-    barS.style.transition = 'none'; barS.style.transform = 'scaleX(0)'; barS.getBoundingClientRect();
-    if (!reduce) { barS.style.transition = 'transform 7s linear'; barS.style.transform = 'scaleX(1)'; }
-    clearTimeout(timer); if (!reduce) timer = setTimeout(() => show(ri + 1), 7000);
-  }
-  $('.lv-next').addEventListener('click', () => show(ri + 1));
-  $('.lv-prev').addEventListener('click', () => show(ri - 1));
-  const rio = new IntersectionObserver(([e]) => { if (e.isIntersecting) show(ri); else clearTimeout(timer); }, { threshold: .3 });
-  rio.observe($('.love'));
 })();

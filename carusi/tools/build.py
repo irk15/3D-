@@ -102,6 +102,8 @@ def head(title, desc, extra=''):
 <link rel="preconnect" href="https://api.fontshare.com" crossorigin>
 <link rel="preconnect" href="https://images.squarespace-cdn.com">
 <link href="https://api.fontshare.com/v2/css?f[]=zodiak@400,500,400i&f[]=switzer@400,500,600&display=swap" rel="stylesheet">
+<link rel="icon" href="img/favicon.png" type="image/png">
+<link rel="apple-touch-icon" href="img/apple-touch-icon.png">
 <link rel="stylesheet" href="css/style.css?v={VER}">
 {extra}</head>
 '''
@@ -114,7 +116,7 @@ def header(active, overlay=False):
 <div class="progress" aria-hidden="true"></div>
 <div class="cur" aria-hidden="true"><span></span></div>
 <header class="nav{" nav-over" if overlay else ""}">
-  <a class="brand" href="index.html" aria-label="Carusi Hair Salon, home"><span class="brand-w">Carusi</span><span class="brand-s">Hair Salon</span></a>
+  <a class="brand" href="index.html" aria-label="Carusi Hair Salon, home"><img src="img/logo-mark-cream.png" alt="Carusi Hair Salon, est. 2002" width="470" height="424"></a>
   <nav class="nav-links" aria-label="Main">
 {links}
   </nav>
@@ -179,6 +181,7 @@ BOOK = f'''<div class="book" id="book" hidden>
 FOOT = f'''<footer class="foot">
   <div class="foot-top">
     <div class="foot-cta">
+      <img class="foot-logo" src="img/logo-full-cream.png" alt="Carusi Hair Salon, est. 2002. Hair creations for the whole family" width="738" height="474" loading="lazy">
       <h2>Ready when you are.</h2>
       <div class="foot-btns"><button class="btn btn-gold magnetic" type="button" data-book>Request an appointment</button><a class="btn btn-ghost" href="{TEL}">Call 905-584-5950</a></div>
       <p class="foot-status" data-open-status></p>
@@ -258,6 +261,28 @@ reviews = [
 ]
 rv = '\n'.join(f'      <blockquote class="lv{" is-on" if i == 0 else ""}"><p>{q}</p><footer>{w}</footer></blockquote>' for i, (q, w) in enumerate(reviews))
 
+REVIEWS = [
+ ('Seventeen years with Nancy, and still happy to drive over an hour for it.', 'Rachael Adams', 'Nancy', 'Client for 17 years'),
+ ('A first visit for highlights and evening curls she loved. She’s coming back.', 'Anna Erb', 'Gurminder', 'First-time client'),
+ ('Kind, funny, easy to talk to. She always leaves feeling her best.', 'Louise McEaren', 'Laura', 'Regular client'),
+ ('A lovely atmosphere, and a team that genuinely works for your satisfaction.', 'Angel', 'Ashley', 'Regular client'),
+ ('Thorough, unhurried work, and a jewellery display worth browsing while you wait.', 'Natasha Trpeski', 'Farah', 'Regular client'),
+ ('Skilled, attentive stylists, a trendy but cozy room, and fair prices.', 'Japmun Sandhu', '', 'Client'),
+ ('New from the city, they felt welcome, and the team made room for their autistic son with patience and honest advice.', 'Rochelle Chang', '', 'Family client'),
+ ('A long-time client who loves her hair a little more after every visit.', 'Concetta S.', 'Charlene', 'Long-time client'),
+]
+_bookable = {'Nancy', 'Gurminder', 'Ashley', 'Farah', 'Charlene'}
+def _rcard(i, q, n, st, tag):
+    btn = f'<button class="btn btn-ink btn-sm" type="button" data-book data-stylist="{st}">Request with {st}</button>' if st in _bookable else '<button class="btn btn-ink btn-sm" type="button" data-book>Request an appointment</button>'
+    withs = f'Saw {st}' if st else 'Visited the salon'
+    return f'''    <article class="rc" tabindex="0" aria-label="Review from {n}">
+      <div class="rc-in">
+        <div class="rc-f"><span class="rc-q" aria-hidden="true">“</span><p>{q}</p><span class="rc-who">{n}</span><span class="rc-flip">Tap to flip</span></div>
+        <div class="rc-b"><p class="rc-k">{tag}</p><h3>{n}</h3><p class="rc-st">{withs}</p>{btn}</div>
+      </div>
+    </article>'''
+cards_r = '\n'.join(_rcard(i, *r) for i, r in enumerate(REVIEWS))
+
 DECK = [
  ('Albina', 'Albina Racco Carusi', 'Owner and stylist', 'Over 20 years behind the chair. Opened the salon in 2002 and founded the bgbb designs jewellery line.'),
  ('Nancy', 'Nancy', 'Senior stylist and manager', 'Here since day one, with 20+ years of experience. Long hair, highlights, colour and balayage.'),
@@ -302,7 +327,7 @@ home = f'''<section class="hero" data-hero>
       <span class="ht ht-r"><span class="ht-in" data-rotate="your style|your colour|your curls|your big day">your style</span></span>
     </h1>
     <div class="hero-foot">
-      <p class="hero-lede">A family-run salon on Airport Road in Caledon East, cutting, colouring and caring for hair since 2002.</p>
+      <p class="hero-lede">Hair creations for the whole family, on Airport Road in Caledon East since 2002.</p>
       <div class="hero-act">
         <p class="hero-status" data-open-status></p>
         <div class="hero-ctas">
@@ -353,19 +378,15 @@ home = f'''<section class="hero" data-hero>
 
 {team_strip}
 
-<section class="love">
-  <div class="love-stage" data-reviews>
-    <p class="love-count" aria-hidden="true"><span class="lc-i">1</span> of {len(reviews)}</p>
-    <div class="love-slides">
-{rv}
-    </div>
-    <div class="love-nav">
-      <button class="lv-prev" aria-label="Previous review"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
-      <div class="lv-bar"><span></span></div>
-      <button class="lv-next" aria-label="Next review"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
-    </div>
-    <p class="love-src">Summarized from client reviews</p>
+<section class="love" data-reviews>
+  <div class="love-head">
+    <div><h2>Client love</h2><p>Real reviews, summarized. Pick one up, toss it around, tap to flip it.</p></div>
+    <div class="love-tools"><button class="lt-btn" type="button" data-act="shuffle">Shuffle</button><button class="lt-btn" type="button" data-act="tidy">Tidy up</button></div>
   </div>
+  <div class="board" aria-label="Client reviews">
+{cards_r}
+  </div>
+  <p class="love-src">Summarized from client reviews on carusihairsalon.ca</p>
 </section>
 
 <section class="strip-sec">
@@ -385,7 +406,7 @@ home = f'''<section class="hero" data-hero>
 '''
 page('index.html', 'Carusi Hair Salon | Caledon East, since 2002',
      'Carusi Hair Salon in Caledon East, Ontario, since 2002. Cuts, colour and balayage, Kerasilk keratin, men’s cuts, special occasions, perms and permanent jewellery. Call 905-584-5950.',
-     'index.html', home, '<script src="js/home.js?v={VER}"></script>\n<script src="js/studio.js?v={VER}"></script>\n<script src="js/deck.js?v={VER}"></script>\n', overlay=True)
+     'index.html', home, '<script src="js/home.js?v={VER}"></script>\n<script src="js/studio.js?v={VER}"></script>\n<script src="js/deck.js?v={VER}"></script>\n<script src="js/reviews.js?v={VER}"></script>\n', overlay=True)
 
 # ---------------- SERVICES ----------------
 blocks = []

@@ -9,7 +9,9 @@
 <link rel="preconnect" href="https://api.fontshare.com" crossorigin>
 <link rel="preconnect" href="https://images.squarespace-cdn.com">
 <link href="https://api.fontshare.com/v2/css?f[]=zodiak@400,500,400i&f[]=switzer@400,500,600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/style.css?v=202612022128">
+<link rel="icon" href="img/favicon.png" type="image/png">
+<link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+<link rel="stylesheet" href="css/style.css?v=202612022135">
 </head>
 <body class="pg-index">
 <a class="skip" href="#main">Skip to content</a>
@@ -17,7 +19,7 @@
 <div class="progress" aria-hidden="true"></div>
 <div class="cur" aria-hidden="true"><span></span></div>
 <header class="nav nav-over">
-  <a class="brand" href="index.html" aria-label="Carusi Hair Salon, home"><span class="brand-w">Carusi</span><span class="brand-s">Hair Salon</span></a>
+  <a class="brand" href="index.html" aria-label="Carusi Hair Salon, home"><img src="img/logo-mark-cream.png" alt="Carusi Hair Salon, est. 2002" width="470" height="424"></a>
   <nav class="nav-links" aria-label="Main">
       <a href="services.html">Services</a>
       <a href="find-your-look.html">Find your look</a>
@@ -61,7 +63,7 @@
       <span class="ht ht-r"><span class="ht-in" data-rotate="your style|your colour|your curls|your big day">your style</span></span>
     </h1>
     <div class="hero-foot">
-      <p class="hero-lede">A family-run salon on Airport Road in Caledon East, cutting, colouring and caring for hair since 2002.</p>
+      <p class="hero-lede">Hair creations for the whole family, on Airport Road in Caledon East since 2002.</p>
       <div class="hero-act">
         <p class="hero-status" data-open-status></p>
         <div class="hero-ctas">
@@ -178,26 +180,62 @@
   </div>
 </section>
 
-<section class="love">
-  <div class="love-stage" data-reviews>
-    <p class="love-count" aria-hidden="true"><span class="lc-i">1</span> of 8</p>
-    <div class="love-slides">
-      <blockquote class="lv is-on"><p>Seventeen years with Nancy, and still happy to drive over an hour for it.</p><footer>Rachael Adams, with Nancy and Albina</footer></blockquote>
-      <blockquote class="lv"><p>A first visit for highlights and evening curls she loved. She’s coming back.</p><footer>Anna Erb, with Gurminder</footer></blockquote>
-      <blockquote class="lv"><p>Kind, funny, easy to talk to. She always leaves feeling her best.</p><footer>Louise McEaren, with Laura</footer></blockquote>
-      <blockquote class="lv"><p>A lovely atmosphere, and a team that genuinely works for your satisfaction.</p><footer>Angel, with Ashley</footer></blockquote>
-      <blockquote class="lv"><p>Thorough, unhurried work, and a jewellery display worth browsing while you wait.</p><footer>Natasha Trpeski, with Farah</footer></blockquote>
-      <blockquote class="lv"><p>Skilled, attentive stylists, a trendy but cozy room, and fair prices.</p><footer>Japmun Sandhu</footer></blockquote>
-      <blockquote class="lv"><p>New from the city, the family felt welcome, and the team made room for their autistic son with patience and honest advice.</p><footer>Rochelle Chang</footer></blockquote>
-      <blockquote class="lv"><p>A long-time client who loves her hair a little more after every visit.</p><footer>Concetta S., with Charlene</footer></blockquote>
-    </div>
-    <div class="love-nav">
-      <button class="lv-prev" aria-label="Previous review"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
-      <div class="lv-bar"><span></span></div>
-      <button class="lv-next" aria-label="Next review"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
-    </div>
-    <p class="love-src">Summarized from client reviews</p>
+<section class="love" data-reviews>
+  <div class="love-head">
+    <div><h2>Client love</h2><p>Real reviews, summarized. Pick one up, toss it around, tap to flip it.</p></div>
+    <div class="love-tools"><button class="lt-btn" type="button" data-act="shuffle">Shuffle</button><button class="lt-btn" type="button" data-act="tidy">Tidy up</button></div>
   </div>
+  <div class="board" aria-label="Client reviews">
+    <article class="rc" tabindex="0" aria-label="Review from Rachael Adams">
+      <div class="rc-in">
+        <div class="rc-f"><span class="rc-q" aria-hidden="true">“</span><p>Seventeen years with Nancy, and still happy to drive over an hour for it.</p><span class="rc-who">Rachael Adams</span><span class="rc-flip">Tap to flip</span></div>
+        <div class="rc-b"><p class="rc-k">Client for 17 years</p><h3>Rachael Adams</h3><p class="rc-st">Saw Nancy</p><button class="btn btn-ink btn-sm" type="button" data-book data-stylist="Nancy">Request with Nancy</button></div>
+      </div>
+    </article>
+    <article class="rc" tabindex="0" aria-label="Review from Anna Erb">
+      <div class="rc-in">
+        <div class="rc-f"><span class="rc-q" aria-hidden="true">“</span><p>A first visit for highlights and evening curls she loved. She’s coming back.</p><span class="rc-who">Anna Erb</span><span class="rc-flip">Tap to flip</span></div>
+        <div class="rc-b"><p class="rc-k">First-time client</p><h3>Anna Erb</h3><p class="rc-st">Saw Gurminder</p><button class="btn btn-ink btn-sm" type="button" data-book data-stylist="Gurminder">Request with Gurminder</button></div>
+      </div>
+    </article>
+    <article class="rc" tabindex="0" aria-label="Review from Louise McEaren">
+      <div class="rc-in">
+        <div class="rc-f"><span class="rc-q" aria-hidden="true">“</span><p>Kind, funny, easy to talk to. She always leaves feeling her best.</p><span class="rc-who">Louise McEaren</span><span class="rc-flip">Tap to flip</span></div>
+        <div class="rc-b"><p class="rc-k">Regular client</p><h3>Louise McEaren</h3><p class="rc-st">Saw Laura</p><button class="btn btn-ink btn-sm" type="button" data-book>Request an appointment</button></div>
+      </div>
+    </article>
+    <article class="rc" tabindex="0" aria-label="Review from Angel">
+      <div class="rc-in">
+        <div class="rc-f"><span class="rc-q" aria-hidden="true">“</span><p>A lovely atmosphere, and a team that genuinely works for your satisfaction.</p><span class="rc-who">Angel</span><span class="rc-flip">Tap to flip</span></div>
+        <div class="rc-b"><p class="rc-k">Regular client</p><h3>Angel</h3><p class="rc-st">Saw Ashley</p><button class="btn btn-ink btn-sm" type="button" data-book data-stylist="Ashley">Request with Ashley</button></div>
+      </div>
+    </article>
+    <article class="rc" tabindex="0" aria-label="Review from Natasha Trpeski">
+      <div class="rc-in">
+        <div class="rc-f"><span class="rc-q" aria-hidden="true">“</span><p>Thorough, unhurried work, and a jewellery display worth browsing while you wait.</p><span class="rc-who">Natasha Trpeski</span><span class="rc-flip">Tap to flip</span></div>
+        <div class="rc-b"><p class="rc-k">Regular client</p><h3>Natasha Trpeski</h3><p class="rc-st">Saw Farah</p><button class="btn btn-ink btn-sm" type="button" data-book data-stylist="Farah">Request with Farah</button></div>
+      </div>
+    </article>
+    <article class="rc" tabindex="0" aria-label="Review from Japmun Sandhu">
+      <div class="rc-in">
+        <div class="rc-f"><span class="rc-q" aria-hidden="true">“</span><p>Skilled, attentive stylists, a trendy but cozy room, and fair prices.</p><span class="rc-who">Japmun Sandhu</span><span class="rc-flip">Tap to flip</span></div>
+        <div class="rc-b"><p class="rc-k">Client</p><h3>Japmun Sandhu</h3><p class="rc-st">Visited the salon</p><button class="btn btn-ink btn-sm" type="button" data-book>Request an appointment</button></div>
+      </div>
+    </article>
+    <article class="rc" tabindex="0" aria-label="Review from Rochelle Chang">
+      <div class="rc-in">
+        <div class="rc-f"><span class="rc-q" aria-hidden="true">“</span><p>New from the city, they felt welcome, and the team made room for their autistic son with patience and honest advice.</p><span class="rc-who">Rochelle Chang</span><span class="rc-flip">Tap to flip</span></div>
+        <div class="rc-b"><p class="rc-k">Family client</p><h3>Rochelle Chang</h3><p class="rc-st">Visited the salon</p><button class="btn btn-ink btn-sm" type="button" data-book>Request an appointment</button></div>
+      </div>
+    </article>
+    <article class="rc" tabindex="0" aria-label="Review from Concetta S.">
+      <div class="rc-in">
+        <div class="rc-f"><span class="rc-q" aria-hidden="true">“</span><p>A long-time client who loves her hair a little more after every visit.</p><span class="rc-who">Concetta S.</span><span class="rc-flip">Tap to flip</span></div>
+        <div class="rc-b"><p class="rc-k">Long-time client</p><h3>Concetta S.</h3><p class="rc-st">Saw Charlene</p><button class="btn btn-ink btn-sm" type="button" data-book data-stylist="Charlene">Request with Charlene</button></div>
+      </div>
+    </article>
+  </div>
+  <p class="love-src">Summarized from client reviews on carusihairsalon.ca</p>
 </section>
 
 <section class="strip-sec">
@@ -241,6 +279,7 @@
 <footer class="foot">
   <div class="foot-top">
     <div class="foot-cta">
+      <img class="foot-logo" src="img/logo-full-cream.png" alt="Carusi Hair Salon, est. 2002. Hair creations for the whole family" width="738" height="474" loading="lazy">
       <h2>Ready when you are.</h2>
       <div class="foot-btns"><button class="btn btn-gold magnetic" type="button" data-book>Request an appointment</button><a class="btn btn-ghost" href="tel:+19055845950">Call 905-584-5950</a></div>
       <p class="foot-status" data-open-status></p>
@@ -291,11 +330,12 @@
   </aside>
 </div>
 
-<script src="js/site.js?v=202612022128"></script>
-<script src="js/book.js?v=202612022128"></script>
-<script src="js/fx.js?v=202612022128"></script>
-<script src="js/home.js?v=202612022128"></script>
-<script src="js/studio.js?v=202612022128"></script>
-<script src="js/deck.js?v=202612022128"></script>
+<script src="js/site.js?v=202612022135"></script>
+<script src="js/book.js?v=202612022135"></script>
+<script src="js/fx.js?v=202612022135"></script>
+<script src="js/home.js?v=202612022135"></script>
+<script src="js/studio.js?v=202612022135"></script>
+<script src="js/deck.js?v=202612022135"></script>
+<script src="js/reviews.js?v=202612022135"></script>
 </body>
 </html>

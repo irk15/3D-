@@ -648,3 +648,40 @@ input[type=range]{width:100%;max-width:440px;accent-color:var(--ink);height:28px
 .curtain::after{content:"";width:min(240px,46vw);height:min(216px,41vw);background:url(../img/logo-mark-gold.png) center/contain no-repeat}
 .foot-logo{width:min(300px,70vw);height:auto;margin-bottom:34px;opacity:.95}
 @media (max-width:860px){.brand img{height:46px}}
+
+/* ================= v6: bigger logo + new hero ================= */
+:root{--nav:92px}
+.brand img{height:74px}
+.hero2{position:relative;min-height:100svh;background:var(--night);color:var(--mist);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,72px);padding-left:var(--pad);overflow:hidden}
+.h2-copy{align-self:center;padding:calc(var(--nav) + 40px) 0 60px;max-width:660px}
+.h2-kicker{font-size:15px;font-weight:500;color:var(--gold);margin-bottom:22px}
+.h2-title{font-size:clamp(60px,8vw,144px);line-height:.92;letter-spacing:-.035em}
+.h2-title .ht-row{display:block;overflow:hidden;padding-bottom:.14em;margin-bottom:-.08em}
+.h2-title .ht-gold{font-style:italic;color:var(--gold-hi)}
+.h2-title .ht-gold .ht-in{animation-delay:.62s}
+.h2-lede{max-width:44ch;color:rgba(236,238,232,.8);font-size:clamp(17px,1.3vw,19px);margin:30px 0 32px;animation:rise 1.2s .8s var(--ease) backwards}
+.h2-ctas{display:flex;flex-wrap:wrap;gap:10px;animation:rise 1.2s .95s var(--ease) backwards}
+.h2-status{margin-top:18px;font-size:14.5px;color:rgba(236,238,232,.75)}
+.h2-trust{display:flex;gap:clamp(20px,3vw,44px);margin-top:38px;padding-top:24px;border-top:1px solid var(--line-l)}
+.h2-trust li{font-size:14.5px;color:rgba(236,238,232,.7)}
+.h2-trust b{display:block;font-family:var(--serif);font-weight:400;font-size:32px;line-height:1.1;color:var(--gold-hi)}
+.h2-wall{position:relative;height:100svh;min-height:640px;display:grid;grid-template-columns:repeat(3,1fr);gap:14px;padding-right:14px;-webkit-mask-image:linear-gradient(transparent 0,#000 18%,#000 82%,transparent);mask-image:linear-gradient(transparent 0,#000 18%,#000 82%,transparent);animation:fadein-w 1.6s .3s var(--ease) backwards}
+@keyframes fadein-w{from{opacity:0;transform:translateY(60px)}to{opacity:1;transform:none}}
+.hw-col{transition:transform 1.4s var(--ease)}
+.hw-col:nth-child(2){margin-top:-120px}
+.hw-track{display:flex;flex-direction:column;gap:14px;will-change:transform}
+.hw-i{display:block;border-radius:14px;overflow:hidden;background:var(--moss)}
+.hw-i img{width:100%;height:auto;display:block;transition:transform 1s var(--ease),filter .6s;filter:saturate(.92)}
+.hw-i:hover img{transform:scale(1.05);filter:none}
+@media (max-width:860px){
+  :root{--nav:74px}
+  .brand img{height:58px}
+  .hero2{grid-template-columns:1fr;padding:0;min-height:0}
+  .h2-copy{padding:calc(var(--nav) + 28px) var(--pad) 28px}
+  .h2-title{font-size:clamp(54px,16vw,84px)}
+  .h2-trust b{font-size:26px}
+  .h2-wall{height:420px;min-height:0;padding:0 10px;gap:10px;-webkit-mask-image:linear-gradient(transparent 0,#000 15%,#000 85%,transparent);mask-image:linear-gradient(transparent 0,#000 15%,#000 85%,transparent)}
+  .hw-track{gap:10px}
+  .hw-col:nth-child(2){margin-top:-60px}
+}
+@media (prefers-reduced-motion:reduce){.h2-wall{animation:none}}

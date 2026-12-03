@@ -261,6 +261,12 @@ reviews = [
 ]
 rv = '\n'.join(f'      <blockquote class="lv{" is-on" if i == 0 else ""}"><p>{q}</p><footer>{w}</footer></blockquote>' for i, (q, w) in enumerate(reviews))
 
+HERO_IMGS = [p for p in GALLERY if 'Screenshot' not in p]
+def _hcol(items):
+    imgs = ''.join(f'<a class="hw-i" href="gallery.html" tabindex="-1"><img src="{B}{p}?format=750w" alt="" loading="eager" decoding="async"></a>' for p in items)
+    return f'    <div class="hw-col"><div class="hw-track">{imgs}{imgs}</div></div>'
+hero_cols = '\n'.join(_hcol(HERO_IMGS[c::3]) for c in range(3))
+
 REVIEWS = [
  ('Seventeen years with Nancy, and still happy to drive over an hour for it.', 'Rachael Adams', 'Nancy', 'Client for 17 years'),
  ('A first visit for highlights and evening curls she loved. She’s coming back.', 'Anna Erb', 'Gurminder', 'First-time client'),
@@ -315,29 +321,20 @@ team_strip = f"""<section class="crew" data-deck>
   </div>
 </section>"""
 
-home = f'''<section class="hero" data-hero>
-  <div class="hero-stick">
-    <div class="arch" aria-hidden="true">
-      <div class="arch-inner">
-{slides}
-      </div>
+home = f'''<section class="hero2">
+  <div class="h2-copy">
+    <p class="h2-kicker">Caledon East, since 2002</p>
+    <h1 class="h2-title"><span class="ht-row"><span class="ht-in">Embrace</span></span><span class="ht-row ht-gold"><span class="ht-in" data-rotate="your style|your colour|your curls|your big day">your style</span></span></h1>
+    <p class="h2-lede">Hair creations for the whole family. Cuts, colour, balayage, keratin and permanent jewellery on Airport Road, with a free consultation before every service.</p>
+    <div class="h2-ctas">
+      <button class="btn btn-gold magnetic" type="button" data-book>Request an appointment</button>
+      <a class="btn btn-ghost magnetic" href="{TEL}">Call 905-584-5950</a>
     </div>
-    <h1 class="hero-title" aria-label="Embrace your style">
-      <span class="ht ht-l"><span class="ht-in">Embrace</span></span>
-      <span class="ht ht-r"><span class="ht-in" data-rotate="your style|your colour|your curls|your big day">your style</span></span>
-    </h1>
-    <div class="hero-foot">
-      <p class="hero-lede">Hair creations for the whole family, on Airport Road in Caledon East since 2002.</p>
-      <div class="hero-act">
-        <p class="hero-status" data-open-status></p>
-        <div class="hero-ctas">
-          <button class="btn btn-gold magnetic" type="button" data-book>Request an appointment</button>
-          <a class="btn btn-ghost magnetic" href="{TEL}">Call 905-584-5950</a>
-        </div>
-      </div>
-    </div>
-    <p class="hero-full" aria-hidden="true">Twenty-plus years of good hair days in Caledon East.</p>
-    <span class="hero-scroll" aria-hidden="true">Scroll</span>
+    <p class="h2-status" data-open-status></p>
+    <ul class="h2-trust"><li><b>20+</b> years</li><li><b>8</b> stylists</li><li><b>Free</b> consultations</li></ul>
+  </div>
+  <div class="h2-wall" aria-label="Recent work from the salon">
+{hero_cols}
   </div>
 </section>
 

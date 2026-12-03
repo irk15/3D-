@@ -64,6 +64,17 @@ BGBB = [
 PERMJ = ['ab00bf7e-96c4-4cd1-8686-6c89d7cba7a8/IMG_0678.jpg', 'a30a1fb5-c197-4d5f-be0b-eceda2e11f78/IMG_0689.jpg',
          '44713c12-19e1-465e-af0e-bbf6da4fe557/IMG_0680.jpg', 'e2dcfe32-1380-4b07-96fd-ebb9599088a0/IMG_0681.jpg']
 
+STYLISTS = [
+ ('Albina', 'Albina Racco Carusi', '09d0d887-0b01-4480-b5aa-75a9caaf19e9/Albina+image.jpg'),
+ ('Nancy', 'Nancy', '552d6a8c-5626-4a02-ad5b-7c674418de73/Nancy.jpg'),
+ ('Charlene', 'Charlene', 'efccd8f4-ff95-401b-85d1-1514f9004b1f/Charlene.jpg'),
+ ('Gurminder', 'Gurminder', '0a782862-2963-4e42-a54e-49280f68d8c7/Gurminder.jpg'),
+ ('Farah', 'Farah', '2e76686d-0fe2-4305-8b5b-2501bdd76ada/Farah.jpg'),
+ ('Ashley', 'Ashley', 'ef5487f1-784c-4f6e-926d-15643cc7722e/Ashley+image.png'),
+ ('David or Joseph', 'David &amp; Joseph', '19b7ed30-cc1e-412b-a5c9-bb111c2211f5/D%26J.jpg'),
+]
+BOOK_SVCS = [('consult','Free consultation'),('cut','Cut &amp; Style'),('colour','Colour &amp; Blonding'),('mens','Men’s Cut'),('treatments','Hair Treatment'),('keratin','Keratin'),('occasions','Special Occasion'),('perms','Perm'),('extensions','Hair Extensions'),('jewellery','Permanent Jewellery'),('jewellery-event','Jewellery Event or Pop-up')]
+
 NAV = [('services.html', 'Services'), ('find-your-look.html', 'Find your look'), ('about.html', 'About'),
        ('gallery.html', 'Gallery'), ('jewellery.html', 'Jewellery'), ('visit.html', 'Visit')]
 
@@ -74,6 +85,7 @@ SERVICES = [
  ('treatments', 'Hair Treatments', 'treat', 'Nourishing treatments that restore moisture and shine, with custom options for what your hair needs.', ''),
  ('occasions', 'Special Occasions', 'event', 'Weddings, proms and parties. Styling designed to make an entrance and last all night.', ''),
  ('perms', 'Perm Services', 'perm', 'Volume, texture and lasting curl, customized to your hair type and the look you want.', ''),
+ ('extensions', 'Hair Extensions', 'g520', 'Added length and fullness, matched to your colour and texture. Ask about options at your free consultation.', ''),
 ]
 
 def head(title, desc, extra=''):
@@ -102,7 +114,7 @@ def header(active, overlay=False):
   <nav class="nav-links" aria-label="Main">
 {links}
   </nav>
-  <a class="btn btn-gold btn-sm nav-book" href="{TEL}">Book a visit</a>
+  <button class="btn btn-gold btn-sm nav-book" type="button" data-book>Request an appointment</button>
   <button class="nav-menu" aria-expanded="false" aria-controls="menu" aria-label="Open menu"><i></i><i></i></button>
 </header>
 <div class="menu" id="menu" hidden>
@@ -110,9 +122,53 @@ def header(active, overlay=False):
 {mlinks}
   </nav>
   <div class="menu-foot">
-    <a class="btn btn-gold" href="{TEL}">Call 905-584-5950</a>
+    <button class="btn btn-gold" type="button" data-book>Request an appointment</button>
+    <a class="btn btn-ghost" href="{TEL}">Call 905-584-5950</a>
     <p data-open-status></p>
   </div>
+</div>
+'''
+
+def _svc_chips():
+    return ''.join(f'<label class="chip"><input type="checkbox" name="svc" value="{k}"><span>{t}</span></label>' for k, t in BOOK_SVCS)
+def _sty_cards():
+    out = '<label class="sty"><input type="radio" name="sty" value="No preference" checked><span class="sty-av sty-any">Any</span><span class="sty-n">No preference</span></label>'
+    for k, n, ph in STYLISTS:
+        out += f'<label class="sty"><input type="radio" name="sty" value="{k}"><img class="sty-av" src="{B}{ph}?format=200w" alt="" loading="lazy"><span class="sty-n">{n.split(" ")[0] if k != "David or Joseph" else "David or Joseph"}</span></label>'
+    return out
+BOOK = f'''<div class="book" id="book" hidden>
+  <div class="book-scrim" data-close></div>
+  <aside class="book-panel" role="dialog" aria-modal="true" aria-labelledby="book-title">
+    <header class="book-head">
+      <div><h2 id="book-title">Request an appointment</h2><p class="book-status" data-open-status></p></div>
+      <button class="book-x" type="button" data-close aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+    </header>
+    <form class="book-form" novalidate>
+      <fieldset><legend>What would you like?</legend><div class="chips">{_svc_chips()}</div></fieldset>
+      <fieldset><legend>Who with?</legend><div class="stys">{_sty_cards()}</div></fieldset>
+      <fieldset><legend>Which days suit you?</legend>
+        <div class="chips days">{''.join(f'<label class="chip"><input type="checkbox" name="day" value="{d}"><span>{d}</span></label>' for d in ['Tuesday','Wednesday','Thursday','Friday','Saturday'])}</div>
+        <div class="chips times">{''.join(f'<label class="chip"><input type="checkbox" name="time" value="{t}"><span>{t}</span></label>' for t in ['Morning','Afternoon','After 5 pm (Thursday)'])}</div>
+      </fieldset>
+      <fieldset><legend>Your details</legend>
+        <label class="fld"><span>Name</span><input name="name" autocomplete="name" required></label>
+        <label class="fld"><span>Phone</span><input name="phone" type="tel" autocomplete="tel" inputmode="tel" required></label>
+        <label class="fld"><span>Anything we should know? <em>Optional</em></span><textarea name="note" rows="3"></textarea></label>
+      </fieldset>
+      <p class="book-err" role="alert"></p>
+      <div class="book-foot">
+        <button class="btn btn-gold" type="submit">Send request</button>
+        <a class="btn btn-line-ink" href="{TEL}">Or call 905-584-5950</a>
+      </div>
+      <p class="book-fine">This sends your request by email. The salon calls you back to confirm a time. Requests sent after hours are answered when we open.</p>
+    </form>
+    <div class="book-done" hidden>
+      <h2>Your request is ready to send</h2>
+      <p>Your email app should have opened with everything filled in. Press send there and we’ll call you back to confirm.</p>
+      <p>Nothing opened? Call us at <a href="{TEL}">905-584-5950</a> or email <a class="book-mail" href="mailto:Carusihair@hotmail.com">Carusihair@hotmail.com</a>.</p>
+      <button class="btn btn-ink" type="button" data-close>Done</button>
+    </div>
+  </aside>
 </div>
 '''
 
@@ -120,7 +176,8 @@ FOOT = f'''<footer class="foot">
   <div class="foot-top">
     <div class="foot-cta">
       <h2>Ready when you are.</h2>
-      <a class="btn btn-gold magnetic" href="{TEL}">Call 905-584-5950</a>
+      <div class="foot-btns"><button class="btn btn-gold magnetic" type="button" data-book>Request an appointment</button><a class="btn btn-ghost" href="{TEL}">Call 905-584-5950</a></div>
+      <p class="foot-status" data-open-status></p>
     </div>
     <div class="foot-cols">
       <div><h3>Visit</h3><p>16035 Airport Rd<br>Caledon East, ON L7C 1E7</p><a href="{MAP}" target="_blank" rel="noopener">Get directions</a><a href="mailto:Carusihair@hotmail.com">Email us</a></div>
@@ -132,12 +189,40 @@ FOOT = f'''<footer class="foot">
   <p class="foot-word" aria-hidden="true">Carusi</p>
   <p class="foot-small">Carusi Hair Salon, Caledon East. Established in 2002. Free Wi‑Fi, wheelchair accessible, Apple Pay, Visa and Mastercard.</p>
 </footer>
-<div class="callbar"><a href="{TEL}">Call to book</a><a href="{MAP}" target="_blank" rel="noopener">Directions</a></div>
+<div class="callbar"><button type="button" data-book>Request</button><a href="{TEL}">Call now</a></div>
+{BOOK}
 '''
 
 def page(fname, title, desc, active, body, scripts='', overlay=False, extra_head=''):
-    html = head(title, desc, extra_head) + f'<body class="pg-{fname.split(".")[0]}">\n' + header(active, overlay) + '<main id="main">\n' + body + '\n</main>\n' + FOOT + '<script src="js/site.js"></script>\n' + scripts + '</body>\n</html>\n'
+    html = head(title, desc, extra_head) + f'<body class="pg-{fname.split(".")[0]}">\n' + header(active, overlay) + '<main id="main">\n' + body + '\n</main>\n' + FOOT + '<script src="js/site.js"></script>\n<script src="js/book.js"></script>\n' + scripts + '</body>\n</html>\n'
     open(os.path.join(OUT, fname), 'w').write(html)
+
+SW_BASE = [('Espresso','#2a1c14'),('Chestnut','#55331f'),('Auburn','#7a3420'),('Mocha','#6a4e3b'),('Soft black','#18140f')]
+SW_ENDS = [('Caramel','#b07a43'),('Honey blonde','#d3a463'),('Ash blonde','#c9bea6'),('Platinum','#ebe4d4'),('Copper','#b6582a'),('Rose gold','#c88e7c')]
+def studio():
+    b = ''.join(f'<button type="button" role="radio" aria-checked="{"true" if i == 0 else "false"}" data-base="{c}" data-name="{n}" style="--c:{c}" aria-label="{n}"><i></i><span>{n}</span></button>' for i, (n, c) in enumerate(SW_BASE))
+    e = ''.join(f'<button type="button" role="radio" aria-checked="{"true" if i == 1 else "false"}" data-ends="{c}" data-name="{n}" style="--c:{c}" aria-label="{n}"><i></i><span>{n}</span></button>' for i, (n, c) in enumerate(SW_ENDS))
+    return f'''<section class="studio" id="colour-studio">
+  <div class="st-stage">
+    <canvas class="st-canvas" aria-hidden="true"></canvas>
+    <p class="st-hint">Run your cursor or finger through the hair</p>
+  </div>
+  <div class="st-panel">
+    <p class="ph-kicker">Colour Studio</p>
+    <h2>Try a colour before you sit in the chair</h2>
+    <p class="st-lede">Pick a technique and two shades, then drag to set where the colour starts. Bring the idea to your free consultation.</p>
+    <div class="st-ctrl">
+      <p class="st-l">Technique</p>
+      <div class="seg" role="radiogroup" aria-label="Technique"><button type="button" role="radio" aria-checked="true" data-tech="balayage">Balayage</button><button type="button" role="radio" aria-checked="false" data-tech="highlights">Highlights</button><button type="button" role="radio" aria-checked="false" data-tech="allover">All-over colour</button></div>
+    </div>
+    <div class="st-ctrl st-base-row"><p class="st-l">Your base</p><div class="sw" role="radiogroup" aria-label="Base shade">{b}</div></div>
+    <div class="st-ctrl"><p class="st-l st-ends-l">Lightened ends</p><div class="sw" role="radiogroup" aria-label="Colour shade">{e}</div></div>
+    <div class="st-ctrl st-melt-row"><label class="st-l" for="st-melt">Where the colour starts</label><input id="st-melt" type="range" min="5" max="80" value="45"><div class="st-scale" aria-hidden="true"><span>Near the roots</span><span>Just the ends</span></div></div>
+    <p class="st-name" aria-live="polite">Espresso to honey blonde balayage</p>
+    <div class="st-btns"><button class="btn btn-gold magnetic st-req" type="button" data-book data-service="colour">Request this colour</button></div>
+    <p class="st-fine">A preview to start the conversation. Your stylist will tailor the exact shade to your hair at your consultation.</p>
+  </div>
+</section>'''
 
 def pagehead(title, lede, img=None, kicker=''):
     pic = f'<figure class="ph-img"><img src="{im(img, 1500)}" alt="" fetchpriority="high"></figure>' if img else ''
@@ -178,13 +263,16 @@ home = f'''<section class="hero" data-hero>
     </div>
     <h1 class="hero-title" aria-label="Embrace your style">
       <span class="ht ht-l"><span class="ht-in">Embrace</span></span>
-      <span class="ht ht-r"><span class="ht-in">your style</span></span>
+      <span class="ht ht-r"><span class="ht-in" data-rotate="your style|your colour|your curls|your big day">your style</span></span>
     </h1>
     <div class="hero-foot">
       <p class="hero-lede">A family-run salon on Airport Road in Caledon East, cutting, colouring and caring for hair since 2002.</p>
-      <div class="hero-ctas">
-        <a class="btn btn-gold magnetic" href="{TEL}">Call to book</a>
-        <a class="btn btn-ghost magnetic" href="find-your-look.html">Find your look</a>
+      <div class="hero-act">
+        <p class="hero-status" data-open-status></p>
+        <div class="hero-ctas">
+          <button class="btn btn-gold magnetic" type="button" data-book>Request an appointment</button>
+          <a class="btn btn-ghost magnetic" href="{TEL}">Call 905-584-5950</a>
+        </div>
       </div>
     </div>
     <p class="hero-full" aria-hidden="true">Twenty-plus years of good hair days in Caledon East.</p>
@@ -214,6 +302,8 @@ home = f'''<section class="hero" data-hero>
   <div class="si-float" aria-hidden="true"><img alt=""></div>
 </section>
 
+{studio()}
+
 <section class="duo">
   <a class="duo-card" href="services.html#keratin">
     <figure><img src="{im(I['keratin'], 1000)}" alt="Smooth, glossy hair after keratin" loading="lazy"></figure>
@@ -223,6 +313,14 @@ home = f'''<section class="hero" data-hero>
     <figure><img src="{im(I['perm_j'], 1000)}" alt="A permanent bracelet being fitted" loading="lazy"></figure>
     <div class="duo-copy"><p class="duo-k">bgbb designs</p><h3>Permanent jewellery</h3><p>Clasp-free chains in sterling silver, gold or gold filled, welded on in minutes.</p><span class="link-line">Choose your metal</span></div>
   </a>
+</section>
+
+<section class="crew">
+  <div class="sec-head"><h2>Book the hands you trust</h2><p>Clients follow their stylist for years. Pick yours, or let us match you.</p></div>
+  <div class="crew-row">
+{''.join(f'<article class="cr"><figure><img src="{B}{ph}?format=600w" alt="{n.replace("&amp;", "and")}" loading="lazy"></figure><div class="cr-b"><h3>{n}</h3><p>{r}</p><button class="cr-btn" type="button" data-book data-stylist="{k}">Request with {k.split(" ")[0] if k != "David or Joseph" else "David or Joseph"}</button></div></article>' for (k, n, ph), r in zip(STYLISTS, ['Owner, 20+ years', 'Long hair, colour, balayage', '22 years at Carusi', 'Cuts and styling', 'Balayage and colour', 'Colour and highlights', 'Hairstyling and barbering']))}
+  </div>
+  <p class="crew-more"><a class="link-line" href="about.html">Meet the whole team</a></p>
 </section>
 
 <section class="love">
@@ -244,10 +342,20 @@ home = f'''<section class="hero" data-hero>
   <div class="sec-head"><h2>From the chair</h2><a class="link-line" href="gallery.html">Open the gallery</a></div>
   <div class="strip" aria-hidden="true"><div class="strip-track">{strip}{strip}</div></div>
 </section>
+
+<section class="home-visit">
+  <div class="hv-copy">
+    <h2>16035 Airport Road, Caledon East</h2>
+    <p class="hv-status" data-open-status></p>
+    <p>Tuesday, Wednesday and Friday 9:30 to 6. Thursday 9:30 to 7. Saturday 9 to 5. Free Wi‑Fi and wheelchair accessible.</p>
+    <div class="hv-btns"><button class="btn btn-ink magnetic" type="button" data-book>Request an appointment</button><a class="link-line" href="{MAP}" target="_blank" rel="noopener">Get directions</a></div>
+  </div>
+  <figure class="hv-img reveal-img"><img src="{im(I['g524'], 900)}" alt="" loading="lazy"></figure>
+</section>
 '''
 page('index.html', 'Carusi Hair Salon | Caledon East, since 2002',
      'Carusi Hair Salon in Caledon East, Ontario, since 2002. Cuts, colour and balayage, Kerasilk keratin, men’s cuts, special occasions, perms and permanent jewellery. Call 905-584-5950.',
-     'index.html', home, '<script src="js/home.js"></script>\n', overlay=True)
+     'index.html', home, '<script src="js/home.js"></script>\n<script src="js/studio.js"></script>\n', overlay=True)
 
 # ---------------- SERVICES ----------------
 blocks = []
@@ -258,16 +366,19 @@ for i, (sid, name, ik, desc, who) in enumerate(SERVICES):
       <h2>{name}</h2>
       <p class="svc-desc">{desc}</p>
       {f'<p class="svc-who"><span>Ask for</span> {who}</p>' if who else ''}
-      <a class="link-line" href="{TEL}">Call to book a free consultation</a>
+      <div class="svc-btns"><button class="btn btn-ink magnetic" type="button" data-book data-service="{sid}">Request {name.replace('Services', '').strip()}</button><a class="link-line" href="{TEL}">Or call 905-584-5950</a></div>
+      {'<a class="svc-studio" href="#colour-studio">Try shades in the Colour Studio</a>' if sid == 'colour' else ''}
     </div>
   </article>''')
 services = pagehead('Services', 'Cuts, colour, treatments and styling for every member of the family. Every service starts with a free consultation, so you never have to know exactly what to ask for.', I['colour']) + f'''
 <nav class="jump" aria-label="Services on this page">
-  {''.join(f'<a href="#{sid}">{name}</a>' for sid, name, *_ in SERVICES)}<a href="#keratin">Keratin</a>
+  {''.join(f'<a href="#{sid}">{name}</a>' for sid, name, *_ in SERVICES)}<a href="#colour-studio">Colour Studio</a><a href="#keratin">Keratin</a>
 </nav>
 <section class="svc-list">
 {chr(10).join(blocks)}
 </section>
+
+{studio()}
 
 <section class="ker" id="keratin">
   <div class="ker-stick"><canvas class="frizz" aria-label="Animated strands of hair turning from frizzy to smooth as you scroll" role="img"></canvas></div>
@@ -282,7 +393,7 @@ services = pagehead('Services', 'Cuts, colour, treatments and styling for every 
       <li data-step="1"><span>2</span><h3>Application</h3><p>The keratin-infused formula is applied evenly and left to absorb into the hair shaft.</p></li>
       <li data-step="2"><span>3</span><h3>Seal &amp; style</h3><p>A flat iron seals the keratin in with heat, leaving hair soft, silky and easy to manage.</p></li>
     </ol>
-    <div class="ker-cta"><a class="btn btn-ink magnetic" href="{TEL}">Book a keratin consultation</a></div>
+    <div class="ker-cta"><button class="btn btn-ink magnetic" type="button" data-book data-service="keratin">Request a keratin appointment</button></div>
   </div>
 </section>
 
@@ -294,7 +405,7 @@ services = pagehead('Services', 'Cuts, colour, treatments and styling for every 
 '''
 page('services.html', 'Services | Carusi Hair Salon, Caledon East',
      'Cut and style, colour and balayage, men’s cuts, hair treatments, special-occasion styling, perms and Kerasilk keratin at Carusi Hair Salon in Caledon East.',
-     'services.html', services, '<script src="js/services.js"></script>\n')
+     'services.html', services, '<script src="js/services.js"></script>\n<script src="js/studio.js"></script>\n')
 
 # ---------------- FIND YOUR LOOK ----------------
 consult = f'''<section class="consult-page">
@@ -331,8 +442,8 @@ consult = f'''<section class="consult-page">
         <h2 class="cs-svc"></h2>
         <p class="cs-why"></p>
         <p class="cs-with"></p>
-        <div class="cs-ctas"><a class="btn btn-gold" href="{TEL}">Call to book</a><button class="btn btn-ghost cs-restart" type="button">Start over</button></div>
-        <p class="cs-note">When you call, ask for a free consultation and mention your match.</p>
+        <div class="cs-ctas"><button class="btn btn-gold cs-req" type="button" data-book>Request this appointment</button><button class="btn btn-ghost cs-restart" type="button">Start over</button></div>
+        <p class="cs-note">Your match is filled in for you. Prefer to talk? Call 905-584-5950.</p>
       </div>
     </div>
   </div>
@@ -353,6 +464,7 @@ team = [
 cards = '\n'.join(f'''    <article class="tm">
       <figure class="reveal-img"><img src="{im(p, 750)}" alt="{n.replace('&amp;', 'and')}" loading="lazy"></figure>
       <h3>{n}</h3><p class="tm-role">{r}</p><p class="tm-bio">{b}</p>
+      <button class="cr-btn" type="button" data-book data-stylist="{'David or Joseph' if n.startswith('David') else n}">Request with {'David or Joseph' if n.startswith('David') else n}</button>
     </article>''' for n, r, b, _, p in team[1:])
 about = pagehead('About Carusi', 'A Caledon East salon built by one stylist, one family and one community, one appointment at a time since 2002.', I['salon']) + f'''
 <section class="founder">
@@ -363,6 +475,7 @@ about = pagehead('About Carusi', 'A Caledon East salon built by one stylist, one
     <p>She built the business while raising her family, and that shows in how the salon runs today: warm, unhurried and personal. Over twenty years later, Carusi is a staple of the Caledon community and is still growing.</p>
     <p>Every visit starts with what suits you. The team uses high-quality products, keeps up with current trends and techniques, and wants you to leave feeling confident, refreshed and looked after.</p>
     <p class="sig">Albina Racco Carusi, owner and stylist</p>
+    <button class="btn btn-ink magnetic" type="button" data-book data-stylist="Albina">Request with Albina</button>
   </div>
 </section>
 
@@ -419,8 +532,8 @@ jewel = f'''<section class="jw-hero">
       <button role="radio" aria-checked="true" data-metal="gold">Gold</button>
       <button role="radio" aria-checked="false" data-metal="filled">Gold filled</button>
     </div>
-    <a class="btn btn-gold magnetic" href="{TEL}">Book a fitting</a>
-    <p class="jw-small">Also available for pop-ups, events and corporate clients.</p>
+    <div class="jw-btns"><button class="btn btn-gold magnetic jw-req" type="button" data-book data-service="jewellery">Request a fitting</button><button class="btn btn-ghost magnetic" type="button" data-book data-service="jewellery-event">Plan an event or pop-up</button></div>
+    <p class="jw-small">Available for pop-ups, events and corporate clients.</p>
   </div>
 </section>
 <section class="pj-grid">
@@ -454,6 +567,7 @@ visit = f'''<section class="visit">
     <p class="ph-lede">Call to book an appointment or a free consultation. We’re on Airport Road in Caledon East, with free Wi‑Fi and a wheelchair-accessible entrance.</p>
     <a class="visit-phone magnetic" href="{TEL}">905-584-5950</a>
     <p class="v-status" data-open-status></p>
+    <div class="visit-btns"><button class="btn btn-gold magnetic" type="button" data-book>Request an appointment</button><a class="link-line" href="{MAP}" target="_blank" rel="noopener">Get directions</a></div>
   </div>
   <div class="visit-grid">
     <div class="v-block">

@@ -24,7 +24,7 @@
       <a href="jewellery.html">Jewellery</a>
       <a href="visit.html">Visit</a>
   </nav>
-  <a class="btn btn-gold btn-sm nav-book" href="tel:+19055845950">Book a visit</a>
+  <button class="btn btn-gold btn-sm nav-book" type="button" data-book>Request an appointment</button>
   <button class="nav-menu" aria-expanded="false" aria-controls="menu" aria-label="Open menu"><i></i><i></i></button>
 </header>
 <div class="menu" id="menu" hidden>
@@ -38,7 +38,8 @@
     <a href="visit.html"><span>Visit</span></a>
   </nav>
   <div class="menu-foot">
-    <a class="btn btn-gold" href="tel:+19055845950">Call 905-584-5950</a>
+    <button class="btn btn-gold" type="button" data-book>Request an appointment</button>
+    <a class="btn btn-ghost" href="tel:+19055845950">Call 905-584-5950</a>
     <p data-open-status></p>
   </div>
 </div>
@@ -52,7 +53,7 @@
   <figure class="ph-img"><img src="https://images.squarespace-cdn.com/content/v1/663e2b4ff955b05ff117e027/bfe70991-31cf-4dfb-a163-13bd53a2bb02/IMG_0461.JPG?format=1500w" alt="" fetchpriority="high"></figure>
 </section>
 <nav class="jump" aria-label="Services on this page">
-  <a href="#cut">Cut &amp; Style</a><a href="#colour">Colour &amp; Blonding</a><a href="#mens">Men’s Cut</a><a href="#treatments">Hair Treatments</a><a href="#occasions">Special Occasions</a><a href="#perms">Perm Services</a><a href="#keratin">Keratin</a>
+  <a href="#cut">Cut &amp; Style</a><a href="#colour">Colour &amp; Blonding</a><a href="#mens">Men’s Cut</a><a href="#treatments">Hair Treatments</a><a href="#occasions">Special Occasions</a><a href="#perms">Perm Services</a><a href="#extensions">Hair Extensions</a><a href="#colour-studio">Colour Studio</a><a href="#keratin">Keratin</a>
 </nav>
 <section class="svc-list">
   <article class="svc" id="cut">
@@ -61,7 +62,8 @@
       <h2>Cut &amp; Style</h2>
       <p class="svc-desc">Tailored cuts that bring out your natural features, finished with styling that suits your lifestyle and personality.</p>
       <p class="svc-who"><span>Ask for</span> Gurminder, for cuts and styling. Nancy, for long hair.</p>
-      <a class="link-line" href="tel:+19055845950">Call to book a free consultation</a>
+      <div class="svc-btns"><button class="btn btn-ink magnetic" type="button" data-book data-service="cut">Request Cut &amp; Style</button><a class="link-line" href="tel:+19055845950">Or call 905-584-5950</a></div>
+      
     </div>
   </article>
   <article class="svc flip" id="colour">
@@ -70,7 +72,8 @@
       <h2>Colour &amp; Blonding</h2>
       <p class="svc-desc">Long-lasting colour, from rich all-over shades to highlights and hand-painted balayage.</p>
       <p class="svc-who"><span>Ask for</span> Nancy, Farah and Ashley, our colour and balayage specialists.</p>
-      <a class="link-line" href="tel:+19055845950">Call to book a free consultation</a>
+      <div class="svc-btns"><button class="btn btn-ink magnetic" type="button" data-book data-service="colour">Request Colour &amp; Blonding</button><a class="link-line" href="tel:+19055845950">Or call 905-584-5950</a></div>
+      <a class="svc-studio" href="#colour-studio">Try shades in the Colour Studio</a>
     </div>
   </article>
   <article class="svc" id="mens">
@@ -79,7 +82,8 @@
       <h2>Men’s Cut</h2>
       <p class="svc-desc">Grooming that blends classic and contemporary styles, with real attention to precision and detail.</p>
       <p class="svc-who"><span>Ask for</span> David and Joseph, trained in hairstyling and barbering.</p>
-      <a class="link-line" href="tel:+19055845950">Call to book a free consultation</a>
+      <div class="svc-btns"><button class="btn btn-ink magnetic" type="button" data-book data-service="mens">Request Men’s Cut</button><a class="link-line" href="tel:+19055845950">Or call 905-584-5950</a></div>
+      
     </div>
   </article>
   <article class="svc flip" id="treatments">
@@ -88,7 +92,8 @@
       <h2>Hair Treatments</h2>
       <p class="svc-desc">Nourishing treatments that restore moisture and shine, with custom options for what your hair needs.</p>
       
-      <a class="link-line" href="tel:+19055845950">Call to book a free consultation</a>
+      <div class="svc-btns"><button class="btn btn-ink magnetic" type="button" data-book data-service="treatments">Request Hair Treatments</button><a class="link-line" href="tel:+19055845950">Or call 905-584-5950</a></div>
+      
     </div>
   </article>
   <article class="svc" id="occasions">
@@ -97,7 +102,8 @@
       <h2>Special Occasions</h2>
       <p class="svc-desc">Weddings, proms and parties. Styling designed to make an entrance and last all night.</p>
       
-      <a class="link-line" href="tel:+19055845950">Call to book a free consultation</a>
+      <div class="svc-btns"><button class="btn btn-ink magnetic" type="button" data-book data-service="occasions">Request Special Occasions</button><a class="link-line" href="tel:+19055845950">Or call 905-584-5950</a></div>
+      
     </div>
   </article>
   <article class="svc flip" id="perms">
@@ -106,9 +112,42 @@
       <h2>Perm Services</h2>
       <p class="svc-desc">Volume, texture and lasting curl, customized to your hair type and the look you want.</p>
       
-      <a class="link-line" href="tel:+19055845950">Call to book a free consultation</a>
+      <div class="svc-btns"><button class="btn btn-ink magnetic" type="button" data-book data-service="perms">Request Perm</button><a class="link-line" href="tel:+19055845950">Or call 905-584-5950</a></div>
+      
     </div>
   </article>
+  <article class="svc" id="extensions">
+    <figure class="svc-img reveal-img"><img src="https://images.squarespace-cdn.com/content/v1/663e2b4ff955b05ff117e027/d194bef5-4362-4162-8173-2202caf2ffcd/IMG_0520.jpg?format=1200w" alt="Hair Extensions" loading="lazy"></figure>
+    <div class="svc-copy">
+      <h2>Hair Extensions</h2>
+      <p class="svc-desc">Added length and fullness, matched to your colour and texture. Ask about options at your free consultation.</p>
+      
+      <div class="svc-btns"><button class="btn btn-ink magnetic" type="button" data-book data-service="extensions">Request Hair Extensions</button><a class="link-line" href="tel:+19055845950">Or call 905-584-5950</a></div>
+      
+    </div>
+  </article>
+</section>
+
+<section class="studio" id="colour-studio">
+  <div class="st-stage">
+    <canvas class="st-canvas" aria-hidden="true"></canvas>
+    <p class="st-hint">Run your cursor or finger through the hair</p>
+  </div>
+  <div class="st-panel">
+    <p class="ph-kicker">Colour Studio</p>
+    <h2>Try a colour before you sit in the chair</h2>
+    <p class="st-lede">Pick a technique and two shades, then drag to set where the colour starts. Bring the idea to your free consultation.</p>
+    <div class="st-ctrl">
+      <p class="st-l">Technique</p>
+      <div class="seg" role="radiogroup" aria-label="Technique"><button type="button" role="radio" aria-checked="true" data-tech="balayage">Balayage</button><button type="button" role="radio" aria-checked="false" data-tech="highlights">Highlights</button><button type="button" role="radio" aria-checked="false" data-tech="allover">All-over colour</button></div>
+    </div>
+    <div class="st-ctrl st-base-row"><p class="st-l">Your base</p><div class="sw" role="radiogroup" aria-label="Base shade"><button type="button" role="radio" aria-checked="true" data-base="#2a1c14" data-name="Espresso" style="--c:#2a1c14" aria-label="Espresso"><i></i><span>Espresso</span></button><button type="button" role="radio" aria-checked="false" data-base="#55331f" data-name="Chestnut" style="--c:#55331f" aria-label="Chestnut"><i></i><span>Chestnut</span></button><button type="button" role="radio" aria-checked="false" data-base="#7a3420" data-name="Auburn" style="--c:#7a3420" aria-label="Auburn"><i></i><span>Auburn</span></button><button type="button" role="radio" aria-checked="false" data-base="#6a4e3b" data-name="Mocha" style="--c:#6a4e3b" aria-label="Mocha"><i></i><span>Mocha</span></button><button type="button" role="radio" aria-checked="false" data-base="#18140f" data-name="Soft black" style="--c:#18140f" aria-label="Soft black"><i></i><span>Soft black</span></button></div></div>
+    <div class="st-ctrl"><p class="st-l st-ends-l">Lightened ends</p><div class="sw" role="radiogroup" aria-label="Colour shade"><button type="button" role="radio" aria-checked="false" data-ends="#b07a43" data-name="Caramel" style="--c:#b07a43" aria-label="Caramel"><i></i><span>Caramel</span></button><button type="button" role="radio" aria-checked="true" data-ends="#d3a463" data-name="Honey blonde" style="--c:#d3a463" aria-label="Honey blonde"><i></i><span>Honey blonde</span></button><button type="button" role="radio" aria-checked="false" data-ends="#c9bea6" data-name="Ash blonde" style="--c:#c9bea6" aria-label="Ash blonde"><i></i><span>Ash blonde</span></button><button type="button" role="radio" aria-checked="false" data-ends="#ebe4d4" data-name="Platinum" style="--c:#ebe4d4" aria-label="Platinum"><i></i><span>Platinum</span></button><button type="button" role="radio" aria-checked="false" data-ends="#b6582a" data-name="Copper" style="--c:#b6582a" aria-label="Copper"><i></i><span>Copper</span></button><button type="button" role="radio" aria-checked="false" data-ends="#c88e7c" data-name="Rose gold" style="--c:#c88e7c" aria-label="Rose gold"><i></i><span>Rose gold</span></button></div></div>
+    <div class="st-ctrl st-melt-row"><label class="st-l" for="st-melt">Where the colour starts</label><input id="st-melt" type="range" min="5" max="80" value="45"><div class="st-scale" aria-hidden="true"><span>Near the roots</span><span>Just the ends</span></div></div>
+    <p class="st-name" aria-live="polite">Espresso to honey blonde balayage</p>
+    <div class="st-btns"><button class="btn btn-gold magnetic st-req" type="button" data-book data-service="colour">Request this colour</button></div>
+    <p class="st-fine">A preview to start the conversation. Your stylist will tailor the exact shade to your hair at your consultation.</p>
+  </div>
 </section>
 
 <section class="ker" id="keratin">
@@ -124,7 +163,7 @@
       <li data-step="1"><span>2</span><h3>Application</h3><p>The keratin-infused formula is applied evenly and left to absorb into the hair shaft.</p></li>
       <li data-step="2"><span>3</span><h3>Seal &amp; style</h3><p>A flat iron seals the keratin in with heat, leaving hair soft, silky and easy to manage.</p></li>
     </ol>
-    <div class="ker-cta"><a class="btn btn-ink magnetic" href="tel:+19055845950">Book a keratin consultation</a></div>
+    <div class="ker-cta"><button class="btn btn-ink magnetic" type="button" data-book data-service="keratin">Request a keratin appointment</button></div>
   </div>
 </section>
 
@@ -139,7 +178,8 @@
   <div class="foot-top">
     <div class="foot-cta">
       <h2>Ready when you are.</h2>
-      <a class="btn btn-gold magnetic" href="tel:+19055845950">Call 905-584-5950</a>
+      <div class="foot-btns"><button class="btn btn-gold magnetic" type="button" data-book>Request an appointment</button><a class="btn btn-ghost" href="tel:+19055845950">Call 905-584-5950</a></div>
+      <p class="foot-status" data-open-status></p>
     </div>
     <div class="foot-cols">
       <div><h3>Visit</h3><p>16035 Airport Rd<br>Caledon East, ON L7C 1E7</p><a href="https://maps.google.com/?q=16035+Airport+Rd,+Caledon+East,+ON+L7C+1E7" target="_blank" rel="noopener">Get directions</a><a href="mailto:Carusihair@hotmail.com">Email us</a></div>
@@ -151,8 +191,45 @@
   <p class="foot-word" aria-hidden="true">Carusi</p>
   <p class="foot-small">Carusi Hair Salon, Caledon East. Established in 2002. Free Wi‑Fi, wheelchair accessible, Apple Pay, Visa and Mastercard.</p>
 </footer>
-<div class="callbar"><a href="tel:+19055845950">Call to book</a><a href="https://maps.google.com/?q=16035+Airport+Rd,+Caledon+East,+ON+L7C+1E7" target="_blank" rel="noopener">Directions</a></div>
+<div class="callbar"><button type="button" data-book>Request</button><a href="tel:+19055845950">Call now</a></div>
+<div class="book" id="book" hidden>
+  <div class="book-scrim" data-close></div>
+  <aside class="book-panel" role="dialog" aria-modal="true" aria-labelledby="book-title">
+    <header class="book-head">
+      <div><h2 id="book-title">Request an appointment</h2><p class="book-status" data-open-status></p></div>
+      <button class="book-x" type="button" data-close aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+    </header>
+    <form class="book-form" novalidate>
+      <fieldset><legend>What would you like?</legend><div class="chips"><label class="chip"><input type="checkbox" name="svc" value="consult"><span>Free consultation</span></label><label class="chip"><input type="checkbox" name="svc" value="cut"><span>Cut &amp; Style</span></label><label class="chip"><input type="checkbox" name="svc" value="colour"><span>Colour &amp; Blonding</span></label><label class="chip"><input type="checkbox" name="svc" value="mens"><span>Men’s Cut</span></label><label class="chip"><input type="checkbox" name="svc" value="treatments"><span>Hair Treatment</span></label><label class="chip"><input type="checkbox" name="svc" value="keratin"><span>Keratin</span></label><label class="chip"><input type="checkbox" name="svc" value="occasions"><span>Special Occasion</span></label><label class="chip"><input type="checkbox" name="svc" value="perms"><span>Perm</span></label><label class="chip"><input type="checkbox" name="svc" value="extensions"><span>Hair Extensions</span></label><label class="chip"><input type="checkbox" name="svc" value="jewellery"><span>Permanent Jewellery</span></label><label class="chip"><input type="checkbox" name="svc" value="jewellery-event"><span>Jewellery Event or Pop-up</span></label></div></fieldset>
+      <fieldset><legend>Who with?</legend><div class="stys"><label class="sty"><input type="radio" name="sty" value="No preference" checked><span class="sty-av sty-any">Any</span><span class="sty-n">No preference</span></label><label class="sty"><input type="radio" name="sty" value="Albina"><img class="sty-av" src="https://images.squarespace-cdn.com/content/v1/663e2b4ff955b05ff117e027/09d0d887-0b01-4480-b5aa-75a9caaf19e9/Albina+image.jpg?format=200w" alt="" loading="lazy"><span class="sty-n">Albina</span></label><label class="sty"><input type="radio" name="sty" value="Nancy"><img class="sty-av" src="https://images.squarespace-cdn.com/content/v1/663e2b4ff955b05ff117e027/552d6a8c-5626-4a02-ad5b-7c674418de73/Nancy.jpg?format=200w" alt="" loading="lazy"><span class="sty-n">Nancy</span></label><label class="sty"><input type="radio" name="sty" value="Charlene"><img class="sty-av" src="https://images.squarespace-cdn.com/content/v1/663e2b4ff955b05ff117e027/efccd8f4-ff95-401b-85d1-1514f9004b1f/Charlene.jpg?format=200w" alt="" loading="lazy"><span class="sty-n">Charlene</span></label><label class="sty"><input type="radio" name="sty" value="Gurminder"><img class="sty-av" src="https://images.squarespace-cdn.com/content/v1/663e2b4ff955b05ff117e027/0a782862-2963-4e42-a54e-49280f68d8c7/Gurminder.jpg?format=200w" alt="" loading="lazy"><span class="sty-n">Gurminder</span></label><label class="sty"><input type="radio" name="sty" value="Farah"><img class="sty-av" src="https://images.squarespace-cdn.com/content/v1/663e2b4ff955b05ff117e027/2e76686d-0fe2-4305-8b5b-2501bdd76ada/Farah.jpg?format=200w" alt="" loading="lazy"><span class="sty-n">Farah</span></label><label class="sty"><input type="radio" name="sty" value="Ashley"><img class="sty-av" src="https://images.squarespace-cdn.com/content/v1/663e2b4ff955b05ff117e027/ef5487f1-784c-4f6e-926d-15643cc7722e/Ashley+image.png?format=200w" alt="" loading="lazy"><span class="sty-n">Ashley</span></label><label class="sty"><input type="radio" name="sty" value="David or Joseph"><img class="sty-av" src="https://images.squarespace-cdn.com/content/v1/663e2b4ff955b05ff117e027/19b7ed30-cc1e-412b-a5c9-bb111c2211f5/D%26J.jpg?format=200w" alt="" loading="lazy"><span class="sty-n">David or Joseph</span></label></div></fieldset>
+      <fieldset><legend>Which days suit you?</legend>
+        <div class="chips days"><label class="chip"><input type="checkbox" name="day" value="Tuesday"><span>Tuesday</span></label><label class="chip"><input type="checkbox" name="day" value="Wednesday"><span>Wednesday</span></label><label class="chip"><input type="checkbox" name="day" value="Thursday"><span>Thursday</span></label><label class="chip"><input type="checkbox" name="day" value="Friday"><span>Friday</span></label><label class="chip"><input type="checkbox" name="day" value="Saturday"><span>Saturday</span></label></div>
+        <div class="chips times"><label class="chip"><input type="checkbox" name="time" value="Morning"><span>Morning</span></label><label class="chip"><input type="checkbox" name="time" value="Afternoon"><span>Afternoon</span></label><label class="chip"><input type="checkbox" name="time" value="After 5 pm (Thursday)"><span>After 5 pm (Thursday)</span></label></div>
+      </fieldset>
+      <fieldset><legend>Your details</legend>
+        <label class="fld"><span>Name</span><input name="name" autocomplete="name" required></label>
+        <label class="fld"><span>Phone</span><input name="phone" type="tel" autocomplete="tel" inputmode="tel" required></label>
+        <label class="fld"><span>Anything we should know? <em>Optional</em></span><textarea name="note" rows="3"></textarea></label>
+      </fieldset>
+      <p class="book-err" role="alert"></p>
+      <div class="book-foot">
+        <button class="btn btn-gold" type="submit">Send request</button>
+        <a class="btn btn-line-ink" href="tel:+19055845950">Or call 905-584-5950</a>
+      </div>
+      <p class="book-fine">This sends your request by email. The salon calls you back to confirm a time. Requests sent after hours are answered when we open.</p>
+    </form>
+    <div class="book-done" hidden>
+      <h2>Your request is ready to send</h2>
+      <p>Your email app should have opened with everything filled in. Press send there and we’ll call you back to confirm.</p>
+      <p>Nothing opened? Call us at <a href="tel:+19055845950">905-584-5950</a> or email <a class="book-mail" href="mailto:Carusihair@hotmail.com">Carusihair@hotmail.com</a>.</p>
+      <button class="btn btn-ink" type="button" data-close>Done</button>
+    </div>
+  </aside>
+</div>
+
 <script src="js/site.js"></script>
+<script src="js/book.js"></script>
 <script src="js/services.js"></script>
+<script src="js/studio.js"></script>
 </body>
 </html>

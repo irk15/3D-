@@ -37,7 +37,9 @@
       else why = `A perm customized for ${len} hair, for lasting volume, texture and curl.`;
       who = 'Ask for Charlene, 22 years at Carusi.';
     }
-    return { name: S[key][0], img: IMG + S[key][1] + '?format=750w', why, who };
+    const bookKey = { cut: 'cut', colour: 'colour', smooth: 'keratin', event: 'occasions', men: 'mens', volume: 'perms', treat: 'treatments' }[key];
+    const sty = (who.match(/Ask for (Nancy|Gurminder|Ashley|Farah|Charlene|David or Joseph)/) || [])[1] || '';
+    return { name: S[key][0], img: IMG + S[key][1] + '?format=750w', why, who, bookKey, sty };
   }
   function showQ(i) {
     qs.forEach((q, j) => q.classList.toggle('is-active', j === i));
@@ -56,6 +58,9 @@
         $('.cs-svc', result).textContent = r.name;
         $('.cs-why', result).textContent = r.why;
         $('.cs-with', result).textContent = r.who;
+        const req = $('.cs-req', result);
+        req.dataset.service = r.bookKey; req.dataset.stylist = r.sty || 'No preference';
+        req.dataset.note = `Find your look match: ${r.name}. ${r.why}`;
         qs.forEach(x => x.classList.remove('is-active'));
         bars.forEach(b => b.classList.add('on'));
         result.classList.add('is-active');

@@ -24,7 +24,11 @@
     const g = geo();
     const base = parseFloat(getComputedStyle(title).fontSize);
     const avail = mob.matches ? g.W - 40 : (g.W / 2 - g.hw - .022 * g.W - Math.max(20, .05 * g.W));
-    const widest = Math.max($('.ht-in', htL).offsetWidth, $('.ht-in', htR).offsetWidth) * 1.04;
+    const rin = $('.ht-in', htR), keep = rin.textContent;
+    let wr = 0;
+    (rin.dataset.rotate || keep).split('|').forEach(ph => { rin.textContent = ph; wr = Math.max(wr, rin.offsetWidth); });
+    rin.textContent = keep;
+    const widest = Math.max($('.ht-in', htL).offsetWidth, wr) * 1.04;
     if (widest > avail) title.style.setProperty('--hts', Math.floor(base * avail / widest) + 'px');
   }
   let p = 0;
@@ -65,8 +69,19 @@
   /* slides: next photo wipes up every 5s */
   const slides = $$('.hs');
   let si = 0;
+  const rot = $('[data-rotate]'), phrases = rot ? rot.dataset.rotate.split('|') : [];
+  let pi = 0;
+  function rotate() {
+    if (!rot || !rot.animate) return;
+    pi = (pi + 1) % phrases.length;
+    rot.animate([{ transform: 'none' }, { transform: 'translateY(-110%)' }], { duration: 550, easing: 'cubic-bezier(.7,0,.84,0)', fill: 'forwards' }).onfinish = () => {
+      rot.textContent = phrases[pi];
+      rot.animate([{ transform: 'translateY(110%)' }, { transform: 'none' }], { duration: 900, easing: 'cubic-bezier(.16,1,.3,1)', fill: 'forwards' });
+    };
+  }
   if (!reduce && slides.length > 1) setInterval(() => {
     if (document.hidden || p > .9) return;
+    rotate();
     const prev = slides[si]; si = (si + 1) % slides.length; const nx = slides[si];
     nx.style.transition = 'none'; nx.style.zIndex = 2; nx.style.opacity = 1;
     nx.style.clipPath = 'inset(100% 0 0 0)'; nx.style.transform = 'scale(1.15)';

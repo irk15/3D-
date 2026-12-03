@@ -60,6 +60,13 @@
     imgs.forEach(f => io.observe(f));
   }
 
+  /* section headings rise out of a mask as they arrive */
+  if (!reduce && 'IntersectionObserver' in window) {
+    const hs = $$('main h2').filter(h => !h.closest('.hero, .book, .cs-box, .lv'));
+    const hio = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); hio.unobserve(e.target); } }), { rootMargin: '0px 0px -10% 0px' });
+    hs.forEach(h => { h.innerHTML = `<span class="h-mask"><span class="h-in">${h.innerHTML}</span></span>`; h.classList.add('h-rev'); hio.observe(h); });
+  }
+
   /* magnetic buttons */
   if (fine && !reduce) $$('.magnetic').forEach(el => {
     let raf;

@@ -24,7 +24,7 @@
       <a href="jewellery.html">Jewellery</a>
       <a href="visit.html">Visit</a>
   </nav>
-  <a class="btn btn-gold btn-sm nav-book" href="tel:+19055845950">Book a visit</a>
+  <button class="btn btn-gold btn-sm nav-book" type="button" data-book>Request an appointment</button>
   <button class="nav-menu" aria-expanded="false" aria-controls="menu" aria-label="Open menu"><i></i><i></i></button>
 </header>
 <div class="menu" id="menu" hidden>
@@ -38,7 +38,8 @@
     <a href="visit.html"><span>Visit</span></a>
   </nav>
   <div class="menu-foot">
-    <a class="btn btn-gold" href="tel:+19055845950">Call 905-584-5950</a>
+    <button class="btn btn-gold" type="button" data-book>Request an appointment</button>
+    <a class="btn btn-ghost" href="tel:+19055845950">Call 905-584-5950</a>
     <p data-open-status></p>
   </div>
 </div>
@@ -77,8 +78,8 @@
         <h2 class="cs-svc"></h2>
         <p class="cs-why"></p>
         <p class="cs-with"></p>
-        <div class="cs-ctas"><a class="btn btn-gold" href="tel:+19055845950">Call to book</a><button class="btn btn-ghost cs-restart" type="button">Start over</button></div>
-        <p class="cs-note">When you call, ask for a free consultation and mention your match.</p>
+        <div class="cs-ctas"><button class="btn btn-gold cs-req" type="button" data-book>Request this appointment</button><button class="btn btn-ghost cs-restart" type="button">Start over</button></div>
+        <p class="cs-note">Your match is filled in for you. Prefer to talk? Call 905-584-5950.</p>
       </div>
     </div>
   </div>
@@ -89,7 +90,8 @@
   <div class="foot-top">
     <div class="foot-cta">
       <h2>Ready when you are.</h2>
-      <a class="btn btn-gold magnetic" href="tel:+19055845950">Call 905-584-5950</a>
+      <div class="foot-btns"><button class="btn btn-gold magnetic" type="button" data-book>Request an appointment</button><a class="btn btn-ghost" href="tel:+19055845950">Call 905-584-5950</a></div>
+      <p class="foot-status" data-open-status></p>
     </div>
     <div class="foot-cols">
       <div><h3>Visit</h3><p>16035 Airport Rd<br>Caledon East, ON L7C 1E7</p><a href="https://maps.google.com/?q=16035+Airport+Rd,+Caledon+East,+ON+L7C+1E7" target="_blank" rel="noopener">Get directions</a><a href="mailto:Carusihair@hotmail.com">Email us</a></div>
@@ -101,8 +103,44 @@
   <p class="foot-word" aria-hidden="true">Carusi</p>
   <p class="foot-small">Carusi Hair Salon, Caledon East. Established in 2002. Free Wi‑Fi, wheelchair accessible, Apple Pay, Visa and Mastercard.</p>
 </footer>
-<div class="callbar"><a href="tel:+19055845950">Call to book</a><a href="https://maps.google.com/?q=16035+Airport+Rd,+Caledon+East,+ON+L7C+1E7" target="_blank" rel="noopener">Directions</a></div>
+<div class="callbar"><button type="button" data-book>Request</button><a href="tel:+19055845950">Call now</a></div>
+<div class="book" id="book" hidden>
+  <div class="book-scrim" data-close></div>
+  <aside class="book-panel" role="dialog" aria-modal="true" aria-labelledby="book-title">
+    <header class="book-head">
+      <div><h2 id="book-title">Request an appointment</h2><p class="book-status" data-open-status></p></div>
+      <button class="book-x" type="button" data-close aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+    </header>
+    <form class="book-form" novalidate>
+      <fieldset><legend>What would you like?</legend><div class="chips"><label class="chip"><input type="checkbox" name="svc" value="consult"><span>Free consultation</span></label><label class="chip"><input type="checkbox" name="svc" value="cut"><span>Cut &amp; Style</span></label><label class="chip"><input type="checkbox" name="svc" value="colour"><span>Colour &amp; Blonding</span></label><label class="chip"><input type="checkbox" name="svc" value="mens"><span>Men’s Cut</span></label><label class="chip"><input type="checkbox" name="svc" value="treatments"><span>Hair Treatment</span></label><label class="chip"><input type="checkbox" name="svc" value="keratin"><span>Keratin</span></label><label class="chip"><input type="checkbox" name="svc" value="occasions"><span>Special Occasion</span></label><label class="chip"><input type="checkbox" name="svc" value="perms"><span>Perm</span></label><label class="chip"><input type="checkbox" name="svc" value="extensions"><span>Hair Extensions</span></label><label class="chip"><input type="checkbox" name="svc" value="jewellery"><span>Permanent Jewellery</span></label><label class="chip"><input type="checkbox" name="svc" value="jewellery-event"><span>Jewellery Event or Pop-up</span></label></div></fieldset>
+      <fieldset><legend>Who with?</legend><div class="stys"><label class="sty"><input type="radio" name="sty" value="No preference" checked><span class="sty-av sty-any">Any</span><span class="sty-n">No preference</span></label><label class="sty"><input type="radio" name="sty" value="Albina"><img class="sty-av" src="https://images.squarespace-cdn.com/content/v1/663e2b4ff955b05ff117e027/09d0d887-0b01-4480-b5aa-75a9caaf19e9/Albina+image.jpg?format=200w" alt="" loading="lazy"><span class="sty-n">Albina</span></label><label class="sty"><input type="radio" name="sty" value="Nancy"><img class="sty-av" src="https://images.squarespace-cdn.com/content/v1/663e2b4ff955b05ff117e027/552d6a8c-5626-4a02-ad5b-7c674418de73/Nancy.jpg?format=200w" alt="" loading="lazy"><span class="sty-n">Nancy</span></label><label class="sty"><input type="radio" name="sty" value="Charlene"><img class="sty-av" src="https://images.squarespace-cdn.com/content/v1/663e2b4ff955b05ff117e027/efccd8f4-ff95-401b-85d1-1514f9004b1f/Charlene.jpg?format=200w" alt="" loading="lazy"><span class="sty-n">Charlene</span></label><label class="sty"><input type="radio" name="sty" value="Gurminder"><img class="sty-av" src="https://images.squarespace-cdn.com/content/v1/663e2b4ff955b05ff117e027/0a782862-2963-4e42-a54e-49280f68d8c7/Gurminder.jpg?format=200w" alt="" loading="lazy"><span class="sty-n">Gurminder</span></label><label class="sty"><input type="radio" name="sty" value="Farah"><img class="sty-av" src="https://images.squarespace-cdn.com/content/v1/663e2b4ff955b05ff117e027/2e76686d-0fe2-4305-8b5b-2501bdd76ada/Farah.jpg?format=200w" alt="" loading="lazy"><span class="sty-n">Farah</span></label><label class="sty"><input type="radio" name="sty" value="Ashley"><img class="sty-av" src="https://images.squarespace-cdn.com/content/v1/663e2b4ff955b05ff117e027/ef5487f1-784c-4f6e-926d-15643cc7722e/Ashley+image.png?format=200w" alt="" loading="lazy"><span class="sty-n">Ashley</span></label><label class="sty"><input type="radio" name="sty" value="David or Joseph"><img class="sty-av" src="https://images.squarespace-cdn.com/content/v1/663e2b4ff955b05ff117e027/19b7ed30-cc1e-412b-a5c9-bb111c2211f5/D%26J.jpg?format=200w" alt="" loading="lazy"><span class="sty-n">David or Joseph</span></label></div></fieldset>
+      <fieldset><legend>Which days suit you?</legend>
+        <div class="chips days"><label class="chip"><input type="checkbox" name="day" value="Tuesday"><span>Tuesday</span></label><label class="chip"><input type="checkbox" name="day" value="Wednesday"><span>Wednesday</span></label><label class="chip"><input type="checkbox" name="day" value="Thursday"><span>Thursday</span></label><label class="chip"><input type="checkbox" name="day" value="Friday"><span>Friday</span></label><label class="chip"><input type="checkbox" name="day" value="Saturday"><span>Saturday</span></label></div>
+        <div class="chips times"><label class="chip"><input type="checkbox" name="time" value="Morning"><span>Morning</span></label><label class="chip"><input type="checkbox" name="time" value="Afternoon"><span>Afternoon</span></label><label class="chip"><input type="checkbox" name="time" value="After 5 pm (Thursday)"><span>After 5 pm (Thursday)</span></label></div>
+      </fieldset>
+      <fieldset><legend>Your details</legend>
+        <label class="fld"><span>Name</span><input name="name" autocomplete="name" required></label>
+        <label class="fld"><span>Phone</span><input name="phone" type="tel" autocomplete="tel" inputmode="tel" required></label>
+        <label class="fld"><span>Anything we should know? <em>Optional</em></span><textarea name="note" rows="3"></textarea></label>
+      </fieldset>
+      <p class="book-err" role="alert"></p>
+      <div class="book-foot">
+        <button class="btn btn-gold" type="submit">Send request</button>
+        <a class="btn btn-line-ink" href="tel:+19055845950">Or call 905-584-5950</a>
+      </div>
+      <p class="book-fine">This sends your request by email. The salon calls you back to confirm a time. Requests sent after hours are answered when we open.</p>
+    </form>
+    <div class="book-done" hidden>
+      <h2>Your request is ready to send</h2>
+      <p>Your email app should have opened with everything filled in. Press send there and we’ll call you back to confirm.</p>
+      <p>Nothing opened? Call us at <a href="tel:+19055845950">905-584-5950</a> or email <a class="book-mail" href="mailto:Carusihair@hotmail.com">Carusihair@hotmail.com</a>.</p>
+      <button class="btn btn-ink" type="button" data-close>Done</button>
+    </div>
+  </aside>
+</div>
+
 <script src="js/site.js"></script>
+<script src="js/book.js"></script>
 <script src="js/consult.js"></script>
 </body>
 </html>

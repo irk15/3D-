@@ -14,7 +14,7 @@
     const bar = on && on.parentElement;
     if (on) bar.scrollTo({ left: on.offsetLeft - (bar.clientWidth - on.offsetWidth) / 2, behavior: 'smooth' });
   }), { rootMargin: '-45% 0px -50% 0px' });
-  $$('.svc, .ker').forEach(s => jio.observe(s));
+  $$('.svc, .studio, .ker').forEach(s => jio.observe(s));
 
   /* keratin canvas */
   const fc = $('.frizz'), fx = fc.getContext('2d'), stepsEl = $('.ker-steps'), steps = $$('.ker-steps li');

@@ -9,11 +9,13 @@
 <link rel="preconnect" href="https://api.fontshare.com" crossorigin>
 <link rel="preconnect" href="https://images.squarespace-cdn.com">
 <link href="https://api.fontshare.com/v2/css?f[]=zodiak@400,500,400i&f[]=switzer@400,500,600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/style.css?v=202612022112">
+<link rel="stylesheet" href="css/style.css?v=202612022128">
 </head>
 <body class="pg-index">
 <a class="skip" href="#main">Skip to content</a>
 <div class="curtain" aria-hidden="true"></div>
+<div class="progress" aria-hidden="true"></div>
+<div class="cur" aria-hidden="true"><span></span></div>
 <header class="nav nav-over">
   <a class="brand" href="index.html" aria-label="Carusi Hair Salon, home"><span class="brand-w">Carusi</span><span class="brand-s">Hair Salon</span></a>
   <nav class="nav-links" aria-label="Main">
@@ -155,12 +157,25 @@
   </a>
 </section>
 
-<section class="crew">
-  <div class="sec-head"><h2>Book the hands you trust</h2><p>Clients follow their stylist for years. Pick yours, or let us match you.</p></div>
-  <div class="crew-row">
-<article class="cr"><figure><img src="https://images.squarespace-cdn.com/content/v1/663e2b4ff955b05ff117e027/09d0d887-0b01-4480-b5aa-75a9caaf19e9/Albina+image.jpg?format=600w" alt="Albina Racco Carusi" loading="lazy"></figure><div class="cr-b"><h3>Albina Racco Carusi</h3><p>Owner, 20+ years</p><button class="cr-btn" type="button" data-book data-stylist="Albina">Request with Albina</button></div></article><article class="cr"><figure><img src="https://images.squarespace-cdn.com/content/v1/663e2b4ff955b05ff117e027/552d6a8c-5626-4a02-ad5b-7c674418de73/Nancy.jpg?format=600w" alt="Nancy" loading="lazy"></figure><div class="cr-b"><h3>Nancy</h3><p>Long hair, colour, balayage</p><button class="cr-btn" type="button" data-book data-stylist="Nancy">Request with Nancy</button></div></article><article class="cr"><figure><img src="https://images.squarespace-cdn.com/content/v1/663e2b4ff955b05ff117e027/efccd8f4-ff95-401b-85d1-1514f9004b1f/Charlene.jpg?format=600w" alt="Charlene" loading="lazy"></figure><div class="cr-b"><h3>Charlene</h3><p>22 years at Carusi</p><button class="cr-btn" type="button" data-book data-stylist="Charlene">Request with Charlene</button></div></article><article class="cr"><figure><img src="https://images.squarespace-cdn.com/content/v1/663e2b4ff955b05ff117e027/0a782862-2963-4e42-a54e-49280f68d8c7/Gurminder.jpg?format=600w" alt="Gurminder" loading="lazy"></figure><div class="cr-b"><h3>Gurminder</h3><p>Cuts and styling</p><button class="cr-btn" type="button" data-book data-stylist="Gurminder">Request with Gurminder</button></div></article><article class="cr"><figure><img src="https://images.squarespace-cdn.com/content/v1/663e2b4ff955b05ff117e027/2e76686d-0fe2-4305-8b5b-2501bdd76ada/Farah.jpg?format=600w" alt="Farah" loading="lazy"></figure><div class="cr-b"><h3>Farah</h3><p>Balayage and colour</p><button class="cr-btn" type="button" data-book data-stylist="Farah">Request with Farah</button></div></article><article class="cr"><figure><img src="https://images.squarespace-cdn.com/content/v1/663e2b4ff955b05ff117e027/ef5487f1-784c-4f6e-926d-15643cc7722e/Ashley+image.png?format=600w" alt="Ashley" loading="lazy"></figure><div class="cr-b"><h3>Ashley</h3><p>Colour and highlights</p><button class="cr-btn" type="button" data-book data-stylist="Ashley">Request with Ashley</button></div></article><article class="cr"><figure><img src="https://images.squarespace-cdn.com/content/v1/663e2b4ff955b05ff117e027/19b7ed30-cc1e-412b-a5c9-bb111c2211f5/D%26J.jpg?format=600w" alt="David and Joseph" loading="lazy"></figure><div class="cr-b"><h3>David &amp; Joseph</h3><p>Hairstyling and barbering</p><button class="cr-btn" type="button" data-book data-stylist="David or Joseph">Request with David or Joseph</button></div></article>
+<section class="crew" data-deck>
+  <div class="crew-in">
+    <div class="deck-stage" aria-label="Stylist cards. Drag or throw the top card to see the next stylist.">
+      <article class="dk" data-k="Albina" data-n="Albina Racco Carusi" data-r="Owner and stylist" data-b="Over 20 years behind the chair. Opened the salon in 2002 and founded the bgbb designs jewellery line."><img src="https://images.squarespace-cdn.com/content/v1/663e2b4ff955b05ff117e027/09d0d887-0b01-4480-b5aa-75a9caaf19e9/Albina+image.jpg?format=700w" alt="Albina Racco Carusi" draggable="false"><span class="dk-tag">Albina Racco Carusi</span></article><article class="dk" data-k="Nancy" data-n="Nancy" data-r="Senior stylist and manager" data-b="Here since day one, with 20+ years of experience. Long hair, highlights, colour and balayage."><img src="https://images.squarespace-cdn.com/content/v1/663e2b4ff955b05ff117e027/552d6a8c-5626-4a02-ad5b-7c674418de73/Nancy.jpg?format=700w" alt="Nancy" draggable="false"><span class="dk-tag">Nancy</span></article><article class="dk" data-k="Charlene" data-n="Charlene" data-r="Senior stylist" data-b="A stylist for 20+ years, 22 of them at Carusi."><img src="https://images.squarespace-cdn.com/content/v1/663e2b4ff955b05ff117e027/efccd8f4-ff95-401b-85d1-1514f9004b1f/Charlene.jpg?format=700w" alt="Charlene" draggable="false"><span class="dk-tag">Charlene</span></article><article class="dk" data-k="Gurminder" data-n="Gurminder" data-r="Senior stylist" data-b="Styling since 2015 and with us since 2018. Cuts and styling."><img src="https://images.squarespace-cdn.com/content/v1/663e2b4ff955b05ff117e027/0a782862-2963-4e42-a54e-49280f68d8c7/Gurminder.jpg?format=700w" alt="Gurminder" draggable="false"><span class="dk-tag">Gurminder</span></article><article class="dk" data-k="Farah" data-n="Farah" data-r="Level 1 stylist" data-b="Marca College graduate, 2022. Three years with us. Balayage and colour."><img src="https://images.squarespace-cdn.com/content/v1/663e2b4ff955b05ff117e027/2e76686d-0fe2-4305-8b5b-2501bdd76ada/Farah.jpg?format=700w" alt="Farah" draggable="false"><span class="dk-tag">Farah</span></article><article class="dk" data-k="Ashley" data-n="Ashley" data-r="Junior stylist" data-b="Marca College graduate, 2024. Hair colour and highlights."><img src="https://images.squarespace-cdn.com/content/v1/663e2b4ff955b05ff117e027/ef5487f1-784c-4f6e-926d-15643cc7722e/Ashley+image.png?format=700w" alt="Ashley" draggable="false"><span class="dk-tag">Ashley</span></article><article class="dk" data-k="David or Joseph" data-n="David &amp; Joseph" data-r="Junior stylists" data-b="Twin brothers and Marca College graduates, trained in hairstyling and barbering."><img src="https://images.squarespace-cdn.com/content/v1/663e2b4ff955b05ff117e027/19b7ed30-cc1e-412b-a5c9-bb111c2211f5/D%26J.jpg?format=700w" alt="David and Joseph" draggable="false"><span class="dk-tag">David &amp; Joseph</span></article>
+      <p class="deck-hint">Drag a card, or throw it aside</p>
+    </div>
+    <div class="deck-info">
+      <p class="ph-kicker">Book the hands you trust</p>
+      <p class="di-count" aria-hidden="true"><span class="di-i">1</span> of 7</p>
+      <h2 class="di-name" aria-live="polite">Albina Racco Carusi</h2>
+      <p class="di-role">Owner and stylist</p>
+      <p class="di-bio">Over 20 years behind the chair. Opened the salon in 2002 and founded the bgbb designs jewellery line.</p>
+      <div class="di-btns">
+        <button class="btn btn-ink magnetic di-req" type="button" data-book data-stylist="Albina">Request with Albina</button>
+        <div class="di-nav"><button class="di-prev" type="button" aria-label="Previous stylist"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><button class="di-next" type="button" aria-label="Next stylist"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button></div>
+      </div>
+      <a class="link-line" href="about.html">Meet the whole team</a>
+    </div>
   </div>
-  <p class="crew-more"><a class="link-line" href="about.html">Meet the whole team</a></p>
 </section>
 
 <section class="love">
@@ -276,9 +291,11 @@
   </aside>
 </div>
 
-<script src="js/site.js?v=202612022112"></script>
-<script src="js/book.js?v=202612022112"></script>
-<script src="js/home.js?v=202612022112"></script>
-<script src="js/studio.js?v=202612022112"></script>
+<script src="js/site.js?v=202612022128"></script>
+<script src="js/book.js?v=202612022128"></script>
+<script src="js/fx.js?v=202612022128"></script>
+<script src="js/home.js?v=202612022128"></script>
+<script src="js/studio.js?v=202612022128"></script>
+<script src="js/deck.js?v=202612022128"></script>
 </body>
 </html>

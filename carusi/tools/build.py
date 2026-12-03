@@ -111,6 +111,8 @@ def header(active, overlay=False):
     mlinks = '\n'.join(f'    <a href="{h}"{" aria-current=\"page\"" if h == active else ""}><span>{t}</span></a>' for h, t in [('index.html', 'Home')] + NAV)
     return f'''<a class="skip" href="#main">Skip to content</a>
 <div class="curtain" aria-hidden="true"></div>
+<div class="progress" aria-hidden="true"></div>
+<div class="cur" aria-hidden="true"><span></span></div>
 <header class="nav{" nav-over" if overlay else ""}">
   <a class="brand" href="index.html" aria-label="Carusi Hair Salon, home"><span class="brand-w">Carusi</span><span class="brand-s">Hair Salon</span></a>
   <nav class="nav-links" aria-label="Main">
@@ -196,7 +198,7 @@ FOOT = f'''<footer class="foot">
 '''
 
 def page(fname, title, desc, active, body, scripts='', overlay=False, extra_head=''):
-    html = head(title, desc, extra_head) + f'<body class="pg-{fname.split(".")[0]}">\n' + header(active, overlay) + '<main id="main">\n' + body + '\n</main>\n' + FOOT + '<script src="js/site.js?v={VER}"></script>\n<script src="js/book.js?v={VER}"></script>\n' + scripts + '</body>\n</html>\n'
+    html = head(title, desc, extra_head) + f'<body class="pg-{fname.split(".")[0]}">\n' + header(active, overlay) + '<main id="main">\n' + body + '\n</main>\n' + FOOT + '<script src="js/site.js?v={VER}"></script>\n<script src="js/book.js?v={VER}"></script>\n<script src="js/fx.js?v={VER}"></script>\n' + scripts + '</body>\n</html>\n'
     open(os.path.join(OUT, fname), 'w').write(html.replace('{VER}', VER))
 
 SW_BASE = [('Espresso','#2a1c14'),('Chestnut','#55331f'),('Auburn','#7a3420'),('Mocha','#6a4e3b'),('Soft black','#18140f')]
@@ -255,6 +257,38 @@ reviews = [
  ('A long-time client who loves her hair a little more after every visit.', 'Concetta S., with Charlene'),
 ]
 rv = '\n'.join(f'      <blockquote class="lv{" is-on" if i == 0 else ""}"><p>{q}</p><footer>{w}</footer></blockquote>' for i, (q, w) in enumerate(reviews))
+
+DECK = [
+ ('Albina', 'Albina Racco Carusi', 'Owner and stylist', 'Over 20 years behind the chair. Opened the salon in 2002 and founded the bgbb designs jewellery line.'),
+ ('Nancy', 'Nancy', 'Senior stylist and manager', 'Here since day one, with 20+ years of experience. Long hair, highlights, colour and balayage.'),
+ ('Charlene', 'Charlene', 'Senior stylist', 'A stylist for 20+ years, 22 of them at Carusi.'),
+ ('Gurminder', 'Gurminder', 'Senior stylist', 'Styling since 2015 and with us since 2018. Cuts and styling.'),
+ ('Farah', 'Farah', 'Level 1 stylist', 'Marca College graduate, 2022. Three years with us. Balayage and colour.'),
+ ('Ashley', 'Ashley', 'Junior stylist', 'Marca College graduate, 2024. Hair colour and highlights.'),
+ ('David or Joseph', 'David &amp; Joseph', 'Junior stylists', 'Twin brothers and Marca College graduates, trained in hairstyling and barbering.'),
+]
+_ph = {k: ph for k, n, ph in STYLISTS}
+_cards = ''.join(f'<article class="dk" data-k="{k}" data-n="{n}" data-r="{r}" data-b="{b}"><img src="{B}{_ph[k]}?format=700w" alt="{n.replace("&amp;", "and")}" draggable="false"><span class="dk-tag">{n}</span></article>' for k, n, r, b in DECK)
+team_strip = f"""<section class="crew" data-deck>
+  <div class="crew-in">
+    <div class="deck-stage" aria-label="Stylist cards. Drag or throw the top card to see the next stylist.">
+      {_cards}
+      <p class="deck-hint">Drag a card, or throw it aside</p>
+    </div>
+    <div class="deck-info">
+      <p class="ph-kicker">Book the hands you trust</p>
+      <p class="di-count" aria-hidden="true"><span class="di-i">1</span> of {len(DECK)}</p>
+      <h2 class="di-name" aria-live="polite">{DECK[0][1]}</h2>
+      <p class="di-role">{DECK[0][2]}</p>
+      <p class="di-bio">{DECK[0][3]}</p>
+      <div class="di-btns">
+        <button class="btn btn-ink magnetic di-req" type="button" data-book data-stylist="Albina">Request with Albina</button>
+        <div class="di-nav"><button class="di-prev" type="button" aria-label="Previous stylist"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><button class="di-next" type="button" aria-label="Next stylist"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button></div>
+      </div>
+      <a class="link-line" href="about.html">Meet the whole team</a>
+    </div>
+  </div>
+</section>"""
 
 home = f'''<section class="hero" data-hero>
   <div class="hero-stick">
@@ -317,13 +351,7 @@ home = f'''<section class="hero" data-hero>
   </a>
 </section>
 
-<section class="crew">
-  <div class="sec-head"><h2>Book the hands you trust</h2><p>Clients follow their stylist for years. Pick yours, or let us match you.</p></div>
-  <div class="crew-row">
-{''.join(f'<article class="cr"><figure><img src="{B}{ph}?format=600w" alt="{n.replace("&amp;", "and")}" loading="lazy"></figure><div class="cr-b"><h3>{n}</h3><p>{r}</p><button class="cr-btn" type="button" data-book data-stylist="{k}">Request with {k.split(" ")[0] if k != "David or Joseph" else "David or Joseph"}</button></div></article>' for (k, n, ph), r in zip(STYLISTS, ['Owner, 20+ years', 'Long hair, colour, balayage', '22 years at Carusi', 'Cuts and styling', 'Balayage and colour', 'Colour and highlights', 'Hairstyling and barbering']))}
-  </div>
-  <p class="crew-more"><a class="link-line" href="about.html">Meet the whole team</a></p>
-</section>
+{team_strip}
 
 <section class="love">
   <div class="love-stage" data-reviews>
@@ -357,7 +385,7 @@ home = f'''<section class="hero" data-hero>
 '''
 page('index.html', 'Carusi Hair Salon | Caledon East, since 2002',
      'Carusi Hair Salon in Caledon East, Ontario, since 2002. Cuts, colour and balayage, Kerasilk keratin, men’s cuts, special occasions, perms and permanent jewellery. Call 905-584-5950.',
-     'index.html', home, '<script src="js/home.js?v={VER}"></script>\n<script src="js/studio.js?v={VER}"></script>\n', overlay=True)
+     'index.html', home, '<script src="js/home.js?v={VER}"></script>\n<script src="js/studio.js?v={VER}"></script>\n<script src="js/deck.js?v={VER}"></script>\n', overlay=True)
 
 # ---------------- SERVICES ----------------
 blocks = []

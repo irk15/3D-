@@ -6,10 +6,9 @@
 <title>Carusi Hair Salon — Caledon East, since 2002</title>
 <meta name="description" content="Carusi Hair Salon in Caledon East, Ontario. Cuts, colour and balayage, Kerasilk keratin, men's cuts, special-occasion styling, perms, and bgbb designs permanent jewellery. Call 905-584-5950.">
 <meta name="theme-color" content="#0e1612">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="preconnect" href="https://images.squarespace-cdn.com">
-<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..700;1,6..96,400..600&family=Hanken+Grotesk:wght@300..600&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://api.fontshare.com" crossorigin>
+<link href="https://api.fontshare.com/v2/css?f[]=boska@300,400,500,300i,400i,500i&f[]=satoshi@400,500,700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/style.css">
 <script type="importmap">{"imports":{"three":"./vendor/three.module.min.js"}}</script>
 <script type="application/ld+json">
@@ -58,23 +57,33 @@
 
 <main id="main">
 
-<!-- HERO: hair strands -->
+<!-- HERO: the window -->
 <section class="hero" id="top">
-  <canvas class="strands" aria-hidden="true"></canvas>
-  <div class="hero-shade" aria-hidden="true"></div>
-  <div class="hero-inner">
+  <div class="hero-pin">
     <h1 class="hero-title" aria-label="Embrace your style">
-      <span class="ht-row"><span class="split">Embrace</span></span>
-      <span class="ht-row ht-italic"><span class="split">your style</span></span>
+      <span class="ht ht-l"><span class="split">Embrace</span></span>
+      <span class="ht ht-r"><span class="split">your style</span></span>
     </h1>
+    <div class="arch-wrap">
+      <div class="arch" aria-hidden="true">
+        <div class="arch-inner">
+        <img class="hs is-on" src="https://images.squarespace-cdn.com/content/v1/663e2b4ff955b05ff117e027/b927145e-6368-46d2-bd2a-f30ea4928acb/Snapinsta.app_354096427_1203938441007391_1356875795259522640_n_1080.jpg?format=1500w" alt="">
+        <img class="hs" src="https://images.squarespace-cdn.com/content/v1/663e2b4ff955b05ff117e027/f9a59b06-db85-4f95-bb78-eef65fa26608/Snapinsta.app_464272062_18427058629079802_1438720076747083235_n_1080.jpg?format=1500w" alt="" loading="lazy">
+        <img class="hs" src="https://images.squarespace-cdn.com/content/v1/663e2b4ff955b05ff117e027/5924bd2a-6cad-4fc6-b076-7f10f7f11308/IMG_6672.jpg?format=1500w" alt="" loading="lazy">
+        <img class="hs" src="https://images.squarespace-cdn.com/content/v1/663e2b4ff955b05ff117e027/bad6fc52-8aed-4fd8-89ff-adeb0e16211f/Snapinsta.app_469032349_18434600437079802_6422075502298167501_n_1080.jpg?format=1500w" alt="" loading="lazy">
+        </div>
+        <span class="arch-bar"><i></i></span>
+      </div>
+    </div>
+    <p class="hero-since"><span>Caledon East</span><span>Since 2002</span></p>
     <div class="hero-meta">
-      <p class="hero-lede">A family-run salon on Airport Road, cutting, colouring and caring for Caledon’s hair since 2002.</p>
+      <p class="hero-lede">A family-run salon on Airport Road, cutting, colouring and caring for Caledon’s hair for over twenty years.</p>
       <div class="hero-ctas">
-        <a class="btn btn-gold magnetic" href="tel:+19055845950" data-cursor="Call">Call 905-584-5950</a>
+        <a class="btn btn-gold magnetic" href="tel:+19055845950" data-cursor="Call">Call to book</a>
         <a class="btn btn-ghost magnetic" href="#consult">Find your look</a>
       </div>
     </div>
-    <p class="hero-hint"><span class="hint-dot"></span><span class="hint-touch">Run a finger through it</span><span class="hint-mouse">Move through the strands</span></p>
+    <p class="hero-full" aria-hidden="true">Twenty-plus years of good hair days in Caledon East.</p>
   </div>
 </section>
 
@@ -87,7 +96,8 @@
 
 <!-- STORY -->
 <section class="story" id="story">
-  <div class="story-pin">
+  <div class="story-pin" data-trail>
+    <p class="trail-hint">Move around to see our work</p>
     <p class="story-text" data-words>In 2002, Albina Racco Carusi saw a space open up in Caledon East and made it hers. More than twenty years later, the salon is a fixture of the community, still family-run, and still growing.</p>
     <figure class="story-ph ph1"><img src="https://images.squarespace-cdn.com/content/v1/663e2b4ff955b05ff117e027/5924bd2a-6cad-4fc6-b076-7f10f7f11308/IMG_6672.jpg?format=750w" alt="Inside Carusi Hair Salon" loading="lazy"></figure>
     <figure class="story-ph ph2"><img src="https://images.squarespace-cdn.com/content/v1/663e2b4ff955b05ff117e027/09d0d887-0b01-4480-b5aa-75a9caaf19e9/Albina+image.jpg?format=500w" alt="Albina Racco Carusi, owner" loading="lazy"></figure>
@@ -372,7 +382,6 @@
 <script src="vendor/ScrollTrigger.min.js"></script>
 <script src="vendor/lenis.min.js"></script>
 <script src="js/main.js"></script>
-<script type="module" src="js/strands.js"></script>
 <script type="module" src="js/chain.js"></script>
 </body>
 </html>

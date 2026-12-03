@@ -45,8 +45,9 @@
     const tl = gsap.timeline();
     tl.to('.loader', { yPercent: -100, duration: 1.1, ease: 'expo.inOut', onComplete: () => $('.loader').remove() })
       .to('.hero-title .ch', { y: 0, duration: 1.3, ease: 'expo.out', stagger: 0.035 }, '-=.45')
-      .from('.hero-meta > *, .hero-hint', { opacity: 0, y: 24, duration: 1, ease: 'expo.out', stagger: 0.1 }, '-=.9');
+      .from('.hero-meta > *, .hero-since', { opacity: 0, y: 24, duration: 1, ease: 'expo.out', stagger: 0.1 }, '-=.9');
     window.dispatchEvent(new Event('carusi:intro'));
+    tl.call(() => window.__heroIn?.(), null, 0.35);
   };
   let introDone = false;
   const runIntro = () => { if (!introDone) { introDone = true; intro(); } };
@@ -91,7 +92,7 @@
     menu.classList.add('open'); menu.setAttribute('aria-hidden', 'false');
     mBtn.setAttribute('aria-expanded', 'true'); $('.nm-txt').textContent = 'Close';
     lenis?.stop();
-    if (hasGsap) gsap.fromTo('.menu-links a span', { yPercent: 105 }, { yPercent: 0, duration: 1, ease: 'expo.out', stagger: 0.05, delay: 0.25 });
+    $$('.menu-links a span').forEach((sp, i) => sp.style.transitionDelay = (0.25 + i * 0.05) + 's');
   }
   function closeMenu() {
     if (!menu.classList.contains('open')) return;
@@ -134,6 +135,83 @@
   addEventListener('scroll', onScroll, { passive: true });
 
   if (!hasGsap) return;
+
+
+  /* ---------- hero: the window ---------- */
+  const pin = $('.hero-pin'), arch = $('.arch'), slidesH = $$('.hs'), archBar = $('.arch-bar i');
+  const mobileQ = matchMedia('(max-width: 800px)');
+  const st = { k: reduce ? 1 : 0, s: 0 };
+  const lerp = (a, b, t) => a + (b - a) * t;
+  function geo() {
+    const W = pin.clientWidth, H = pin.clientHeight;
+    if (mobileQ.matches) return { t: 0.46 * H - 0.23 * innerHeight, b: H - (0.46 * H + 0.23 * innerHeight), l: 0.19 * W, r: 0.19 * W, rad: 0.31 * W, br: 12, H };
+    const hw = Math.max(120, Math.min(0.125 * W, 205)), hh = Math.min(0.34 * innerHeight, 310);
+    return { t: H / 2 - hh, b: H / 2 - hh, l: W / 2 - hw, r: W / 2 - hw, rad: hw, br: 14, H };
+  }
+  function drawArch() {
+    const g = geo(), k = st.k, s = st.s;
+    const t0 = lerp(g.H - g.b, g.t, k);
+    const t = lerp(t0, 0, s), b = lerp(g.b, 0, s), l = lerp(g.l, 0, s), r = lerp(g.r, 0, s);
+    const rad = lerp(g.rad, 0, s), br = lerp(g.br, 0, s);
+    arch.style.clipPath = `inset(${t}px ${r}px ${b}px ${l}px round ${rad}px ${rad}px ${br}px ${br}px)`;
+    arch.style.setProperty('--shade', s);
+  }
+  drawArch();
+  addEventListener('resize', drawArch);
+  window.__heroIn = () => {
+    gsap.to(st, { k: 1, duration: 1.6, ease: 'expo.inOut', onUpdate: drawArch });
+    gsap.fromTo('.arch-inner', { scale: 1.35 }, { scale: 1, duration: 2.2, ease: 'expo.out' });
+    startSlides();
+  };
+  if (reduce) { drawArch(); }
+
+  let si = 0, slideTimer;
+  function startSlides() {
+    if (reduce || slideTimer) return;
+    const next = () => {
+      const prev = slidesH[si]; si = (si + 1) % slidesH.length; const nx = slidesH[si];
+      gsap.set(nx, { opacity: 1, zIndex: 2, clipPath: 'inset(100% 0% 0% 0%)', scale: 1.18 });
+      gsap.to(nx, { clipPath: 'inset(0% 0% 0% 0%)', duration: 1.5, ease: 'expo.inOut' });
+      gsap.to(nx, { scale: 1, duration: 2.4, ease: 'expo.out', onComplete: () => { gsap.set(prev, { opacity: 0, zIndex: 0 }); gsap.set(nx, { zIndex: 1 }); } });
+      gsap.fromTo(archBar, { scaleX: 0 }, { scaleX: 1, duration: 5, ease: 'none' });
+    };
+    gsap.fromTo(archBar, { scaleX: 0 }, { scaleX: 1, duration: 5, ease: 'none' });
+    slideTimer = setInterval(() => { if (scrollY < innerHeight * 1.5 && !document.hidden) next(); }, 5000);
+  }
+  if (!reduce) {
+    const htl = gsap.timeline({ scrollTrigger: { trigger: pin, start: 'top top', end: '+=110%', scrub: 0.7, pin: true } });
+    htl.to(st, { s: 1, ease: 'power2.inOut', onUpdate: drawArch }, 0)
+       .to('.ht-l', { xPercent: -60, opacity: 0, ease: 'power2.in' }, 0)
+       .to('.ht-r', { xPercent: 60, opacity: 0, ease: 'power2.in' }, 0)
+       .to('.hero-meta, .hero-since, .arch-bar', { opacity: 0, y: 30, ease: 'power1.in', duration: .4 }, 0)
+       .fromTo('.hero-full', { opacity: 0, y: 40 }, { opacity: 1, y: 0, duration: .35 }, .65);
+  }
+  if (fine && !reduce) {
+    const ax = gsap.quickTo('.arch-inner', 'x', { duration: 1.2, ease: 'power3' }), ay = gsap.quickTo('.arch-inner', 'y', { duration: 1.2, ease: 'power3' });
+    const tx = gsap.quickTo('.hero-title', 'x', { duration: 1.4, ease: 'power3' }), ty = gsap.quickTo('.hero-title', 'y', { duration: 1.4, ease: 'power3' });
+    pin.addEventListener('pointermove', e => {
+      const nx = e.clientX / innerWidth - .5, ny = e.clientY / innerHeight - .5;
+      ax(-nx * 36); ay(-ny * 28); tx(nx * 18); ty(ny * 12);
+    });
+  }
+
+  /* ---------- story: image trail ---------- */
+  const trailZone = $('[data-trail]');
+  if (fine && !reduce && trailZone) {
+    const srcs = ['d194bef5-4362-4162-8173-2202caf2ffcd/IMG_0520.jpg', 'f7bb7a42-aca3-47c9-ba26-c4ed52eabd7e/Snapinsta.app_462879021_18426187411079802_730439468505863349_n_1080.jpg', 'fca3acf2-9361-4670-a23c-c26c1b080b88/IMG_0522.jpg', 'b5e94ea2-4d10-440b-a742-881110ab870d/Snapinsta.app_469047548_18434765416079802_8891563939150727606_n_1080.jpg', 'cf7b785a-153a-48db-8c6b-58889af5bc09/IMG_0524.jpg', '999dcc56-2ed7-4bd5-99b2-30b22d12216e/Snapinsta.app_463993559_18427050202079802_2918859680779361035_n_1080.jpg', 'aa185ffb-d529-460f-b5e3-3ed65ac0be1d/IMG_0517.jpg', '58638cc0-5369-43df-8738-42a40f18da01/Snapinsta.app_369884595_343650638245021_5240197523473131001_n_1080.jpg', '54b02f8a-bf5f-46d4-a424-5874cf2d2c69/Snapinsta.app_461713019_18423312694079802_5388779610610995974_n_1080.jpg', '1fa3cdc6-9c74-46ee-bcb0-a6225eda2af0/Snapinsta.app_344853370_766047851572182_7778056226285560148_n_1080.jpg'];
+    const pool = srcs.map(p => { const im = new Image(); im.className = 'trail-img'; im.alt = ''; im.decoding = 'async'; im.src = IMG + p + '?format=500w'; trailZone.append(im); return im; });
+    let pi = 0, lx = -999, ly = -999, z = 1;
+    trailZone.addEventListener('pointermove', e => {
+      const r = trailZone.getBoundingClientRect(), x = e.clientX - r.left, y = e.clientY - r.top;
+      if (Math.hypot(x - lx, y - ly) < 110) return;
+      lx = x; ly = y;
+      const im = pool[pi = (pi + 1) % pool.length];
+      gsap.killTweensOf(im);
+      const w = im.offsetWidth || 180, h = w * 4 / 3;
+      gsap.set(im, { x: x - w / 2, y: y - h / 2, zIndex: z++, opacity: 1, scale: .55, rotation: gsap.utils.random(-9, 9) });
+      gsap.timeline().to(im, { scale: 1, duration: .6, ease: 'expo.out' }).to(im, { opacity: 0, y: `+=60`, scale: .85, duration: .9, ease: 'power2.in' }, .55);
+    });
+  }
 
   /* ---------- marquee ---------- */
   const mq = $('.mq-track');

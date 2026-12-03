@@ -825,3 +825,9 @@ input[type=range]{width:100%;max-width:440px;accent-color:var(--ink);height:28px
 .hc-dot::after{top:auto;bottom:calc(100% + 9px)}
 .hc-top{margin-bottom:46px}
 .hc-bar{margin-bottom:24px}
+/* studio: never clip the panel; give the button breathing room */
+.studio{height:auto;max-height:none;min-height:min(calc(100svh - var(--nav)),820px)}
+.st-stage{height:auto;min-height:520px}
+.st-panel{overflow:visible;padding-top:clamp(36px,4vw,56px);padding-bottom:clamp(48px,5vw,72px)}
+.st-btns{margin-top:6px}
+@media (max-width:860px){.st-stage{min-height:0;height:50svh}.st-panel{padding-bottom:56px}}

@@ -4,6 +4,8 @@ import os
 OUT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 B = 'https://images.squarespace-cdn.com/content/v1/663e2b4ff955b05ff117e027/'
 TEL = 'tel:+19055845950'
+import time as _t
+VER = _t.strftime('%Y%m%d%H%M')
 MAP = 'https://maps.google.com/?q=16035+Airport+Rd,+Caledon+East,+ON+L7C+1E7'
 
 def im(path, w=1000):
@@ -100,7 +102,7 @@ def head(title, desc, extra=''):
 <link rel="preconnect" href="https://api.fontshare.com" crossorigin>
 <link rel="preconnect" href="https://images.squarespace-cdn.com">
 <link href="https://api.fontshare.com/v2/css?f[]=zodiak@400,500,400i&f[]=switzer@400,500,600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/style.css?v={VER}">
 {extra}</head>
 '''
 
@@ -194,8 +196,8 @@ FOOT = f'''<footer class="foot">
 '''
 
 def page(fname, title, desc, active, body, scripts='', overlay=False, extra_head=''):
-    html = head(title, desc, extra_head) + f'<body class="pg-{fname.split(".")[0]}">\n' + header(active, overlay) + '<main id="main">\n' + body + '\n</main>\n' + FOOT + '<script src="js/site.js"></script>\n<script src="js/book.js"></script>\n' + scripts + '</body>\n</html>\n'
-    open(os.path.join(OUT, fname), 'w').write(html)
+    html = head(title, desc, extra_head) + f'<body class="pg-{fname.split(".")[0]}">\n' + header(active, overlay) + '<main id="main">\n' + body + '\n</main>\n' + FOOT + '<script src="js/site.js?v={VER}"></script>\n<script src="js/book.js?v={VER}"></script>\n' + scripts + '</body>\n</html>\n'
+    open(os.path.join(OUT, fname), 'w').write(html.replace('{VER}', VER))
 
 SW_BASE = [('Espresso','#2a1c14'),('Chestnut','#55331f'),('Auburn','#7a3420'),('Mocha','#6a4e3b'),('Soft black','#18140f')]
 SW_ENDS = [('Caramel','#b07a43'),('Honey blonde','#d3a463'),('Ash blonde','#c9bea6'),('Platinum','#ebe4d4'),('Copper','#b6582a'),('Rose gold','#c88e7c')]
@@ -355,7 +357,7 @@ home = f'''<section class="hero" data-hero>
 '''
 page('index.html', 'Carusi Hair Salon | Caledon East, since 2002',
      'Carusi Hair Salon in Caledon East, Ontario, since 2002. Cuts, colour and balayage, Kerasilk keratin, men’s cuts, special occasions, perms and permanent jewellery. Call 905-584-5950.',
-     'index.html', home, '<script src="js/home.js"></script>\n<script src="js/studio.js"></script>\n', overlay=True)
+     'index.html', home, '<script src="js/home.js?v={VER}"></script>\n<script src="js/studio.js?v={VER}"></script>\n', overlay=True)
 
 # ---------------- SERVICES ----------------
 blocks = []
@@ -405,7 +407,7 @@ services = pagehead('Services', 'Cuts, colour, treatments and styling for every 
 '''
 page('services.html', 'Services | Carusi Hair Salon, Caledon East',
      'Cut and style, colour and balayage, men’s cuts, hair treatments, special-occasion styling, perms and Kerasilk keratin at Carusi Hair Salon in Caledon East.',
-     'services.html', services, '<script src="js/services.js"></script>\n<script src="js/studio.js"></script>\n')
+     'services.html', services, '<script src="js/services.js?v={VER}"></script>\n<script src="js/studio.js?v={VER}"></script>\n')
 
 # ---------------- FIND YOUR LOOK ----------------
 consult = f'''<section class="consult-page">
@@ -449,7 +451,7 @@ consult = f'''<section class="consult-page">
   </div>
 </section>
 '''
-page('find-your-look.html', 'Find your look | Carusi Hair Salon', 'Answer three quick questions and Carusi Hair Salon will match you with a service and a stylist.', 'find-your-look.html', consult, '<script src="js/consult.js"></script>\n')
+page('find-your-look.html', 'Find your look | Carusi Hair Salon', 'Answer three quick questions and Carusi Hair Salon will match you with a service and a stylist.', 'find-your-look.html', consult, '<script src="js/consult.js?v={VER}"></script>\n')
 
 # ---------------- ABOUT ----------------
 team = [
@@ -512,7 +514,7 @@ gallery = pagehead('Gallery', 'Recent work from the chair: colour, balayage, cut
 </dialog>
 <script>window.GALLERY={[im(p, 1500) for p in GALLERY]!r};</script>
 '''
-page('gallery.html', 'Gallery | Carusi Hair Salon', 'Hair colour, balayage, cuts and styling by the team at Carusi Hair Salon, Caledon East.', 'gallery.html', gallery, '<script src="js/gallery.js"></script>\n')
+page('gallery.html', 'Gallery | Carusi Hair Salon', 'Hair colour, balayage, cuts and styling by the team at Carusi Hair Salon, Caledon East.', 'gallery.html', gallery, '<script src="js/gallery.js?v={VER}"></script>\n')
 
 # ---------------- JEWELLERY ----------------
 bg = '\n'.join(f'    <figure class="reveal-img"><img src="{im(p, 600)}" alt="bgbb designs jewellery" loading="lazy"></figure>' for p in BGBB)
@@ -558,7 +560,7 @@ jewel = f'''<section class="jw-hero">
 </section>
 '''
 page('jewellery.html', 'Permanent jewellery and bgbb designs | Carusi Hair Salon', 'Permanent bracelets, necklaces and anklets in sterling silver, gold or gold filled, plus custom bgbb designs jewellery at Carusi Hair Salon, Caledon East.', 'jewellery.html', jewel,
-     '<script type="module" src="js/chain.js"></script>\n', extra_head='<script type="importmap">{"imports":{"three":"./vendor/three.module.min.js"}}</script>\n')
+     '<script type="module" src="js/chain.js?v={VER}"></script>\n', extra_head='<script type="importmap">{"imports":{"three":"./vendor/three.module.min.js"}}</script>\n')
 
 # ---------------- VISIT ----------------
 visit = f'''<section class="visit">

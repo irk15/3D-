@@ -831,3 +831,7 @@ input[type=range]{width:100%;max-width:440px;accent-color:var(--ink);height:28px
 .st-panel{overflow:visible;padding-top:clamp(36px,4vw,56px);padding-bottom:clamp(48px,5vw,72px)}
 .st-btns{margin-top:6px}
 @media (max-width:860px){.st-stage{min-height:0;height:50svh}.st-panel{padding-bottom:56px}}
+/* only the top card in the phone stack can be touched; keep faces flat for hit-testing */
+[data-mode="stack"] .rc:not(.top){pointer-events:none}
+.rc{transform-style:flat}
+.rc-f,.rc-b{pointer-events:auto}

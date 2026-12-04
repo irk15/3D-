@@ -7,7 +7,7 @@
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const narrow = matchMedia('(max-width: 760px)');
   const S = cards.map(() => ({ x: 0, y: 0, r: 0, vx: 0, vy: 0, tr: 0 }));
-  let z = 10, mode = '', order = cards.map((_, i) => i);
+  let z = 200, mode = '', order = cards.map((_, i) => i);
 
   const rand = (a, b) => a + Math.random() * (b - a);
   const apply = (c, s) => { c.style.transform = `translate(${s.x}px,${s.y}px) rotate(${s.r}deg)`; };
@@ -45,10 +45,23 @@
 
   // drag with momentum
   let drag = null, raf = 0;
+  // Always act on the card that is visually on top. 3D-transformed cards can
+  // otherwise receive taps meant for the card above them (notably on iOS Safari).
+  function topCardAt(x, y) {
+    if (mode === 'stack') {
+      const top = cards[order[0]], r = top.getBoundingClientRect();
+      return (x >= r.left && x <= r.right && y >= r.top && y <= r.bottom) ? top : null;
+    }
+    const hit = (document.elementsFromPoint ? document.elementsFromPoint(x, y) : [document.elementFromPoint(x, y)])
+      .map(el => el && el.closest && el.closest('.rc')).filter(Boolean);
+    if (!hit.length) return null;
+    return hit.reduce((a, b) => (+b.style.zIndex || 0) > (+a.style.zIndex || 0) ? b : a);
+  }
   function onDown(e) {
-    const c = e.target.closest('.rc'); if (!c || e.target.closest('button')) return;
+    if (e.target.closest('button')) return;
+    const c = topCardAt(e.clientX, e.clientY); if (!c) return;
     const i = cards.indexOf(c), s = S[i];
-    c.style.transition = 'none'; c.style.zIndex = ++z;
+    c.style.transition = 'none'; if (mode === 'table') c.style.zIndex = ++z;
     drag = { c, i, sx: e.clientX, sy: e.clientY, ox: s.x, oy: s.y, lx: e.clientX, ly: e.clientY, t: performance.now(), moved: false };
     c.setPointerCapture(e.pointerId); c.classList.add('held');
   }

@@ -3,47 +3,48 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Vienna Fernandes — UX &amp; Digital Marketing</title>
+<title>Vienna Fernandes — UX &amp; Digital Marketing Studio</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
-  /* design plan: Two26-style boutique-studio page — blush pink canvas, huge condensed
-     black/orange display type, floating black pill annotations, scroll-scrubbed
-     word-reveal paragraph, horizontal project rail.
-     display: Archivo Black / body: Inter */
   :root{
-    --bg:#fbe2de;
-    --bg-2:#f7ece4;
-    --ink:#161414;
-    --orange:#ff5b1f;
-    --orange-dark:#c23f10;
-    --peach:#f4b08f;
-    --cream:#fff8f0;
-    --font-display:'Archivo Black', sans-serif;
-    --font-body:'Inter', sans-serif;
+    --bg:#fbe2de; --bg-2:#f7ece4; --ink:#161414; --orange:#ff5b1f; --orange-dark:#c23f10;
+    --peach:#f4b08f; --cream:#fff8f0; --navy:#14233a;
+    --font-display:'Archivo Black', sans-serif; --font-body:'Inter', sans-serif;
   }
   @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
   *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
   html,body{margin:0;padding:0;background:var(--bg);color:var(--ink);font-family:var(--font-body);overflow-x:hidden;}
   ::selection{background:var(--ink);color:var(--cream);}
   a{color:inherit;}
+  .cursor-dot{position:fixed;top:0;left:0;width:14px;height:14px;border-radius:50%;background:var(--orange);pointer-events:none;z-index:999;transform:translate(-50%,-50%);mix-blend-mode:multiply;transition:transform .15s;display:none;}
+  @media (hover:hover) and (pointer:fine){.cursor-dot{display:block;}}
 </style>
 </head>
 <body>
+<div class="cursor-dot" id="cursorDot"></div>
 
 <!-- NAV -->
 <style>
-  nav{position:fixed;top:0;left:0;right:0;z-index:100;display:flex;justify-content:space-between;align-items:center;padding:26px 4vw;}
+  nav{position:fixed;top:0;left:0;right:0;z-index:200;display:flex;justify-content:space-between;align-items:center;padding:26px 4vw;}
   .nav-left{display:flex;gap:10px;}
   .pill-btn{background:var(--cream);border:none;border-radius:999px;padding:12px 22px;font-size:0.9rem;font-weight:600;cursor:pointer;text-decoration:none;color:var(--ink);transition:transform .25s;}
   .pill-btn:hover{transform:translateY(-2px);}
   .wordmark{font-family:var(--font-display);color:var(--orange);font-size:1.25rem;letter-spacing:-0.01em;}
-  .nav-right{display:flex;align-items:center;gap:24px;}
+  .nav-right{display:flex;align-items:center;gap:18px;}
   .nav-hours{font-size:0.82rem;line-height:1.3;text-align:right;font-weight:500;}
   .talk-btn{background:var(--ink);color:var(--cream);border-radius:999px;padding:9px 9px 9px 20px;display:flex;align-items:center;gap:14px;font-weight:600;font-size:0.92rem;text-decoration:none;}
-  .talk-btn .arrow-circ{width:30px;height:30px;border-radius:50%;background:var(--orange);display:flex;align-items:center;justify-content:center;color:var(--ink);font-size:1rem;}
-  @media (max-width:760px){.nav-hours{display:none;}.nav-left{display:none;}}
+  .talk-btn .arrow-circ{width:30px;height:30px;border-radius:50%;background:var(--orange);display:flex;align-items:center;justify-content:center;color:var(--ink);font-size:1rem;transition:transform .3s;}
+  .talk-btn:hover .arrow-circ{transform:rotate(45deg);}
+  .menu-toggle{display:none;background:var(--ink);color:var(--cream);border:none;border-radius:50%;width:46px;height:46px;font-size:1.1rem;cursor:pointer;}
+  @media (max-width:760px){.nav-hours{display:none;}.nav-left{display:none;}.menu-toggle{display:block;}}
+
+  #overlay-menu{position:fixed;inset:0;background:var(--orange);z-index:300;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;padding:10vw;gap:18px;transform:translateY(-100%);transition:transform .5s cubic-bezier(.77,0,.18,1);}
+  #overlay-menu.open{transform:translateY(0);}
+  #overlay-menu a{font-family:var(--font-display);font-size:clamp(2rem,8vw,4rem);color:var(--cream);text-decoration:none;text-transform:uppercase;}
+  #overlay-menu .close-btn{position:absolute;top:26px;right:4vw;background:var(--ink);color:var(--cream);border:none;border-radius:50%;width:46px;height:46px;font-size:1.1rem;cursor:pointer;}
 </style>
 <nav>
   <div class="nav-left"><a class="pill-btn" href="#work">Work</a><a class="pill-btn" href="#about">About me</a></div>
@@ -51,30 +52,45 @@
   <div class="nav-right">
     <div class="nav-hours">Monday–Friday<br>Open to projects</div>
     <a class="talk-btn" href="#contact">Let's talk <span class="arrow-circ">↗</span></a>
+    <button class="menu-toggle" id="menuToggle">☰</button>
   </div>
 </nav>
+<div id="overlay-menu">
+  <button class="close-btn" id="menuClose">✕</button>
+  <a href="#work">Work</a>
+  <a href="#about">About me</a>
+  <a href="#approach">Approach</a>
+  <a href="#faq">FAQ</a>
+  <a href="#contact">Contact</a>
+</div>
 
 <!-- HERO -->
 <style>
   #hero{position:relative;min-height:100vh;padding:150px 4vw 60px;overflow:hidden;}
   .ring{position:absolute;border:26px solid var(--orange);border-radius:50%;opacity:0.95;}
   .hero-head{position:relative;text-align:center;}
-  .hero-head h1{font-family:var(--font-display);color:var(--orange);font-size:clamp(2.6rem,9vw,7.2rem);line-height:0.92;margin:0;letter-spacing:-0.01em;text-transform:uppercase;}
+  .hero-head h1{font-family:var(--font-display);color:var(--orange);font-size:clamp(2.4rem,8.4vw,6.6rem);line-height:0.94;margin:0;letter-spacing:-0.01em;text-transform:uppercase;}
   .float-pill{position:absolute;background:var(--ink);color:var(--cream);border-radius:999px;padding:10px 22px;font-size:0.95rem;font-weight:600;white-space:nowrap;}
-  .hero-figs{position:relative;display:flex;justify-content:center;align-items:flex-end;gap:6vw;margin-top:30px;}
-  .hero-figs svg{width:min(26vw,320px);height:auto;}
-  @media (max-width:760px){.hero-figs{gap:2vw;}.float-pill{font-size:0.72rem;padding:7px 14px;}}
+  .hero-sub{max-width:52ch;margin:34px auto 0;text-align:center;font-size:1.08rem;line-height:1.7;color:#3a3433;}
+  .hero-figs{position:relative;display:flex;justify-content:center;align-items:flex-end;gap:6vw;margin-top:40px;}
+  .hero-figs svg{width:min(24vw,280px);height:auto;}
+  .scroll-cue{position:absolute;bottom:18px;left:50%;transform:translateX(-50%);font-size:0.75rem;letter-spacing:0.15em;text-transform:uppercase;font-weight:600;display:flex;flex-direction:column;align-items:center;gap:8px;}
+  .scroll-cue .line{width:1px;height:34px;background:var(--ink);position:relative;overflow:hidden;}
+  .scroll-cue .line::after{content:"";position:absolute;top:-100%;left:0;width:100%;height:100%;background:var(--orange);animation:drop 1.6s ease-in-out infinite;}
+  @keyframes drop{to{top:100%;}}
+  @media (max-width:760px){.hero-figs{gap:2vw;}.float-pill{font-size:0.68rem;padding:6px 13px;}}
 </style>
 <section id="hero">
   <svg class="ring" style="width:220px;height:220px;top:38%;left:-110px;" viewBox="0 0 10 10"></svg>
   <svg class="ring" style="width:340px;height:340px;top:4%;right:-160px;" viewBox="0 0 10 10"></svg>
 
   <div class="hero-head">
-    <div class="float-pill" style="top:4%;left:50%;transform:translateX(-30%) rotate(-6deg);">Independent designer</div>
+    <div class="float-pill" style="top:0%;left:50%;transform:translateX(-32%) rotate(-6deg);">Independent designer</div>
     <h1>Designed to<br>actually work</h1>
-    <div class="float-pill" style="top:38%;left:14%;transform:rotate(-7deg);">UX &amp; Research</div>
-    <div class="float-pill" style="top:60%;right:10%;transform:rotate(5deg);">No guesswork</div>
+    <div class="float-pill" style="top:40%;left:12%;transform:rotate(-7deg);">UX &amp; Research</div>
+    <div class="float-pill" style="top:62%;right:8%;transform:rotate(5deg);">No guesswork</div>
   </div>
+  <p class="hero-sub">I'm Vienna Fernandes, a UX designer and digital marketer based in Kingston, Ontario. I design products people understand on the first try, and the campaigns that get those products found.</p>
 
   <div class="hero-figs">
     <svg viewBox="0 0 220 360" fill="none">
@@ -106,6 +122,7 @@
       <text x="110" y="228" font-family="Archivo Black" font-size="34" fill="#ff5b1f" text-anchor="middle">SEO</text>
     </svg>
   </div>
+  <div class="scroll-cue">Scroll<div class="line"></div></div>
 </section>
 
 <!-- MARQUEE BANNER -->
@@ -113,129 +130,313 @@
   .banner-wrap{position:relative;padding:40px 0 70px;}
   .banner{background:var(--orange);transform:rotate(-2.5deg);padding:26px 0;overflow:hidden;white-space:nowrap;border-radius:4px;}
   .banner-track{display:flex;width:max-content;gap:3rem;animation:marquee 24s linear infinite;}
-  .banner-track span{font-family:var(--font-display);color:var(--cream);font-size:clamp(1.6rem,4vw,3.2rem);text-transform:uppercase;display:flex;align-items:center;gap:3rem;}
+  .banner-track span{font-family:var(--font-display);color:var(--cream);font-size:clamp(1.4rem,3.6vw,2.8rem);text-transform:uppercase;display:flex;align-items:center;gap:3rem;}
   .banner-track span::after{content:"✺";color:var(--ink);font-size:1.4rem;}
-  @keyframes marquee{from{transform:translateX(0);}to{transform:translateX(-50%);}}
+  @keyframes marquee{to{transform:translateX(-50%);}}
 </style>
 <div class="banner-wrap"><div class="banner"><div class="banner-track" id="banner-track"></div></div></div>
 
-<!-- ABOUT: scroll-scrubbed word reveal -->
+<!-- ABOUT: scroll-scrubbed word reveal + stats -->
 <style>
-  #about{padding:60px 4vw 140px;position:relative;}
-  #about .section-label{text-align:center;font-weight:600;color:var(--orange-dark);margin-bottom:10px;}
-  #about .wordmark-mini{text-align:center;font-family:var(--font-display);color:var(--orange);font-size:1.1rem;margin-bottom:60px;}
-  .reveal-text{font-family:var(--font-display);font-size:clamp(1.8rem,4.6vw,3.6rem);line-height:1.18;text-align:center;max-width:1100px;margin:0 auto;text-transform:uppercase;}
+  #about{padding:60px 4vw 60px;position:relative;}
+  .section-label{text-align:center;font-weight:600;color:var(--orange-dark);margin-bottom:10px;}
+  .wordmark-mini{text-align:center;font-family:var(--font-display);color:var(--orange);font-size:1.1rem;margin-bottom:60px;}
+  .reveal-text{font-family:var(--font-display);font-size:clamp(1.6rem,4.2vw,3.2rem);line-height:1.2;text-align:center;max-width:1100px;margin:0 auto;text-transform:uppercase;}
   .reveal-text .w{color:var(--peach);transition:color .05s;}
   .reveal-text .w.lit{color:var(--ink);}
-  .reveal-pill{position:absolute;background:var(--orange);color:var(--cream);border-radius:999px;padding:9px 20px;font-weight:600;font-size:0.9rem;transform:rotate(-5deg);top:18%;right:8%;}
+  .reveal-pill{position:absolute;background:var(--orange);color:var(--cream);border-radius:999px;padding:9px 20px;font-weight:600;font-size:0.9rem;transform:rotate(-5deg);top:4%;right:6%;}
+  .reveal-pill.p2{left:4%;right:auto;top:55%;transform:rotate(6deg);background:var(--ink);}
   @media (max-width:760px){.reveal-pill{display:none;}}
+
+  .stat-strip{display:flex;justify-content:center;gap:16px;flex-wrap:wrap;margin-top:70px;}
+  .stat-card{border:2.5px solid var(--ink);border-radius:18px;padding:26px 30px;min-width:170px;text-align:center;background:var(--cream);box-shadow:5px 5px 0 var(--ink);transition:transform .25s;}
+  .stat-card:hover{transform:translate(-3px,-3px);}
+  .stat-card b{display:block;font-family:var(--font-display);font-size:2.1rem;color:var(--orange);}
+  .stat-card span{font-size:0.8rem;font-weight:600;}
 </style>
 <section id="about">
   <div class="section-label">A bit about me</div>
   <div class="wordmark-mini">VIENNA F.</div>
   <div class="reveal-pill">Research-obsessed</div>
+  <div class="reveal-pill p2">Allergic to guesswork</div>
   <p class="reveal-text" id="reveal-text">I believe good design starts with real people not assumptions. That is why every project begins in research before a single pixel moves. I design interfaces that hold up under real use and marketing that actually reaches who it is for.</p>
+
+  <div class="stat-strip">
+    <div class="stat-card"><b>2+</b><span>Case studies shipped</span></div>
+    <div class="stat-card"><b>360°</b><span>Research to launch</span></div>
+    <div class="stat-card"><b>UX+SEO</b><span>One integrated practice</span></div>
+    <div class="stat-card"><b>YOW</b><span>Kingston, Ontario based</span></div>
+  </div>
 </section>
 
-<!-- WORK: horizontal rail -->
+<!-- PROCESS TIMELINE -->
 <style>
-  #work{padding:0 0 130px;}
+  #process{padding:120px 4vw;}
+  #process .section-label{text-align:left;}
+  #process h2{font-family:var(--font-display);font-size:clamp(2rem,5.6vw,4rem);text-transform:uppercase;margin:8px 0 60px;}
+  .timeline{position:relative;border-left:3px solid var(--ink);padding-left:40px;display:flex;flex-direction:column;gap:56px;max-width:760px;}
+  .tl-step{position:relative;}
+  .tl-step::before{content:attr(data-n);position:absolute;left:-58px;top:-4px;width:36px;height:36px;border-radius:50%;background:var(--orange);color:var(--cream);font-family:var(--font-display);font-size:0.85rem;display:flex;align-items:center;justify-content:center;}
+  .tl-step h4{font-family:var(--font-display);font-size:1.3rem;text-transform:uppercase;margin:0 0 10px;}
+  .tl-step p{margin:0;color:#3a3433;line-height:1.7;max-width:50ch;}
+</style>
+<section id="process">
+  <div class="section-label">How a project runs</div>
+  <h2>From question<br>to shipped</h2>
+  <div class="timeline">
+    <div class="tl-step" data-n="01"><h4>Listen first</h4><p>Interviews and context, not a kickoff deck. I want the actual problem before I touch a tool.</p></div>
+    <div class="tl-step" data-n="02"><h4>Map the friction</h4><p>Journey maps and usability tests turn scattered complaints into the two or three things actually worth fixing.</p></div>
+    <div class="tl-step" data-n="03"><h4>Design the fix</h4><p>Interfaces and content built directly from what research found — tested again before anything ships.</p></div>
+    <div class="tl-step" data-n="04"><h4>Make it findable</h4><p>SEO and content strategy so the work gets to the people it was designed for, not just the people already looking.</p></div>
+  </div>
+</section>
+
+<!-- WORK -->
+<style>
+  #work{padding:0 0 60px;}
   .work-head{padding:0 4vw;margin-bottom:40px;display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:16px;}
   .work-head .section-label{font-weight:600;color:var(--orange-dark);}
   .work-head h2{font-family:var(--font-display);font-size:clamp(2rem,5vw,3.6rem);margin:8px 0 0;text-transform:uppercase;}
-  .rail{display:flex;gap:22px;overflow-x:auto;padding:0 4vw 20px;scroll-snap-type:x mandatory;}
-  .rail::-webkit-scrollbar{height:8px;}
-  .rail::-webkit-scrollbar-thumb{background:var(--orange);border-radius:999px;}
-  .proj-card{scroll-snap-align:start;min-width:min(78vw,520px);border-radius:22px;padding:42px;display:flex;flex-direction:column;justify-content:space-between;min-height:440px;position:relative;overflow:hidden;}
-  .proj-card.c1{background:#14233a;color:#fff8f0;}
-  .proj-card.c2{background:#ffd9c2;color:var(--ink);}
-  .proj-tag{align-self:flex-start;background:var(--orange);color:var(--cream);border-radius:999px;padding:7px 16px;font-size:0.78rem;font-weight:700;text-transform:uppercase;letter-spacing:0.05em;margin-bottom:auto;}
-  .proj-card h3{font-family:var(--font-display);font-size:clamp(1.5rem,2.6vw,2.2rem);margin:28px 0 14px;text-transform:uppercase;line-height:1.1;}
-  .proj-card p{font-size:0.98rem;line-height:1.65;opacity:0.88;margin:0;max-width:44ch;}
-  .proj-num{position:absolute;right:28px;top:20px;font-family:var(--font-display);font-size:4rem;opacity:0.18;}
+  .work-grid{display:flex;flex-direction:column;}
+  .case{display:grid;grid-template-columns:1fr 1fr;min-height:70vh;border-top:3px solid var(--ink);position:relative;overflow:hidden;cursor:pointer;}
+  .case.reverse .case-visual{order:2;}
+  .case-visual{display:flex;align-items:center;justify-content:center;position:relative;}
+  .case-visual svg{width:min(70%,340px);height:auto;}
+  .case-copy{padding:70px 5vw;display:flex;flex-direction:column;justify-content:center;}
+  .case-tag{align-self:flex-start;background:var(--orange);color:var(--cream);border-radius:999px;padding:7px 16px;font-size:0.78rem;font-weight:700;text-transform:uppercase;letter-spacing:0.05em;margin-bottom:22px;}
+  .case h3{font-family:var(--font-display);font-size:clamp(1.8rem,3.4vw,3rem);margin:0 0 18px;text-transform:uppercase;line-height:1.05;}
+  .case p{font-size:1rem;line-height:1.75;color:#3a3433;margin:0 0 26px;max-width:48ch;}
+  .case-meta{display:flex;gap:2.2rem;flex-wrap:wrap;margin-bottom:26px;}
+  .case-meta div{font-size:0.8rem;}
+  .case-meta b{display:block;font-size:0.92rem;margin-bottom:2px;}
+  .case-expand{font-weight:700;display:inline-flex;align-items:center;gap:10px;}
+  .case-expand .circ{width:34px;height:34px;border-radius:50%;background:var(--ink);color:var(--cream);display:flex;align-items:center;justify-content:center;transition:transform .3s;}
+  .case:hover .case-expand .circ{transform:rotate(45deg);background:var(--orange);}
+  .case-detail{grid-column:1/-1;max-height:0;overflow:hidden;transition:max-height .6s cubic-bezier(.65,0,.35,1);background:var(--cream);}
+  .case-detail-inner{padding:50px 5vw 70px;display:grid;grid-template-columns:repeat(3,1fr);gap:40px;}
+  .case-detail-inner h5{font-family:var(--font-display);font-size:0.95rem;text-transform:uppercase;color:var(--orange-dark);margin:0 0 12px;}
+  .case-detail-inner p, .case-detail-inner li{font-size:0.95rem;line-height:1.7;color:#3a3433;margin:0;}
+  .case-detail-inner ul{padding-left:18px;margin:0;}
+  .case.c1{background:#dcecf5;}
+  .case.c2{background:#ffe0bf;}
+  .case-note{grid-column:1/-1;border-top:3px solid var(--ink);padding:60px 5vw;text-align:center;}
+  .case-note p{font-family:var(--font-display);font-size:clamp(1.3rem,3.2vw,2.2rem);text-transform:uppercase;margin:0 0 20px;line-height:1.2;}
+  @media (max-width:860px){.case, .case.reverse{grid-template-columns:1fr;}.case.reverse .case-visual{order:0;}.case-detail-inner{grid-template-columns:1fr;}}
 </style>
 <section id="work">
   <div class="work-head">
-    <div><div class="section-label">Selected work</div><h2>Case studies</h2></div>
+    <div><div class="section-label">Selected work</div><h2>Two problems,<br>properly researched</h2></div>
   </div>
-  <div class="rail">
-    <div class="proj-card c1">
-      <div class="proj-num">01</div>
-      <span class="proj-tag">UX Research</span>
-      <h3>Financial Planning for Students</h3>
-      <p>Immigrant students arrive in Canada facing a financial system with none of the context they grew up with. I ran user research to find where that gap causes the most friction, then designed a tool to close it.</p>
+  <div class="work-grid">
+    <div class="case c1" data-case="1">
+      <div class="case-visual">
+        <svg viewBox="0 0 300 300" fill="none">
+          <circle cx="150" cy="150" r="135" fill="#ffc93c" stroke="#161414" stroke-width="3"/>
+          <rect x="80" y="150" width="34" height="90" rx="8" fill="#6ab6d9" stroke="#161414" stroke-width="3"/>
+          <rect x="133" y="110" width="34" height="130" rx="8" fill="#ff5b1f" stroke="#161414" stroke-width="3"/>
+          <rect x="186" y="75" width="34" height="165" rx="8" fill="#8bc76b" stroke="#161414" stroke-width="3"/>
+          <path d="M70 80 Q120 40 180 60 T240 70" stroke="#161414" stroke-width="3" fill="none" stroke-linecap="round" stroke-dasharray="2 10"/>
+        </svg>
+      </div>
+      <div class="case-copy">
+        <span class="case-tag">UX Research</span>
+        <h3>Financial Planning for Students</h3>
+        <p>Immigrant students arrive in Canada facing a financial system with none of the context they grew up with — new currencies, new credit norms, new institutions. I ran user research to find where that gap causes the most friction, then designed a tool to close it.</p>
+        <div class="case-meta">
+          <div><b>Audience</b>Immigrant &amp; intl. students</div>
+          <div><b>Method</b>Interviews · journey mapping</div>
+        </div>
+        <span class="case-expand">View the breakdown <span class="circ">↗</span></span>
+      </div>
+      <div class="case-detail">
+        <div class="case-detail-inner">
+          <div><h5>The problem</h5><p>Students relocating to Canada face financial decisions — credit, budgeting, banking — with no frame of reference for how any of it works here, and most guidance assumes that context already exists.</p></div>
+          <div><h5>What I did</h5><ul><li>Interviews with recently arrived students</li><li>Journey mapping across the first 12 months</li><li>Usability testing on early concepts</li></ul></div>
+          <div><h5>The outcome</h5><p>A guided financial-planning experience that meets students where their actual knowledge starts, instead of where a typical finance app assumes it does.</p></div>
+        </div>
+      </div>
     </div>
-    <div class="proj-card c2">
-      <div class="proj-num">02</div>
-      <span class="proj-tag">Marketing Strategy</span>
-      <h3>Marketing Plan for Limestone Analytics</h3>
-      <p>A marketing strategy spanning positioning, content and channel plan — built to raise brand visibility and deepen audience engagement without losing analytical credibility.</p>
+
+    <div class="case c2 reverse" data-case="2">
+      <div class="case-visual">
+        <svg viewBox="0 0 300 300" fill="none">
+          <rect x="20" y="20" width="260" height="260" rx="34" fill="#c9a6e0" stroke="#161414" stroke-width="3"/>
+          <circle cx="150" cy="150" r="58" fill="#fff8f0" stroke="#161414" stroke-width="3"/>
+          <circle cx="150" cy="150" r="30" fill="#ff5b1f" stroke="#161414" stroke-width="3"/>
+          <path d="M150 60 a90 90 0 0 1 0 180" stroke="#161414" stroke-width="3" fill="none" stroke-dasharray="5 9"/>
+          <path d="M150 92 a58 58 0 0 1 0 116" stroke="#161414" stroke-width="2.5" fill="none" stroke-dasharray="4 7"/>
+        </svg>
+      </div>
+      <div class="case-copy">
+        <span class="case-tag">Marketing Strategy</span>
+        <h3>Marketing Plan for Limestone Analytics</h3>
+        <p>Limestone Analytics needed sharper visibility and a clearer voice with the audiences that matter to them. I built a marketing strategy spanning positioning, content, and channel plan — designed to raise brand visibility and deepen audience engagement without losing analytical credibility.</p>
+        <div class="case-meta">
+          <div><b>Client</b>Limestone Analytics</div>
+          <div><b>Scope</b>Visibility &amp; engagement</div>
+        </div>
+        <span class="case-expand">View the breakdown <span class="circ">↗</span></span>
+      </div>
+      <div class="case-detail">
+        <div class="case-detail-inner">
+          <div><h5>The problem</h5><p>A technically strong brand with low visibility outside the circles that already knew it, and no consistent voice tying its channels together.</p></div>
+          <div><h5>What I did</h5><ul><li>Positioning and messaging framework</li><li>Content plan built around real audience questions</li><li>Channel plan matched to where that audience actually is</li></ul></div>
+          <div><h5>The outcome</h5><p>A full marketing strategy built to grow visibility and engagement while keeping the analytical credibility the brand is known for.</p></div>
+        </div>
+      </div>
     </div>
-    <div class="proj-card c1" style="background:#3a1430;">
-      <div class="proj-num">03</div>
-      <span class="proj-tag">Open to work</span>
-      <h3>Your project here</h3>
-      <p>Got a product people are struggling with, or a brand nobody's finding? That's exactly the kind of problem I like starting from research.</p>
+
+    <div class="case-note">
+      <p>That's the two I can show right now.<br>More are always in the works.</p>
+      <span class="case-expand" style="justify-content:center;"><a href="#contact" style="text-decoration:none;color:inherit;display:flex;align-items:center;gap:10px;">Got a project in mind? <span class="circ">↗</span></a></span>
     </div>
   </div>
 </section>
 
-<!-- SERVICES -->
+<!-- SERVICES: winding path -->
 <style>
-  #services{padding:0 4vw 150px;}
-  #services .section-label{font-weight:600;color:var(--orange-dark);margin-bottom:14px;}
-  #services h2{font-family:var(--font-display);font-size:clamp(2.4rem,7vw,5.5rem);text-transform:uppercase;margin:0 0 60px;line-height:0.95;}
-  .svc-list{border-top:3px solid var(--ink);}
-  .svc-row{display:flex;justify-content:space-between;align-items:center;padding:30px 0;border-bottom:3px solid var(--ink);gap:20px;flex-wrap:wrap;}
-  .svc-row .n{font-family:var(--font-display);font-size:1.1rem;color:var(--orange);min-width:50px;}
-  .svc-row h4{font-family:var(--font-display);font-size:clamp(1.3rem,2.8vw,2rem);margin:0;flex:1;text-transform:uppercase;}
-  .svc-row p{margin:0;max-width:36ch;font-size:0.95rem;color:#3a3433;}
-  .svc-row:hover{background:var(--orange);color:var(--cream);}
-  .svc-row:hover h4, .svc-row:hover .n{color:var(--cream);}
-  .svc-row:hover p{color:var(--cream);opacity:0.9;}
-  .svc-row{transition:background .3s, color .3s;margin:0 -4vw;padding-left:4vw;padding-right:4vw;}
+  #approach{padding:120px 4vw 160px;position:relative;}
+  #approach .section-label{text-align:left;}
+  #approach h2{font-family:var(--font-display);font-size:clamp(2.2rem,6.5vw,4.6rem);text-transform:uppercase;margin:8px 0 20px;line-height:0.98;}
+  .path-wrap{position:relative;margin-top:60px;}
+  .path-svg{position:absolute;top:0;left:0;width:100%;height:100%;pointer-events:none;}
+  .path-svg path{fill:none;stroke:var(--orange);stroke-width:10;stroke-linecap:round;}
+  .svc-item{position:relative;display:flex;align-items:center;gap:26px;padding:70px 0;}
+  .svc-item:nth-child(even){justify-content:flex-end;text-align:right;}
+  .svc-item:nth-child(even) .svc-card{order:-1;}
+  .svc-num{width:54px;height:54px;border-radius:50%;background:var(--ink);color:var(--cream);font-family:var(--font-display);font-size:0.95rem;display:flex;align-items:center;justify-content:center;flex-shrink:0;}
+  .svc-title{font-family:var(--font-display);font-size:clamp(1.6rem,4.4vw,3rem);text-transform:uppercase;}
+  .svc-card{background:var(--cream);border:2.5px solid var(--ink);border-radius:18px;padding:18px 22px;max-width:260px;font-size:0.9rem;line-height:1.55;box-shadow:5px 5px 0 var(--ink);}
+  @media (max-width:760px){.svc-item, .svc-item:nth-child(even){flex-direction:column;align-items:flex-start;text-align:left;gap:16px;}.svc-item:nth-child(even) .svc-card{order:0;}.path-svg{display:none;}}
 </style>
-<section id="services">
+<section id="approach">
   <div class="section-label">What I do</div>
   <h2>This is how<br>I work</h2>
-  <div class="svc-list">
-    <div class="svc-row"><span class="n">01</span><h4>UX Research</h4><p>Interviews, usability testing, journey mapping — the real problem, before any screen gets designed.</p></div>
-    <div class="svc-row"><span class="n">02</span><h4>Interaction &amp; UI Design</h4><p>Interfaces built from research findings, not assumptions.</p></div>
-    <div class="svc-row"><span class="n">03</span><h4>SEO</h4><p>Technical and content SEO so the product gets found by the people it was built for.</p></div>
-    <div class="svc-row"><span class="n">04</span><h4>Social &amp; Content</h4><p>Content and social strategy that keeps a brand's voice consistent everywhere.</p></div>
+  <div class="path-wrap">
+    <svg class="path-svg" viewBox="0 0 800 1200" preserveAspectRatio="none">
+      <path id="svcpath" d="M650 40 C 780 140, 780 220, 600 280 S 60 420, 140 560 S 720 700, 650 840 S 90 980, 160 1120" pathLength="1000" stroke-dasharray="1000" stroke-dashoffset="1000"/>
+    </svg>
+    <div class="svc-item"><span class="svc-num">01</span><span class="svc-title">UX Research</span><div class="svc-card">Interviews, usability testing and journey mapping that surface the real problem before any screen gets designed.</div></div>
+    <div class="svc-item"><span class="svc-num">02</span><span class="svc-title">Interaction &amp; UI Design</span><div class="svc-card">Interfaces built from research findings, not assumptions — usable under real conditions, not just in a prototype.</div></div>
+    <div class="svc-item"><span class="svc-num">03</span><span class="svc-title">SEO</span><div class="svc-card">Technical and content SEO that makes sure the product or brand is findable by the people it was designed for.</div></div>
+    <div class="svc-item"><span class="svc-num">04</span><span class="svc-title">Social &amp; Content</span><div class="svc-card">Content and social strategy that carries a brand's voice consistently across every channel it shows up on.</div></div>
   </div>
 </section>
 
-<!-- CONTACT -->
+<!-- PRINCIPLES (replaces testimonials — no fabricated quotes) -->
 <style>
-  #contact{padding:60px 4vw 120px;text-align:center;position:relative;}
-  #contact .section-label{font-weight:600;color:var(--orange-dark);margin-bottom:24px;}
-  .cta-pill{display:inline-block;background:var(--orange);color:var(--cream);border-radius:999px;padding:38px 8vw;font-family:var(--font-display);font-size:clamp(1.6rem,6vw,4rem);text-transform:uppercase;text-decoration:none;line-height:1;transform:rotate(-2deg);transition:transform .3s;}
-  .cta-pill:hover{transform:rotate(0deg) scale(1.03);}
-  footer{display:flex;justify-content:space-between;padding:40px 4vw 50px;font-size:0.82rem;color:#5a5250;flex-wrap:wrap;gap:10px;}
+  #principles{background:var(--orange);color:var(--cream);padding:110px 4vw;position:relative;overflow:hidden;}
+  #principles .section-label{color:var(--ink);text-align:left;}
+  #principles h2{font-family:var(--font-display);font-size:clamp(2.2rem,6vw,4.2rem);text-transform:uppercase;margin:8px 0 60px;}
+  .cards-stack{display:flex;gap:28px;flex-wrap:wrap;justify-content:center;}
+  .pcard{background:var(--cream);color:var(--ink);border-radius:18px;padding:34px 30px;max-width:320px;transform:rotate(-3deg);box-shadow:8px 8px 0 rgba(0,0,0,0.18);transition:transform .3s;}
+  .pcard:nth-child(2){transform:rotate(2deg);}
+  .pcard:nth-child(3){transform:rotate(-1.5deg);}
+  .pcard:hover{transform:rotate(0) translateY(-6px);}
+  .pcard h4{font-family:var(--font-display);font-size:1.1rem;text-transform:uppercase;margin:0 0 12px;color:var(--orange-dark);}
+  .pcard p{margin:0;font-size:0.96rem;line-height:1.65;}
+</style>
+<section id="principles">
+  <div class="section-label">What I believe</div>
+  <h2>Apparently, this<br>is how I work</h2>
+  <div class="cards-stack">
+    <div class="pcard"><h4>Research-obsessed</h4><p>If a decision isn't grounded in what real people actually do, it's a guess with good typography. I'd rather start slower and ship something that holds up.</p></div>
+    <div class="pcard"><h4>Nerding out on usability</h4><p>I get genuinely into the small stuff — the tap target that's 4px too small, the form field that asks twice. That's where trust is won or lost.</p></div>
+    <div class="pcard"><h4>Allergic to generic</h4><p>A brand or product should feel like it could only belong to the people it's for. Template-shaped work is the fastest way to be forgotten.</p></div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<style>
+  #faq{padding:120px 4vw;}
+  #faq .section-label{text-align:left;}
+  #faq h2{font-family:var(--font-display);font-size:clamp(2.2rem,6vw,4.2rem);text-transform:uppercase;margin:8px 0 60px;}
+  .faq-item{border-bottom:2.5px solid var(--ink);padding:26px 0;cursor:pointer;}
+  .faq-q{display:flex;justify-content:space-between;align-items:center;font-weight:700;font-size:1.05rem;gap:20px;}
+  .faq-q .plus{width:30px;height:30px;border-radius:50%;border:2.5px solid var(--ink);display:flex;align-items:center;justify-content:center;flex-shrink:0;transition:transform .3s, background .3s;font-weight:700;}
+  .faq-item.open .faq-q .plus{transform:rotate(135deg);background:var(--orange);color:var(--cream);border-color:var(--orange);}
+  .faq-a{max-height:0;overflow:hidden;transition:max-height .45s ease;}
+  .faq-a p{margin:16px 0 0;color:#3a3433;line-height:1.7;max-width:60ch;font-size:0.98rem;}
+</style>
+<section id="faq">
+  <div class="section-label">Frequently asked questions</div>
+  <h2>Things you<br>might ask</h2>
+  <div class="faq-list">
+    <div class="faq-item"><div class="faq-q">What kind of projects do you take on?<span class="plus">+</span></div><div class="faq-a"><p>UX research and design work mostly, from usability audits to full product redesigns, alongside the SEO and content side that gets the result found. I like projects where there's a real behavioural question to answer.</p></div></div>
+    <div class="faq-item"><div class="faq-q">Do you work with early-stage products?<span class="plus">+</span></div><div class="faq-a"><p>Yes — early is often the best time, before assumptions get baked into the roadmap. I can start with a small round of research even on a rough concept.</p></div></div>
+    <div class="faq-item"><div class="faq-q">Can you work with a product that already exists?<span class="plus">+</span></div><div class="faq-a"><p>Definitely. A usability audit on something already live usually turns up the highest-impact fixes fastest, since there's real usage to study.</p></div></div>
+    <div class="faq-item"><div class="faq-q">Do you work with clients outside Ontario?<span class="plus">+</span></div><div class="faq-a"><p>Yes, research and design work happens remotely with teams anywhere; interviews and testing are usually run over video regardless of location.</p></div></div>
+    <div class="faq-item"><div class="faq-q">How involved do I need to be?<span class="plus">+</span></div><div class="faq-a"><p>As involved as you want. Some projects need weekly check-ins, others just a kickoff and a review at the end. We figure that out upfront.</p></div></div>
+    <div class="faq-item"><div class="faq-q">Do you handle the SEO and content too?<span class="plus">+</span></div><div class="faq-a"><p>Yes — it's one integrated practice, not a handoff between two different people with two different opinions of the brand.</p></div></div>
+  </div>
+</section>
+
+<!-- CONTACT / FOOTER -->
+<style>
+  #contact{background:var(--orange);color:var(--cream);padding:min(10vw,120px) 4vw 60px;position:relative;overflow:hidden;}
+  .ring-tile{position:absolute;inset:0;opacity:0.15;background-image:radial-gradient(circle, transparent 46%, var(--cream) 47%, var(--cream) 50%, transparent 51%);background-size:160px 160px;}
+  #contact .inner{position:relative;}
+  #contact h2{font-family:var(--font-display);font-size:clamp(2.4rem,8vw,5.6rem);line-height:1;margin:0 0 40px;text-transform:uppercase;}
+  .cta-row{display:flex;align-items:center;gap:20px;margin-bottom:70px;flex-wrap:wrap;}
+  .cta-pill{background:var(--ink);color:var(--cream);border-radius:999px;padding:16px 16px 16px 28px;display:inline-flex;align-items:center;gap:16px;font-weight:700;font-size:1.05rem;text-decoration:none;}
+  .cta-pill .circ{width:38px;height:38px;border-radius:50%;background:var(--cream);color:var(--ink);display:flex;align-items:center;justify-content:center;transition:transform .3s;}
+  .cta-pill:hover .circ{transform:rotate(45deg);}
+  .foot-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:30px;margin-bottom:60px;font-size:0.92rem;}
+  .foot-grid .col b{display:block;margin-bottom:14px;font-weight:700;}
+  .foot-grid a{display:block;text-decoration:none;opacity:0.9;margin-bottom:8px;}
+  .foot-grid a:hover{opacity:1;text-decoration:underline;}
+  .foot-wordmark{font-family:var(--font-display);font-size:clamp(3rem,16vw,11rem);line-height:0.8;color:transparent;-webkit-text-stroke:2px var(--cream);text-stroke:2px var(--cream);text-transform:uppercase;white-space:nowrap;overflow:hidden;margin:0 -4vw;padding:0 4vw;}
+  .foot-bottom{display:flex;justify-content:space-between;margin-top:30px;font-size:0.8rem;opacity:0.85;flex-wrap:wrap;gap:10px;}
+  @media (max-width:760px){.foot-grid{grid-template-columns:repeat(2,1fr);}}
 </style>
 <section id="contact">
-  <div class="section-label">Let's talk</div>
-  <a class="cta-pill" href="#contact" onclick="return false;">Let's make it happen</a>
+  <div class="ring-tile"></div>
+  <div class="inner">
+    <div class="section-label" style="color:var(--ink);">Let's talk</div>
+    <h2>Okay, that's enough<br>scrolling</h2>
+    <div class="cta-row"><a class="cta-pill" href="#contact" onclick="return false;">Start a project <span class="circ">↗</span></a></div>
+    <div class="foot-grid">
+      <div class="col"><b>Main menu</b><a href="#work">Work</a><a href="#about">About me</a><a href="#approach">Approach</a><a href="#faq">FAQ</a></div>
+      <div class="col"><b>Based in</b><span>Kingston, Ontario</span><span>Canada</span></div>
+      <div class="col"><b>Practice</b><span>UX Design</span><span>Digital Marketing</span></div>
+      <div class="col"><b>Studio hours</b><span>Monday – Friday</span><span>Open to new projects</span></div>
+    </div>
+    <div class="foot-wordmark" id="footWordmark">VIENNA F.</div>
+    <div class="foot-bottom">
+      <div>© Vienna Fernandes — all rights reserved</div>
+      <div>Handmade by hand. Well, by code.</div>
+    </div>
+  </div>
 </section>
-<footer>
-  <div>© Vienna Fernandes — Kingston, Ontario</div>
-  <div>UX Design · Digital Marketing</div>
-</footer>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
 <script>
 gsap.registerPlugin(ScrollTrigger);
 
+/* custom cursor dot */
+(function(){
+  const dot = document.getElementById('cursorDot');
+  window.addEventListener('pointermove', e=>{
+    dot.style.transform = `translate(${e.clientX}px, ${e.clientY}px) translate(-50%,-50%)`;
+  });
+})();
+
+/* mobile overlay menu */
+const overlay = document.getElementById('overlay-menu');
+document.getElementById('menuToggle').addEventListener('click', ()=> overlay.classList.add('open'));
+document.getElementById('menuClose').addEventListener('click', ()=> overlay.classList.remove('open'));
+overlay.querySelectorAll('a').forEach(a=> a.addEventListener('click', ()=> overlay.classList.remove('open')));
+
 /* marquee content */
-const words = ["Let's design something people actually use","UX Research","SEO","Content"];
-document.getElementById('banner-track').innerHTML = (words.concat(words)).map(w=>`<span>${w}</span>`).join('');
+const mwords = ["Let's design something people actually use","UX Research","SEO","Content Strategy"];
+document.getElementById('banner-track').innerHTML = (mwords.concat(mwords)).map(w=>`<span>${w}</span>`).join('');
 
 /* hero entrance */
 gsap.from('.hero-head h1', {autoAlpha:0, y:40, duration:1, ease:'power3.out'});
 gsap.from('.float-pill', {autoAlpha:0, scale:0.7, stagger:0.12, duration:0.8, delay:0.4, ease:'back.out(2)'});
-gsap.from('.hero-figs svg', {autoAlpha:0, y:60, stagger:0.15, duration:0.9, delay:0.5, ease:'power3.out'});
+gsap.from('.hero-sub', {autoAlpha:0, y:20, duration:0.9, delay:0.5, ease:'power3.out'});
+gsap.from('.hero-figs svg', {autoAlpha:0, y:60, stagger:0.15, duration:0.9, delay:0.6, ease:'power3.out'});
 gsap.to('.ring', {y:-40, ease:'none', scrollTrigger:{trigger:'#hero', start:'top top', end:'bottom top', scrub:true}});
 
 /* word-by-word scroll-scrubbed reveal */
@@ -245,10 +446,7 @@ gsap.to('.ring', {y:-40, ease:'none', scrollTrigger:{trigger:'#hero', start:'top
   el.innerHTML = words.map(w=>`<span class="w">${w}</span>`).join(' ');
   const spans = el.querySelectorAll('.w');
   ScrollTrigger.create({
-    trigger: el,
-    start: 'top 75%',
-    end: 'bottom 35%',
-    scrub: 0.4,
+    trigger: el, start: 'top 75%', end: 'bottom 35%', scrub: 0.4,
     onUpdate: self => {
       const lit = Math.floor(self.progress * spans.length);
       spans.forEach((s,i)=> s.classList.toggle('lit', i < lit));
@@ -256,19 +454,60 @@ gsap.to('.ring', {y:-40, ease:'none', scrollTrigger:{trigger:'#hero', start:'top
   });
 })();
 
-/* project rail + services reveal */
-gsap.utils.toArray('.proj-card').forEach((card,i)=>{
-  gsap.from(card, {autoAlpha:0, y:50, duration:0.8, ease:'power3.out',
-    scrollTrigger:{trigger:card, start:'top 92%'}});
+gsap.utils.toArray('.stat-card').forEach((c,i)=>{
+  gsap.from(c, {autoAlpha:0, y:30, duration:0.6, delay:i*0.08, ease:'power3.out',
+    scrollTrigger:{trigger:'.stat-strip', start:'top 88%'}});
 });
-gsap.utils.toArray('.svc-row').forEach((row)=>{
-  gsap.from(row, {autoAlpha:0, x:-40, duration:0.7, ease:'power3.out',
-    scrollTrigger:{trigger:row, start:'top 90%'}});
+
+gsap.utils.toArray('.tl-step').forEach((el)=>{
+  gsap.from(el, {autoAlpha:0, x:-30, duration:0.7, ease:'power3.out',
+    scrollTrigger:{trigger:el, start:'top 88%'}});
 });
-gsap.from('#services h2', {autoAlpha:0, y:40, duration:0.9, ease:'power3.out',
-  scrollTrigger:{trigger:'#services', start:'top 80%'}});
+
+/* case study expand/collapse */
+document.querySelectorAll('.case').forEach(card=>{
+  const detail = card.querySelector('.case-detail');
+  card.addEventListener('click', (e)=>{
+    document.querySelectorAll('.case-detail').forEach(d=>{ if(d!==detail) d.style.maxHeight = null; });
+    if(detail.style.maxHeight){ detail.style.maxHeight = null; }
+    else { detail.style.maxHeight = detail.scrollHeight + 'px'; }
+  });
+});
+
+/* services winding path draw */
+(function(){
+  const path = document.getElementById('svcpath');
+  const len = path.getTotalLength ? path.getTotalLength() : 1000;
+  gsap.set(path, {strokeDasharray: 1000, strokeDashoffset: 1000});
+  gsap.to(path, {
+    strokeDashoffset: 0, ease:'none',
+    scrollTrigger:{ trigger:'.path-wrap', start:'top 70%', end:'bottom 70%', scrub:0.6 }
+  });
+})();
+gsap.utils.toArray('.svc-item').forEach((item,i)=>{
+  gsap.from(item, {autoAlpha:0, y:40, duration:0.8, ease:'power3.out',
+    scrollTrigger:{trigger:item, start:'top 85%'}});
+});
+
+gsap.utils.toArray('.pcard').forEach((c,i)=>{
+  gsap.from(c, {autoAlpha:0, y:50, rotate:0, duration:0.7, delay:i*0.1, ease:'power3.out',
+    scrollTrigger:{trigger:'.cards-stack', start:'top 85%'}});
+});
+
+/* FAQ accordion */
+document.querySelectorAll('.faq-item').forEach(item=>{
+  const ans = item.querySelector('.faq-a');
+  item.addEventListener('click', ()=>{
+    const isOpen = item.classList.contains('open');
+    document.querySelectorAll('.faq-item.open').forEach(o=>{ o.classList.remove('open'); o.querySelector('.faq-a').style.maxHeight = null; });
+    if(!isOpen){ item.classList.add('open'); ans.style.maxHeight = ans.scrollHeight + 'px'; }
+  });
+});
+
+gsap.from('#contact h2', {autoAlpha:0, y:40, duration:0.9, ease:'power3.out',
+  scrollTrigger:{trigger:'#contact', start:'top 80%'}});
 gsap.from('.cta-pill', {autoAlpha:0, scale:0.85, duration:0.8, ease:'back.out(1.6)',
-  scrollTrigger:{trigger:'#contact', start:'top 85%'}});
+  scrollTrigger:{trigger:'#contact', start:'top 70%'}});
 </script>
 </body>
 </html>

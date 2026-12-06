@@ -70,12 +70,12 @@
   .pill-btn.active{background:var(--ink);color:#fff;border-color:var(--ink);}
   .clock{font-variant-numeric:tabular-nums;font-weight:700;color:var(--grey-600);font-size:14px;min-width:68px;text-align:right;}
 
-  /* ---------- Screens ---------- */
-  .screen{position:absolute;inset:0;display:flex;flex-direction:column;opacity:0;pointer-events:none;
-    transform:translateY(24px) scale(.985);transition:opacity .45s var(--ease),transform .45s var(--ease);}
-  .screen.active{opacity:1;pointer-events:auto;transform:translateY(0) scale(1);}
-  .screen-body{flex:1;overflow-y:auto;padding:116px 36px 140px;}
+  /* ---------- Screens (GSAP-driven; no CSS transitions so JS owns the motion) ---------- */
+  .screen{position:absolute;inset:0;display:flex;flex-direction:column;opacity:0;pointer-events:none;will-change:transform,opacity;}
+  .screen.active{pointer-events:auto;}
+  .screen-body{flex:1;overflow-y:auto;padding:116px 36px 140px;perspective:1400px;}
   .screen-body::-webkit-scrollbar{display:none;}
+  .hero-canvas{position:absolute;inset:0;z-index:1;}
 
   /* ---------- Idle / Attract ---------- */
   #screen-idle{background:
@@ -124,10 +124,14 @@
   .hero .pts b{display:block;font-size:22px;}
   .hero .pts span{font-size:12px;font-weight:700;opacity:.85;}
   .grid{display:grid;grid-template-columns:1fr 1fr;gap:18px;}
-  .tile{background:#fff;border:1px solid var(--grey-200);border-radius:var(--radius);padding:24px;cursor:pointer;
-    display:flex;flex-direction:column;gap:14px;transition:transform .18s var(--ease),box-shadow .18s var(--ease);
+  .tile{background:linear-gradient(165deg,#ffffff,#fcfcfd);border:1px solid var(--grey-200);border-radius:var(--radius);padding:24px;cursor:pointer;
+    display:flex;flex-direction:column;gap:14px;will-change:transform;transform-style:preserve-3d;
     box-shadow:var(--shadow-md);position:relative;overflow:hidden;}
-  .tile:active{transform:scale(.97);}
+  .tile:before{content:"";position:absolute;inset:0;border-radius:inherit;padding:1px;
+    background:linear-gradient(140deg,rgba(255,255,255,.9),rgba(227,53,13,0) 40%);
+    -webkit-mask:linear-gradient(#fff 0 0) content-box,linear-gradient(#fff 0 0);-webkit-mask-composite:xor;mask-composite:exclude;
+    pointer-events:none;}
+  .tile .icon,.tile h3,.tile p,.tile .badge{transform:translateZ(28px);}
   .tile .icon{width:58px;height:58px;border-radius:18px;display:flex;align-items:center;justify-content:center;font-size:28px;}
   .tile h3{margin:0;font-size:19px;}
   .tile p{margin:0;font-size:13.5px;color:var(--grey-600);line-height:1.4;}
@@ -149,10 +153,12 @@
   /* ---------- Generic nav footer ---------- */
   .footer-nav{position:absolute;left:0;right:0;bottom:0;padding:18px 28px;display:flex;align-items:center;
     justify-content:space-between;background:linear-gradient(0deg,#fff 60%,rgba(255,255,255,0));z-index:40;}
-  .btn{border:none;border-radius:18px;padding:18px 30px;font-size:17px;font-weight:800;cursor:pointer;
-    transition:transform .15s var(--ease);}
-  .btn:active{transform:scale(.95);}
+  .btn{border:none;border-radius:18px;padding:18px 30px;font-size:17px;font-weight:800;cursor:pointer;position:relative;overflow:hidden;}
   .btn-primary{background:linear-gradient(135deg,#FF5A32,var(--primary));color:#fff;box-shadow:0 14px 28px -12px rgba(227,53,13,.55);}
+  .btn-primary:before{content:"";position:absolute;top:0;bottom:0;width:60%;
+    background:linear-gradient(100deg,transparent,rgba(255,255,255,.35),transparent);
+    left:-80%;animation:sheen 3.2s ease-in-out infinite;}
+  @keyframes sheen{0%,25%{left:-80%}60%,100%{left:140%}}
   .btn-ghost{background:var(--grey-100);color:var(--ink);border:1px solid var(--grey-200);}
   .btn-wide{flex:1;text-align:center;}
   .btn[disabled]{opacity:.4;pointer-events:none;}
@@ -164,7 +170,7 @@
   .scan-laser{position:absolute;left:8%;right:8%;height:3px;background:linear-gradient(90deg,transparent,#ff3b3b,transparent);
     animation:laser 1.6s linear infinite;box-shadow:0 0 18px 2px rgba(255,59,59,.8);}
   @keyframes laser{0%{top:30%}50%{top:70%}100%{top:30%}}
-  .scan-item-icon{font-size:70px;filter:drop-shadow(0 10px 20px rgba(0,0,0,.5));animation:drop .5s var(--ease);}
+  .scan-item-icon{font-size:70px;filter:drop-shadow(0 10px 20px rgba(0,0,0,.5));}
   @keyframes drop{from{transform:translateY(-30px) scale(.8);opacity:0}to{transform:translateY(0) scale(1);opacity:1}}
   .scan-hint{position:absolute;bottom:16px;color:#aaa;font-size:12.5px;}
   .cart-panel{width:280px;background:#fff;border:1px solid var(--grey-200);border-radius:var(--radius);
@@ -173,7 +179,7 @@
     align-items:center;font-weight:800;}
   .cart-list{flex:1;overflow-y:auto;padding:8px 14px;}
   .cart-row{display:flex;align-items:center;gap:10px;padding:10px 0;border-bottom:1px dashed var(--grey-200);
-    animation:slideIn .35s var(--ease);}
+    }
   @keyframes slideIn{from{opacity:0;transform:translateX(16px)}to{opacity:1;transform:translateX(0)}}
   .cart-row .em{font-size:22px;width:30px;text-align:center;}
   .cart-row .nm{flex:1;font-size:13.5px;font-weight:600;}
@@ -229,7 +235,7 @@
   .success-check{width:120px;height:120px;border-radius:50%;background:var(--pco-green);display:flex;align-items:center;
     justify-content:center;font-size:62px;color:#fff;animation:pop .5s var(--ease);}
   @keyframes pop{0%{transform:scale(0)}70%{transform:scale(1.12)}100%{transform:scale(1)}}
-  .confetti-piece{position:absolute;top:-20px;width:8px;height:14px;animation:fall linear forwards;}
+  .confetti-piece{position:absolute;top:-20px;width:8px;height:14px;}
   @keyframes fall{to{transform:translateY(900px) rotate(540deg);opacity:0}}
 
   /* ---------- Deli / Bakery ---------- */
@@ -311,6 +317,7 @@
   <section class="screen active" id="screen-idle">
     <div class="idle-bg"><div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div>
       <div class="stripe top"></div><div class="stripe bottom"></div></div>
+    <canvas id="heroCanvas" class="hero-canvas"></canvas>
     <div class="idle-content">
       <div class="idle-logo">L</div>
       <div class="idle-eyebrow"><span class="lang-en">PC Optimum · Self-Serve Kiosk</span><span class="lang-fr">PC Optimum · Borne libre‑service</span></div>
@@ -488,19 +495,151 @@
 
 </div>
 
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script>
 (function(){
   const kiosk = document.getElementById('kiosk');
   const chrome = document.getElementById('chrome');
   const screens = document.querySelectorAll('.screen');
+  const hasGSAP = typeof gsap !== 'undefined';
 
+  // ================= THREE.JS — idle hero gem =================
+  (function initHero3D(){
+    if(typeof THREE === 'undefined') return;
+    const canvas = document.getElementById('heroCanvas');
+    const renderer = new THREE.WebGLRenderer({canvas, antialias:true, alpha:true});
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio,2));
+    const scene = new THREE.Scene();
+    const camera = new THREE.PerspectiveCamera(45, 1, 0.1, 100);
+    camera.position.set(0,0,7);
+
+    const group = new THREE.Group();
+    scene.add(group);
+
+    const gem = new THREE.Mesh(
+      new THREE.IcosahedronGeometry(1.35, 1),
+      new THREE.MeshPhysicalMaterial({color:0xffffff, metalness:.55, roughness:.12, clearcoat:1, clearcoatRoughness:.1, transmission:.25, thickness:1.2, envMapIntensity:1.2})
+    );
+    group.add(gem);
+
+    const wire = new THREE.Mesh(
+      new THREE.IcosahedronGeometry(1.42, 1),
+      new THREE.MeshBasicMaterial({color:0xE3350D, wireframe:true, transparent:true, opacity:.25})
+    );
+    group.add(wire);
+
+    const ringColors = [0xE3350D, 0xFF8A3D, 0xFF3D81, 0x8B2FE0];
+    const orbiters = [];
+    for(let i=0;i<4;i++){
+      const m = new THREE.Mesh(
+        new THREE.SphereGeometry(0.12,24,24),
+        new THREE.MeshStandardMaterial({color:ringColors[i], emissive:ringColors[i], emissiveIntensity:.6, roughness:.3, metalness:.4})
+      );
+      const radius = 2.5, speed = 0.4+i*0.15, offset = (i/4)*Math.PI*2;
+      orbiters.push({mesh:m, radius, speed, offset, tilt:0.5+i*0.12});
+      scene.add(m);
+    }
+
+    scene.add(new THREE.AmbientLight(0xffffff, .55));
+    const key = new THREE.PointLight(0xE3350D, 2.2, 20); key.position.set(4,3,5); scene.add(key);
+    const rim = new THREE.PointLight(0x8B2FE0, 1.6, 20); rim.position.set(-4,-2,4); scene.add(rim);
+    const fill = new THREE.PointLight(0xFF8A3D, 1.1, 20); fill.position.set(0,-4,3); scene.add(fill);
+
+    function resize(){
+      const el = document.getElementById('screen-idle');
+      const w = el.clientWidth || window.innerWidth, h = el.clientHeight || window.innerHeight;
+      renderer.setSize(w,h,false);
+      camera.aspect = w/h; camera.updateProjectionMatrix();
+    }
+    window.addEventListener('resize', resize); resize();
+
+    let raf, t=0, running=true;
+    function animate(){
+      raf = requestAnimationFrame(animate);
+      t += 0.01;
+      group.rotation.y += 0.004;
+      group.rotation.x = Math.sin(t*0.4)*0.15;
+      orbiters.forEach(o=>{
+        const a = t*o.speed + o.offset;
+        o.mesh.position.set(Math.cos(a)*o.radius, Math.sin(a*1.3)*o.tilt, Math.sin(a)*o.radius);
+      });
+      renderer.render(scene, camera);
+    }
+    animate();
+    // pause rendering when idle screen isn't visible (saves GPU on a kiosk running all day)
+    const idleEl = document.getElementById('screen-idle');
+    new MutationObserver(()=>{
+      const visible = idleEl.classList.contains('active');
+      if(visible && !running){ running=true; animate(); }
+      if(!visible && running){ running=false; cancelAnimationFrame(raf); }
+    }).observe(idleEl, {attributes:true, attributeFilter:['class']});
+  })();
+
+  // ================= Press micro-interaction (GSAP) =================
+  function wirePress(selector, downScale){
+    document.querySelectorAll(selector).forEach(el=>{
+      if(!hasGSAP) return;
+      el.addEventListener('pointerdown', ()=> gsap.to(el, {scale:downScale||.94, duration:.12, ease:'power2.out'}));
+      ['pointerup','pointerleave','pointercancel'].forEach(ev=>
+        el.addEventListener(ev, ()=> gsap.to(el, {scale:1, duration:.25, ease:'back.out(2)'})));
+    });
+  }
+  wirePress('.btn, .quick-item, .pay-method, .key, .cat-chip, .slot, .pill-btn, .tile');
+
+  // ================= 3D tilt on tiles =================
+  document.querySelectorAll('.tile').forEach(tile=>{
+    tile.addEventListener('pointermove', e=>{
+      const r = tile.getBoundingClientRect();
+      const px = (e.clientX - r.left)/r.width - .5, py = (e.clientY - r.top)/r.height - .5;
+      if(hasGSAP) gsap.to(tile, {rotateX: py*-10, rotateY: px*10, duration:.4, ease:'power2.out', transformPerspective:700});
+    });
+    tile.addEventListener('pointerleave', ()=>{
+      if(hasGSAP) gsap.to(tile, {rotateX:0, rotateY:0, duration:.6, ease:'elastic.out(1,0.5)'});
+    });
+  });
+
+  // ================= Screen transitions (GSAP timeline) =================
   function go(id){
-    screens.forEach(s=>s.classList.remove('active'));
-    document.getElementById('screen-'+id).classList.add('active');
-    chrome.classList.toggle('show', id!=='idle');
+    const current = document.querySelector('.screen.active');
+    const next = document.getElementById('screen-'+id);
+    if(current === next) return;
+
     if(id==='map') buildMap();
     if(id==='deli') renderDeli();
     if(id==='pay'){ document.getElementById('payAmount').textContent = document.getElementById('grandTotal').textContent; }
+
+    chrome.classList.toggle('show', id!=='idle');
+
+    if(!hasGSAP){
+      screens.forEach(s=>s.classList.remove('active'));
+      next.classList.add('active');
+      return;
+    }
+
+    const tl = gsap.timeline();
+    if(current){
+      tl.to(current, {opacity:0, y:-14, scale:.97, duration:.32, ease:'power2.inOut',
+        onComplete:()=> current.classList.remove('active')});
+    }
+    tl.call(()=> next.classList.add('active'));
+    tl.fromTo(next, {opacity:0, y:26, scale:.97}, {opacity:1, y:0, scale:1, duration:.55, ease:'power3.out'}, current? '-=0.05':0);
+
+    const reveal = next.querySelectorAll('.tile,.promo-card,.deli-item,.offer-card,.result-row,.idle-chip');
+    if(reveal.length){
+      tl.fromTo(reveal, {opacity:0, y:22}, {opacity:1, y:0, duration:.45, stagger:0.055, ease:'power2.out'}, '-=0.3');
+    }
+
+    if(id==='home') animateCount(document.querySelector('.hero .pts b'), 12480);
+    if(id==='pco') animateCount(document.querySelector('.pco-pts'), 12480, ' pts');
+    if(id==='receipt') gsap.fromTo('.success-check',{scale:0,rotate:-30},{scale:1,rotate:0,duration:.6,ease:'back.out(2.2)'});
+  }
+  function animateCount(el, to, suffix){
+    if(!el) return;
+    const obj = {v:0};
+    gsap.to(obj, {v:to, duration:1.1, ease:'power2.out', onUpdate:()=>{
+      el.textContent = Math.round(obj.v).toLocaleString() + (suffix||'');
+    }});
   }
   document.querySelectorAll('[data-go]').forEach(el=>{
     el.addEventListener('click', ()=> go(el.getAttribute('data-go')));
@@ -558,7 +697,10 @@
   function addToCart(it){
     cart.push(it);
     scanIcon.textContent = it.em;
-    scanIcon.style.animation='none'; void scanIcon.offsetWidth; scanIcon.style.animation='drop .5s var(--ease)';
+    if(hasGSAP){
+      gsap.fromTo(scanIcon, {y:-40, scale:.4, opacity:0, rotate:-15},
+        {y:0, scale:1, opacity:1, rotate:0, duration:.7, ease:'elastic.out(1,0.55)'});
+    }
     renderCart();
   }
   function renderCart(){
@@ -570,6 +712,7 @@
       row.innerHTML = `<div class="em">${it.em}</div><div class="nm">${it.nm}</div><div class="pr">$${it.pr.toFixed(2)}</div>`;
       list.appendChild(row);
     });
+    if(hasGSAP) gsap.fromTo('.cart-row', {opacity:0, x:18}, {opacity:1, x:0, duration:.4, stagger:0.04, ease:'power2.out'});
     document.getElementById('cartCount').textContent = cart.length;
     const sub = cart.reduce((a,b)=>a+b.pr,0);
     const tax = sub*0.13;
@@ -594,15 +737,27 @@
     setTimeout(()=>{ go('receipt'); cart=[]; renderCart(); }, 650);
   });
   function launchConfetti(){
-    const colors=['#E3350D','#00884a','#FF8A3D','#8B2FE0'];
-    for(let i=0;i<40;i++){
+    const colors=['#E3350D','#00884a','#FF8A3D','#8B2FE0','#FF3D81'];
+    const stage = document.getElementById('payStage');
+    for(let i=0;i<48;i++){
       const p=document.createElement('div');
       p.className='confetti-piece';
       p.style.left = Math.random()*100+'%';
+      p.style.top = '-20px';
       p.style.background = colors[i%colors.length];
-      p.style.animationDuration = (1.2+Math.random())+'s';
-      document.getElementById('payStage').appendChild(p);
-      setTimeout(()=>p.remove(),2200);
+      p.style.borderRadius = Math.random()>.5 ? '50%' : '2px';
+      stage.appendChild(p);
+      if(hasGSAP){
+        gsap.to(p, {
+          y: 500+Math.random()*350,
+          x: (Math.random()-.5)*220,
+          rotate: (Math.random()-.5)*720,
+          opacity:0,
+          duration: 1.1+Math.random()*0.9,
+          ease:'power1.in',
+          onComplete:()=>p.remove()
+        });
+      } else setTimeout(()=>p.remove(),2200);
     }
   }
   document.getElementById('btnFinish').addEventListener('click', ()=> go('idle'));

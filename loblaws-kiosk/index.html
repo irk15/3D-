@@ -1,0 +1,695 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>Loblaws Kiosk — Advanced Concept</title>
+<style>
+  :root{
+    --yellow:#FFD200;
+    --yellow-deep:#F5B700;
+    --black:#111111;
+    --ink:#1a1a1a;
+    --paper:#ffffff;
+    --grey-100:#f4f4f5;
+    --grey-200:#e7e7ea;
+    --grey-400:#a3a3ab;
+    --grey-600:#6b6b74;
+    --pco-green:#00884a;
+    --pco-blue:#0057a3;
+    --danger:#d8342a;
+    --radius:28px;
+    --radius-sm:16px;
+    --shadow-lg:0 30px 60px -20px rgba(0,0,0,.35);
+    --shadow-md:0 14px 30px -12px rgba(0,0,0,.25);
+    --ease:cubic-bezier(.22,1,.36,1);
+  }
+  *{box-sizing:border-box;}
+  html,body{height:100%;}
+  body{
+    margin:0;font-family:"Segoe UI",-apple-system,BlinkMacSystemFont,Roboto,Helvetica,Arial,sans-serif;
+    background:#0a0a0a;color:var(--ink);overflow:hidden;
+  }
+  #kiosk{
+    position:relative;width:100vw;height:100vh;max-width:1080px;max-height:1920px;
+    margin:0 auto;background:var(--paper);overflow:hidden;
+    box-shadow:0 0 120px rgba(0,0,0,.6);
+  }
+  [data-az]{font-size:1.4rem;}
+
+  /* ---------- Chrome: header ---------- */
+  .chrome{position:absolute;top:0;left:0;right:0;height:92px;z-index:50;display:flex;align-items:center;
+    justify-content:space-between;padding:0 28px;background:rgba(17,17,17,.0);pointer-events:none;}
+  .chrome.show{pointer-events:auto;}
+  .brand{display:flex;align-items:center;gap:12px;color:var(--black);}
+  .brand .mark{width:44px;height:44px;border-radius:50%;background:var(--black);display:flex;align-items:center;
+    justify-content:center;color:var(--yellow);font-weight:800;font-size:20px;}
+  .brand .word{font-weight:800;font-size:22px;letter-spacing:.3px;}
+  .chrome-right{display:flex;align-items:center;gap:10px;}
+  .pill-btn{
+    display:flex;align-items:center;gap:8px;background:var(--grey-100);border:1px solid var(--grey-200);
+    border-radius:999px;padding:10px 16px;font-weight:700;font-size:14px;color:var(--ink);cursor:pointer;
+    transition:transform .15s var(--ease),background .15s;
+  }
+  .pill-btn:active{transform:scale(.94);background:var(--grey-200);}
+  .pill-btn.active{background:var(--black);color:var(--yellow);border-color:var(--black);}
+  .clock{font-variant-numeric:tabular-nums;font-weight:700;color:var(--grey-600);font-size:14px;min-width:68px;text-align:right;}
+
+  /* ---------- Screens ---------- */
+  .screen{position:absolute;inset:0;display:flex;flex-direction:column;opacity:0;pointer-events:none;
+    transform:translateY(24px) scale(.985);transition:opacity .45s var(--ease),transform .45s var(--ease);}
+  .screen.active{opacity:1;pointer-events:auto;transform:translateY(0) scale(1);}
+  .screen-body{flex:1;overflow-y:auto;padding:116px 36px 140px;}
+  .screen-body::-webkit-scrollbar{display:none;}
+
+  /* ---------- Idle / Attract ---------- */
+  #screen-idle{background:var(--black);}
+  .idle-bg{position:absolute;inset:0;overflow:hidden;}
+  .blob{position:absolute;border-radius:50%;filter:blur(60px);opacity:.55;animation:float 14s ease-in-out infinite;}
+  .blob.b1{width:520px;height:520px;background:radial-gradient(circle,var(--yellow),transparent 70%);top:-160px;left:-120px;}
+  .blob.b2{width:460px;height:460px;background:radial-gradient(circle,var(--pco-green),transparent 70%);bottom:-140px;right:-100px;animation-delay:-5s;}
+  .blob.b3{width:360px;height:360px;background:radial-gradient(circle,var(--pco-blue),transparent 70%);bottom:30%;left:10%;animation-delay:-9s;}
+  @keyframes float{0%,100%{transform:translate(0,0)}50%{transform:translate(40px,-30px)}}
+  .idle-content{position:relative;z-index:2;flex:1;display:flex;flex-direction:column;align-items:center;
+    justify-content:center;text-align:center;color:#fff;padding:40px;gap:28px;}
+  .idle-logo{width:110px;height:110px;border-radius:50%;background:var(--yellow);display:flex;align-items:center;
+    justify-content:center;font-weight:900;font-size:44px;color:var(--black);box-shadow:0 0 0 10px rgba(255,210,0,.12);
+    animation:pulseRing 2.6s ease-in-out infinite;}
+  @keyframes pulseRing{0%,100%{box-shadow:0 0 0 10px rgba(255,210,0,.12)}50%{box-shadow:0 0 0 26px rgba(255,210,0,.04)}}
+  .idle-title{font-size:44px;font-weight:800;letter-spacing:-.5px;}
+  .idle-sub{font-size:19px;color:#cfcfcf;max-width:520px;line-height:1.5;}
+  .tap-cta{margin-top:10px;background:var(--yellow);color:var(--black);border:none;border-radius:999px;
+    padding:22px 54px;font-size:22px;font-weight:800;cursor:pointer;box-shadow:var(--shadow-lg);
+    animation:bob 2.2s ease-in-out infinite;}
+  @keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+  .idle-chips{position:relative;z-index:2;display:flex;gap:14px;justify-content:center;padding-bottom:46px;flex-wrap:wrap;}
+  .idle-chip{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.18);color:#fff;border-radius:999px;
+    padding:10px 18px;font-size:13.5px;font-weight:600;display:flex;align-items:center;gap:8px;}
+  .idle-chip .dot{width:7px;height:7px;border-radius:50%;background:var(--yellow);}
+
+  /* ---------- Home ---------- */
+  #screen-home{background:linear-gradient(180deg,#fff 0%,var(--grey-100) 100%);}
+  .hero{margin:0 0 22px;padding:26px 28px;border-radius:var(--radius);background:var(--black);color:#fff;
+    display:flex;align-items:center;justify-content:space-between;gap:16px;box-shadow:var(--shadow-md);}
+  .hero h1{margin:0 0 6px;font-size:26px;}
+  .hero p{margin:0;color:#cfcfcf;font-size:14.5px;}
+  .hero .pts{background:var(--yellow);color:var(--black);border-radius:16px;padding:14px 18px;text-align:center;min-width:120px;}
+  .hero .pts b{display:block;font-size:22px;}
+  .hero .pts span{font-size:12px;font-weight:700;}
+  .grid{display:grid;grid-template-columns:1fr 1fr;gap:18px;}
+  .tile{background:#fff;border:1px solid var(--grey-200);border-radius:var(--radius);padding:24px;cursor:pointer;
+    display:flex;flex-direction:column;gap:14px;transition:transform .18s var(--ease),box-shadow .18s var(--ease);
+    box-shadow:var(--shadow-md);position:relative;overflow:hidden;}
+  .tile:active{transform:scale(.97);}
+  .tile .icon{width:58px;height:58px;border-radius:18px;display:flex;align-items:center;justify-content:center;font-size:28px;}
+  .tile h3{margin:0;font-size:19px;}
+  .tile p{margin:0;font-size:13.5px;color:var(--grey-600);line-height:1.4;}
+  .tile .badge{position:absolute;top:18px;right:18px;background:var(--pco-green);color:#fff;font-size:11px;
+    font-weight:800;padding:5px 10px;border-radius:999px;}
+  .tile.yellow .icon{background:#FFF3C4;}
+  .tile.green .icon{background:#DDF5E8;}
+  .tile.blue .icon{background:#E2EEFB;}
+  .tile.grey .icon{background:var(--grey-100);}
+  .section-label{font-size:13px;font-weight:800;text-transform:uppercase;letter-spacing:.08em;color:var(--grey-600);
+    margin:30px 0 14px;}
+  .promo-row{display:flex;gap:14px;overflow-x:auto;padding-bottom:8px;}
+  .promo-card{min-width:210px;border-radius:20px;padding:18px;background:#fff;border:1px solid var(--grey-200);
+    box-shadow:var(--shadow-md);flex-shrink:0;}
+  .promo-card .tag{font-size:11px;font-weight:800;color:var(--pco-blue);}
+  .promo-card h4{margin:8px 0 4px;font-size:16px;}
+  .promo-card span{font-size:12.5px;color:var(--grey-600);}
+
+  /* ---------- Generic nav footer ---------- */
+  .footer-nav{position:absolute;left:0;right:0;bottom:0;padding:18px 28px;display:flex;align-items:center;
+    justify-content:space-between;background:linear-gradient(0deg,#fff 60%,rgba(255,255,255,0));z-index:40;}
+  .btn{border:none;border-radius:18px;padding:18px 30px;font-size:17px;font-weight:800;cursor:pointer;
+    transition:transform .15s var(--ease);}
+  .btn:active{transform:scale(.95);}
+  .btn-primary{background:var(--black);color:var(--yellow);box-shadow:var(--shadow-md);}
+  .btn-ghost{background:var(--grey-100);color:var(--ink);border:1px solid var(--grey-200);}
+  .btn-wide{flex:1;text-align:center;}
+  .btn[disabled]{opacity:.4;pointer-events:none;}
+
+  /* ---------- Scan / checkout ---------- */
+  .scan-stage{display:flex;gap:22px;align-items:stretch;height:300px;margin-bottom:22px;}
+  .scan-visual{flex:1;border-radius:var(--radius);background:radial-gradient(circle at 50% 30%,#1c1c1c,#000 75%);
+    display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden;}
+  .scan-laser{position:absolute;left:8%;right:8%;height:3px;background:linear-gradient(90deg,transparent,#ff3b3b,transparent);
+    animation:laser 1.6s linear infinite;box-shadow:0 0 18px 2px rgba(255,59,59,.8);}
+  @keyframes laser{0%{top:30%}50%{top:70%}100%{top:30%}}
+  .scan-item-icon{font-size:70px;filter:drop-shadow(0 10px 20px rgba(0,0,0,.5));animation:drop .5s var(--ease);}
+  @keyframes drop{from{transform:translateY(-30px) scale(.8);opacity:0}to{transform:translateY(0) scale(1);opacity:1}}
+  .scan-hint{position:absolute;bottom:16px;color:#aaa;font-size:12.5px;}
+  .cart-panel{width:280px;background:#fff;border:1px solid var(--grey-200);border-radius:var(--radius);
+    display:flex;flex-direction:column;overflow:hidden;box-shadow:var(--shadow-md);}
+  .cart-head{padding:16px 18px;border-bottom:1px solid var(--grey-200);display:flex;justify-content:space-between;
+    align-items:center;font-weight:800;}
+  .cart-list{flex:1;overflow-y:auto;padding:8px 14px;}
+  .cart-row{display:flex;align-items:center;gap:10px;padding:10px 0;border-bottom:1px dashed var(--grey-200);
+    animation:slideIn .35s var(--ease);}
+  @keyframes slideIn{from{opacity:0;transform:translateX(16px)}to{opacity:1;transform:translateX(0)}}
+  .cart-row .em{font-size:22px;width:30px;text-align:center;}
+  .cart-row .nm{flex:1;font-size:13.5px;font-weight:600;}
+  .cart-row .pr{font-size:13.5px;font-weight:800;}
+  .cart-total{padding:16px 18px;border-top:1px solid var(--grey-200);}
+  .cart-total .row{display:flex;justify-content:space-between;font-size:13.5px;color:var(--grey-600);margin-bottom:6px;}
+  .cart-total .row.grand{font-size:19px;font-weight:900;color:var(--ink);}
+  .scan-item-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;}
+  .quick-item{background:#fff;border:1px solid var(--grey-200);border-radius:16px;padding:14px 8px;text-align:center;
+    cursor:pointer;transition:transform .15s var(--ease);}
+  .quick-item:active{transform:scale(.92);}
+  .quick-item .em{font-size:30px;}
+  .quick-item .nm{font-size:11.5px;font-weight:700;margin-top:6px;}
+  .quick-item .pr{font-size:11px;color:var(--grey-600);}
+  .bag-alert{margin-top:18px;background:#FFF8DF;border:1px solid var(--yellow-deep);border-radius:16px;padding:14px 18px;
+    display:flex;align-items:center;gap:12px;font-size:13.5px;}
+
+  /* ---------- PC Optimum ---------- */
+  .pco-card{border-radius:var(--radius);padding:30px 26px;background:linear-gradient(135deg,var(--pco-blue),var(--pco-green));
+    color:#fff;box-shadow:var(--shadow-lg);margin-bottom:24px;position:relative;overflow:hidden;}
+  .pco-card:before{content:"";position:absolute;width:260px;height:260px;border-radius:50%;background:rgba(255,255,255,.08);
+    top:-120px;right:-80px;}
+  .pco-pts{font-size:46px;font-weight:900;}
+  .pco-label{font-size:13px;text-transform:uppercase;letter-spacing:.08em;opacity:.85;font-weight:700;}
+  .keypad{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;max-width:340px;margin:0 auto;}
+  .key{background:#fff;border:1px solid var(--grey-200);border-radius:16px;padding:20px 0;text-align:center;
+    font-size:22px;font-weight:700;cursor:pointer;}
+  .key:active{background:var(--grey-100);}
+  .phone-display{text-align:center;font-size:30px;font-weight:800;letter-spacing:2px;margin:18px 0 26px;
+    min-height:40px;}
+  .offer-card{display:flex;gap:14px;align-items:center;background:#fff;border:1px solid var(--grey-200);
+    border-radius:18px;padding:16px;margin-bottom:12px;box-shadow:var(--shadow-md);}
+  .offer-card .em{font-size:30px;}
+  .offer-card .tag{background:var(--pco-green);color:#fff;font-size:11px;font-weight:800;padding:4px 10px;border-radius:999px;}
+
+  /* ---------- Payment ---------- */
+  .pay-stage{display:flex;flex-direction:column;align-items:center;justify-content:center;height:100%;gap:26px;}
+  .pay-amount{font-size:58px;font-weight:900;}
+  .nfc-ring{width:180px;height:180px;border-radius:50%;border:3px solid var(--grey-200);display:flex;
+    align-items:center;justify-content:center;font-size:60px;position:relative;}
+  .nfc-ring:before,.nfc-ring:after{content:"";position:absolute;inset:0;border-radius:50%;
+    border:3px solid var(--pco-green);opacity:0;animation:ripple 2s ease-out infinite;}
+  .nfc-ring:after{animation-delay:1s;}
+  @keyframes ripple{0%{transform:scale(.9);opacity:.8}100%{transform:scale(1.5);opacity:0}}
+  .pay-methods{display:flex;gap:14px;}
+  .pay-method{background:#fff;border:1px solid var(--grey-200);border-radius:16px;padding:14px 20px;font-weight:700;
+    font-size:13.5px;display:flex;flex-direction:column;align-items:center;gap:6px;cursor:pointer;}
+  .pay-method.active{border-color:var(--black);background:var(--grey-100);}
+  .success-check{width:120px;height:120px;border-radius:50%;background:var(--pco-green);display:flex;align-items:center;
+    justify-content:center;font-size:62px;color:#fff;animation:pop .5s var(--ease);}
+  @keyframes pop{0%{transform:scale(0)}70%{transform:scale(1.12)}100%{transform:scale(1)}}
+  .confetti-piece{position:absolute;top:-20px;width:8px;height:14px;animation:fall linear forwards;}
+  @keyframes fall{to{transform:translateY(900px) rotate(540deg);opacity:0}}
+
+  /* ---------- Deli / Bakery ---------- */
+  .cat-row{display:flex;gap:10px;overflow-x:auto;margin-bottom:18px;}
+  .cat-chip{flex-shrink:0;padding:10px 18px;border-radius:999px;background:var(--grey-100);border:1px solid var(--grey-200);
+    font-weight:700;font-size:13.5px;cursor:pointer;}
+  .cat-chip.active{background:var(--black);color:var(--yellow);}
+  .deli-item{display:flex;gap:14px;background:#fff;border:1px solid var(--grey-200);border-radius:18px;padding:16px;
+    margin-bottom:12px;align-items:center;box-shadow:var(--shadow-md);}
+  .deli-item .em{font-size:34px;width:48px;text-align:center;}
+  .deli-item .nm{font-weight:800;font-size:15.5px;}
+  .deli-item .ds{font-size:12.5px;color:var(--grey-600);}
+  .deli-item .pr{font-weight:800;font-size:15px;margin-right:6px;}
+  .stepper{display:flex;align-items:center;gap:10px;background:var(--grey-100);border-radius:999px;padding:4px;}
+  .stepper button{width:30px;height:30px;border-radius:50%;border:none;background:#fff;box-shadow:var(--shadow-md);
+    font-weight:900;font-size:16px;cursor:pointer;}
+  .slot-row{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;}
+  .slot{background:#fff;border:1px solid var(--grey-200);border-radius:14px;padding:14px;text-align:center;
+    font-weight:700;font-size:13px;cursor:pointer;}
+  .slot.active{background:var(--black);color:var(--yellow);border-color:var(--black);}
+
+  /* ---------- Map / Finder ---------- */
+  .search-bar{display:flex;gap:10px;margin-bottom:20px;}
+  .search-bar input{flex:1;border:1px solid var(--grey-200);border-radius:16px;padding:16px 18px;font-size:16px;
+    background:var(--grey-100);}
+  .aisle-map{display:grid;grid-template-columns:repeat(6,1fr);gap:6px;margin-bottom:22px;}
+  .aisle{background:var(--grey-100);border-radius:8px;height:46px;display:flex;align-items:center;justify-content:center;
+    font-size:11px;font-weight:800;color:var(--grey-600);}
+  .aisle.hit{background:var(--yellow);color:var(--black);animation:pop .4s var(--ease);}
+  .result-row{display:flex;align-items:center;gap:12px;background:#fff;border:1px solid var(--grey-200);
+    border-radius:16px;padding:14px;margin-bottom:10px;}
+  .result-row .em{font-size:28px;}
+  .result-row .aisle-tag{margin-left:auto;background:var(--black);color:var(--yellow);font-size:12px;font-weight:800;
+    padding:6px 12px;border-radius:999px;}
+
+  /* ---------- Help overlay ---------- */
+  .overlay{position:absolute;inset:0;background:rgba(10,10,10,.55);z-index:80;display:flex;align-items:center;
+    justify-content:center;opacity:0;pointer-events:none;transition:opacity .3s var(--ease);}
+  .overlay.show{opacity:1;pointer-events:auto;}
+  .sheet{background:#fff;border-radius:28px;padding:34px;width:86%;max-width:420px;text-align:center;
+    box-shadow:var(--shadow-lg);}
+  .sheet .ring{width:90px;height:90px;border-radius:50%;background:#FFF3C4;display:flex;align-items:center;
+    justify-content:center;font-size:40px;margin:0 auto 18px;animation:bob 1.6s ease-in-out infinite;}
+
+  /* ---------- Access mode (large text / contrast) ---------- */
+  body.access .screen-body{font-size:1.18em;}
+  body.access .tile h3{font-size:22px;}
+  body.access .btn{padding:22px 34px;font-size:19px;}
+  body.contrast #kiosk{filter:contrast(1.15) saturate(1.1);}
+  body.contrast .tile,body.contrast .promo-card,body.contrast .cart-panel,body.contrast .offer-card{border-width:2px;border-color:#000;}
+
+  .lang-fr{display:none;}
+  body.lang-fr .lang-en{display:none;}
+  body.lang-fr .lang-fr{display:inline;}
+
+  @media (max-width:480px){
+    .grid{grid-template-columns:1fr;}
+    .scan-stage{flex-direction:column;height:auto;}
+    .cart-panel{width:100%;height:260px;}
+    .scan-item-grid{grid-template-columns:repeat(3,1fr);}
+  }
+</style>
+</head>
+<body>
+<div id="kiosk">
+
+  <!-- ===== Chrome header (hidden on idle) ===== -->
+  <div class="chrome" id="chrome">
+    <div class="brand"><div class="mark">L</div><div class="word">loblaws</div></div>
+    <div class="chrome-right">
+      <div class="clock" id="clock">12:00</div>
+      <button class="pill-btn" id="btnAccess" title="Accessibility">♿ <span class="lang-en">Access</span><span class="lang-fr">Accès</span></button>
+      <button class="pill-btn" id="btnLang">🌐 <span id="langLabel">EN / FR</span></button>
+      <button class="pill-btn" id="btnHelp">🧑‍💼 <span class="lang-en">Help</span><span class="lang-fr">Aide</span></button>
+    </div>
+  </div>
+
+  <!-- ===== IDLE / ATTRACT ===== -->
+  <section class="screen active" id="screen-idle">
+    <div class="idle-bg"><div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div></div>
+    <div class="idle-content">
+      <div class="idle-logo">L</div>
+      <div class="idle-title"><span class="lang-en">Welcome to Loblaws</span><span class="lang-fr">Bienvenue chez Loblaws</span></div>
+      <div class="idle-sub">
+        <span class="lang-en">Scan, order and earn PC Optimum&nbsp;points — all from one smart kiosk.</span>
+        <span class="lang-fr">Numérisez, commandez et accumulez des points PC Optimum — à partir d'une seule borne intelligente.</span>
+      </div>
+      <button class="tap-cta" id="btnTap"><span class="lang-en">Tap to begin</span><span class="lang-fr">Touchez pour commencer</span></button>
+    </div>
+    <div class="idle-chips">
+      <div class="idle-chip"><span class="dot"></span><span class="lang-en">No line self-checkout</span><span class="lang-fr">Caisse libre‑service</span></div>
+      <div class="idle-chip"><span class="dot"></span><span class="lang-en">Deli &amp; bakery pre-order</span><span class="lang-fr">Précommande charcuterie</span></div>
+      <div class="idle-chip"><span class="dot"></span><span class="lang-en">PC Optimum instant scan</span><span class="lang-fr">PC Optimum instantané</span></div>
+    </div>
+  </section>
+
+  <!-- ===== HOME ===== -->
+  <section class="screen" id="screen-home">
+    <div class="screen-body">
+      <div class="hero">
+        <div>
+          <h1><span class="lang-en">Good to see you 👋</span><span class="lang-fr">Ravi de vous voir 👋</span></h1>
+          <p><span class="lang-en">What would you like to do today?</span><span class="lang-fr">Que souhaitez-vous faire aujourd'hui ?</span></p>
+        </div>
+        <div class="pts"><b>12,480</b><span class="lang-en">PC pts</span><span class="lang-fr">pts PC</span></div>
+      </div>
+
+      <div class="grid">
+        <div class="tile yellow" data-go="scan"><div class="icon">🛒</div><h3><span class="lang-en">Self-checkout</span><span class="lang-fr">Caisse libre‑service</span></h3><p><span class="lang-en">Scan items, bag as you go, pay instantly.</span><span class="lang-fr">Numérisez, emballez, payez instantanément.</span></p></div>
+        <div class="tile green" data-go="deli"><div class="icon">🥪</div><h3><span class="lang-en">Deli &amp; Bakery</span><span class="lang-fr">Charcuterie et boulangerie</span></h3><p><span class="lang-en">Order ahead, skip the counter wait.</span><span class="lang-fr">Commandez à l'avance, évitez l'attente.</span></p><div class="badge">~8 min</div></div>
+        <div class="tile blue" data-go="pco"><div class="icon">⭐</div><h3>PC Optimum</h3><p><span class="lang-en">Scan your card, view points &amp; offers.</span><span class="lang-fr">Numérisez votre carte, voyez vos points.</span></p></div>
+        <div class="tile grey" data-go="map"><div class="icon">🧭</div><h3><span class="lang-en">Find a product</span><span class="lang-fr">Trouver un produit</span></h3><p><span class="lang-en">Search and get aisle directions.</span><span class="lang-fr">Recherchez et repérez l'allée.</span></p></div>
+      </div>
+
+      <div class="section-label"><span class="lang-en">Personalized for you</span><span class="lang-fr">Personnalisé pour vous</span></div>
+      <div class="promo-row">
+        <div class="promo-card"><div class="tag">PC OPTIMUM</div><h4><span class="lang-en">20x points · Produce</span><span class="lang-fr">20x points · Fruits & légumes</span></h4><span><span class="lang-en">Today only</span><span class="lang-fr">Aujourd'hui seulement</span></span></div>
+        <div class="promo-card"><div class="tag">FRESH</div><h4><span class="lang-en">Rotisserie chicken $8.99</span><span class="lang-fr">Poulet rôti 8,99 $</span></h4><span><span class="lang-en">Ready in-store now</span><span class="lang-fr">Prêt en magasin</span></span></div>
+        <div class="promo-card"><div class="tag">BAKERY</div><h4><span class="lang-en">Fresh baguettes, daily</span><span class="lang-fr">Baguettes fraîches, quotidien</span></h4><span><span class="lang-en">Order for pickup</span><span class="lang-fr">Commander pour ramassage</span></span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== SELF-CHECKOUT / SCAN ===== -->
+  <section class="screen" id="screen-scan">
+    <div class="screen-body">
+      <div class="section-label"><span class="lang-en">Self-checkout</span><span class="lang-fr">Caisse libre‑service</span></div>
+      <div class="scan-stage">
+        <div class="scan-visual">
+          <div class="scan-laser"></div>
+          <div class="scan-item-icon" id="scanIcon">📦</div>
+          <div class="scan-hint"><span class="lang-en">Hold barcode toward the scanner</span><span class="lang-fr">Présentez le code-barres au lecteur</span></div>
+        </div>
+        <div class="cart-panel">
+          <div class="cart-head"><span><span class="lang-en">Your cart</span><span class="lang-fr">Votre panier</span></span><span id="cartCount">0</span></div>
+          <div class="cart-list" id="cartList"></div>
+          <div class="cart-total">
+            <div class="row"><span><span class="lang-en">Subtotal</span><span class="lang-fr">Sous-total</span></span><span id="subTotal">$0.00</span></div>
+            <div class="row"><span><span class="lang-en">Est. tax</span><span class="lang-fr">Taxe est.</span></span><span id="taxTotal">$0.00</span></div>
+            <div class="row grand"><span><span class="lang-en">Total</span><span class="lang-fr">Total</span></span><span id="grandTotal">$0.00</span></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="section-label"><span class="lang-en">Quick-add demo items</span><span class="lang-fr">Articles de démonstration</span></div>
+      <div class="scan-item-grid" id="quickGrid"></div>
+
+      <div class="bag-alert" id="bagAlert" style="display:none;">
+        🛍️ <span><span class="lang-en"><b>Reusable bag?</b> Tap “Add bag” — $0.10 supports local recycling.</span><span class="lang-fr"><b>Sac réutilisable ?</b> Touchez « Ajouter un sac » — 0,10 $.</span></span>
+      </div>
+    </div>
+    <div class="footer-nav">
+      <button class="btn btn-ghost" data-go="home">← <span class="lang-en">Cancel</span><span class="lang-fr">Annuler</span></button>
+      <button class="btn btn-primary btn-wide" id="btnToPay" style="margin-left:14px;" disabled><span class="lang-en">Checkout</span><span class="lang-fr">Paiement</span> →</button>
+    </div>
+  </section>
+
+  <!-- ===== PC OPTIMUM ===== -->
+  <section class="screen" id="screen-pco">
+    <div class="screen-body">
+      <div class="section-label">PC Optimum</div>
+      <div class="pco-card">
+        <div class="pco-label"><span class="lang-en">Your balance</span><span class="lang-fr">Votre solde</span></div>
+        <div class="pco-pts">12,480 pts</div>
+        <div style="margin-top:6px;font-size:13.5px;opacity:.9;">≈ $12.48 <span class="lang-en">redeemable</span><span class="lang-fr">échangeable</span></div>
+      </div>
+      <div class="section-label"><span class="lang-en">Enter phone to link offers</span><span class="lang-fr">Entrez le téléphone pour lier les offres</span></div>
+      <div class="phone-display" id="phoneDisplay">___ ___ ____</div>
+      <div class="keypad" id="keypad"></div>
+      <div class="section-label"><span class="lang-en">Offers for you</span><span class="lang-fr">Offres pour vous</span></div>
+      <div class="offer-card"><div class="em">🥛</div><div style="flex:1;"><b><span class="lang-en">Dairy — spend $25, get 500 pts</span><span class="lang-fr">Laitier — dépensez 25 $, obtenez 500 pts</span></b></div><div class="tag"><span class="lang-en">Clip</span><span class="lang-fr">Activer</span></div></div>
+      <div class="offer-card"><div class="em">☕</div><div style="flex:1;"><b><span class="lang-en">PC Blue Menu coffee — 15% off</span><span class="lang-fr">Café PC Menu bleu — 15 % de rabais</span></b></div><div class="tag"><span class="lang-en">Clip</span><span class="lang-fr">Activer</span></div></div>
+    </div>
+    <div class="footer-nav">
+      <button class="btn btn-ghost" data-go="home">← <span class="lang-en">Back</span><span class="lang-fr">Retour</span></button>
+      <button class="btn btn-primary btn-wide" data-go="home" style="margin-left:14px;"><span class="lang-en">Done</span><span class="lang-fr">Terminé</span></button>
+    </div>
+  </section>
+
+  <!-- ===== DELI & BAKERY ===== -->
+  <section class="screen" id="screen-deli">
+    <div class="screen-body">
+      <div class="section-label"><span class="lang-en">Order ahead</span><span class="lang-fr">Commander à l'avance</span></div>
+      <div class="cat-row" id="catRow"></div>
+      <div id="deliList"></div>
+      <div class="section-label"><span class="lang-en">Pickup time</span><span class="lang-fr">Heure de ramassage</span></div>
+      <div class="slot-row" id="slotRow"></div>
+    </div>
+    <div class="footer-nav">
+      <button class="btn btn-ghost" data-go="home">← <span class="lang-en">Back</span><span class="lang-fr">Retour</span></button>
+      <button class="btn btn-primary btn-wide" id="btnDeliConfirm" style="margin-left:14px;"><span class="lang-en">Confirm order</span><span class="lang-fr">Confirmer</span> →</button>
+    </div>
+  </section>
+
+  <!-- ===== PRODUCT FINDER / MAP ===== -->
+  <section class="screen" id="screen-map">
+    <div class="screen-body">
+      <div class="section-label"><span class="lang-en">Find a product</span><span class="lang-fr">Trouver un produit</span></div>
+      <div class="search-bar">
+        <input id="searchInput" placeholder="Search e.g. olive oil, oat milk…">
+        <button class="btn btn-primary" id="btnSearch">🔍</button>
+      </div>
+      <div class="aisle-map" id="aisleMap"></div>
+      <div id="searchResults"></div>
+    </div>
+    <div class="footer-nav">
+      <button class="btn btn-ghost" data-go="home">← <span class="lang-en">Back</span><span class="lang-fr">Retour</span></button>
+    </div>
+  </section>
+
+  <!-- ===== PAYMENT ===== -->
+  <section class="screen" id="screen-pay">
+    <div class="screen-body">
+      <div class="pay-stage" id="payStage">
+        <div class="section-label"><span class="lang-en">Total due</span><span class="lang-fr">Total à payer</span></div>
+        <div class="pay-amount" id="payAmount">$0.00</div>
+        <div class="nfc-ring">💳</div>
+        <div class="pay-methods">
+          <div class="pay-method active" data-pm="tap">📶<span class="lang-en">Tap</span><span class="lang-fr">Sans contact</span></div>
+          <div class="pay-method" data-pm="insert">💳<span class="lang-en">Insert</span><span class="lang-fr">Inséré</span></div>
+          <div class="pay-method" data-pm="app">📱<span class="lang-en">PC Pay</span><span class="lang-fr">PC Payer</span></div>
+        </div>
+        <button class="btn btn-primary" id="btnPaySim" style="margin-top:8px;"><span class="lang-en">Simulate payment</span><span class="lang-fr">Simuler le paiement</span></button>
+      </div>
+    </div>
+    <div class="footer-nav">
+      <button class="btn btn-ghost" data-go="scan">← <span class="lang-en">Back to cart</span><span class="lang-fr">Retour au panier</span></button>
+    </div>
+  </section>
+
+  <!-- ===== RECEIPT / SUCCESS ===== -->
+  <section class="screen" id="screen-receipt">
+    <div class="screen-body" style="display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:18px;">
+      <div class="success-check">✓</div>
+      <h1 style="margin:0;"><span class="lang-en">Payment complete</span><span class="lang-fr">Paiement effectué</span></h1>
+      <p style="color:var(--grey-600);max-width:380px;"><span class="lang-en">You earned 340 PC Optimum points on this purchase. Thanks for shopping with us!</span><span class="lang-fr">Vous avez gagné 340 points PC Optimum. Merci de magasiner avec nous !</span></p>
+      <div style="display:flex;gap:12px;">
+        <button class="btn btn-ghost" data-receipt="email"><span class="lang-en">Email receipt</span><span class="lang-fr">Reçu par courriel</span></button>
+        <button class="btn btn-ghost" data-receipt="print"><span class="lang-en">Print receipt</span><span class="lang-fr">Imprimer</span></button>
+      </div>
+      <button class="btn btn-primary" id="btnFinish" style="margin-top:14px;"><span class="lang-en">Finish</span><span class="lang-fr">Terminer</span></button>
+    </div>
+  </section>
+
+  <!-- ===== HELP OVERLAY ===== -->
+  <div class="overlay" id="overlayHelp">
+    <div class="sheet">
+      <div class="ring">🧑‍💼</div>
+      <h3 style="margin:0 0 8px;"><span class="lang-en">Calling an associate…</span><span class="lang-fr">Appel d'un associé…</span></h3>
+      <p style="color:var(--grey-600);font-size:14px;margin:0 0 20px;"><span class="lang-en">Estimated wait: <b id="waitTime">45 sec</b></span><span class="lang-fr">Attente estimée : <b>45 sec</b></span></p>
+      <button class="btn btn-primary" id="btnCloseHelp" style="width:100%;"><span class="lang-en">Cancel</span><span class="lang-fr">Annuler</span></button>
+    </div>
+  </div>
+
+</div>
+
+<script>
+(function(){
+  const kiosk = document.getElementById('kiosk');
+  const chrome = document.getElementById('chrome');
+  const screens = document.querySelectorAll('.screen');
+
+  function go(id){
+    screens.forEach(s=>s.classList.remove('active'));
+    document.getElementById('screen-'+id).classList.add('active');
+    chrome.classList.toggle('show', id!=='idle');
+    if(id==='map') buildMap();
+    if(id==='deli') renderDeli();
+    if(id==='pay'){ document.getElementById('payAmount').textContent = document.getElementById('grandTotal').textContent; }
+  }
+  document.querySelectorAll('[data-go]').forEach(el=>{
+    el.addEventListener('click', ()=> go(el.getAttribute('data-go')));
+  });
+  document.getElementById('btnTap').addEventListener('click', ()=> go('home'));
+
+  // clock
+  function tick(){
+    const d = new Date();
+    document.getElementById('clock').textContent = d.toLocaleTimeString([], {hour:'2-digit',minute:'2-digit'});
+  }
+  tick(); setInterval(tick, 15000);
+
+  // language toggle
+  document.getElementById('btnLang').addEventListener('click', ()=>{
+    document.body.classList.toggle('lang-fr');
+    document.getElementById('langLabel').textContent = document.body.classList.contains('lang-fr') ? 'FR / EN' : 'EN / FR';
+  });
+  // accessibility
+  document.getElementById('btnAccess').addEventListener('click', (e)=>{
+    document.body.classList.toggle('access');
+    document.body.classList.toggle('contrast');
+    e.currentTarget.classList.toggle('active');
+  });
+  // help overlay
+  const overlayHelp = document.getElementById('overlayHelp');
+  document.getElementById('btnHelp').addEventListener('click', ()=>{
+    document.getElementById('waitTime').textContent = (20+Math.floor(Math.random()*90)) + ' sec';
+    overlayHelp.classList.add('show');
+  });
+  document.getElementById('btnCloseHelp').addEventListener('click', ()=> overlayHelp.classList.remove('show'));
+
+  // ---------------- SELF CHECKOUT ----------------
+  const CATALOG = [
+    {em:'🍎',nm:'Gala Apples (lb)',pr:0.79},
+    {em:'🥛',nm:'PC 2% Milk 2L',pr:4.49},
+    {em:'🍞',nm:'Bakery Baguette',pr:2.99},
+    {em:'🧀',nm:'Old Cheddar 400g',pr:6.99},
+    {em:'🥚',nm:'Dozen Eggs',pr:4.29},
+    {em:'🍌',nm:'Bananas (lb)',pr:0.59},
+    {em:'☕',nm:'PC Coffee 340g',pr:7.49},
+    {em:'🍗',nm:'Rotisserie Chicken',pr:8.99},
+  ];
+  const quickGrid = document.getElementById('quickGrid');
+  CATALOG.forEach((it,i)=>{
+    const d = document.createElement('div');
+    d.className='quick-item';
+    d.innerHTML = `<div class="em">${it.em}</div><div class="nm">${it.nm}</div><div class="pr">$${it.pr.toFixed(2)}</div>`;
+    d.addEventListener('click', ()=> addToCart(it));
+    quickGrid.appendChild(d);
+  });
+
+  let cart = [];
+  const scanIcon = document.getElementById('scanIcon');
+  function addToCart(it){
+    cart.push(it);
+    scanIcon.textContent = it.em;
+    scanIcon.style.animation='none'; void scanIcon.offsetWidth; scanIcon.style.animation='drop .5s var(--ease)';
+    renderCart();
+  }
+  function renderCart(){
+    const list = document.getElementById('cartList');
+    list.innerHTML='';
+    cart.forEach(it=>{
+      const row=document.createElement('div');
+      row.className='cart-row';
+      row.innerHTML = `<div class="em">${it.em}</div><div class="nm">${it.nm}</div><div class="pr">$${it.pr.toFixed(2)}</div>`;
+      list.appendChild(row);
+    });
+    document.getElementById('cartCount').textContent = cart.length;
+    const sub = cart.reduce((a,b)=>a+b.pr,0);
+    const tax = sub*0.13;
+    document.getElementById('subTotal').textContent = '$'+sub.toFixed(2);
+    document.getElementById('taxTotal').textContent = '$'+tax.toFixed(2);
+    document.getElementById('grandTotal').textContent = '$'+(sub+tax).toFixed(2);
+    document.getElementById('btnToPay').disabled = cart.length===0;
+    document.getElementById('bagAlert').style.display = cart.length>=3 ? 'flex' : 'none';
+    list.scrollTop = list.scrollHeight;
+  }
+  document.getElementById('btnToPay').addEventListener('click', ()=> go('pay'));
+
+  // ---------------- PAYMENT ----------------
+  document.querySelectorAll('.pay-method').forEach(m=>{
+    m.addEventListener('click', ()=>{
+      document.querySelectorAll('.pay-method').forEach(x=>x.classList.remove('active'));
+      m.classList.add('active');
+    });
+  });
+  document.getElementById('btnPaySim').addEventListener('click', ()=>{
+    launchConfetti();
+    setTimeout(()=>{ go('receipt'); cart=[]; renderCart(); }, 650);
+  });
+  function launchConfetti(){
+    const colors=['#FFD200','#00884a','#0057a3','#d8342a'];
+    for(let i=0;i<40;i++){
+      const p=document.createElement('div');
+      p.className='confetti-piece';
+      p.style.left = Math.random()*100+'%';
+      p.style.background = colors[i%colors.length];
+      p.style.animationDuration = (1.2+Math.random())+'s';
+      document.getElementById('payStage').appendChild(p);
+      setTimeout(()=>p.remove(),2200);
+    }
+  }
+  document.getElementById('btnFinish').addEventListener('click', ()=> go('idle'));
+  document.querySelectorAll('[data-receipt]').forEach(b=> b.addEventListener('click', ()=>{
+    b.textContent = '✓ ' + b.textContent;
+  }));
+
+  // ---------------- PC OPTIMUM KEYPAD ----------------
+  const keypad = document.getElementById('keypad');
+  let phoneDigits='';
+  '1 2 3 4 5 6 7 8 9 ⌫ 0 ✓'.split(' ').forEach(k=>{
+    const b=document.createElement('div'); b.className='key'; b.textContent=k;
+    b.addEventListener('click', ()=>{
+      if(k==='⌫') phoneDigits = phoneDigits.slice(0,-1);
+      else if(k==='✓') { /* link offers */ }
+      else if(phoneDigits.length<10) phoneDigits += k;
+      renderPhone();
+    });
+    keypad.appendChild(b);
+  });
+  function renderPhone(){
+    const p = phoneDigits.padEnd(10,'_');
+    document.getElementById('phoneDisplay').textContent = `${p.slice(0,3)} ${p.slice(3,6)} ${p.slice(6,10)}`;
+  }
+  renderPhone();
+
+  // ---------------- DELI & BAKERY ----------------
+  const DELI = {
+    deli:[
+      {em:'🥪',nm:'Black Forest Ham (lb)',ds:'Sliced to order',pr:12.99},
+      {em:'🧀',nm:'Smoked Gouda (lb)',ds:'House smoked',pr:9.49},
+    ],
+    bakery:[
+      {em:'🥖',nm:'Fresh Baguette',ds:'Baked this morning',pr:2.99},
+      {em:'🎂',nm:'Custom Cake (8")',ds:'Choose flavour & message',pr:24.99},
+    ],
+    hot:[
+      {em:'🍗',nm:'Rotisserie Chicken',ds:'Ready in 15 min',pr:8.99},
+      {em:'🍕',nm:'Fresh Pizza Slice (4pk)',ds:'Stone-baked',pr:11.49},
+    ],
+  };
+  let deliCat='deli';
+  const catRow=document.getElementById('catRow');
+  Object.keys(DELI).forEach(c=>{
+    const chip=document.createElement('div');
+    chip.className='cat-chip'+(c===deliCat?' active':'');
+    chip.textContent = c==='deli'?'Deli':c==='bakery'?'Bakery':'Hot & Ready';
+    chip.addEventListener('click', ()=>{ deliCat=c; document.querySelectorAll('.cat-chip').forEach(x=>x.classList.remove('active')); chip.classList.add('active'); renderDeli(); });
+    catRow.appendChild(chip);
+  });
+  function renderDeli(){
+    const wrap=document.getElementById('deliList'); wrap.innerHTML='';
+    DELI[deliCat].forEach(it=>{
+      const row=document.createElement('div'); row.className='deli-item';
+      row.innerHTML = `<div class="em">${it.em}</div>
+        <div style="flex:1;"><div class="nm">${it.nm}</div><div class="ds">${it.ds}</div></div>
+        <div class="pr">$${it.pr.toFixed(2)}</div>
+        <div class="stepper"><button data-d="-1">−</button><span class="qty">0</span><button data-d="1">+</button></div>`;
+      const qtyEl = row.querySelector('.qty');
+      row.querySelectorAll('button').forEach(btn=>{
+        btn.addEventListener('click', ()=>{
+          let q = parseInt(qtyEl.textContent) + parseInt(btn.dataset.d);
+          qtyEl.textContent = Math.max(0,q);
+        });
+      });
+      wrap.appendChild(row);
+    });
+  }
+  const slotRow=document.getElementById('slotRow');
+  ['12:30 PM','1:00 PM','1:30 PM'].forEach((t,i)=>{
+    const s=document.createElement('div'); s.className='slot'+(i===0?' active':''); s.textContent=t;
+    s.addEventListener('click', ()=>{ document.querySelectorAll('.slot').forEach(x=>x.classList.remove('active')); s.classList.add('active'); });
+    slotRow.appendChild(s);
+  });
+  document.getElementById('btnDeliConfirm').addEventListener('click', ()=>{ go('receipt'); });
+
+  // ---------------- PRODUCT FINDER ----------------
+  const PRODUCTS = [
+    {em:'🫒',nm:'Olive Oil 1L',aisle:4},
+    {em:'🥛',nm:'Oat Milk',aisle:2},
+    {em:'🍝',nm:'Pasta',aisle:5},
+    {em:'🧻',nm:'Paper Towel',aisle:9},
+    {em:'🍫',nm:'Dark Chocolate',aisle:7},
+  ];
+  function buildMap(){
+    const map = document.getElementById('aisleMap'); map.innerHTML='';
+    for(let i=1;i<=18;i++){
+      const a=document.createElement('div'); a.className='aisle'; a.textContent=i; a.dataset.n=i;
+      map.appendChild(a);
+    }
+  }
+  document.getElementById('btnSearch').addEventListener('click', doSearch);
+  document.getElementById('searchInput').addEventListener('keydown', e=>{ if(e.key==='Enter') doSearch(); });
+  function doSearch(){
+    const q = document.getElementById('searchInput').value.toLowerCase().trim();
+    const res = document.getElementById('searchResults'); res.innerHTML='';
+    document.querySelectorAll('.aisle').forEach(a=>a.classList.remove('hit'));
+    const matches = q ? PRODUCTS.filter(p=>p.nm.toLowerCase().includes(q)) : PRODUCTS;
+    matches.forEach(p=>{
+      const row=document.createElement('div'); row.className='result-row';
+      row.innerHTML = `<div class="em">${p.em}</div><div>${p.nm}</div><div class="aisle-tag">Aisle ${p.aisle}</div>`;
+      res.appendChild(row);
+      const cell = document.querySelector(`.aisle[data-n="${p.aisle}"]`);
+      if(cell) cell.classList.add('hit');
+    });
+  }
+
+  // idle timeout -> back to idle after 90s of inactivity on any non-idle screen
+  let idleTimer;
+  function resetIdle(){
+    clearTimeout(idleTimer);
+    if(!document.getElementById('screen-idle').classList.contains('active')){
+      idleTimer = setTimeout(()=> go('idle'), 90000);
+    }
+  }
+  ['click','touchstart'].forEach(ev=> kiosk.addEventListener(ev, resetIdle));
+  resetIdle();
+
+  renderCart();
+})();
+</script>
+</body>
+</html>

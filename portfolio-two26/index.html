@@ -3,289 +3,234 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1.0">
-<title>Vienna Fernandes | Marketing Designer</title>
+<title>Vienna Fernandes — Marketing Designer</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&family=DM+Serif+Display:ital@0;1&display=swap" rel="stylesheet">
 <style>
 *,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
 :root{
-  --cream:#F5E6D0;--red:#E63946;--olive:#5B7553;--mustard:#E8A838;
-  --pink:#E8859B;--teal:#2A7B6F;--black:#1A1A1A;--white:#FFF8F0;
-  --checker-tan:#D4B896;--stripe-green:#8BA67A;--warm-orange:#D4713B;
-  --font:'Outfit',sans-serif;--serif:'Playfair Display',serif;
+  --bg:#0e0e0e;--fg:#f4f1ec;--accent:#e8451c;--accent2:#ff6b3d;
+  --muted:rgba(244,241,236,.45);--card:#171717;--card2:#1e1e1e;
+  --border:rgba(255,255,255,.08);--sans:'Outfit',sans-serif;
+  --serif:'DM Serif Display',serif;
 }
 html{scroll-behavior:smooth;overflow-x:hidden}
-body{font-family:var(--font);background:var(--cream);color:var(--black);overflow-x:hidden;-webkit-font-smoothing:antialiased}
+body{font-family:var(--sans);background:var(--bg);color:var(--fg);overflow-x:hidden;-webkit-font-smoothing:antialiased}
 a{text-decoration:none;color:inherit}
-button{cursor:pointer;border:none;background:none;font-family:inherit}
+button{cursor:pointer;border:none;background:none;font-family:inherit;color:inherit}
+::selection{background:var(--accent);color:#fff}
 
 /* ═══ LOADER ═══ */
-.loader{position:fixed;inset:0;background:var(--cream);z-index:99999;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:20px;transition:opacity .6s,visibility .6s}
+.loader{position:fixed;inset:0;background:var(--bg);z-index:99999;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:24px;transition:opacity .6s,visibility .6s}
 .loader.hidden{opacity:0;visibility:hidden;pointer-events:none}
-.loader-icon{width:120px;height:120px;animation:loaderBounce 1s ease infinite}
-.loader-text{font-family:var(--serif);font-size:24px;color:var(--red);font-weight:700;letter-spacing:.05em}
-@keyframes loaderBounce{0%,100%{transform:translateY(0) rotate(0)}30%{transform:translateY(-15px) rotate(-5deg)}60%{transform:translateY(-5px) rotate(3deg)}}
+.loader-logo{font-family:var(--serif);font-size:72px;font-weight:400;color:var(--accent);opacity:0;animation:loaderPop .6s .2s cubic-bezier(.175,.885,.32,1.275) forwards}
+.loader-bar{width:120px;height:3px;background:rgba(255,255,255,.08);border-radius:2px;overflow:hidden}
+.loader-fill{height:100%;background:var(--accent);border-radius:2px;animation:loaderFill 1.2s .3s ease forwards;width:0}
+@keyframes loaderPop{to{opacity:1}}
+@keyframes loaderFill{to{width:100%}}
 
-/* ═══ CUSTOM CURSOR ═══ */
-.cursor-dot{width:10px;height:10px;background:var(--red);border-radius:50%;position:fixed;pointer-events:none;z-index:99998;mix-blend-mode:difference}
-.cursor-ring{width:44px;height:44px;border:2.5px solid var(--red);border-radius:50%;position:fixed;pointer-events:none;z-index:99997;transition:width .3s,height .3s,border-color .3s}
-.cursor-ring.hover{width:65px;height:65px;border-color:var(--mustard)}
+/* ═══ CURSOR ═══ */
+.cursor-dot{width:8px;height:8px;background:var(--accent);border-radius:50%;position:fixed;pointer-events:none;z-index:99998;mix-blend-mode:difference;transition:width .3s,height .3s}
+.cursor-ring{width:40px;height:40px;border:2px solid var(--accent);border-radius:50%;position:fixed;pointer-events:none;z-index:99997;transition:width .3s,height .3s,border-color .3s,opacity .3s;opacity:.5}
+.cursor-ring.hover{width:60px;height:60px;opacity:.8;border-color:var(--accent2)}
 @media(max-width:768px){.cursor-dot,.cursor-ring{display:none}}
 
-/* ═══ PATTERNS ═══ */
-.pattern-checker{background-image:repeating-conic-gradient(var(--checker-tan) 0% 25%,transparent 0% 50%);background-size:30px 30px}
-.pattern-stripe{background:repeating-linear-gradient(90deg,var(--stripe-green) 0px,var(--stripe-green) 12px,var(--cream) 12px,var(--cream) 24px)}
-.pattern-wavy-stripe{background:repeating-linear-gradient(90deg,var(--pink) 0px,var(--pink) 10px,var(--cream) 10px,var(--cream) 20px);border-radius:20px}
-
-/* ═══ NAVBAR ═══ */
-.navbar{position:fixed;top:0;left:0;width:100%;padding:18px 40px;display:flex;align-items:center;justify-content:space-between;z-index:1000;transition:all .4s}
-.navbar.scrolled{background:rgba(245,230,208,.92);backdrop-filter:blur(16px);box-shadow:0 2px 20px rgba(0,0,0,.06)}
-.nav-left{display:flex;gap:10px}
-.nav-pill{padding:10px 22px;border-radius:50px;border:2px solid var(--black);font-size:13px;font-weight:600;background:var(--white);transition:all .3s;transform:translateY(-80px);opacity:0;text-transform:uppercase;letter-spacing:.06em}
-.nav-pill.entered{transform:translateY(0);opacity:1}
-.nav-pill:hover{background:var(--red);color:var(--white);border-color:var(--red)}
-.nav-logo{font-family:var(--serif);font-size:30px;font-weight:900;color:var(--red);transform:scale(0);opacity:0;transition:all .5s cubic-bezier(.175,.885,.32,1.275);letter-spacing:-.02em}
-.nav-logo.entered{transform:scale(1);opacity:1}
-.nav-right{display:flex;align-items:center;gap:24px}
-.nav-status{font-size:12px;font-weight:600;text-transform:uppercase;letter-spacing:.1em;opacity:0;transform:translateY(-80px);transition:all .5s .3s;display:flex;align-items:center;gap:8px}
-.nav-status.entered{opacity:1;transform:translateY(0)}
-.nav-status .dot{width:8px;height:8px;border-radius:50%;background:#4CAF50;animation:pulse 2s ease infinite}
-@keyframes pulse{0%,100%{opacity:1}50%{opacity:.4}}
-.nav-cta{display:flex;align-items:center;gap:8px;padding:10px 22px;background:var(--red);color:var(--white);border-radius:50px;font-size:13px;font-weight:600;text-transform:uppercase;letter-spacing:.06em;transition:all .3s;transform:translateY(-80px);opacity:0}
-.nav-cta.entered{transform:translateY(0);opacity:1}
-.nav-cta:hover{background:var(--black);transform:scale(1.05)!important}
+/* ═══ NAV ═══ */
+.nav{position:fixed;top:0;left:0;width:100%;padding:20px 40px;display:flex;align-items:center;justify-content:space-between;z-index:1000;transition:all .4s}
+.nav.scrolled{background:rgba(14,14,14,.88);backdrop-filter:blur(20px);border-bottom:1px solid var(--border)}
+.nav-left{display:flex;gap:8px}
+.nav-pill{padding:9px 20px;border-radius:50px;border:1.5px solid rgba(255,255,255,.15);font-size:12px;font-weight:600;text-transform:uppercase;letter-spacing:.08em;transition:all .3s;transform:translateY(-60px);opacity:0}
+.nav-pill.in{transform:translateY(0);opacity:1}
+.nav-pill:hover{background:var(--accent);border-color:var(--accent);color:#fff}
+.nav-logo{font-family:var(--serif);font-size:28px;color:var(--accent);transform:scale(0);opacity:0;transition:all .5s cubic-bezier(.175,.885,.32,1.275)}
+.nav-logo.in{transform:scale(1);opacity:1}
+.nav-right{display:flex;align-items:center;gap:20px}
+.nav-status{font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.12em;color:var(--muted);display:flex;align-items:center;gap:8px;opacity:0;transform:translateY(-60px);transition:all .5s .3s}
+.nav-status.in{opacity:1;transform:translateY(0)}
+.nav-status .dot{width:7px;height:7px;border-radius:50%;background:#4ade80;animation:pulse 2s ease infinite}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.3}}
+.nav-cta{padding:9px 22px;background:var(--accent);color:#fff;border-radius:50px;font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.08em;transition:all .3s;transform:translateY(-60px);opacity:0}
+.nav-cta.in{transform:translateY(0);opacity:1}
+.nav-cta:hover{background:#fff;color:var(--bg);transform:scale(1.06)!important}
 
 /* ═══ HERO ═══ */
-.hero{min-height:100vh;display:flex;align-items:center;padding:120px 40px 60px;position:relative;overflow:hidden}
-.hero-grid{display:grid;grid-template-columns:1.2fr 1fr;gap:60px;align-items:center;width:100%;max-width:1400px;margin:0 auto}
-.hero-text{position:relative;z-index:2}
-.hero-tag{display:inline-flex;align-items:center;gap:8px;padding:8px 20px;border-radius:50px;background:var(--mustard);color:var(--black);font-size:13px;font-weight:700;text-transform:uppercase;letter-spacing:.08em;margin-bottom:28px;opacity:0;transform:translateX(-30px);transition:all .6s .3s}
-.hero-tag.entered{opacity:1;transform:translateX(0)}
-.hero-heading{font-family:var(--serif);font-size:clamp(50px,7vw,110px);font-weight:900;line-height:.95;color:var(--black);margin-bottom:24px;overflow:hidden}
-.hero-heading .word{display:inline-block;overflow:hidden;margin-right:.25em}
-.hero-heading .word span{display:inline-block;transform:translateY(110%);animation:wordUp .7s cubic-bezier(.175,.885,.32,1.275) forwards}
+.hero{min-height:100vh;display:flex;flex-direction:column;justify-content:center;padding:140px 40px 80px;position:relative;overflow:hidden}
+.hero-tag{display:inline-flex;align-items:center;gap:8px;font-size:12px;font-weight:600;text-transform:uppercase;letter-spacing:.15em;color:var(--accent);margin-bottom:32px;opacity:0;transform:translateX(-30px);transition:all .6s .4s}
+.hero-tag.in{opacity:1;transform:translateX(0)}
+.hero-heading{font-family:var(--serif);font-size:clamp(52px,8vw,130px);line-height:.92;margin-bottom:28px;overflow:hidden;max-width:1100px}
+.hero-heading .word{display:inline-block;overflow:hidden;margin-right:.22em}
+.hero-heading .word span{display:inline-block;transform:translateY(115%);animation:wordUp .7s cubic-bezier(.175,.885,.32,1.275) forwards}
 @keyframes wordUp{to{transform:translateY(0)}}
-.hero-heading em{color:var(--red);font-style:italic}
-.hero-sub{font-size:18px;line-height:1.6;max-width:500px;opacity:.7;margin-bottom:36px;opacity:0;transform:translateY(20px);transition:all .6s .6s}
-.hero-sub.entered{opacity:.7;transform:translateY(0)}
-.hero-btns{display:flex;gap:14px;flex-wrap:wrap;opacity:0;transform:translateY(20px);transition:all .6s .8s}
-.hero-btns.entered{opacity:1;transform:translateY(0)}
-.btn-primary{padding:14px 32px;background:var(--red);color:var(--white);border-radius:50px;font-size:14px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;transition:all .3s;display:inline-flex;align-items:center;gap:8px}
-.btn-primary:hover{background:var(--black);transform:scale(1.05)}
-.btn-outline{padding:14px 32px;border:2.5px solid var(--black);border-radius:50px;font-size:14px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;transition:all .3s}
-.btn-outline:hover{background:var(--black);color:var(--white);transform:scale(1.05)}
-
-/* Hero illustration area */
-.hero-illust{position:relative;display:flex;align-items:center;justify-content:center;min-height:500px}
-.hero-card{position:absolute;border-radius:24px;overflow:hidden;box-shadow:0 12px 40px rgba(0,0,0,.12);transition:transform .4s cubic-bezier(.175,.885,.32,1.275);opacity:0;transform:scale(.8) rotate(var(--r,0deg))}
-.hero-card.entered{opacity:1;transform:scale(1) rotate(var(--r,0deg))}
-.hero-card:hover{transform:scale(1.08) rotate(0deg)!important;z-index:10}
-.hero-card svg{display:block}
-
-/* ═══ FLOATING ILLUSTRATIONS ═══ */
-.float-illust{position:fixed;pointer-events:none;z-index:1;opacity:0;transition:opacity 1.5s}
-.float-illust.visible{opacity:.12}
+.hero-heading em{font-style:italic;color:var(--accent)}
+.hero-sub{font-size:17px;line-height:1.65;max-width:520px;color:var(--muted);margin-bottom:40px;opacity:0;transform:translateY(20px);transition:all .6s .7s}
+.hero-sub.in{opacity:1;transform:translateY(0)}
+.hero-btns{display:flex;gap:14px;flex-wrap:wrap;opacity:0;transform:translateY(20px);transition:all .6s .9s}
+.hero-btns.in{opacity:1;transform:translateY(0)}
+.btn-p{padding:14px 34px;background:var(--accent);color:#fff;border-radius:50px;font-size:13px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;transition:all .3s;display:inline-flex;align-items:center;gap:8px}
+.btn-p:hover{background:#fff;color:var(--bg);transform:scale(1.05)}
+.btn-o{padding:14px 34px;border:1.5px solid rgba(255,255,255,.2);border-radius:50px;font-size:13px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;transition:all .3s}
+.btn-o:hover{border-color:var(--accent);color:var(--accent);transform:scale(1.05)}
+.hero-scroll{position:absolute;bottom:36px;left:50%;transform:translateX(-50%);font-size:11px;text-transform:uppercase;letter-spacing:.15em;color:var(--muted);display:flex;flex-direction:column;align-items:center;gap:8px;animation:float 2.5s ease infinite}
+@keyframes float{0%,100%{transform:translateX(-50%) translateY(0)}50%{transform:translateX(-50%) translateY(-10px)}}
 
 /* ═══ MARQUEE ═══ */
-.marquee-wrap{padding:30px 0;overflow:hidden}
-.marquee-band{background:var(--red);padding:18px 0;overflow:hidden;transform:rotate(-1.5deg) scaleX(1.06);margin:0 -30px}
-.marquee-track{display:flex;width:max-content;animation:scroll 22s linear infinite}
+.marquee{padding:20px 0;overflow:hidden;border-top:1px solid var(--border);border-bottom:1px solid var(--border)}
+.marquee-band{overflow:hidden;transform:rotate(-1deg) scaleX(1.04);margin:0 -20px}
+.marquee-track{display:flex;width:max-content;animation:scroll 20s linear infinite}
 .marquee-track:hover{animation-play-state:paused}
 @keyframes scroll{0%{transform:translateX(0)}100%{transform:translateX(-50%)}}
-.marquee-item{display:flex;align-items:center;gap:28px;padding:0 28px;white-space:nowrap}
-.marquee-text{font-size:clamp(22px,3.5vw,46px);font-weight:800;text-transform:uppercase;color:var(--white);letter-spacing:-.01em}
-.marquee-star{font-size:20px;color:var(--mustard)}
+.marquee-item{display:flex;align-items:center;gap:32px;padding:0 32px}
+.marquee-text{font-size:clamp(20px,3.5vw,42px);font-weight:800;text-transform:uppercase;letter-spacing:-.01em;color:var(--fg);opacity:.5}
+.marquee-dot{width:8px;height:8px;border-radius:50%;background:var(--accent)}
 
 /* ═══ ABOUT ═══ */
-.about{padding:120px 40px;position:relative}
-.about-inner{max-width:1300px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:center}
-.about-left{position:relative}
-.about-illu-frame{width:100%;aspect-ratio:1;border-radius:30px;overflow:hidden;position:relative}
-.about-illu-frame svg{width:100%;height:100%;display:block}
-.about-badges{position:absolute;bottom:-20px;left:-20px;display:flex;gap:10px;z-index:3}
-.about-badge{padding:10px 20px;border-radius:50px;font-size:13px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;transform:scale(0);transition:transform .5s cubic-bezier(.175,.885,.32,1.275)}
-.about-badge.pop{transform:scale(1) rotate(var(--r,0deg))}
-.about-label{font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.15em;color:var(--red);margin-bottom:16px}
-.about-heading{font-family:var(--serif);font-size:clamp(36px,4.5vw,64px);font-weight:900;line-height:1.05;margin-bottom:24px}
-.about-text{font-family:var(--serif);font-size:clamp(22px,3vw,40px);line-height:1.25;color:var(--black)}
-.about-text .char{display:inline-block;color:var(--checker-tan);transition:color .06s}
-.about-text .char.read{color:var(--black)}
-.about-text .char.current{color:var(--red)}
+.about{padding:140px 40px;position:relative}
+.about-inner{max-width:900px;margin:0 auto}
+.about-label{font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.15em;color:var(--accent);margin-bottom:40px}
+.about-text{font-family:var(--serif);font-size:clamp(26px,3.5vw,46px);line-height:1.25}
+.about-text .char{display:inline-block;color:rgba(255,255,255,.1);transition:color .06s}
+.about-text .char.read{color:var(--fg)}
+.about-text .char.current{color:var(--accent)}
 .about-text .char.space{width:.25em}
+.about-pills{display:flex;flex-wrap:wrap;gap:10px;margin-top:50px}
+.about-pill{padding:10px 22px;border-radius:50px;font-size:13px;font-weight:600;border:1.5px solid var(--border);transform:scale(0);transition:transform .5s cubic-bezier(.175,.885,.32,1.275);text-transform:uppercase;letter-spacing:.04em}
+.about-pill.pop{transform:scale(1)}
 
 /* ═══ WORKS ═══ */
-.works{padding:100px 40px 80px}
-.works-header{text-align:center;margin-bottom:70px}
-.works-label{font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.15em;color:var(--red);margin-bottom:12px}
-.works-title{font-family:var(--serif);font-size:clamp(44px,6vw,100px);font-weight:900;line-height:.92;text-transform:uppercase}
-.works-title .letter{display:inline-block;opacity:0;transform:translateY(100%);transition:all .4s cubic-bezier(.175,.885,.32,1.275)}
-.works-title.vis .letter{opacity:1;transform:translateY(0)}
-.works-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:28px;max-width:1300px;margin:0 auto}
-.work-card{cursor:pointer;opacity:0;transform:translateY(50px);transition:all .6s cubic-bezier(.175,.885,.32,1.275)}
+.works{padding:120px 40px}
+.section-header{text-align:center;margin-bottom:70px}
+.section-label{font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.15em;color:var(--accent);margin-bottom:14px}
+.section-title{font-family:var(--serif);font-size:clamp(44px,6vw,96px);line-height:.92}
+.section-title .letter{display:inline-block;opacity:0;transform:translateY(100%);transition:all .4s cubic-bezier(.175,.885,.32,1.275)}
+.section-title.vis .letter{opacity:1;transform:translateY(0)}
+.works-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;max-width:1300px;margin:0 auto}
+.work-card{cursor:pointer;opacity:0;transform:translateY(60px);transition:all .6s cubic-bezier(.175,.885,.32,1.275)}
 .work-card.vis{opacity:1;transform:translateY(0)}
 .work-card:hover{transform:translateY(-10px)!important}
-.work-thumb{width:100%;aspect-ratio:4/3;border-radius:20px;overflow:hidden;position:relative;border:3px solid rgba(0,0,0,.06)}
-.work-thumb-inner{width:100%;height:100%;display:flex;align-items:center;justify-content:center;transition:transform .5s}
+.work-thumb{width:100%;aspect-ratio:4/3;border-radius:16px;overflow:hidden;position:relative;border:1px solid var(--border)}
+.work-thumb-inner{width:100%;height:100%;transition:transform .5s;display:flex;align-items:center;justify-content:center}
 .work-card:hover .work-thumb-inner{transform:scale(1.08)}
-.work-thumb-label{position:absolute;bottom:14px;left:14px;padding:8px 18px;border-radius:50px;font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:var(--white);z-index:2}
-.work-info{padding:16px 4px 0}
-.work-name{font-size:18px;font-weight:800;text-transform:uppercase;letter-spacing:.02em}
-.work-cat{font-size:13px;font-weight:600;color:var(--red);text-transform:uppercase;letter-spacing:.04em;margin-top:3px}
+.work-tag{position:absolute;bottom:12px;left:12px;padding:6px 16px;border-radius:50px;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;background:var(--accent);color:#fff;z-index:2}
+.work-info{padding:14px 4px 0}
+.work-name{font-size:17px;font-weight:800;text-transform:uppercase;letter-spacing:.02em}
+.work-cat{font-size:12px;font-weight:500;color:var(--muted);margin-top:3px;text-transform:uppercase;letter-spacing:.04em}
 
 /* ═══ SERVICES ═══ */
-.services{padding:100px 40px;position:relative;overflow:hidden}
-.services-header{text-align:center;margin-bottom:70px}
-.services-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;max-width:1200px;margin:0 auto}
-.svc-card{padding:36px;border-radius:24px;border:2.5px solid rgba(0,0,0,.08);background:var(--white);position:relative;overflow:hidden;opacity:0;transform:translateY(40px);transition:all .6s cubic-bezier(.175,.885,.32,1.275)}
-.svc-card.vis{opacity:1;transform:translateY(0)}
-.svc-card::after{content:'';position:absolute;top:0;left:0;width:100%;height:5px;transform:scaleX(0);transform-origin:left;transition:transform .4s}
-.svc-card:hover::after{transform:scaleX(1)}
-.svc-card:hover{transform:translateY(-8px) scale(1.02)!important;box-shadow:0 20px 50px rgba(0,0,0,.08)}
-.svc-icon{width:64px;height:64px;border-radius:16px;display:flex;align-items:center;justify-content:center;font-size:28px;margin-bottom:20px;transition:transform .3s}
-.svc-card:hover .svc-icon{transform:scale(1.15) rotate(8deg)}
-.svc-name{font-size:20px;font-weight:800;text-transform:uppercase;margin-bottom:10px}
-.svc-desc{font-size:14px;line-height:1.6;opacity:.65}
+.services{padding:120px 40px}
+.services-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;max-width:1200px;margin:0 auto}
+.svc{padding:36px;border-radius:20px;background:var(--card);border:1px solid var(--border);opacity:0;transform:translateY(40px);transition:all .6s cubic-bezier(.175,.885,.32,1.275);position:relative;overflow:hidden}
+.svc.vis{opacity:1;transform:translateY(0)}
+.svc::before{content:'';position:absolute;top:0;left:0;width:100%;height:4px;background:var(--accent);transform:scaleX(0);transform-origin:left;transition:transform .4s}
+.svc:hover::before{transform:scaleX(1)}
+.svc:hover{border-color:rgba(255,255,255,.12);transform:translateY(-8px) scale(1.01)!important}
+.svc-num{font-size:48px;font-weight:900;color:rgba(255,255,255,.04);font-family:var(--serif);line-height:1;margin-bottom:16px}
+.svc-name{font-size:18px;font-weight:800;text-transform:uppercase;margin-bottom:10px;letter-spacing:.02em}
+.svc-desc{font-size:13px;line-height:1.65;color:var(--muted)}
+
+/* ═══ STATS ═══ */
+.stats{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--border);border-bottom:1px solid var(--border)}
+.stat{padding:50px 20px;text-align:center;border-right:1px solid var(--border)}
+.stat:last-child{border-right:none}
+.stat-num{font-family:var(--serif);font-size:clamp(40px,5vw,72px);line-height:1}
+.stat-label{font-size:12px;font-weight:600;text-transform:uppercase;letter-spacing:.1em;color:var(--muted);margin-top:8px}
 
 /* ═══ TESTIMONIALS ═══ */
-.testimonials{padding:100px 40px;background:var(--red);position:relative;overflow:hidden}
-.testimonials-header{margin-bottom:60px}
-.testimonials-label{font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.15em;color:rgba(255,255,255,.5);margin-bottom:12px}
-.testimonials-title{font-family:var(--serif);font-size:clamp(36px,5vw,72px);font-weight:900;color:var(--white);line-height:.95}
-.t-cards{display:flex;justify-content:center;position:relative;min-height:350px}
-.t-card{background:var(--cream);border-radius:24px;padding:48px;max-width:680px;width:100%;position:absolute;transition:all .6s cubic-bezier(.175,.885,.32,1.275);box-shadow:0 16px 50px rgba(0,0,0,.2)}
-.t-card:nth-child(1){transform:rotate(-2deg);z-index:3}
-.t-card:nth-child(2){transform:rotate(1.5deg) translateY(14px) scale(.97);z-index:2;opacity:.6}
-.t-card:nth-child(3){transform:rotate(-1deg) translateY(28px) scale(.94);z-index:1;opacity:.35}
+.test{padding:120px 40px;position:relative;overflow:hidden}
+.test-bg{position:absolute;inset:0;background:var(--accent);opacity:.06;pointer-events:none}
+.test-cards{display:flex;justify-content:center;position:relative;min-height:320px;margin-top:60px}
+.t-card{background:var(--card);border:1px solid var(--border);border-radius:20px;padding:44px;max-width:650px;width:100%;position:absolute;transition:all .6s cubic-bezier(.175,.885,.32,1.275);box-shadow:0 20px 60px rgba(0,0,0,.3)}
+.t-card:nth-child(1){transform:rotate(-1.5deg);z-index:3}
+.t-card:nth-child(2){transform:rotate(1deg) translateY(12px) scale(.97);z-index:2;opacity:.5}
+.t-card:nth-child(3){transform:rotate(-.8deg) translateY(24px) scale(.94);z-index:1;opacity:.3}
 .t-card.active{transform:rotate(0)!important;z-index:10!important;opacity:1!important}
-.t-quote{font-family:var(--serif);font-size:clamp(18px,2.5vw,26px);line-height:1.35;margin-bottom:28px}
+.t-quote{font-family:var(--serif);font-size:clamp(17px,2.2vw,24px);line-height:1.4;margin-bottom:24px;font-style:italic}
 .t-author{display:flex;align-items:center;gap:14px}
-.t-avatar{width:50px;height:50px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:18px;color:var(--white)}
-.t-name{font-weight:700;font-size:15px}
-.t-role{font-size:13px;opacity:.6;margin-top:2px}
-.t-nav{display:flex;justify-content:center;gap:10px;margin-top:40px;position:relative;z-index:20}
-.t-dot{width:12px;height:12px;border-radius:50%;border:2px solid var(--white);background:transparent;cursor:pointer;transition:all .3s}
-.t-dot.active{background:var(--white);transform:scale(1.3)}
-
-/* ═══ FUN FACTS STRIP ═══ */
-.fun-strip{display:grid;grid-template-columns:repeat(4,1fr);gap:0;text-align:center}
-.fun-item{padding:50px 20px;font-family:var(--serif)}
-.fun-num{font-size:clamp(40px,5vw,72px);font-weight:900;line-height:1}
-.fun-label{font-size:14px;font-weight:600;text-transform:uppercase;letter-spacing:.08em;margin-top:8px;opacity:.7}
+.t-av{width:44px;height:44px;border-radius:50%;background:var(--accent);display:flex;align-items:center;justify-content:center;font-weight:800;font-size:16px;color:#fff}
+.t-name{font-weight:700;font-size:14px}
+.t-role{font-size:12px;color:var(--muted);margin-top:2px}
+.t-nav{display:flex;justify-content:center;gap:10px;margin-top:36px;position:relative;z-index:20}
+.t-dot{width:10px;height:10px;border-radius:50%;border:2px solid rgba(255,255,255,.3);transition:all .3s}
+.t-dot.active{background:var(--accent);border-color:var(--accent);transform:scale(1.3)}
 
 /* ═══ FAQ ═══ */
-.faq{padding:100px 40px}
-.faq-inner{max-width:900px;margin:0 auto}
-.faq-header{text-align:center;margin-bottom:60px}
-.faq-item{border-bottom:2px solid rgba(0,0,0,.08);padding:22px 0;cursor:pointer;transition:all .3s}
-.faq-item:hover{padding-left:12px}
-.faq-q{font-size:17px;font-weight:700;display:flex;align-items:center;justify-content:space-between;gap:20px}
-.faq-toggle{font-size:26px;transition:transform .3s;color:var(--red);font-weight:300}
+.faq{padding:120px 40px}
+.faq-inner{max-width:800px;margin:0 auto}
+.faq-item{border-bottom:1px solid var(--border);padding:22px 0;cursor:pointer;transition:padding .3s}
+.faq-item:hover{padding-left:10px}
+.faq-q{font-size:16px;font-weight:700;display:flex;align-items:center;justify-content:space-between;gap:20px}
+.faq-toggle{font-size:24px;transition:transform .3s;color:var(--accent);font-weight:300}
 .faq-item.open .faq-toggle{transform:rotate(45deg)}
-.faq-a{max-height:0;overflow:hidden;transition:max-height .4s;font-size:15px;line-height:1.7;opacity:.65}
+.faq-a{max-height:0;overflow:hidden;transition:max-height .4s;font-size:14px;line-height:1.7;color:var(--muted)}
 .faq-item.open .faq-a{max-height:300px;padding-top:14px}
 
 /* ═══ FOOTER ═══ */
-.footer{background:var(--black);padding:80px 40px;color:var(--white);position:relative;overflow:hidden}
+.footer{padding:80px 40px 60px;border-top:1px solid var(--border);position:relative;overflow:hidden}
 .footer-top{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:60px;max-width:1300px;margin-left:auto;margin-right:auto}
-.footer-heading{font-family:var(--serif);font-size:clamp(28px,3.5vw,48px);line-height:1.1;max-width:420px}
-.footer-heading em{color:var(--red);font-style:italic}
-.footer-nav{display:flex;gap:70px}
-.footer-col h4{font-size:13px;font-weight:500;opacity:.4;margin-bottom:14px;text-transform:uppercase;letter-spacing:.1em}
-.footer-col a{display:block;font-size:15px;font-weight:500;margin-bottom:10px;transition:all .3s}
-.footer-col a:hover{color:var(--red);transform:translateX(5px)}
-.footer-cta{display:inline-flex;align-items:center;gap:8px;padding:12px 26px;border:1.5px solid rgba(255,255,255,.3);border-radius:50px;font-weight:600;font-size:14px;margin-top:28px;transition:all .3s}
-.footer-cta:hover{background:var(--red);border-color:var(--red);transform:scale(1.05)}
-.footer-bottom{display:flex;justify-content:space-between;align-items:flex-end;border-top:1px solid rgba(255,255,255,.1);padding-top:28px;max-width:1300px;margin:0 auto}
-.footer-email{font-size:14px;opacity:.7}
-.footer-cr{font-size:12px;opacity:.4;margin-top:6px}
-.footer-tagline{font-family:var(--serif);font-style:italic;font-size:14px;opacity:.5}
-.footer-watermark{position:absolute;bottom:-50px;left:50%;transform:translateX(-50%);font-family:var(--serif);font-size:clamp(140px,18vw,280px);font-weight:900;color:rgba(255,255,255,.04);white-space:nowrap;pointer-events:none}
+.footer-heading{font-family:var(--serif);font-size:clamp(28px,3.5vw,48px);line-height:1.1;max-width:400px}
+.footer-heading em{color:var(--accent);font-style:italic}
+.footer-nav{display:flex;gap:60px}
+.footer-col h4{font-size:11px;font-weight:500;color:var(--muted);margin-bottom:14px;text-transform:uppercase;letter-spacing:.12em}
+.footer-col a{display:block;font-size:14px;font-weight:500;margin-bottom:10px;transition:all .3s}
+.footer-col a:hover{color:var(--accent);transform:translateX(4px)}
+.footer-cta-link{display:inline-flex;align-items:center;gap:8px;padding:12px 26px;border:1px solid rgba(255,255,255,.15);border-radius:50px;font-size:13px;font-weight:600;margin-top:28px;transition:all .3s}
+.footer-cta-link:hover{background:var(--accent);border-color:var(--accent)}
+.footer-bottom{display:flex;justify-content:space-between;align-items:flex-end;border-top:1px solid var(--border);padding-top:24px;max-width:1300px;margin:0 auto}
+.footer-email{font-size:13px;color:var(--muted)}
+.footer-cr{font-size:11px;color:rgba(255,255,255,.25);margin-top:4px}
+.footer-tagline{font-family:var(--serif);font-style:italic;font-size:13px;color:rgba(255,255,255,.25)}
+.footer-watermark{position:absolute;bottom:-60px;left:50%;transform:translateX(-50%);font-family:var(--serif);font-size:clamp(140px,18vw,300px);font-weight:400;color:rgba(255,255,255,.025);white-space:nowrap;pointer-events:none}
 
-/* ═══ CONTACT OVERLAY ═══ */
-.contact{position:fixed;inset:0;background:var(--black);z-index:9999;display:flex;align-items:center;justify-content:center;padding:40px;opacity:0;pointer-events:none;transition:opacity .5s}
+/* ═══ CONTACT ═══ */
+.contact{position:fixed;inset:0;background:rgba(0,0,0,.96);z-index:9999;display:flex;align-items:center;justify-content:center;padding:40px;opacity:0;pointer-events:none;transition:opacity .4s}
 .contact.open{opacity:1;pointer-events:all}
-.contact-inner{text-align:center;color:var(--white);transform:scale(.9);transition:transform .5s}
+.contact-inner{text-align:center;transform:scale(.92);transition:transform .4s}
 .contact.open .contact-inner{transform:scale(1)}
-.contact-heading{font-family:var(--serif);font-size:clamp(28px,4.5vw,54px);line-height:1.2;margin-bottom:36px}
-.contact-heading em{color:var(--red);font-style:italic}
-.contact-email a{font-size:20px;color:var(--red);transition:opacity .3s}
+.contact-heading{font-family:var(--serif);font-size:clamp(28px,4vw,52px);line-height:1.2;margin-bottom:32px}
+.contact-heading em{color:var(--accent);font-style:italic}
+.contact-email a{font-size:18px;color:var(--accent);transition:opacity .3s}
 .contact-email a:hover{opacity:.7}
-.contact-socials{display:flex;justify-content:center;gap:16px;margin-top:36px;flex-wrap:wrap}
-.contact-social{padding:10px 22px;border:1.5px solid rgba(255,255,255,.25);border-radius:50px;font-size:13px;font-weight:600;transition:all .3s;text-transform:uppercase;letter-spacing:.05em}
-.contact-social:hover{background:var(--red);border-color:var(--red)}
-.contact-close{position:absolute;top:28px;right:36px;font-size:14px;font-weight:600;color:var(--white);padding:10px 22px;border:1.5px solid rgba(255,255,255,.25);border-radius:50px;transition:all .3s;text-transform:uppercase;letter-spacing:.06em}
-.contact-close:hover{background:var(--red);border-color:var(--red)}
-
-/* ═══ RANDOM POP SHAPES ═══ */
-.pop-shape{position:fixed;pointer-events:none;z-index:0;opacity:0;transform:scale(0) rotate(-15deg);transition:all .7s cubic-bezier(.175,.885,.32,1.275)}
-.pop-shape.show{opacity:.12;transform:scale(1) rotate(var(--pr,0deg))}
-
-/* ═══ SQUIGGLY DECORATIONS ═══ */
-.squig{position:absolute;pointer-events:none;z-index:0;opacity:.12}
-.squig path{stroke-dasharray:800;stroke-dashoffset:800;transition:stroke-dashoffset 2s ease}
-.squig.drawn path{stroke-dashoffset:0}
-
-/* ═══ PARALLAX ═══ */
-[data-parallax]{will-change:transform;transition:transform .1s linear}
+.contact-socials{display:flex;justify-content:center;gap:12px;margin-top:32px;flex-wrap:wrap}
+.contact-social{padding:9px 20px;border:1px solid rgba(255,255,255,.15);border-radius:50px;font-size:12px;font-weight:600;transition:all .3s;text-transform:uppercase;letter-spacing:.06em}
+.contact-social:hover{background:var(--accent);border-color:var(--accent)}
+.contact-close{position:absolute;top:28px;right:36px;font-size:12px;font-weight:600;padding:9px 20px;border:1px solid rgba(255,255,255,.2);border-radius:50px;transition:all .3s;text-transform:uppercase;letter-spacing:.06em}
+.contact-close:hover{background:var(--accent);border-color:var(--accent)}
 
 /* ═══ RESPONSIVE ═══ */
-@media(max-width:1024px){.hero-grid{grid-template-columns:1fr;text-align:center}.hero-sub{margin-left:auto;margin-right:auto}.hero-btns{justify-content:center}.hero-illust{min-height:350px;margin-top:40px}.about-inner{grid-template-columns:1fr}.about-left{max-width:400px;margin:0 auto 40px}.works-grid{grid-template-columns:repeat(2,1fr)}.services-grid{grid-template-columns:1fr 1fr}.fun-strip{grid-template-columns:repeat(2,1fr)}}
-@media(max-width:768px){.navbar{padding:14px 20px}.nav-status{display:none}.hero,.about,.works,.services,.testimonials,.faq,.footer{padding-left:20px;padding-right:20px}.works-grid,.services-grid{grid-template-columns:1fr}.footer-top{flex-direction:column;gap:36px}.footer-nav{gap:36px}.footer-bottom{flex-direction:column;gap:16px;align-items:flex-start}.t-card{position:relative;padding:28px}.t-cards{flex-direction:column;gap:16px;min-height:auto}.t-card:nth-child(1),.t-card:nth-child(2),.t-card:nth-child(3){transform:none;opacity:1;position:relative}.fun-strip{grid-template-columns:1fr 1fr}}
-@media(max-width:480px){.nav-left{gap:5px}.nav-pill{padding:7px 14px;font-size:11px}.nav-cta{padding:8px 16px;font-size:11px}.hero-card{display:none}}
+@media(max-width:1024px){.works-grid{grid-template-columns:repeat(2,1fr)}.services-grid{grid-template-columns:1fr 1fr}.stats{grid-template-columns:repeat(2,1fr)}.stat{border-bottom:1px solid var(--border)}}
+@media(max-width:768px){.nav{padding:14px 20px}.nav-status{display:none}.hero,.about,.works,.services,.test,.faq,.footer{padding-left:20px;padding-right:20px}.works-grid,.services-grid{grid-template-columns:1fr}.footer-top{flex-direction:column;gap:36px}.footer-nav{gap:36px}.footer-bottom{flex-direction:column;gap:14px;align-items:flex-start}.t-card{position:relative}.test-cards{flex-direction:column;gap:14px;min-height:auto}.t-card:nth-child(n){transform:none;opacity:1;position:relative}.stats{grid-template-columns:1fr 1fr}}
+@media(max-width:480px){.nav-left{gap:4px}.nav-pill{padding:7px 14px;font-size:10px}.nav-cta{padding:7px 16px;font-size:10px}}
 </style>
 </head>
 <body>
 
 <!-- LOADER -->
 <div class="loader" id="loader">
-    <div class="loader-icon">
-        <svg viewBox="0 0 120 120">
-            <rect x="10" y="10" width="100" height="100" rx="20" fill="var(--red)" opacity=".15"/>
-            <circle cx="45" cy="50" r="8" fill="var(--black)"/>
-            <circle cx="75" cy="50" r="8" fill="var(--black)"/>
-            <path d="M40 72 Q60 90 80 72" fill="none" stroke="var(--black)" stroke-width="4" stroke-linecap="round"/>
-            <circle cx="30" cy="35" r="4" fill="var(--mustard)"/>
-            <circle cx="90" cy="35" r="4" fill="var(--pink)"/>
-            <path d="M35 20 Q40 8 50 18" fill="none" stroke="var(--red)" stroke-width="3" stroke-linecap="round"/>
-            <path d="M70 18 Q80 8 85 20" fill="none" stroke="var(--red)" stroke-width="3" stroke-linecap="round"/>
-        </svg>
-    </div>
-    <div class="loader-text">Loading the good stuff...</div>
+    <div class="loader-logo">VF</div>
+    <div class="loader-bar"><div class="loader-fill"></div></div>
 </div>
 
-<!-- CUSTOM CURSOR -->
-<div class="cursor-dot" id="cursorDot"></div>
-<div class="cursor-ring" id="cursorRing"></div>
+<!-- CURSOR -->
+<div class="cursor-dot" id="cDot"></div>
+<div class="cursor-ring" id="cRing"></div>
 
-<!-- FLOATING ILLUSTRATIONS -->
-<div class="float-illust" id="fi1" style="width:100px;top:15%;left:4%">
-    <svg viewBox="0 0 100 120"><ellipse cx="50" cy="55" rx="35" ry="40" fill="var(--olive)" opacity=".6"/><circle cx="40" cy="48" r="5" fill="var(--black)"/><circle cx="60" cy="48" r="5" fill="var(--black)"/><path d="M42 62 Q50 70 58 62" fill="none" stroke="var(--black)" stroke-width="3" stroke-linecap="round"/><rect x="35" y="90" width="10" height="20" rx="4" fill="var(--olive)" opacity=".6"/><rect x="55" y="90" width="10" height="20" rx="4" fill="var(--olive)" opacity=".6"/></svg>
-</div>
-<div class="float-illust" id="fi2" style="width:80px;top:55%;right:5%">
-    <svg viewBox="0 0 80 80"><circle cx="40" cy="40" r="30" fill="var(--pink)" opacity=".5"/><circle cx="40" cy="40" r="18" fill="var(--mustard)" opacity=".6"/><circle cx="40" cy="40" r="8" fill="var(--red)" opacity=".5"/></svg>
-</div>
-<div class="float-illust" id="fi3" style="width:90px;bottom:20%;left:8%">
-    <svg viewBox="0 0 100 100"><path d="M50 10 C60 10 70 20 70 35 L70 65 C70 80 60 90 50 90 C40 90 30 80 30 65 L30 35 C30 20 40 10 50 10Z" fill="var(--mustard)" opacity=".5"/><circle cx="42" cy="40" r="4" fill="var(--black)"/><circle cx="58" cy="40" r="4" fill="var(--black)"/><path d="M46 52 Q50 56 54 52" fill="none" stroke="var(--black)" stroke-width="2.5" stroke-linecap="round"/><path d="M30 30 L20 20" stroke="var(--mustard)" stroke-width="3" stroke-linecap="round" opacity=".5"/><path d="M70 30 L80 20" stroke="var(--mustard)" stroke-width="3" stroke-linecap="round" opacity=".5"/></svg>
-</div>
-
-<!-- CONTACT OVERLAY -->
+<!-- CONTACT -->
 <div class="contact" id="contactOverlay">
     <button class="contact-close" onclick="toggleContact()">Close ✕</button>
     <div class="contact-inner">
-        <h2 class="contact-heading">Let's make something <em>beautiful</em> together</h2>
+        <h2 class="contact-heading">Let's make<br>something <em>great</em></h2>
         <div class="contact-email"><a href="mailto:vienna.fernandes@email.com">vienna.fernandes@email.com</a></div>
         <div class="contact-socials">
             <a href="https://www.linkedin.com/in/vienna-fernandes/" target="_blank" class="contact-social">LinkedIn ↗</a>
-            <a href="#" target="_blank" class="contact-social">Instagram ↗</a>
-            <a href="#" target="_blank" class="contact-social">Behance ↗</a>
-            <a href="#" target="_blank" class="contact-social">Dribbble ↗</a>
+            <a href="#" class="contact-social">Instagram ↗</a>
+            <a href="#" class="contact-social">Behance ↗</a>
+            <a href="#" class="contact-social">Dribbble ↗</a>
         </div>
     </div>
 </div>
 
-<!-- NAVBAR -->
-<nav class="navbar" id="navbar">
+<!-- NAV -->
+<nav class="nav" id="nav">
     <div class="nav-left">
         <a href="#works" class="nav-pill" style="transition-delay:.1s">Work</a>
         <a href="#about" class="nav-pill" style="transition-delay:.2s">About</a>
@@ -293,220 +238,99 @@ button{cursor:pointer;border:none;background:none;font-family:inherit}
     <a href="#" class="nav-logo">Vienna</a>
     <div class="nav-right">
         <div class="nav-status"><span class="dot"></span> Open to work</div>
-        <button class="nav-cta" style="transition-delay:.3s" onclick="toggleContact()">Say Hello ↗</button>
+        <button class="nav-cta" style="transition-delay:.35s" onclick="toggleContact()">Get In Touch ↗</button>
     </div>
 </nav>
 
 <!-- HERO -->
 <section class="hero">
-    <div class="hero-grid">
-        <div class="hero-text">
-            <div class="hero-tag">✦ Marketing Designer</div>
-            <h1 class="hero-heading" id="heroHeading"></h1>
-            <p class="hero-sub">I design brands, campaigns, and digital experiences that people actually remember. Strategy meets style — no boring stuff allowed.</p>
-            <div class="hero-btns">
-                <a href="#works" class="btn-primary">See My Work ↓</a>
-                <button class="btn-outline" onclick="toggleContact()">Get In Touch</button>
-            </div>
-        </div>
-        <div class="hero-illust">
-            <!-- Retro illustration cards floating -->
-            <div class="hero-card" style="width:200px;height:240px;top:5%;left:10%;--r:-6deg;z-index:3" data-pop-delay="400">
-                <svg viewBox="0 0 200 240" width="200" height="240">
-                    <rect width="200" height="240" fill="var(--pink)" opacity=".3"/>
-                    <rect width="200" height="240" fill="url(#checker1)" opacity=".15"/>
-                    <circle cx="100" cy="90" r="55" fill="var(--black)" opacity=".85"/>
-                    <circle cx="100" cy="90" r="52" fill="var(--black)"/>
-                    <path d="M70 60 L80 40 L90 60Z" fill="var(--black)"/><path d="M110 60 L120 40 L130 60Z" fill="var(--black)"/>
-                    <circle cx="85" cy="82" r="8" fill="var(--mustard)"/>
-                    <circle cx="115" cy="82" r="8" fill="var(--mustard)"/>
-                    <circle cx="85" cy="82" r="4" fill="var(--black)"/>
-                    <circle cx="115" cy="82" r="4" fill="var(--black)"/>
-                    <path d="M88 105 Q100 115 112 105" fill="none" stroke="var(--white)" stroke-width="3" stroke-linecap="round"/>
-                    <rect x="75" y="145" width="50" height="10" rx="5" fill="var(--mustard)"/>
-                    <text x="100" y="200" text-anchor="middle" font-family="var(--serif)" font-size="22" font-weight="900" fill="var(--black)">MEOW</text>
-                    <defs><pattern id="checker1" width="20" height="20" patternUnits="userSpaceOnUse"><rect width="10" height="10" fill="var(--black)" opacity=".1"/><rect x="10" y="10" width="10" height="10" fill="var(--black)" opacity=".1"/></pattern></defs>
-                </svg>
-            </div>
-            <div class="hero-card" style="width:180px;height:220px;top:20%;right:5%;--r:5deg;z-index:2" data-pop-delay="600">
-                <svg viewBox="0 0 180 220" width="180" height="220">
-                    <rect width="180" height="220" fill="var(--olive)" opacity=".25"/>
-                    <rect width="180" height="220" fill="url(#stripes1)" opacity=".2"/>
-                    <ellipse cx="90" cy="85" rx="45" ry="50" fill="var(--olive)" opacity=".7"/>
-                    <circle cx="78" cy="78" r="6" fill="var(--black)"/>
-                    <circle cx="102" cy="78" r="6" fill="var(--black)"/>
-                    <ellipse cx="90" cy="92" rx="6" ry="4" fill="var(--black)" opacity=".3"/>
-                    <path d="M80 98 Q90 108 100 98" fill="none" stroke="var(--black)" stroke-width="2.5" stroke-linecap="round"/>
-                    <rect x="65" y="130" width="15" height="35" rx="6" fill="var(--olive)" opacity=".6"/>
-                    <rect x="100" y="130" width="15" height="35" rx="6" fill="var(--olive)" opacity=".6"/>
-                    <circle cx="40" cy="50" r="6" fill="var(--mustard)"/>
-                    <circle cx="140" cy="60" r="4" fill="var(--mustard)"/>
-                    <circle cx="50" cy="140" r="3" fill="var(--mustard)"/>
-                    <text x="90" y="195" text-anchor="middle" font-family="var(--serif)" font-size="18" font-weight="900" fill="var(--black)">DESIGN</text>
-                    <defs><pattern id="stripes1" width="16" height="16" patternUnits="userSpaceOnUse"><line x1="0" y1="0" x2="0" y2="16" stroke="var(--olive)" stroke-width="6" opacity=".2"/></pattern></defs>
-                </svg>
-            </div>
-            <div class="hero-card" style="width:170px;height:200px;bottom:5%;left:25%;--r:3deg;z-index:4" data-pop-delay="800">
-                <svg viewBox="0 0 170 200" width="170" height="200">
-                    <rect width="170" height="200" fill="var(--mustard)" opacity=".25"/>
-                    <circle cx="85" cy="75" r="40" fill="var(--cream)"/>
-                    <circle cx="85" cy="75" r="37" fill="var(--white)"/>
-                    <circle cx="85" cy="78" r="12" fill="var(--mustard)"/>
-                    <circle cx="78" cy="68" r="4" fill="var(--black)"/>
-                    <circle cx="92" cy="68" r="4" fill="var(--black)"/>
-                    <path d="M78 85 Q85 92 92 85" fill="none" stroke="var(--black)" stroke-width="2.5" stroke-linecap="round"/>
-                    <path d="M55 55 Q85 20 115 55" fill="none" stroke="var(--red)" stroke-width="8" stroke-linecap="round" opacity=".7"/>
-                    <text x="85" y="160" text-anchor="middle" font-family="var(--serif)" font-size="20" font-weight="900" fill="var(--red)">CHILL</text>
-                    <circle cx="30" cy="150" r="8" fill="var(--red)" opacity=".2"/>
-                    <circle cx="140" cy="140" r="6" fill="var(--pink)" opacity=".3"/>
-                </svg>
-            </div>
-        </div>
+    <div class="hero-tag">✦ Marketing Designer</div>
+    <h1 class="hero-heading" id="heroHeading"></h1>
+    <p class="hero-sub">I design brands, campaigns, and digital experiences that people actually remember. Strategy meets aesthetics — no boring stuff allowed.</p>
+    <div class="hero-btns">
+        <a href="#works" class="btn-p">View Work ↓</a>
+        <button class="btn-o" onclick="toggleContact()">Say Hello</button>
     </div>
+    <div class="hero-scroll">Scroll ↓</div>
 </section>
 
 <!-- MARQUEE -->
-<section class="marquee-wrap">
+<section class="marquee">
     <div class="marquee-band">
-        <div class="marquee-track">
-            <div class="marquee-item"><span class="marquee-text">STRATEGY</span><span class="marquee-star">✦</span></div>
-            <div class="marquee-item"><span class="marquee-text">BRANDING</span><span class="marquee-star">✦</span></div>
-            <div class="marquee-item"><span class="marquee-text">CAMPAIGNS</span><span class="marquee-star">✦</span></div>
-            <div class="marquee-item"><span class="marquee-text">DESIGN</span><span class="marquee-star">✦</span></div>
-            <div class="marquee-item"><span class="marquee-text">CONTENT</span><span class="marquee-star">✦</span></div>
-            <div class="marquee-item"><span class="marquee-text">STRATEGY</span><span class="marquee-star">✦</span></div>
-            <div class="marquee-item"><span class="marquee-text">BRANDING</span><span class="marquee-star">✦</span></div>
-            <div class="marquee-item"><span class="marquee-text">CAMPAIGNS</span><span class="marquee-star">✦</span></div>
-            <div class="marquee-item"><span class="marquee-text">DESIGN</span><span class="marquee-star">✦</span></div>
-            <div class="marquee-item"><span class="marquee-text">CONTENT</span><span class="marquee-star">✦</span></div>
-        </div>
+        <div class="marquee-track" id="mTrack"></div>
     </div>
 </section>
 
 <!-- ABOUT -->
 <section class="about" id="about">
     <div class="about-inner">
-        <div class="about-left">
-            <div class="about-illu-frame">
-                <svg viewBox="0 0 400 400">
-                    <rect width="400" height="400" rx="30" fill="var(--pink)" opacity=".2"/>
-                    <rect width="400" height="400" rx="30" fill="url(#aboutCheck)" opacity=".08"/>
-                    <!-- Illustrated girl with cat -->
-                    <circle cx="200" cy="150" r="65" fill="#D4A574"/>
-                    <path d="M140 135 Q200 60 260 135" fill="var(--black)"/>
-                    <path d="M150 135 Q200 85 250 135 Q250 160 240 170 Q200 190 160 170 Q150 160 150 135Z" fill="var(--black)"/>
-                    <circle cx="180" cy="155" r="6" fill="var(--white)"/><circle cx="180" cy="155" r="3" fill="var(--black)"/>
-                    <circle cx="220" cy="155" r="6" fill="var(--white)"/><circle cx="220" cy="155" r="3" fill="var(--black)"/>
-                    <path d="M190 175 Q200 182 210 175" fill="none" stroke="var(--red)" stroke-width="3" stroke-linecap="round"/>
-                    <!-- Sunglasses -->
-                    <rect x="162" y="145" width="30" height="22" rx="8" fill="var(--black)" opacity=".85"/>
-                    <rect x="208" y="145" width="30" height="22" rx="8" fill="var(--black)" opacity=".85"/>
-                    <line x1="192" y1="156" x2="208" y2="156" stroke="var(--black)" stroke-width="3"/>
-                    <!-- Body -->
-                    <rect x="155" y="210" width="90" height="120" rx="20" fill="var(--mustard)"/>
-                    <circle cx="175" cy="240" r="8" fill="var(--white)" opacity=".3"/>
-                    <circle cx="200" cy="260" r="8" fill="var(--white)" opacity=".3"/>
-                    <circle cx="225" cy="240" r="8" fill="var(--white)" opacity=".3"/>
-                    <!-- Cat companion -->
-                    <ellipse cx="310" cy="300" rx="35" ry="40" fill="var(--warm-orange)"/>
-                    <path d="M280 270 L290 240 L300 270Z" fill="var(--warm-orange)"/>
-                    <path d="M320 270 L330 240 L340 270Z" fill="var(--warm-orange)"/>
-                    <circle cx="300" cy="290" r="4" fill="var(--black)"/>
-                    <circle cx="320" cy="290" r="4" fill="var(--black)"/>
-                    <path d="M305 300 Q310 306 315 300" fill="none" stroke="var(--black)" stroke-width="2" stroke-linecap="round"/>
-                    <!-- Sunglasses on cat -->
-                    <rect x="292" y="284" width="14" height="12" rx="4" fill="var(--black)" opacity=".8"/>
-                    <rect x="312" y="284" width="14" height="12" rx="4" fill="var(--black)" opacity=".8"/>
-                    <!-- Decorative stars -->
-                    <circle cx="80" cy="80" r="8" fill="var(--mustard)" opacity=".5"/>
-                    <circle cx="340" cy="100" r="6" fill="var(--red)" opacity=".4"/>
-                    <circle cx="60" cy="320" r="10" fill="var(--olive)" opacity=".3"/>
-                    <text x="200" y="385" text-anchor="middle" font-family="var(--serif)" font-size="18" font-weight="700" fill="var(--red)" opacity=".6">that's me (sort of)</text>
-                    <defs><pattern id="aboutCheck" width="30" height="30" patternUnits="userSpaceOnUse"><rect width="15" height="15" fill="var(--black)"/><rect x="15" y="15" width="15" height="15" fill="var(--black)"/></pattern></defs>
-                </svg>
-            </div>
-            <div class="about-badges">
-                <div class="about-badge" style="background:var(--mustard);color:var(--black);--r:-3deg">Cat person</div>
-                <div class="about-badge" style="background:var(--red);color:var(--white);--r:2deg">Coffee powered</div>
-            </div>
-        </div>
-        <div>
-            <p class="about-label">A Little About Me</p>
-            <div class="about-text" id="aboutText">I'm a marketing designer who believes great brands deserve better than stock photos and safe choices. I combine bold visuals, smart strategy, and a healthy obsession with detail to create work that stands out and actually works.</div>
+        <p class="about-label">About Me</p>
+        <div class="about-text" id="aboutText">I'm a marketing designer who believes great brands deserve better than stock photos and safe choices. I combine bold visuals, smart strategy, and a healthy obsession with detail to create work that stands out and actually works.</div>
+        <div class="about-pills">
+            <span class="about-pill" style="transition-delay:.0s">Brand Strategy</span>
+            <span class="about-pill" style="transition-delay:.1s">Art Direction</span>
+            <span class="about-pill" style="transition-delay:.2s">Campaign Design</span>
+            <span class="about-pill" style="transition-delay:.3s">Packaging</span>
+            <span class="about-pill" style="transition-delay:.4s">Motion</span>
+            <span class="about-pill" style="transition-delay:.5s">Web Design</span>
         </div>
     </div>
 </section>
 
-<!-- SELECTED WORKS -->
+<!-- WORKS -->
 <section class="works" id="works">
-    <div class="works-header">
-        <p class="works-label">Featured Projects</p>
-        <h2 class="works-title" id="worksTitle">SELECTED WORKS</h2>
+    <div class="section-header">
+        <p class="section-label">Featured Projects</p>
+        <h2 class="section-title" id="worksTitle">SELECTED WORKS</h2>
     </div>
     <div class="works-grid">
-        <div class="work-card">
-            <div class="work-thumb"><div class="work-thumb-inner" style="background:linear-gradient(135deg,var(--red),#c0392b)"><svg viewBox="0 0 200 150" width="100%"><text x="100" y="85" text-anchor="middle" font-family="var(--serif)" font-size="48" font-weight="900" fill="rgba(255,255,255,.9)">BB</text></svg></div><span class="work-thumb-label" style="background:var(--red)">Branding</span></div>
-            <div class="work-info"><div class="work-name">Bloom & Bare</div><div class="work-cat">Brand Identity & Packaging</div></div>
-        </div>
-        <div class="work-card">
-            <div class="work-thumb"><div class="work-thumb-inner" style="background:linear-gradient(135deg,var(--olive),#3d5c3a)"><svg viewBox="0 0 200 150" width="100%"><text x="100" y="85" text-anchor="middle" font-family="var(--serif)" font-size="48" font-weight="900" fill="rgba(255,255,255,.9)">TL</text></svg></div><span class="work-thumb-label" style="background:var(--olive)">Campaign</span></div>
-            <div class="work-info"><div class="work-name">Terra Luna Café</div><div class="work-cat">Campaign & Social</div></div>
-        </div>
-        <div class="work-card">
-            <div class="work-thumb"><div class="work-thumb-inner" style="background:linear-gradient(135deg,var(--mustard),#c68a2e)"><svg viewBox="0 0 200 150" width="100%"><text x="100" y="85" text-anchor="middle" font-family="var(--serif)" font-size="48" font-weight="900" fill="rgba(255,255,255,.9)">SC</text></svg></div><span class="work-thumb-label" style="background:var(--mustard)">Digital</span></div>
-            <div class="work-info"><div class="work-name">SunCycle</div><div class="work-cat">Web Design & Motion</div></div>
-        </div>
-        <div class="work-card">
-            <div class="work-thumb"><div class="work-thumb-inner" style="background:linear-gradient(135deg,var(--pink),#b55a7a)"><svg viewBox="0 0 200 150" width="100%"><text x="100" y="85" text-anchor="middle" font-family="var(--serif)" font-size="48" font-weight="900" fill="rgba(255,255,255,.9)">KN</text></svg></div><span class="work-thumb-label" style="background:var(--pink)">Packaging</span></div>
-            <div class="work-info"><div class="work-name">Kindred Naturals</div><div class="work-cat">Packaging & Art Direction</div></div>
-        </div>
-        <div class="work-card">
-            <div class="work-thumb"><div class="work-thumb-inner" style="background:linear-gradient(135deg,var(--teal),#1d5c4f)"><svg viewBox="0 0 200 150" width="100%"><text x="100" y="85" text-anchor="middle" font-family="var(--serif)" font-size="48" font-weight="900" fill="rgba(255,255,255,.9)">FH</text></svg></div><span class="work-thumb-label" style="background:var(--teal)">Strategy</span></div>
-            <div class="work-info"><div class="work-name">Fern & Honey</div><div class="work-cat">Brand Strategy & Identity</div></div>
-        </div>
-        <div class="work-card">
-            <div class="work-thumb"><div class="work-thumb-inner" style="background:linear-gradient(135deg,var(--black),#333)"><svg viewBox="0 0 200 150" width="100%"><text x="100" y="85" text-anchor="middle" font-family="var(--serif)" font-size="48" font-weight="900" fill="var(--red)">NV</text></svg></div><span class="work-thumb-label" style="background:var(--black)">Motion</span></div>
-            <div class="work-info"><div class="work-name">Nové Studio</div><div class="work-cat">Motion & Advertising</div></div>
-        </div>
+        <div class="work-card"><div class="work-thumb"><div class="work-thumb-inner" style="background:linear-gradient(135deg,#e8451c,#c0392b)"><svg viewBox="0 0 100 60" width="60%"><text x="50" y="40" text-anchor="middle" font-family="var(--serif)" font-size="36" fill="rgba(255,255,255,.85)">B&B</text></svg></div><span class="work-tag">Branding</span></div><div class="work-info"><div class="work-name">Bloom & Bare</div><div class="work-cat">Brand Identity · Packaging</div></div></div>
+        <div class="work-card"><div class="work-thumb"><div class="work-thumb-inner" style="background:linear-gradient(135deg,#2d6a4f,#1b4332)"><svg viewBox="0 0 100 60" width="60%"><text x="50" y="40" text-anchor="middle" font-family="var(--serif)" font-size="36" fill="rgba(255,255,255,.85)">TL</text></svg></div><span class="work-tag">Campaign</span></div><div class="work-info"><div class="work-name">Terra Luna Café</div><div class="work-cat">Campaign · Social Media</div></div></div>
+        <div class="work-card"><div class="work-thumb"><div class="work-thumb-inner" style="background:linear-gradient(135deg,#e8a838,#c68a2e)"><svg viewBox="0 0 100 60" width="60%"><text x="50" y="40" text-anchor="middle" font-family="var(--serif)" font-size="36" fill="rgba(255,255,255,.85)">SC</text></svg></div><span class="work-tag">Digital</span></div><div class="work-info"><div class="work-name">SunCycle</div><div class="work-cat">Web Design · Motion</div></div></div>
+        <div class="work-card"><div class="work-thumb"><div class="work-thumb-inner" style="background:linear-gradient(135deg,#9b2c8e,#6b1d5e)"><svg viewBox="0 0 100 60" width="60%"><text x="50" y="40" text-anchor="middle" font-family="var(--serif)" font-size="36" fill="rgba(255,255,255,.85)">KN</text></svg></div><span class="work-tag">Packaging</span></div><div class="work-info"><div class="work-name">Kindred Naturals</div><div class="work-cat">Packaging · Art Direction</div></div></div>
+        <div class="work-card"><div class="work-thumb"><div class="work-thumb-inner" style="background:linear-gradient(135deg,#1a759f,#184e77)"><svg viewBox="0 0 100 60" width="60%"><text x="50" y="40" text-anchor="middle" font-family="var(--serif)" font-size="36" fill="rgba(255,255,255,.85)">F&H</text></svg></div><span class="work-tag">Strategy</span></div><div class="work-info"><div class="work-name">Fern & Honey</div><div class="work-cat">Brand Strategy · Identity</div></div></div>
+        <div class="work-card"><div class="work-thumb"><div class="work-thumb-inner" style="background:linear-gradient(135deg,#111,#333)"><svg viewBox="0 0 100 60" width="60%"><text x="50" y="40" text-anchor="middle" font-family="var(--serif)" font-size="36" fill="var(--accent)">NV</text></svg></div><span class="work-tag">Motion</span></div><div class="work-info"><div class="work-name">Nové Studio</div><div class="work-cat">Motion · Advertising</div></div></div>
+        <div class="work-card"><div class="work-thumb"><div class="work-thumb-inner" style="background:linear-gradient(135deg,#b5838d,#6d4c5e)"><svg viewBox="0 0 100 60" width="60%"><text x="50" y="40" text-anchor="middle" font-family="var(--serif)" font-size="36" fill="rgba(255,255,255,.85)">MR</text></svg></div><span class="work-tag">Social</span></div><div class="work-info"><div class="work-name">Maison Rosé</div><div class="work-cat">Social Strategy · Content</div></div></div>
+        <div class="work-card"><div class="work-thumb"><div class="work-thumb-inner" style="background:linear-gradient(135deg,#e76f51,#9c4028)"><svg viewBox="0 0 100 60" width="60%"><text x="50" y="40" text-anchor="middle" font-family="var(--serif)" font-size="36" fill="rgba(255,255,255,.85)">WD</text></svg></div><span class="work-tag">Print</span></div><div class="work-info"><div class="work-name">Wildroot Distillery</div><div class="work-cat">Print · Illustration</div></div></div>
+        <div class="work-card"><div class="work-thumb"><div class="work-thumb-inner" style="background:linear-gradient(135deg,#264653,#1a323d)"><svg viewBox="0 0 100 60" width="60%"><text x="50" y="40" text-anchor="middle" font-family="var(--serif)" font-size="36" fill="rgba(255,255,255,.85)">AQ</text></svg></div><span class="work-tag">Rebrand</span></div><div class="work-info"><div class="work-name">Aqua Vitae</div><div class="work-cat">Rebrand · Packaging</div></div></div>
     </div>
 </section>
 
 <!-- SERVICES -->
 <section class="services" id="services">
-    <svg class="squig" style="width:280px;top:5%;left:-40px" viewBox="0 0 280 150"><path d="M10 75 Q70 10 140 75 T270 75" fill="none" stroke="var(--red)" stroke-width="4"/></svg>
-    <svg class="squig" style="width:220px;bottom:8%;right:-20px" viewBox="0 0 220 120"><path d="M10 60 Q55 10 110 60 T210 60" fill="none" stroke="var(--mustard)" stroke-width="4"/></svg>
-    <div class="services-header">
-        <p class="works-label">What I Do</p>
-        <h2 class="works-title" style="font-size:clamp(36px,5vw,80px)">MY SWEET SPOTS</h2>
+    <div class="section-header">
+        <p class="section-label">What I Do</p>
+        <h2 class="section-title" style="font-size:clamp(36px,5vw,76px)">CAPABILITIES</h2>
     </div>
     <div class="services-grid">
-        <div class="svc-card" style="--sr:2deg"><div class="svc-icon" style="background:var(--red);color:var(--white);border-radius:14px">🎨</div><h3 class="svc-name" style="color:var(--red)">Brand Identity</h3><p class="svc-desc">From strategy to visuals — logos, type systems, color palettes, and brand guidelines that make businesses look like they mean it.</p><style>.svc-card:nth-child(1)::after{background:var(--red)}</style></div>
-        <div class="svc-card" style="--sr:-1deg"><div class="svc-icon" style="background:var(--olive);color:var(--white);border-radius:14px">📢</div><h3 class="svc-name" style="color:var(--olive)">Campaign Design</h3><p class="svc-desc">Social, print, digital — full campaign design that tells a story, stays on-brand, and gets people to actually pay attention.</p><style>.svc-card:nth-child(2)::after{background:var(--olive)}</style></div>
-        <div class="svc-card" style="--sr:1deg"><div class="svc-icon" style="background:var(--mustard);color:var(--black);border-radius:14px">🖥️</div><h3 class="svc-name" style="color:var(--mustard)">Web & Digital</h3><p class="svc-desc">Landing pages, microsites, and digital experiences designed to convert — pretty AND functional, because why choose?</p><style>.svc-card:nth-child(3)::after{background:var(--mustard)}</style></div>
-        <div class="svc-card" style="--sr:-2deg"><div class="svc-icon" style="background:var(--pink);color:var(--white);border-radius:14px">📦</div><h3 class="svc-name" style="color:var(--pink)">Packaging</h3><p class="svc-desc">Product packaging that makes people pick it up off the shelf. Physical or digital, illustrated or minimal — whatever the product needs.</p><style>.svc-card:nth-child(4)::after{background:var(--pink)}</style></div>
-        <div class="svc-card" style="--sr:1deg"><div class="svc-icon" style="background:var(--teal);color:var(--white);border-radius:14px">🎬</div><h3 class="svc-name" style="color:var(--teal)">Motion & Video</h3><p class="svc-desc">Animated social content, motion ads, and video edits that stop the scroll and keep eyeballs where they belong.</p><style>.svc-card:nth-child(5)::after{background:var(--teal)}</style></div>
-        <div class="svc-card" style="--sr:-1deg"><div class="svc-icon" style="background:var(--warm-orange);color:var(--white);border-radius:14px">📊</div><h3 class="svc-name" style="color:var(--warm-orange)">Content Strategy</h3><p class="svc-desc">Planning out what goes where, when, and why — editorial calendars, content pillars, and social playbooks that make sense.</p><style>.svc-card:nth-child(6)::after{background:var(--warm-orange)}</style></div>
+        <div class="svc"><div class="svc-num">01</div><h3 class="svc-name">Brand Identity</h3><p class="svc-desc">From strategy to visuals — logos, type systems, color palettes, and brand guidelines that make businesses look like they mean it.</p></div>
+        <div class="svc"><div class="svc-num">02</div><h3 class="svc-name">Campaign Design</h3><p class="svc-desc">Social, print, digital — full campaign design that tells a story, stays on-brand, and gets people to actually pay attention.</p></div>
+        <div class="svc"><div class="svc-num">03</div><h3 class="svc-name">Web & Digital</h3><p class="svc-desc">Landing pages, microsites, and digital experiences designed to convert — pretty and functional, because why choose?</p></div>
+        <div class="svc"><div class="svc-num">04</div><h3 class="svc-name">Packaging</h3><p class="svc-desc">Product packaging that makes people pick it up off the shelf. Physical or digital, illustrated or minimal — whatever the product needs.</p></div>
+        <div class="svc"><div class="svc-num">05</div><h3 class="svc-name">Motion & Video</h3><p class="svc-desc">Animated social content, motion ads, and video edits that stop the scroll and keep eyeballs where they belong.</p></div>
+        <div class="svc"><div class="svc-num">06</div><h3 class="svc-name">Content Strategy</h3><p class="svc-desc">Planning out what goes where, when, and why — editorial calendars, content pillars, and social playbooks that make sense.</p></div>
     </div>
 </section>
 
-<!-- FUN FACTS -->
-<div class="fun-strip">
-    <div class="fun-item" style="background:var(--mustard);color:var(--black)"><div class="fun-num">40+</div><div class="fun-label">Projects Done</div></div>
-    <div class="fun-item" style="background:var(--red);color:var(--white)"><div class="fun-num">5+</div><div class="fun-label">Years Experience</div></div>
-    <div class="fun-item" style="background:var(--olive);color:var(--white)"><div class="fun-num">∞</div><div class="fun-label">Cups of Coffee</div></div>
-    <div class="fun-item" style="background:var(--pink);color:var(--black)"><div class="fun-num">1</div><div class="fun-label">Very Good Cat</div></div>
+<!-- STATS -->
+<div class="stats">
+    <div class="stat"><div class="stat-num">40+</div><div class="stat-label">Projects Done</div></div>
+    <div class="stat"><div class="stat-num">5+</div><div class="stat-label">Years Experience</div></div>
+    <div class="stat"><div class="stat-num">25+</div><div class="stat-label">Happy Clients</div></div>
+    <div class="stat"><div class="stat-num">∞</div><div class="stat-label">Cups of Coffee</div></div>
 </div>
 
 <!-- TESTIMONIALS -->
-<section class="testimonials" id="testimonials">
-    <div class="testimonials-header">
-        <p class="testimonials-label">Kind Words</p>
-        <h2 class="testimonials-title">NICE THINGS<br>PEOPLE SAID</h2>
+<section class="test" id="testimonials">
+    <div class="test-bg"></div>
+    <div class="section-header">
+        <p class="section-label">Kind Words</p>
+        <h2 class="section-title" style="font-size:clamp(36px,5vw,72px)">WHAT PEOPLE SAY</h2>
     </div>
-    <div class="t-cards" id="tCards">
-        <div class="t-card active"><p class="t-quote">"Vienna completely transformed our brand. She took a vague brief and turned it into something we're genuinely proud to put out into the world."</p><div class="t-author"><div class="t-avatar" style="background:var(--mustard)">S</div><div><div class="t-name">Sarah K.</div><div class="t-role">Founder, Bloom & Bare</div></div></div></div>
-        <div class="t-card"><p class="t-quote">"Her campaign work for our launch was incredible — cohesive, creative, and exactly on-brand. Engagement went through the roof."</p><div class="t-author"><div class="t-avatar" style="background:var(--olive)">M</div><div><div class="t-name">Marco R.</div><div class="t-role">Marketing Lead, Terra Luna</div></div></div></div>
-        <div class="t-card"><p class="t-quote">"Working with Vienna is like having a creative director and a designer in one. She sees the big picture and nails the details."</p><div class="t-author"><div class="t-avatar" style="background:var(--teal)">J</div><div><div class="t-name">Jessica T.</div><div class="t-role">CEO, Fern & Honey</div></div></div></div>
+    <div class="test-cards" id="tCards">
+        <div class="t-card active"><p class="t-quote">"Vienna completely transformed our brand. She took a vague brief and turned it into something we're genuinely proud to put out into the world."</p><div class="t-author"><div class="t-av">S</div><div><div class="t-name">Sarah K.</div><div class="t-role">Founder, Bloom & Bare</div></div></div></div>
+        <div class="t-card"><p class="t-quote">"Her campaign work for our launch was incredible — cohesive, creative, and exactly on-brand. Engagement went through the roof."</p><div class="t-author"><div class="t-av">M</div><div><div class="t-name">Marco R.</div><div class="t-role">Marketing Lead, Terra Luna</div></div></div></div>
+        <div class="t-card"><p class="t-quote">"Working with Vienna is like having a creative director and a designer in one. She sees the big picture and nails the details."</p><div class="t-author"><div class="t-av">J</div><div><div class="t-name">Jessica T.</div><div class="t-role">CEO, Fern & Honey</div></div></div></div>
     </div>
     <div class="t-nav">
         <button class="t-dot active" onclick="showT(0)"></button>
@@ -518,16 +342,15 @@ button{cursor:pointer;border:none;background:none;font-family:inherit}
 <!-- FAQ -->
 <section class="faq" id="faq">
     <div class="faq-inner">
-        <div class="faq-header">
-            <p class="works-label">Questions?</p>
-            <h2 style="font-family:var(--serif);font-size:clamp(36px,5vw,64px);font-weight:900">THE USUAL<br>SUSPECTS</h2>
+        <div class="section-header" style="text-align:left;margin-bottom:50px">
+            <p class="section-label">Questions</p>
+            <h2 style="font-family:var(--serif);font-size:clamp(32px,4.5vw,56px)">Frequently Asked</h2>
         </div>
         <div class="faq-item" onclick="toggleFaq(this)"><div class="faq-q">What kind of work do you do?<span class="faq-toggle">+</span></div><div class="faq-a">I specialize in brand identity, campaign design, packaging, digital design, and content strategy. If it's visual and it needs to sell — I'm your person.</div></div>
         <div class="faq-item" onclick="toggleFaq(this)"><div class="faq-q">How much does a project cost?<span class="faq-toggle">+</span></div><div class="faq-a">Every project is different. I'll give you a clear quote after understanding the scope. No surprises — just fair pricing for quality work.</div></div>
         <div class="faq-item" onclick="toggleFaq(this)"><div class="faq-q">What's your design process?<span class="faq-toggle">+</span></div><div class="faq-a">Research → Strategy → Concepts → Refinement → Delivery. I keep you in the loop at every stage and make sure the final result actually solves the problem.</div></div>
         <div class="faq-item" onclick="toggleFaq(this)"><div class="faq-q">Can you work with existing brands?<span class="faq-toggle">+</span></div><div class="faq-a">Absolutely. Whether it's a full rebrand or a campaign within existing guidelines, I'm comfortable working within constraints — and making them look good.</div></div>
-        <div class="faq-item" onclick="toggleFaq(this)"><div class="faq-q">How long does a typical project take?<span class="faq-toggle">+</span></div><div class="faq-a">Brand identity projects typically take 4-6 weeks. Campaigns and smaller projects run 2-4 weeks. Rush jobs? We can talk about it over coffee.</div></div>
-        <div class="faq-item" onclick="toggleFaq(this)"><div class="faq-q">Do you do illustration too?<span class="faq-toggle">+</span></div><div class="faq-a">Yes! I love blending illustration with design — it gives brands a personality that stock photography never could. Custom illustrations are one of my favorite things to do.</div></div>
+        <div class="faq-item" onclick="toggleFaq(this)"><div class="faq-q">How long does a typical project take?<span class="faq-toggle">+</span></div><div class="faq-a">Brand identity projects typically take 4–6 weeks. Campaigns and smaller projects run 2–4 weeks. Rush jobs? We can talk about it.</div></div>
     </div>
 </section>
 
@@ -535,62 +358,65 @@ button{cursor:pointer;border:none;background:none;font-family:inherit}
 <footer class="footer">
     <div class="footer-top">
         <div>
-            <h3 class="footer-heading">Okay, that's enough <em>scrolling.</em></h3>
-            <a href="mailto:vienna.fernandes@email.com" class="footer-cta">Let's Talk ↗</a>
+            <h3 class="footer-heading">Enough scrolling.<br>Let's <em>talk.</em></h3>
+            <a href="mailto:vienna.fernandes@email.com" class="footer-cta-link">Say Hello ↗</a>
         </div>
         <div class="footer-nav">
             <div class="footer-col"><h4>Navigate</h4><a href="#works">Work</a><a href="#about">About</a><a href="#services">Services</a></div>
-            <div class="footer-col"><h4>Connect</h4><a href="https://www.linkedin.com/in/vienna-fernandes/" target="_blank">LinkedIn ↗</a><a href="#" target="_blank">Instagram ↗</a><a href="#" target="_blank">Behance ↗</a><a href="#" target="_blank">Dribbble ↗</a></div>
+            <div class="footer-col"><h4>Connect</h4><a href="https://www.linkedin.com/in/vienna-fernandes/" target="_blank">LinkedIn ↗</a><a href="#">Instagram ↗</a><a href="#">Behance ↗</a></div>
         </div>
     </div>
     <div class="footer-bottom">
-        <div><p class="footer-email"><a href="mailto:vienna.fernandes@email.com">vienna.fernandes@email.com</a></p><p class="footer-cr">© 2026 Vienna Fernandes</p></div>
-        <p class="footer-tagline">Made with taste, coffee, and a suspicious amount of cat supervision.</p>
+        <div><p class="footer-email">vienna.fernandes@email.com</p><p class="footer-cr">© 2026 Vienna Fernandes</p></div>
+        <p class="footer-tagline">Designed with intention.</p>
     </div>
     <div class="footer-watermark">Vienna</div>
 </footer>
 
 <script>
-// ═══ LOADER ═══
-window.addEventListener('load',()=>{setTimeout(()=>document.getElementById('loader').classList.add('hidden'),1400);setTimeout(initAll,1600)});
+/* ═══ LOADER ═══ */
+window.addEventListener('load',()=>{setTimeout(()=>document.getElementById('loader').classList.add('hidden'),1600);setTimeout(initAll,1800)});
 
-// ═══ CUSTOM CURSOR ═══
-const dot=document.getElementById('cursorDot'),ring=document.getElementById('cursorRing');
-let mx=0,my=0,cx=0,cy=0;
+/* ═══ CURSOR ═══ */
+const dot=document.getElementById('cDot'),ring=document.getElementById('cRing');
+let mx=0,my=0,rx=0,ry=0;
 document.addEventListener('mousemove',e=>{mx=e.clientX;my=e.clientY});
-(function animC(){cx+=(mx-cx)*.14;cy+=(my-cy)*.14;dot.style.transform=`translate(${mx-5}px,${my-5}px)`;ring.style.transform=`translate(${cx-22}px,${cy-22}px)`;requestAnimationFrame(animC)})();
-document.querySelectorAll('a,button,.work-card,.svc-card,.faq-item').forEach(el=>{el.addEventListener('mouseenter',()=>ring.classList.add('hover'));el.addEventListener('mouseleave',()=>ring.classList.remove('hover'))});
+(function ac(){rx+=(mx-rx)*.12;ry+=(my-ry)*.12;dot.style.transform=`translate(${mx-4}px,${my-4}px)`;ring.style.transform=`translate(${rx-20}px,${ry-20}px)`;requestAnimationFrame(ac)})();
+document.querySelectorAll('a,button,.work-card,.svc,.faq-item').forEach(el=>{el.addEventListener('mouseenter',()=>ring.classList.add('hover'));el.addEventListener('mouseleave',()=>ring.classList.remove('hover'))});
 
-// ═══ HERO TEXT ═══
+/* ═══ HERO ═══ */
 function buildHero(){
-    const words=[{t:'Making'},{t:'Brands'},{t:'Look',em:true},{t:'Really',em:true},{t:'Good.'}];
+    const words=[{t:'Looking'},{t:'Suspiciously',em:true},{t:'Good.'}];
     const h=document.getElementById('heroHeading');h.innerHTML='';
-    words.forEach((w,wi)=>{
+    words.forEach((w,i)=>{
         const wd=document.createElement('span');wd.className='word';
-        const s=document.createElement('span');
-        s.textContent=w.t;s.style.animationDelay=`${wi*.12+.3}s`;
+        const s=document.createElement('span');s.textContent=w.t;s.style.animationDelay=`${i*.14+.3}s`;
         if(w.em){const em=document.createElement('em');em.appendChild(s);wd.appendChild(em)}else{wd.appendChild(s)}
         h.appendChild(wd);
     });
 }
 
-// ═══ INIT ═══
-function initAll(){
-    buildHero();
-    document.querySelectorAll('.nav-pill,.nav-cta').forEach((el,i)=>setTimeout(()=>el.classList.add('entered'),200+i*100));
-    document.querySelector('.nav-logo').classList.add('entered');
-    document.querySelector('.nav-status').classList.add('entered');
-    document.querySelector('.hero-tag').classList.add('entered');
-    document.querySelector('.hero-sub').classList.add('entered');
-    document.querySelector('.hero-btns').classList.add('entered');
-    // Hero cards pop in
-    document.querySelectorAll('.hero-card').forEach(c=>setTimeout(()=>c.classList.add('entered'),parseInt(c.dataset.popDelay)||500));
-    setupCharReveal();
-    cycleDoodles();
-    spawnPops();
+/* ═══ MARQUEE ═══ */
+function buildMarquee(){
+    const items=['Strategy','Branding','Campaigns','Design','Content','Packaging','Motion','Identity'];
+    const t=document.getElementById('mTrack');t.innerHTML='';
+    for(let r=0;r<2;r++)items.forEach(x=>{t.innerHTML+=`<div class="marquee-item"><span class="marquee-text">${x}</span><span class="marquee-dot"></span></div>`});
 }
 
-// ═══ CHAR REVEAL ═══
+/* ═══ INIT ═══ */
+function initAll(){
+    buildHero();buildMarquee();
+    document.querySelectorAll('.nav-pill,.nav-cta').forEach((el,i)=>setTimeout(()=>el.classList.add('in'),200+i*100));
+    document.querySelector('.nav-logo').classList.add('in');
+    document.querySelector('.nav-status').classList.add('in');
+    document.querySelector('.hero-tag').classList.add('in');
+    document.querySelector('.hero-sub').classList.add('in');
+    document.querySelector('.hero-btns').classList.add('in');
+    setupCharReveal();
+    spawnShapes();
+}
+
+/* ═══ CHAR REVEAL ═══ */
 function setupCharReveal(){
     const c=document.getElementById('aboutText');const t=c.textContent.trim();c.innerHTML='';
     for(let i=0;i<t.length;i++){const s=document.createElement('span');if(t[i]===' '){s.className='char space'}else{s.className='char';s.textContent=t[i]}c.appendChild(s)}
@@ -601,76 +427,67 @@ function animChars(){
     const p=Math.max(0,Math.min(1,(wh-r.top)/(wh+r.height)));
     const rev=Math.floor(p*chars.length*1.5);
     chars.forEach((ch,i)=>{ch.classList.remove('read','current');if(i<rev-3)ch.classList.add('read');else if(i<rev)ch.classList.add('current')});
-    // About badges
-    const badges=document.querySelectorAll('.about-badge');
-    if(p>.35)badges[0]?.classList.add('pop');if(p>.55)badges[1]?.classList.add('pop');
+    const pills=document.querySelectorAll('.about-pill');
+    pills.forEach((pl,i)=>{if(p>.4+i*.08)pl.classList.add('pop')});
 }
 
-// ═══ FLOATING DOODLES ═══
-function cycleDoodles(){
-    const ds=document.querySelectorAll('.float-illust');
-    setInterval(()=>{ds.forEach(d=>{if(Math.random()>.5){d.classList.add('visible');d.style.top=Math.random()*75+10+'%';d.style.left=Math.random()*80+5+'%';d.style.transform=`rotate(${Math.random()*50-25}deg)`}else{d.classList.remove('visible')}})},3500);
-}
-
-// ═══ RANDOM POP SPAWNER ═══
-function spawnPops(){
-    const shapes=[
-        `<circle cx="25" cy="25" r="18" fill="none" stroke="var(--red)" stroke-width="3" stroke-dasharray="8 5"/>`,
-        `<rect x="8" y="8" width="34" height="34" rx="8" fill="var(--mustard)" opacity=".2" transform="rotate(15 25 25)"/>`,
-        `<polygon points="25,5 45,45 5,45" fill="none" stroke="var(--olive)" stroke-width="3"/>`,
-        `<path d="M5 25 Q15 5 25 25 T45 25" fill="none" stroke="var(--pink)" stroke-width="3" stroke-linecap="round"/>`,
-        `<path d="M25 5 L28 20 L42 20 L31 28 L35 42 L25 34 L15 42 L19 28 L8 20 L22 20Z" fill="var(--mustard)" opacity=".15"/>`,
-        `<circle cx="25" cy="25" r="20" fill="var(--red)" opacity=".08"/>`,
+/* ═══ RANDOM SHAPES ═══ */
+function spawnShapes(){
+    const svgs=[
+        `<circle cx="20" cy="20" r="14" fill="none" stroke="var(--accent)" stroke-width="2"/>`,
+        `<rect x="6" y="6" width="28" height="28" rx="6" fill="none" stroke="var(--fg)" stroke-width="1.5" transform="rotate(15 20 20)"/>`,
+        `<line x1="5" y1="35" x2="35" y2="5" stroke="var(--accent)" stroke-width="2"/>`,
+        `<path d="M5 20 Q15 2 20 20 T35 20" fill="none" stroke="var(--fg)" stroke-width="1.5" stroke-linecap="round"/>`,
+        `<polygon points="20,4 36,36 4,36" fill="none" stroke="var(--accent)" stroke-width="1.5"/>`,
+        `<path d="M20 4 L23 16 L36 16 L25 24 L29 36 L20 28 L11 36 L15 24 L4 16 L17 16Z" fill="none" stroke="var(--accent)" stroke-width="1.5"/>`,
     ];
     function spawn(){
-        const el=document.createElement('div');
-        el.style.cssText=`position:fixed;width:${28+Math.random()*35}px;pointer-events:none;z-index:0;top:${Math.random()*88}%;left:${Math.random()*88}%;opacity:0;transform:scale(0) rotate(${Math.random()*30-15}deg);transition:all .7s cubic-bezier(.175,.885,.32,1.275)`;
-        el.innerHTML=`<svg viewBox="0 0 50 50">${shapes[Math.floor(Math.random()*shapes.length)]}</svg>`;
+        const el=document.createElement('div');const sz=20+Math.random()*30;
+        el.style.cssText=`position:fixed;width:${sz}px;height:${sz}px;pointer-events:none;z-index:0;top:${Math.random()*90}%;left:${Math.random()*90}%;opacity:0;transform:scale(0) rotate(${Math.random()*40-20}deg);transition:all .8s cubic-bezier(.175,.885,.32,1.275)`;
+        el.innerHTML=`<svg viewBox="0 0 40 40">${svgs[Math.floor(Math.random()*svgs.length)]}</svg>`;
         document.body.appendChild(el);
-        requestAnimationFrame(()=>{el.style.opacity='.14';el.style.transform=`scale(1) rotate(${Math.random()*15-7}deg)`});
-        setTimeout(()=>{el.style.opacity='0';el.style.transform='scale(0)';setTimeout(()=>el.remove(),700)},2800+Math.random()*2000);
+        requestAnimationFrame(()=>{el.style.opacity='.07';el.style.transform=`scale(1) rotate(${Math.random()*20-10}deg)`});
+        setTimeout(()=>{el.style.opacity='0';el.style.transform='scale(0)';setTimeout(()=>el.remove(),800)},3000+Math.random()*2000);
     }
-    setInterval(spawn,2000);
+    setInterval(spawn,1800);
 }
 
-// ═══ SCROLL ═══
-const navbar=document.getElementById('navbar');
+/* ═══ SCROLL ═══ */
 window.addEventListener('scroll',()=>{
-    const sy=window.scrollY;
-    navbar.classList.toggle('scrolled',sy>80);
+    document.getElementById('nav').classList.toggle('scrolled',scrollY>80);
     animChars();
-    document.querySelectorAll('[data-parallax]').forEach(el=>{const s=parseFloat(el.dataset.parallax);el.style.transform=`translate(${sy*s*.5}px,${sy*s}px)`});
-    document.querySelectorAll('.squig').forEach(sq=>{if(sq.getBoundingClientRect().top<window.innerHeight*.8)sq.classList.add('drawn')});
 });
 
-// ═══ OBSERVERS ═══
-const io=new IntersectionObserver(entries=>{entries.forEach(e=>{if(e.isIntersecting)e.target.classList.add('vis')})},{threshold:.08});
-document.querySelectorAll('.work-card,.svc-card,.works-title').forEach(el=>io.observe(el));
-
-// Stagger cards
-function staggerObserve(selector,delay=100){
-    const obs=new IntersectionObserver(entries=>{entries.forEach((e,i)=>{if(e.isIntersecting){setTimeout(()=>e.target.classList.add('vis'),i*delay);obs.unobserve(e.target)}})},{threshold:.05});
-    document.querySelectorAll(selector).forEach(c=>obs.observe(c));
+/* ═══ OBSERVERS ═══ */
+const io=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting)e.target.classList.add('vis')})},{threshold:.06});
+document.querySelectorAll('.work-card,.svc,.section-title').forEach(el=>io.observe(el));
+function stagger(sel,d=110){
+    const obs=new IntersectionObserver(es=>{es.forEach((e,i)=>{if(e.isIntersecting){setTimeout(()=>e.target.classList.add('vis'),i*d);obs.unobserve(e.target)}})},{threshold:.04});
+    document.querySelectorAll(sel).forEach(c=>obs.observe(c));
 }
-staggerObserve('.work-card',120);
-staggerObserve('.svc-card',100);
+stagger('.work-card',100);stagger('.svc',90);
 
-// Works title letters
-const wt=document.getElementById('worksTitle');const wtT=wt.textContent;wt.innerHTML='';
-wtT.split('').forEach((ch,i)=>{if(ch===' ')wt.innerHTML+=`<span class="letter" style="width:.3em;transition-delay:${i*.03}s">&nbsp;</span>`;else wt.innerHTML+=`<span class="letter" style="transition-delay:${i*.03}s">${ch}</span>`});
+/* ═══ TITLE LETTERS ═══ */
+document.querySelectorAll('.section-title').forEach(el=>{
+    const t=el.textContent;el.innerHTML='';
+    t.split('').forEach((ch,i)=>{
+        if(ch===' ')el.innerHTML+=`<span class="letter" style="width:.3em;transition-delay:${i*.025}s">&nbsp;</span>`;
+        else el.innerHTML+=`<span class="letter" style="transition-delay:${i*.025}s">${ch}</span>`;
+    });
+});
 
-// ═══ TESTIMONIALS ═══
+/* ═══ TESTIMONIALS ═══ */
 let curT=0;
 function showT(i){document.querySelectorAll('.t-card').forEach((c,j)=>c.classList.toggle('active',j===i));document.querySelectorAll('.t-dot').forEach((d,j)=>d.classList.toggle('active',j===i));curT=i}
 setInterval(()=>showT((curT+1)%3),5000);
 
-// ═══ FAQ ═══
+/* ═══ FAQ ═══ */
 function toggleFaq(el){el.classList.toggle('open')}
 
-// ═══ CONTACT ═══
+/* ═══ CONTACT ═══ */
 function toggleContact(){const o=document.getElementById('contactOverlay');o.classList.toggle('open');document.body.style.overflow=o.classList.contains('open')?'hidden':''}
 
-// ═══ SMOOTH SCROLL ═══
+/* ═══ SMOOTH SCROLL ═══ */
 document.querySelectorAll('a[href^="#"]').forEach(a=>{a.addEventListener('click',e=>{e.preventDefault();const t=document.querySelector(a.getAttribute('href'));if(t)t.scrollIntoView({behavior:'smooth'});if(document.getElementById('contactOverlay').classList.contains('open'))toggleContact()})});
 </script>
 </body>

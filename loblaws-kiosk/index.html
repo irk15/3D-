@@ -72,7 +72,7 @@
 
   /* ---------- Screens (GSAP-driven; no CSS transitions so JS owns the motion) ---------- */
   .screen{position:absolute;inset:0;display:flex;flex-direction:column;opacity:0;pointer-events:none;will-change:transform,opacity;}
-  .screen.active{pointer-events:auto;}
+  .screen.active{opacity:1;pointer-events:auto;}
   .screen-body{flex:1;overflow-y:auto;padding:116px 36px 140px;perspective:1400px;}
   .screen-body::-webkit-scrollbar{display:none;}
   .hero-canvas{position:absolute;inset:0;z-index:1;}

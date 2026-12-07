@@ -1,0 +1,95 @@
+/* Kind words: four cards on the table, all at once. */
+.words{min-height:100svh;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:clamp(22px,4vh,48px);padding-top:5vh;padding-bottom:4vh}
+.words>h2{font-size:clamp(38px,5vw,84px);text-align:center}
+.kwall{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;width:100%;max-width:1120px;padding:0 clamp(20px,3vw,48px);box-sizing:border-box;perspective:1400px}
+.kwall.wait figure{opacity:0}
+.kwall figure{--x:0px;--y:0px;--tilt:-1.2deg;--drop:0px;position:relative;margin:0;display:flex;flex-direction:column;gap:14px;padding:22px 24px;border-radius:22px;
+  background:linear-gradient(160deg,color-mix(in srgb,var(--card) 95%,var(--bone)),color-mix(in srgb,var(--card) 92%,transparent));
+  border:1px solid var(--line);box-shadow:0 36px 60px -40px #000d;
+  translate:var(--x) calc(var(--y) + var(--drop));rotate:var(--tilt);transform:rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));
+  transition:translate .6s var(--ease),rotate .45s var(--ease),transform .3s var(--ease),scale .35s var(--ease),box-shadow .35s,opacity .35s}
+:root[data-theme=light] .kwall figure{box-shadow:0 30px 55px -38px #12131788}
+.kwall figure:nth-child(2){--tilt:1.1deg}
+.kwall figure:nth-child(3){--tilt:.9deg}
+.kwall figure:nth-child(4){--tilt:-1deg}
+/* the shared light: a wash on the face and a bright edge */
+.kwall figure::before,.kwall figure::after{content:"";position:absolute;inset:-1px;border-radius:inherit;pointer-events:none;opacity:0;transition:opacity .35s}
+.kwall figure::before{background:radial-gradient(300px circle at var(--gx,50%) var(--gy,0px),color-mix(in srgb,var(--hot) 13%,transparent),transparent 70%)}
+.kwall figure::after{padding:1.5px;background:radial-gradient(260px circle at var(--gx,50%) var(--gy,0px),var(--hot),transparent 70%);
+  -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude}
+
+.by{display:flex;align-items:center;gap:13px}
+.by img{width:58px;height:58px;flex:none;border-radius:50%;object-fit:cover;filter:grayscale(1);transition:filter .4s,box-shadow .4s}
+.by figcaption{display:flex;flex-direction:column;min-width:0;line-height:1.3}
+.by b{font-size:19px;color:var(--bone)}
+.by span{font-size:12px;color:var(--mute)}
+.kwall .big{margin:0;font:900 clamp(26px,2.4vw,40px)/.98 L,sans-serif;text-transform:uppercase;color:var(--bone);text-wrap:balance}
+.kwall blockquote{margin:0;font-size:15px;line-height:1.55;color:var(--bone);text-wrap:pretty}
+.kwall mark{color:inherit;font-weight:700;background:linear-gradient(var(--hot),var(--hot)) no-repeat 0 100%/0 2px;transition:background-size .6s var(--ease)}
+.kwall a{position:relative;z-index:1;margin-top:auto;align-self:flex-start;font-size:13px;color:var(--bone);border-bottom:2px solid var(--hot)}
+.kwall-note{position:relative;z-index:999;margin:0;min-height:30px;font-size:20px;color:var(--mute)}
+.tidy{font:inherit;color:var(--bone);background:var(--card);border-radius:6px;border:0;border-bottom:2px solid var(--hot);padding:0;cursor:pointer}
+.tidy[hidden],.kwall-note [hidden]{display:none}
+
+@media (hover:hover) and (pointer:fine) and (min-width:1001px){
+  .kwall figure{cursor:grab;user-select:none;-webkit-user-select:none}
+  .words:hover .kwall figure::before,.words:hover .kwall figure::after{opacity:1}
+  .kwall figure:hover{rotate:0deg;scale:1.025;box-shadow:0 50px 70px -36px #000e}
+  .kwall:has(figure:hover) figure:not(:hover){opacity:.72}
+  .kwall figure:hover .by img{filter:none;box-shadow:0 0 0 3px var(--hot)}
+  .kwall figure:hover mark{background-size:100% 2px}
+  .kwall figure.held{cursor:grabbing;scale:1.05;rotate:var(--sway,0deg);transition:translate 0s,rotate .2s,scale .2s,box-shadow .2s}
+}
+/* desktop: one row, stepped -- regardless of zoom level, not just very wide windows */
+@media (min-width:1001px){
+  .kwall{grid-template-columns:repeat(4,minmax(0,1fr));max-width:1500px;gap:clamp(12px,1.4vw,18px);padding-bottom:36px}
+  .kwall figure{min-height:min(450px,52vh);gap:14px;padding:clamp(16px,1.6vw,22px) clamp(18px,1.8vw,24px)}
+  .kwall figure:nth-child(even){--drop:36px}
+  .kwall .big{font-size:clamp(22px,1.9vw,46px);margin-top:6px}
+  .kwall blockquote{font-size:clamp(12.5px,.95vw,15px)}
+}
+@media (min-width:1001px) and (max-width:1599px) and (max-height:800px){
+  .words{gap:14px;padding-top:2vh;padding-bottom:1vh}
+  .words>h2{font-size:clamp(34px,4vw,58px)}
+  .kwall{gap:14px}
+  .kwall figure{padding:16px 20px;gap:9px}
+  .by img{width:46px;height:46px}
+  .by b{font-size:17px}
+  .kwall .big{font-size:24px}
+  .kwall blockquote{font-size:13.5px;line-height:1.5}
+  .kwall-note{font-size:17px;min-height:24px}
+}
+/* phones: stacked cards, one open at a time */
+.fold,.fold>div{display:contents}
+@media (max-width:1000px){
+  /* closed: photo, name and one phrase. Everything else waits until the card is opened. */
+  .words{min-height:0;gap:30px;padding-top:56px;padding-bottom:52px;overflow:hidden}
+  .words>h2{padding-left:var(--edge);padding-right:var(--edge)}
+  .kwall{grid-template-columns:minmax(0,1fr);gap:14px;padding:0 var(--edge);max-width:640px}
+  .kwall figure{rotate:0deg!important;gap:0;padding:20px 18px;border-radius:20px;cursor:pointer;-webkit-tap-highlight-color:transparent;
+    background:var(--card);box-shadow:none;transition:border-color .3s}
+  :root[data-theme=light] .kwall figure{box-shadow:0 14px 28px -22px #12131766}
+  .kwall figure.open{border-color:var(--hot);padding:24px 22px}
+  .by{position:relative;align-items:flex-start;gap:16px;padding-right:44px;cursor:pointer}
+  .by::after{content:"+";position:absolute;right:0;top:10px;width:30px;height:30px;border-radius:50%;border:1px solid var(--line);display:grid;place-items:center;font:500 18px/1 system-ui,sans-serif;color:var(--bone);transition:rotate .35s var(--ease),background-color .3s,border-color .3s}
+  .open .by::after{rotate:45deg;background:var(--hot);border-color:var(--hot);color:#0b0b0c}
+  .by img{width:50px;height:50px}
+  .open .by img{filter:none;box-shadow:0 0 0 2px var(--hot)}
+  .by figcaption{min-height:50px;gap:3px}
+  .by b{font-size:18px;line-height:1.2;padding-top:3px}
+  .by span{display:none;line-height:1.4}
+  .open .by figcaption{justify-content:center}
+  .open .by b{padding-top:0}
+  .open .by span{display:block}
+  .kwall .big{margin:-24px 0 0 66px;padding-right:40px;font-size:16px;line-height:1.2;color:var(--mute);pointer-events:none}
+  .kwall .open .big{margin:24px 0 0;padding:0;font-size:27px;line-height:1.05;color:var(--hot)}
+  .fold{display:grid;grid-template-rows:0fr;transition:grid-template-rows .4s var(--ease)}
+  .fold>div{display:block;min-height:0;overflow:hidden;visibility:hidden;transition:visibility 0s .4s}
+  .open .fold{grid-template-rows:1fr}
+  .open .fold>div{visibility:visible;transition:none}
+  .kwall blockquote{padding-top:16px;font-size:15.5px;line-height:1.7}
+  .kwall mark{color:var(--hot);background:none}
+  .kwall a{display:inline-block;margin:20px 0 2px}
+  .kwall-note{display:none}
+}
+@media (prefers-reduced-motion:reduce){.kwall figure,.kwall mark,.fold,.by::after{transition:none!important}}

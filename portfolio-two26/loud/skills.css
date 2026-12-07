@@ -1,0 +1,153 @@
+/* Capabilities: four cards dealt into a fanned hand. Every card shows all of its information;
+   skills.js puts each one on springs, so they lean toward the pointer, bounce, and can be thrown. */
+.skills{display:block!important;padding-top:7vh;padding-bottom:9vh}
+.skhead{display:grid;justify-items:center;text-align:center;gap:14px;max-width:none;margin:0 auto 4vh}
+.skhead h2{font-size:clamp(46px,6.4vw,108px)}
+.skhead h2 span,.skhead h2 em{display:inline-block}
+
+.deck{position:relative;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:56px clamp(16px,1.4vw,26px);max-width:1320px;margin:0 auto;padding:40px 16px 30px}
+/* narrower desktops: two by two, each card lying on its side */
+@media (max-width:1450px) and (min-width:1001px){.deck{grid-template-columns:repeat(2,minmax(0,1fr));max-width:760px}}
+@media (max-width:1450px) and (min-width:1200px){
+  .deck{max-width:1040px}
+  .deck .sk{display:grid;grid-template-columns:minmax(0,38%) minmax(0,1fr);grid-template-rows:auto auto auto 1fr;column-gap:8px;row-gap:8px;padding:12px}
+  .deck .sk .stage{grid-column:1;grid-row:1/5;height:auto;min-height:210px}
+  .deck .sk :is(h3,.lede,.tags){grid-column:2}
+  .deck .sk h3{padding-top:6px}
+  .deck .sk .tags{align-content:start}
+  .deck .sk .brand .glyph{top:32%}
+  .deck .sk .brand .can{right:auto;left:30%;top:66%}
+  .deck .sk .brand .sw{display:none}
+}
+.nudge{position:absolute;right:2%;top:-14px;rotate:-4deg;color:var(--hot);font-size:clamp(18px,1.6vw,26px);pointer-events:none}
+
+.sk{--tone:var(--hot);--ink:#0b0b0c;position:relative;display:flex;flex-direction:column;gap:10px;margin:0!important;padding:10px 10px 16px;border-radius:22px;
+  background:var(--card);border:1px solid var(--line);box-shadow:0 30px 60px -34px #000d,0 2px 0 #ffffff08 inset;
+  transform-origin:50% 90%;will-change:transform;touch-action:pan-y;cursor:grab;user-select:none;-webkit-user-select:none;transition:border-color .35s,box-shadow .35s}
+.sk.lift{z-index:3;border-color:var(--tone);box-shadow:0 50px 90px -36px #000,0 0 0 1px var(--tone)}
+.sk.held{cursor:grabbing;z-index:4}
+:root[data-theme=light] .sk{box-shadow:0 26px 50px -30px #12131755}
+:root[data-theme=light] .sk.lift{box-shadow:0 44px 80px -36px #12131799,0 0 0 1px var(--tone)}
+.sk::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;opacity:0;transition:opacity .4s;
+  background:radial-gradient(420px circle at var(--gx,50%) var(--gy,0%),#ffffff1c,transparent 45%)}
+.sk.lift::after{opacity:1}
+
+.bubble{position:absolute;z-index:2;top:-22px;left:18px;padding:7px 13px;border-radius:12px;background:var(--tone);color:var(--ink);
+  font:600 13px/1 T,system-ui,sans-serif;white-space:nowrap;rotate:-5deg;box-shadow:0 10px 22px -10px #000a;
+  transition:scale .5s cubic-bezier(.34,1.9,.5,1),rotate .5s cubic-bezier(.34,1.9,.5,1)}
+.bubble::after{content:"";position:absolute;left:18px;bottom:-5px;width:11px;height:11px;background:inherit;border-radius:2px;rotate:45deg}
+.sk:nth-child(odd) .bubble{left:auto;right:18px;rotate:5deg}
+.sk:nth-child(odd) .bubble::after{left:auto;right:18px}
+.sk.lift .bubble{scale:1.14;rotate:0deg}
+
+.sk h3{display:flex;align-items:baseline;gap:9px;padding:2px 8px 0;font-size:clamp(19px,1.35vw,25px);line-height:1;color:var(--bone)}
+.sk h3 i{flex:none;font:700 12px/1 T,system-ui,sans-serif;letter-spacing:.06em;color:var(--tone);margin:0;translate:0 -.3em}
+:root[data-theme=light] .sk h3 i{color:var(--bone)}
+.sk h3 span{flex:1}
+.skills .sk:hover h3{color:var(--bone)}
+.skills .sk:hover h3 i{color:var(--tone)}
+.skills .sk .lede{margin:0;padding:0 8px;color:var(--bone);opacity:.72;font-size:13px;line-height:1.45;text-transform:none;letter-spacing:0}
+.tags{display:flex;flex-wrap:wrap;gap:5px;padding:0 8px}
+.tags li{font-size:11px;line-height:1;padding:6px 9px;border:1px solid var(--line);border-radius:99px;color:var(--bone);opacity:.85;white-space:nowrap;
+  transition:translate .45s cubic-bezier(.34,1.9,.5,1),background-color .25s,color .25s,border-color .25s,opacity .25s}
+.sk.lift .tags li{border-color:color-mix(in srgb,var(--tone) 50%,transparent);opacity:1;animation:hop .55s cubic-bezier(.34,1.9,.5,1) both;animation-delay:calc(var(--k,0)*35ms)}
+.tags li:hover{background:var(--tone);border-color:var(--tone);color:var(--ink);translate:0 -3px}
+@keyframes hop{0%{translate:0 0}40%{translate:0 -5px}100%{translate:0 0}}
+
+/* ---- the stage: a small live demo of each discipline ---- */
+.stage{position:relative;height:clamp(116px,8vw,132px);flex:none;border-radius:14px;overflow:hidden;background:
+  radial-gradient(120% 90% at 50% 110%,color-mix(in srgb,var(--tone) 26%,transparent),transparent 65%),
+  repeating-linear-gradient(0deg,#ffffff07 0 1px,transparent 1px 22px),repeating-linear-gradient(90deg,#ffffff07 0 1px,transparent 1px 22px),#0a0a0b}
+:root[data-theme=light] .stage{background:radial-gradient(120% 90% at 50% 110%,color-mix(in srgb,var(--tone) 40%,transparent),transparent 65%),
+  repeating-linear-gradient(0deg,#0000000a 0 1px,transparent 1px 22px),repeating-linear-gradient(90deg,#0000000a 0 1px,transparent 1px 22px),#f1f1ee}
+.stage *{position:absolute}
+
+/* 01 branding: a type specimen, a palette that cycles, and a pack that turns */
+.brand .glyph{left:9%;top:50%;translate:0 -54%;font:900 clamp(52px,4.2vw,78px)/1 L,Impact,sans-serif;color:var(--bone);text-transform:none;animation:face 6s steps(1) infinite}
+@keyframes face{0%{font-family:L,Impact,sans-serif;font-style:normal}33%{font-family:M,cursive}66%{font-family:T,system-ui,sans-serif;font-weight:900;font-style:italic}}
+.brand .sw{left:9%;bottom:14px;display:flex;gap:5px;position:absolute}
+.brand .sw i{position:relative;width:20px;height:20px;border-radius:6px;background:var(--tone);animation:pal 6s infinite;animation-delay:calc(var(--n2,0)*-.2s)}
+.brand .sw i:nth-child(2){--n2:1;background:#ff5b2e}.brand .sw i:nth-child(3){--n2:2;background:#ffd23f}.brand .sw i:nth-child(4){--n2:3;background:var(--bone)}
+@keyframes pal{0%,100%{translate:0 0}50%{translate:0 -6px}}
+.sk.lift .brand .sw i{animation-duration:1.2s}
+.brand .can{right:12%;top:50%;width:clamp(56px,4.6vw,76px);aspect-ratio:3/4.3;translate:0 -50%;border-radius:10px 10px 14px 14px;overflow:hidden;
+  background:linear-gradient(90deg,#0004,transparent 30%,#fff3 48%,transparent 60%,#0005),var(--tone);box-shadow:0 18px 30px -12px #000c;animation:bob 3.2s ease-in-out infinite}
+.brand .can::before{content:"";position:absolute;left:0;right:0;top:0;height:16%;background:#e9e9e9;border-radius:10px 10px 4px 4px}
+.brand .can i{left:-100%;top:40%;width:300%;height:24%;background:repeating-linear-gradient(90deg,#0b0b0c 0 26px,transparent 26px 34px,#fff 34px 40px,transparent 40px 60px);animation:wrap 2.6s linear infinite}
+@keyframes wrap{to{translate:33.33% 0}}
+@keyframes bob{0%,100%{translate:0 -50%;rotate:-4deg}50%{translate:0 -58%;rotate:4deg}}
+
+/* 02 web: a browser that writes its own code and builds the layout */
+.web .win{inset:16px 14px -10px;border-radius:12px;background:#141416;border:1px solid #ffffff1f;box-shadow:0 20px 40px -20px #000}
+:root[data-theme=light] .web .win{background:#fff;border-color:#0001}
+.web .dots{left:12px;top:10px;display:flex;gap:5px;position:absolute}
+.web .dots i{position:relative;width:7px;height:7px;border-radius:50%;background:#ffffff33}
+.web .dots i:first-child{background:var(--hot)}
+.web code{left:12px;top:28px;width:52%;display:grid;gap:8px}
+.web code i{position:relative;height:6px;border-radius:3px;width:var(--w);background:linear-gradient(90deg,var(--tone) 0 30%,#ffffff40 30%);transform-origin:left;animation:type 4s var(--d,0s) infinite both}
+:root[data-theme=light] .web code i{background:linear-gradient(90deg,#0e0e0f 0 30%,#0e0e0f33 30%)}
+@keyframes type{0%{scale:0 1}18%,80%{scale:1 1}95%,100%{scale:0 1}}
+.web .ui{right:12px;top:28px;width:34%;display:grid;gap:6px}
+.web .ui i{position:relative;height:22px;border-radius:6px;border:1px solid var(--tone);animation:snap 4s infinite both}
+.web .ui i:nth-child(2){height:38px;animation-delay:.3s;background:color-mix(in srgb,var(--tone) 22%,transparent)}
+.web .ui i:nth-child(3){width:60%;height:14px;border-radius:99px;background:var(--tone);animation-delay:.6s}
+@keyframes snap{0%,10%{opacity:0;translate:14px 0}22%,80%{opacity:1;translate:0 0}92%,100%{opacity:0;translate:0 -6px}}
+
+/* 03 motion: an easing curve, a ball riding it, and a playhead over keyframes */
+.motion svg{inset:12px 14px 34px;width:calc(100% - 28px);height:calc(100% - 46px);overflow:visible}
+.motion .axis{fill:none;stroke:#ffffff26;stroke-width:1}
+:root[data-theme=light] .motion .axis{stroke:#0002}
+.motion .curve{fill:none;stroke:var(--tone);stroke-width:2.5;stroke-linecap:round;stroke-dasharray:260;animation:draw 3s ease-in-out infinite alternate}
+@keyframes draw{from{stroke-dashoffset:260}to{stroke-dashoffset:0}}
+.motion .ball{left:14px;top:12px;width:14px;height:14px;border-radius:50%;background:var(--bone);box-shadow:0 0 18px var(--tone);
+  offset-path:path("M7 87C83 87 94 10 200 10");offset-rotate:0deg;animation:ride 3s cubic-bezier(.7,0,.2,1) infinite alternate}
+@keyframes ride{from{offset-distance:0%}to{offset-distance:100%}}
+.motion .track{left:14px;right:14px;bottom:12px;height:14px;border-top:1px solid #ffffff2a}
+.motion .track i{top:2px;width:9px;height:9px;rotate:45deg;background:var(--tone)}
+.motion .track i:nth-child(1){left:4%}.motion .track i:nth-child(2){left:46%}.motion .track i:nth-child(3){left:92%}
+.motion .track b{top:-6px;left:0;width:2px;height:20px;background:var(--hot);animation:head 3s linear infinite alternate}
+@keyframes head{to{left:100%}}
+
+/* 04 games: a spinning wireframe cube over a horizon, with a health bar */
+.game{perspective:420px}
+.game .cube{left:50%;top:44%;width:62px;height:62px;margin:-31px 0 0 -31px;transform-style:preserve-3d;animation:spin 7s linear infinite}
+.game .cube i{inset:0;border:2px solid var(--tone);background:color-mix(in srgb,var(--tone) 12%,transparent);box-shadow:0 0 14px color-mix(in srgb,var(--tone) 50%,transparent) inset}
+.game .cube i:nth-child(1){transform:translateZ(31px)}.game .cube i:nth-child(2){transform:rotateY(180deg) translateZ(31px)}
+.game .cube i:nth-child(3){transform:rotateY(90deg) translateZ(31px)}.game .cube i:nth-child(4){transform:rotateY(-90deg) translateZ(31px)}
+.game .cube i:nth-child(5){transform:rotateX(90deg) translateZ(31px)}.game .cube i:nth-child(6){transform:rotateX(-90deg) translateZ(31px)}
+@keyframes spin{from{transform:rotateX(-22deg) rotateY(0)}to{transform:rotateX(-22deg) rotateY(360deg)}}
+.sk.lift .game .cube{animation-duration:1.8s}
+.game .floor{left:-20%;right:-20%;bottom:-30%;height:70%;transform:rotateX(72deg);background:
+  repeating-linear-gradient(90deg,color-mix(in srgb,var(--tone) 55%,transparent) 0 1px,transparent 1px 26px),
+  repeating-linear-gradient(0deg,color-mix(in srgb,var(--tone) 55%,transparent) 0 1px,transparent 1px 26px);
+  -webkit-mask-image:linear-gradient(transparent,#000);mask-image:linear-gradient(transparent,#000);animation:run 1.2s linear infinite}
+@keyframes run{to{background-position:0 26px,0 26px}}
+.game .hp{left:12px;top:12px;width:70px;height:8px;border-radius:2px;border:1px solid #ffffff55;padding:1px}
+.game .hp i{left:1px;top:1px;bottom:1px;width:70%;background:var(--tone);animation:hp 5s steps(6) infinite}
+@keyframes hp{0%{width:90%}50%{width:35%}100%{width:90%}}
+
+/* 04 also carries the AR viewfinder that locks onto the cube */
+.xr .corner{inset:14px}
+.xr .corner i{width:18px;height:18px;border:2px solid var(--tone)}
+.xr .corner i:nth-child(1){left:0;top:0;border-width:2px 0 0 2px}.xr .corner i:nth-child(2){right:0;top:0;border-width:2px 2px 0 0}
+.xr .corner i:nth-child(3){left:0;bottom:0;border-width:0 0 2px 2px}.xr .corner i:nth-child(4){right:0;bottom:0;border-width:0 2px 2px 0}
+.sk.lift .xr .corner{animation:lock .6s cubic-bezier(.34,1.9,.5,1)}
+@keyframes lock{0%{inset:4px;opacity:.4}100%{inset:14px;opacity:1}}
+.xr .scan{left:14px;right:14px;top:14px;height:2px;background:linear-gradient(90deg,transparent,var(--tone),transparent);box-shadow:0 0 12px var(--tone);animation:scan 2.6s ease-in-out infinite alternate}
+@keyframes scan{to{top:calc(100% - 16px)}}
+.xr .pin{right:24px;top:22px;font:600 10px/1 T,system-ui,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--tone);padding-left:12px}
+.xr .pin i{left:0;top:1px;width:7px;height:7px;border-radius:50%;background:var(--tone);animation:blinkdot 1s steps(1) infinite}
+@keyframes blinkdot{50%{opacity:0}}
+.game.xr .hp{left:30px;top:26px}
+.game.xr .floor{bottom:-30%}
+
+@media (min-width:1001px) and (max-height:800px){.skills{padding-top:4vh}.skhead{gap:8px;margin-bottom:1vh}.skhead h2{font-size:clamp(40px,5vw,72px)}.deck{row-gap:44px;padding-top:34px}}
+.skills .deckline{max-width:44em;margin:2vh auto 0;text-align:center;color:var(--mute);font-size:16px;line-height:1.6;text-transform:none}
+
+/* until the hand is dealt, the cards wait as a stack (only when skills.js is driving them) */
+.deck.springs .sk{opacity:0}
+.deck.springs.dealt .sk{opacity:1;transition:opacity .5s calc(var(--n,0)*70ms),border-color .35s,box-shadow .35s}
+
+.stats li:nth-child(2) b::after{content:"+"}
+.fbtns{display:flex;flex-wrap:wrap;gap:14px 26px;align-items:center}
+@media (prefers-reduced-motion:reduce){.sk{cursor:default}.nudge{display:none}.stage *{animation:none!important}}

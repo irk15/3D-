@@ -1,0 +1,103 @@
+/* Contact: a live dot field behind springy letters and a project-brief ticket that writes the email for you. */
+.contact{position:relative;min-height:100svh;display:flex;align-items:center;padding:12vh clamp(24px,4vw,64px) 14vh;overflow:hidden;isolation:isolate}
+.contact .field{position:absolute;inset:0;width:100%;height:100%;z-index:-1}
+.cwrap{width:100%;max-width:1440px;margin:0 auto;display:grid;grid-template-columns:minmax(0,1.05fr) minmax(380px,.95fr);gap:clamp(30px,5vw,90px);align-items:center}
+
+/* left: the pitch */
+.pitch{display:grid;gap:26px;justify-items:start}
+.shout{font-size:clamp(54px,6.2vw,124px);line-height:.86;cursor:default;user-select:none}
+.shout .ln{display:block;white-space:nowrap}
+.shout .ln+.ln{margin-top:.08em}
+.shout em{color:var(--hot)!important;background:none!important;-webkit-text-fill-color:currentColor}
+.shout .l{display:inline-block;will-change:transform}
+.shout .l.hit{color:var(--hot)}
+.now{display:flex;align-items:center;gap:12px;font-size:15px;color:var(--bone);border:1px solid var(--line);background:var(--card);border-radius:99px;padding:9px 18px 9px 14px}
+.now i{width:9px;height:9px;border-radius:50%;background:#3ddc84;box-shadow:0 0 0 0 #3ddc8466;animation:live 2s infinite}
+.now.late i{background:#ffd23f;box-shadow:0 0 0 0 #ffd23f66}
+@keyframes live{70%{box-shadow:0 0 0 10px #0000}100%{box-shadow:0 0 0 0 #0000}}
+.ways{display:flex;flex-wrap:wrap;align-items:center;gap:14px 22px}
+.mail.big{display:grid;gap:3px;text-align:left;padding:16px 22px;border-radius:16px;font-size:clamp(15px,1.3vw,19px);background:var(--card);border:1px solid var(--line);white-space:nowrap;transition:border-color .3s,translate .5s cubic-bezier(.34,1.9,.5,1)}
+.mail.big small{font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--mute)}
+.mail.big:hover{border-color:var(--hot);translate:0 -3px}
+.ways .cv{font-weight:600;font-size:14px;border-bottom:2px solid var(--hot)}
+.contact .up{position:absolute;right:40px;bottom:30px}
+
+/* right: the ticket */
+.ticket{position:relative;display:grid;gap:18px;padding:26px 26px 24px;border-radius:26px;background:var(--card);border:1px solid var(--line);
+  box-shadow:0 50px 100px -50px #000,0 1px 0 #ffffff0d inset;transform-origin:50% 100%;transition:rotate .8s cubic-bezier(.34,1.7,.5,1)}
+:root[data-theme=light] .ticket{box-shadow:0 40px 80px -46px #1213177a}
+.ticket.shake{animation:shake .5s}
+@keyframes shake{20%,60%{translate:-8px 0}40%,80%{translate:8px 0}}
+.ticket header{display:flex;justify-content:space-between;align-items:baseline;gap:12px}
+.ticket header b{font-size:30px}
+.ticket header span{font:600 11px ui-monospace,monospace;color:var(--mute);letter-spacing:.06em}
+.ticket fieldset{border:0;display:grid;gap:10px;min-width:0}
+.ticket legend{display:flex;align-items:center;gap:10px;width:100%;margin-bottom:10px;font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--mute)}
+.ticket legend i{font-style:normal;font-family:ui-monospace,monospace;color:var(--hot)}
+.ticket legend output{margin-left:auto;color:var(--bone);font-size:14px;letter-spacing:0;text-transform:none;font-weight:700}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips button{position:relative;padding:10px 15px;border-radius:99px;border:1px solid var(--line);font-size:13.5px;line-height:1;color:var(--bone);background:transparent;
+  transition:background-color .25s,color .25s,border-color .25s,scale .5s cubic-bezier(.34,2.2,.5,1),padding .3s}
+.chips button:hover{border-color:var(--hot)}
+.chips button:active{scale:.92}
+.chips button[aria-pressed=true]{background:var(--hot);border-color:var(--hot);color:#0b0b0c;padding-left:30px}
+.chips button::before{content:"";position:absolute;left:13px;top:50%;width:9px;height:5px;border:solid #0b0b0c;border-width:0 0 2px 2px;rotate:-45deg;translate:0 -70%;scale:0;transition:scale .35s cubic-bezier(.34,2.2,.5,1)}
+.chips button[aria-pressed=true]::before{scale:1}
+.chips button.pop{animation:chip .55s cubic-bezier(.34,2.2,.5,1)}
+@keyframes chip{0%{scale:1}35%{scale:1.14 .9}70%{scale:.96 1.05}100%{scale:1}}
+
+/* budget slider with a wobbly knob */
+.money input{-webkit-appearance:none;appearance:none;width:100%;height:30px;background:transparent;cursor:pointer}
+.money input::-webkit-slider-runnable-track{height:6px;border-radius:9px;background:linear-gradient(90deg,var(--hot) var(--fill,50%),var(--line) var(--fill,50%))}
+.money input::-moz-range-track{height:6px;border-radius:9px;background:linear-gradient(90deg,var(--hot) var(--fill,50%),var(--line) var(--fill,50%))}
+.money input::-webkit-slider-thumb{-webkit-appearance:none;width:26px;height:26px;margin-top:-10px;border-radius:50%;background:var(--bone);border:5px solid var(--hot);box-shadow:0 6px 14px -4px #000a;transition:scale .4s cubic-bezier(.34,2.2,.5,1)}
+.money input::-moz-range-thumb{width:16px;height:16px;border-radius:50%;background:var(--bone);border:5px solid var(--hot)}
+.money input:active::-webkit-slider-thumb{scale:1.25}
+.ticks{display:flex;justify-content:space-between;font-size:11px;color:var(--mute);margin-top:-4px}
+.ticks span.on{color:var(--bone);font-weight:700}
+
+.who{grid-template-columns:1fr 1.6fr}
+.who legend{grid-column:1/-1}
+.who input{width:100%;padding:13px 14px;border-radius:12px;border:1px solid var(--line);background:transparent;color:var(--bone);font:inherit;font-size:14px;outline:0;transition:border-color .25s}
+.who input:focus{border-color:var(--hot)}
+.who input::placeholder{color:var(--mute)}
+
+.perf{height:0;border-top:2px dashed var(--line);margin:4px -26px;position:relative}
+.perf::before,.perf::after{content:"";position:absolute;top:-13px;width:24px;height:24px;border-radius:50%;background:var(--bg)}
+.perf::before{left:-12px}.perf::after{right:-12px}
+
+.letter{display:grid;gap:8px;min-height:116px}
+.letter small{font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--mute)}
+.draft{font:400 clamp(17px,1.35vw,21px)/1.45 M,cursive;color:var(--bone);white-space:pre-wrap}
+.draft::after{content:"";display:inline-block;width:2px;height:1em;margin-left:2px;vertical-align:-.15em;background:var(--hot);animation:blink 1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+
+.go{display:flex;align-items:center;gap:18px}
+.meter{flex:1;height:6px;border-radius:9px;background:var(--line);overflow:hidden}
+.meter i{display:block;height:100%;width:var(--done,0%);background:var(--hot);border-radius:inherit;transition:width .7s cubic-bezier(.34,1.6,.5,1)}
+.send{display:flex;align-items:center;gap:10px;padding:16px 26px;border-radius:99px;background:var(--hot);color:#0b0b0c;font-weight:800;font-size:16px;letter-spacing:.01em;
+  box-shadow:0 18px 34px -16px var(--hot);transition:scale .45s cubic-bezier(.34,2,.5,1);will-change:transform}
+.send svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linejoin:round;transition:translate .4s cubic-bezier(.34,2,.5,1)}
+.send:hover svg{translate:3px -3px}
+.send:active{scale:.94}
+.plane{position:fixed;z-index:80;width:34px;height:34px;pointer-events:none;color:var(--hot);filter:drop-shadow(0 8px 10px #0008)}
+.plane svg{width:100%;height:100%;fill:var(--hot);stroke:#0b0b0c;stroke-width:1.2;stroke-linejoin:round}
+
+.stamp{position:absolute;right:22px;top:58px;padding:10px 14px;border:3px solid var(--hot);border-radius:10px;color:var(--hot);font:900 18px/.95 L,Impact,sans-serif;text-transform:uppercase;text-align:center;
+  rotate:-14deg;opacity:0;scale:2.2;pointer-events:none;transition:opacity .2s,scale .45s cubic-bezier(.3,1.7,.5,1);mix-blend-mode:normal;background:color-mix(in srgb,var(--card) 70%,transparent)}
+.ticket.ready .stamp{opacity:.95;scale:1}
+
+@media (max-width:1100px){.cwrap{grid-template-columns:1fr}.ticket{max-width:640px}}
+@media (max-width:1000px){
+  .contact{padding:56px var(--edge,18px) 40px;min-height:0;align-items:start}
+  .shout{font-size:clamp(46px,14vw,90px)}
+  .shout .ln{white-space:normal}
+  .ticket{padding:20px 18px;border-radius:22px}
+  .perf{margin:4px -18px}
+  .who{grid-template-columns:1fr}
+  .stamp{top:16px;right:16px;font-size:14px}
+  .go{flex-direction:column;align-items:stretch}
+  .send{justify-content:center}
+  .mail.big{white-space:normal;word-break:break-all}
+}
+@media (prefers-reduced-motion:reduce){.now i,.draft::after{animation:none}}

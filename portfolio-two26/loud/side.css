@@ -1,0 +1,37 @@
+/* The side panel above his head. Desktop only. */
+.aura,.stat{display:none}
+@media (min-width:1001px){
+  .pixel.travel .stage{position:relative;z-index:1}
+  .aura{display:block;position:absolute;z-index:0;-webkit-mask-image:linear-gradient(#000 58%,transparent 80%);mask-image:linear-gradient(#000 58%,transparent 80%);mask-clip:no-clip;-webkit-mask-clip:no-clip;left:50%;top:27%;width:106%;aspect-ratio:1;translate:calc(-50% + var(--lx,0px)) calc(-50% + var(--ly,0px));transition:translate .7s var(--ease);pointer-events:none}
+  .aura>*{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+  .aura .sun{inset:14%;width:auto;height:auto;border-radius:50%;background:radial-gradient(circle at 50% 42%,color-mix(in srgb,var(--hot) 62%,transparent),color-mix(in srgb,var(--hot) 20%,transparent) 52%,transparent 71%);transition:scale .6s var(--ease)}
+  .pixel:hover .aura .sun{scale:1.18}
+  .words-ring{animation:turn 36s linear infinite;-webkit-mask:none}
+  .words-ring text{font:900 11.5px L,Impact,sans-serif;fill:var(--bone);opacity:.7;letter-spacing:.06em}
+  .dial{animation:turn 60s linear infinite reverse}
+  .dial circle{fill:none;stroke:var(--bone);stroke-opacity:.28;stroke-width:6;stroke-dasharray:.35 2.65}
+  .aura .orb{animation:turn 11s linear infinite}
+  .aura .orb.far{animation-duration:19s;animation-direction:reverse;inset:6%;width:88%;height:88%}
+  .orb b{position:absolute;left:50%;top:-4px;width:8px;height:8px;margin-left:-4px;border-radius:50%;background:var(--hot);box-shadow:0 0 12px 2px color-mix(in srgb,var(--hot) 70%,transparent)}
+  .orb.far b{background:var(--bone);box-shadow:0 0 10px 1px color-mix(in srgb,var(--bone) 60%,transparent);width:5px;height:5px;margin-left:-2px;top:-2px}
+  .aura.beat .sun{animation:flare .9s var(--ease)}
+  @keyframes turn{to{rotate:360deg}}
+  @keyframes flare{35%{scale:1.22}}
+
+  .dock .pixel-slot{position:relative}
+  /* the figure now takes the whole slot; the count sits over his lower-left corner,
+     lifted off the picture by its own soft scrim so it stays legible either way */
+  .stat{display:flex;position:absolute;z-index:2;left:0;right:auto;bottom:10px;top:auto;height:auto;max-width:72%;margin:0;align-items:flex-end;gap:10px;line-height:1.25;padding:0 0 0 20px;pointer-events:none}
+  .stat .num{display:flex;font:900 clamp(32px,min(3.4vw,5.6vh),54px)/1 L,Impact,sans-serif;color:var(--bone);text-shadow:0 1px 2px rgba(0,0,0,.45)}
+  .reel-d{display:block;height:1em;overflow:hidden}
+  .reel-d>span{display:block;translate:0 0;transition:translate .9s cubic-bezier(.2,.9,.2,1)}
+  .reel-d b{display:block;height:1em;font:inherit;line-height:1;text-align:center}
+  .stat em{font-style:normal;color:var(--hot);text-shadow:inherit}
+  .cap-lines{display:grid;font-size:12px;color:var(--mute);padding-bottom:.15em;text-shadow:0 1px 2px rgba(0,0,0,.4)}
+  .cap-lines span:first-child{color:var(--bone);font-weight:600}
+  .stat.beat .cap-lines{animation:capin .6s var(--ease)}
+  @keyframes capin{from{opacity:0;translate:0 10px}}
+  .stat .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+}
+@media (min-width:1001px) and (max-height:660px){.stat .num{font-size:26px}.cap-lines{font-size:11px}}
+@media (prefers-reduced-motion:reduce){.aura *,.reel-d>span,.stat *{animation:none!important;transition:none!important}}

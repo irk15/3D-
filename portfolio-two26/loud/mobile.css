@@ -1,0 +1,87 @@
+/* Phones and small tablets. Loaded only below 1001px. */
+:root{--tab:calc(62px + env(safe-area-inset-bottom));--edge:18px}
+html{scroll-padding-top:12px}
+body{padding-bottom:var(--tab)}
+.ruler,.hud,.fly,.music.fab,.bar nav,.bar .cmd,.tag small,.hero .under,.drag,.up,.aside,.cursor,.peek{display:none!important}
+.pad{padding-left:var(--edge);padding-right:var(--edge)}
+
+/* header */
+.bar{left:var(--edge);right:var(--edge);top:16px;flex-direction:row;align-items:center;gap:10px}
+.bar .tag{flex:1;min-width:0}
+.tag b{font-size:15px}
+.bar .theme.pill,.bar .music.pill{position:static;display:flex;align-items:center;justify-content:center;width:44px;height:44px;padding:0;margin:0}
+.bar .theme span,.bar .music span{display:none}
+
+/* first screen: the four words (play.css) */
+.me-home{display:flex;height:min(340px,46svh);margin-top:4px}
+.me-home .pixel{flex:1;display:flex;flex-direction:column;position:relative;width:100%;margin:0;background:none;border:0;-webkit-tap-highlight-color:transparent}
+.me-home .pixel .stage{margin:0;width:100%;flex:1}
+.me-home .pixel .figure{height:min(100cqh,calc(100cqw * 1.336))}
+.me-home .say{position:absolute;z-index:2;left:var(--edge);top:34%;margin:0;font-size:17px}
+
+/* about */
+.statement{min-height:0;padding-top:64px;padding-bottom:48px;gap:20px}
+h2{font-size:clamp(44px,13.5vw,96px)}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.stats li{flex-direction:column;align-items:flex-start;gap:6px;border-top:1px solid #8886;padding-top:12px}
+.stats b{font-size:50px}
+.stats span{font-size:10.5px;line-height:1.35}
+.marquee div{font-size:34px}
+
+/* skills: a still, sideways swipe row. It must never scroll up or down by itself, or it traps the
+   finger and cuts the card titles, so nothing in it is tilted or shifted vertically. */
+.skills{padding-top:48px;padding-bottom:40px}
+.skhead{margin-bottom:6px;text-align:left;justify-items:start}
+.deck{display:flex;gap:14px;overflow-x:auto;overflow-y:hidden;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;margin:0 calc(var(--edge)*-1);padding:34px var(--edge) 18px;scrollbar-width:none;max-width:none}
+.deck::-webkit-scrollbar{display:none}
+.nudge{display:none}
+.sk{flex:0 0 min(80%,330px);scroll-snap-align:center;scroll-snap-stop:always;cursor:default;touch-action:auto;user-select:auto;-webkit-user-select:auto;transform:translateX(var(--pull,0px)) scale(var(--size,1))!important;will-change:auto;box-shadow:none!important;transition:transform .18s ease-out,border-color .35s}
+.sk.near{border-color:color-mix(in srgb,var(--tone) 65%,transparent)}
+.sk h3{font-size:24px}
+.sk .bubble{rotate:0deg}
+/* card titles are simply there: no letters flying in from above while the finger is moving */
+.js .sk h3 [data-split] .c{opacity:1!important;filter:none!important;transform:none!important;transition:none}
+.stage{height:130px}
+.skills .deckline{margin-top:6px;text-align:left;font-size:15px}
+.skills .kit{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;margin:22px calc(var(--edge)*-1) 0;padding:0 var(--edge) 6px;scrollbar-width:none}
+.skills .kit>div{flex:0 0 76%;max-width:320px;scroll-snap-align:center}
+
+/* work */
+.works>h2{padding-top:40px}
+.ribbon{height:240px}
+.big2{display:none}
+.feature{min-height:0;padding-top:36px;padding-bottom:44px;gap:14px}
+.huge{font-size:14.5vw}
+.fbtns{display:flex;flex-wrap:wrap;gap:12px}
+.explorer .exhead{display:block;margin-bottom:8px}
+.explorer .exhead>p{display:none}
+.explorer .filters{position:sticky;top:0;z-index:6;display:flex;flex-wrap:nowrap;gap:8px;overflow-x:auto;margin:0 calc(var(--edge)*-1) 12px;padding:10px var(--edge);background:var(--bg);scrollbar-width:none}
+.explorer .filters button{flex:none;white-space:nowrap}
+.explorer .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.explorer .tile,.explorer .tile.wide{grid-column:auto;min-width:0}
+.explorer .tile[hidden],.explorer .tile.later{display:none}
+.explorer .tile .shot{aspect-ratio:1;display:block;overflow:hidden}
+.explorer .tile .shot img{width:100%;height:100%;object-fit:cover}
+.explorer .tile .info{padding:8px 2px 2px}
+.explorer .tile .info b{font-size:15px;line-height:1.05;overflow-wrap:anywhere}
+.explorer .tile .info small{font-size:9.5px}
+.explorer .tile .go{display:none}
+.more{display:block;width:100%;margin-top:14px;padding:15px;border:1px solid #8886;border-radius:99px;font-weight:600}
+.more[hidden]{display:none}
+.time{display:grid;grid-template-columns:1fr 1fr;gap:18px 12px;padding-top:40px;padding-bottom:36px;align-items:start}
+.time div{margin:0;padding:10px 0 0;border:0;border-top:1px solid #8886}
+.time b{font-size:19px}
+.time>a{grid-column:1/-1;justify-self:start}
+
+
+/* tab bar */
+.tabs{position:fixed;z-index:40;left:0;right:0;bottom:0;height:var(--tab);padding-bottom:env(safe-area-inset-bottom);display:grid;grid-template-columns:repeat(5,1fr);background:var(--bg);border-top:1px solid #8883}
+.tabs a{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;font-size:11px;font-weight:600;color:var(--mute);-webkit-tap-highlight-color:transparent}
+.tabs svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linejoin:round}
+.tabs a[aria-current]{color:var(--bone)}
+.tabs a[aria-current] svg{stroke:var(--hot)}
+#toast{bottom:calc(var(--tab) + 12px);white-space:nowrap}
+.progress{z-index:41}
+
+/* case study fills the screen */
+dialog.case{width:100%;max-width:100%;height:100%;max-height:100%;margin:0;border-radius:0}

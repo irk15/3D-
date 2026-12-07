@@ -193,6 +193,33 @@ button{cursor:pointer;border:none;background:none;font-family:inherit;color:inhe
 .footer-tagline{font-family:var(--serif);font-style:italic;font-size:13px;color:var(--muted)}
 .footer-watermark{position:absolute;bottom:-60px;left:50%;transform:translateX(-50%);font-family:var(--serif);font-size:clamp(140px,18vw,300px);font-weight:400;color:rgba(26,26,46,.03);white-space:nowrap;pointer-events:none}
 
+/* ═══ GRAIN OVERLAY ═══ */
+.grain{position:fixed;inset:0;pointer-events:none;z-index:9990;opacity:.035;mix-blend-mode:multiply}
+.grain::after{content:'';position:absolute;inset:-200%;width:400%;height:400%;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");background-size:128px 128px;animation:grainShift 1s steps(4) infinite}
+@keyframes grainShift{0%{transform:translate(0,0)}25%{transform:translate(-5%,-5%)}50%{transform:translate(5%,2%)}75%{transform:translate(-2%,5%)}100%{transform:translate(0,0)}}
+
+/* ═══ SECTION DIVIDERS ═══ */
+.section-divider{width:100%;height:1px;background:linear-gradient(90deg,transparent,var(--accent),var(--accent2),transparent);opacity:.2}
+
+/* ═══ WORK CARD 3D TILT ═══ */
+.work-card{transition:transform .5s var(--ease)}
+.work-thumb{transition:box-shadow .4s var(--ease)}
+.work-card:hover .work-thumb{box-shadow:0 20px 50px rgba(26,26,46,.15)}
+
+/* ═══ WORKS CHARACTER ═══ */
+.works-character{position:absolute;right:40px;top:-80px;width:260px;animation:floatChar 5s ease-in-out infinite;z-index:2;pointer-events:none}
+
+/* ═══ ENHANCED TESTIMONIAL ═══ */
+.t-card{backdrop-filter:blur(10px)}
+.t-card::before{content:'❝';position:absolute;top:20px;right:28px;font-size:60px;color:rgba(67,97,238,.06);line-height:1;font-family:var(--serif)}
+
+/* ═══ STAT HOVER GLOW ═══ */
+.stat:hover .stat-num{color:var(--accent);transition:color .4s}
+
+/* ═══ SERVICE CARD ICON ═══ */
+.svc::after{content:'→';position:absolute;bottom:20px;right:24px;font-size:20px;color:var(--accent);opacity:0;transform:translateX(-10px);transition:all .4s var(--ease)}
+.svc:hover::after{opacity:.4;transform:translateX(0)}
+
 /* ═══ CONTACT ═══ */
 .contact{position:fixed;inset:0;z-index:9999;display:flex;align-items:center;justify-content:center;padding:40px;pointer-events:none;visibility:hidden;opacity:0}
 .contact-bg{position:absolute;inset:0;background:rgba(26,26,46,.95);opacity:0}
@@ -235,7 +262,7 @@ button{cursor:pointer;border:none;background:none;font-family:inherit;color:inhe
 
 /* ═══ RESPONSIVE ═══ */
 @media(max-width:1024px){.services-grid{grid-template-columns:1fr 1fr}.stats{grid-template-columns:repeat(2,1fr)}.stat{border-bottom:1px solid var(--border)}.work-card{width:320px}.hero-character{width:380px}}
-@media(max-width:768px){.nav{padding:14px 20px}.nav-status{display:none}.hero,.about,.services,.test,.faq,.footer{padding-left:20px;padding-right:20px}.hero-character{position:relative;right:auto;bottom:auto;width:200px;height:auto;margin:30px auto 0}.services-grid{grid-template-columns:1fr}.footer-top{flex-direction:column;gap:36px}.footer-nav{gap:36px}.footer-bottom{flex-direction:column;gap:14px;align-items:flex-start}.t-card{position:relative}.test-cards{flex-direction:column;gap:14px;min-height:auto;perspective:none}.t-card:nth-child(n){transform:none;opacity:1;position:relative}.stats{grid-template-columns:1fr 1fr}.work-card{width:85vw}.works-track{padding:0 20px 60px;gap:16px}.about-character{display:none}.footer-character{display:none}.blob{display:none}}
+@media(max-width:768px){.nav{padding:14px 20px}.nav-status{display:none}.hero,.about,.services,.test,.faq,.footer{padding-left:20px;padding-right:20px}.hero-character{position:relative;right:auto;bottom:auto;width:200px;height:auto;margin:30px auto 0}.services-grid{grid-template-columns:1fr}.footer-top{flex-direction:column;gap:36px}.footer-nav{gap:36px}.footer-bottom{flex-direction:column;gap:14px;align-items:flex-start}.t-card{position:relative}.test-cards{flex-direction:column;gap:14px;min-height:auto;perspective:none}.t-card:nth-child(n){transform:none;opacity:1;position:relative}.stats{grid-template-columns:1fr 1fr}.work-card{width:85vw}.works-track{padding:0 20px 60px;gap:16px}.about-character{display:none}.footer-character{display:none}.works-character{display:none}.blob{display:none}}
 @media(max-width:480px){.nav-left{gap:4px}.nav-pill{padding:7px 14px;font-size:10px}.nav-cta{padding:7px 16px;font-size:10px}}
 </style>
 </head>
@@ -247,6 +274,9 @@ button{cursor:pointer;border:none;background:none;font-family:inherit;color:inhe
     <div class="loader-line"><div class="loader-fill" id="loaderFill"></div></div>
     <div class="loader-counter" id="loaderCount">0</div>
 </div>
+
+<!-- GRAIN -->
+<div class="grain"></div>
 
 <!-- SHAPES -->
 <div class="shape-layer" id="shapeLayer"></div>
@@ -330,11 +360,15 @@ button{cursor:pointer;border:none;background:none;font-family:inherit;color:inhe
     </div>
 </section>
 
+<!-- DIVIDER -->
+<div class="section-divider"></div>
+
 <!-- WORKS -->
 <section class="works" id="works">
-    <div class="works-header">
+    <div class="works-header" style="position:relative">
         <p class="section-label">Featured Projects</p>
         <h2 class="section-title"><span class="section-title-inner">SELECTED WORKS</span></h2>
+        <div class="works-character chroma-wrap" data-src="videos/works-canvas.mp4"></div>
     </div>
     <div class="works-scroller">
         <div class="works-track" id="worksTrack"></div>
@@ -352,11 +386,14 @@ button{cursor:pointer;border:none;background:none;font-family:inherit;color:inhe
     <div class="services-grid" id="svcGrid"></div>
 </section>
 
+<!-- DIVIDER -->
+<div class="section-divider"></div>
+
 <!-- STATS -->
 <div class="stats" id="statsSection">
     <div class="stat"><div class="stat-num" data-count="300" data-prefix="$" data-suffix="K+">0</div><div class="stat-label">Monthly Ad Budget</div></div>
     <div class="stat"><div class="stat-num" data-count="80" data-suffix="+">0</div><div class="stat-label">Stores Supported</div></div>
-    <div class="stat"><div class="stat-num" data-count="3" data-suffix="">0</div><div class="stat-label">National Channels</div></div>
+    <div class="stat"><div class="stat-num" data-count="3" data-suffix="" data-nosuffix="1">0</div><div class="stat-label">National Channels</div></div>
     <div class="stat"><div class="stat-num">∞</div><div class="stat-label">Campaigns Optimized</div></div>
 </div>
 
@@ -498,7 +535,8 @@ function heroReveal() {
       .from('.hero-sub-inner', { y: '100%', duration: .8 }, .6)
       .from('.hero-btns', { opacity: 0, y: 30, duration: .7 }, .8)
       .from('.hero-scroll', { opacity: 0, y: 20, duration: .6 }, 1)
-      .from('.nav-pill, .nav-logo, .nav-status, .nav-cta', { y: -40, opacity: 0, stagger: .08, duration: .6 }, .4);
+      .from('.nav-pill, .nav-logo, .nav-status, .nav-cta', { y: -40, opacity: 0, stagger: .08, duration: .6 }, .4)
+      .from('.hero-character', { opacity: 0, x: 80, scale: .85, duration: 1.2, ease: 'back.out(1.4)' }, .5);
 }
 
 /* ═══ MARQUEE ═══ */
@@ -698,7 +736,7 @@ function scrollAnimations() {
                     v: target, duration: 2, ease: 'power2.out',
                     onUpdate() {
                         const pre = el.dataset.prefix || '';
-                        const suf = el.dataset.suffix || '+';
+                        const suf = el.dataset.nosuffix ? '' : (el.dataset.suffix || '+');
                         el.textContent = pre + Math.round(this.targets()[0].v) + suf;
                     },
                 });
@@ -736,6 +774,14 @@ function scrollAnimations() {
     gsap.from('.footer-watermark', {
         y: 100, ease: 'none',
         scrollTrigger: { trigger: '.footer', start: 'top bottom', end: 'bottom bottom', scrub: 1 },
+    });
+
+    // Blob parallax — subtle floating movement
+    document.querySelectorAll('.blob').forEach(blob => {
+        gsap.to(blob, {
+            y: -60, ease: 'none',
+            scrollTrigger: { trigger: blob.parentElement, start: 'top bottom', end: 'bottom top', scrub: 1 },
+        });
     });
 }
 

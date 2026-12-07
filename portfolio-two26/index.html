@@ -189,11 +189,11 @@ button{cursor:pointer;border:none;background:none;font-family:inherit;color:inhe
 .footer-watermark{position:absolute;bottom:-60px;left:50%;transform:translateX(-50%);font-family:var(--serif);font-size:clamp(140px,18vw,300px);font-weight:400;color:rgba(255,255,255,.025);white-space:nowrap;pointer-events:none}
 
 /* ═══ CONTACT ═══ */
-.contact{position:fixed;inset:0;z-index:9999;display:flex;align-items:center;justify-content:center;padding:40px;pointer-events:none}
-.contact-bg{position:absolute;inset:0;background:rgba(0,0,0,.97);opacity:0;transition:opacity .5s}
-.contact.open{pointer-events:all}
+.contact{position:fixed;inset:0;z-index:9999;display:flex;align-items:center;justify-content:center;padding:40px;pointer-events:none;visibility:hidden;opacity:0}
+.contact-bg{position:absolute;inset:0;background:rgba(0,0,0,.97);opacity:0}
+.contact.open{pointer-events:all;visibility:visible;opacity:1}
 .contact.open .contact-bg{opacity:1}
-.contact-inner{text-align:center;position:relative;z-index:1}
+.contact-inner{text-align:center;position:relative;z-index:1;opacity:0;transform:scale(.92)}
 .contact-heading{font-family:var(--serif);font-size:clamp(28px,4vw,52px);line-height:1.2;margin-bottom:32px}
 .contact-heading em{color:var(--accent);font-style:italic}
 .contact-email a{font-size:18px;color:var(--accent);transition:opacity .3s}

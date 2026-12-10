@@ -1,8 +1,9 @@
 import * as THREE from 'three';
-import { makeRenderer, buildStadium, makeBall, makeRacket, makePanel } from './scene.js';
+import { makeRenderer, buildStadium, makeBall, makeRacket, makePanel, RACKET } from './scene.js';
+import { SPORT } from './sport.js';
 import { makePerson, courtside } from './people.js';
 import { HDRLoader } from './vendor/jsm/loaders/HDRLoader.js';
-import { Ball, COURT, R, inCourt, inServiceBox, landing, solveShot } from './physics.js';
+import { Ball, COURT, R, BAD, inCourt, inServiceBox, landing, solveShot } from './physics.js';
 import { Match, FORMATS, pointLabel, serveSide, standSpot } from './rules.js';
 import * as sfx from './audio.js';
 import { hostRoom, joinRoom, cleanName } from './net.js';
@@ -135,12 +136,13 @@ function canHit(p) {
   if (!S || S.phase !== 'play' || cool[p] > 0 || ball.held) return false;
   if (ball.toss) return S.srv === p;
   if (!ball.live || ball.lastHitter === p) return false;
+  if (BAD) return ball.bounces === 0; // badminton: always in the air
   if (ball.serve && ball.bounces === 0) return false;
   return ball.bounces <= 1;
 }
 function doToss(p, pos, vel) {
   if (!S || S.phase !== 'play' || !ball.held || S.srv !== p) return;
-  ball.set(pos, vel || [0, 5.3, -face(p) * 0.25]);
+  ball.set(pos, vel || (BAD ? [0, 0.4, 0] : [0, 5.3, -face(p) * 0.25])); // badminton: drop the shuttle from your hand
   Object.assign(ball, { held: false, toss: true, live: true, serve: false, lastHitter: -1, bounces: 0, netTouch: false }); ball.flight++;
   ballView.resetTrail(pos);
   if (p === me && multi()) send({ t: 'toss', p: pos, v: ball.v, n: S.n });
@@ -156,7 +158,7 @@ function doHit(p, pos, v, w, local = true) {
   if (p === me && local && multi()) send({ t: 'hit', p: pos, v, w, s: serve ? 1 : 0, sx: ball.serveX, n: S.n, by: p });
   return true;
 }
-function hitSound(pos, sp) { const [pan, d] = panOf(pos); sfx.hit(sp, pan, d); }
+function hitSound(pos, sp) { const [pan, d] = panOf(pos); (BAD ? sfx.shuttle : sfx.hit)(sp, pan, d); }
 const lp = new THREE.Vector3();
 function panOf(p) { lp.set(p[0], p[1], p[2]).applyMatrix4(camera.matrixWorldInverse); const d = lp.length(); return [lp.x / Math.max(1, Math.hypot(lp.x, lp.z)), d]; }
 
@@ -167,6 +169,12 @@ function onBallEvent(kind, x, z) {
   if (ball.toss) { if (kind === 'bounce' || kind === 'wall') retoss(); return; }
   if (kind === 'net') { ball.netTouch = true; return; }
   const H = ball.lastHitter, Rv = 1 - H;
+  if (BAD && kind === 'bounce') {
+    // the shuttle touched the floor: the rally is over (a serve may clip the net and still count)
+    if (ball.serve) outcome(inServiceBox(x, z, Rv, ball.serveX) ? { k: 'pt', w: H, why: 'winner' } : { k: 'fault', why: Math.sign(z) === Math.sign(face(Rv)) ? 'out' : 'net' });
+    else outcome(inCourt(x, z, Rv) ? { k: 'pt', w: H, why: 'winner' } : { k: 'pt', w: Rv, why: Math.sign(z) === Math.sign(face(Rv)) ? 'out' : 'net' });
+    return;
+  }
   if (kind === 'bounce') {
     if (ball.bounces === 0) {
       if (ball.serve) {
@@ -202,9 +210,9 @@ function resolve(o, n) {
   let call, wait = 2.4;
   if (o.k === 'let') { s.n++; call = 'Let'; wait = 1.4; }
   else if (o.k === 'fault') {
-    if (match.fault()) { match.point(rcv); call = 'Double fault. ' + s.call; } else { call = 'Fault'; wait = 1.3; }
+    if (match.fault()) { match.point(rcv); call = (BAD ? 'Service fault. ' : 'Double fault. ') + s.call; } else { call = 'Fault'; wait = 1.3; }
   } else { match.point(o.w); call = s.call; }
-  lastWinner = o.k === 'pt' ? o.w : o.k === 'fault' && s.serveNo === 1 && call.startsWith('Double') ? rcv : -1;
+  lastWinner = o.k === 'pt' ? o.w : o.k === 'fault' && s.serveNo === 1 && /^(Double|Service) fault/.test(call) ? rcv : -1;
   publish(s.winner >= 0 ? 'over' : 'between', call, wait);
 }
 function newMatch(intro = 'Play!') {
@@ -228,7 +236,7 @@ function applyState(st) {
   if (prev && st.n !== prev.n && st.call) {
     const small = /^(Fault|Let)$/.test(st.call);
     if (small) sfx.beep(); else { sfx.cheer(st.phase === 'over' ? 1.6 : 1); crowd.cheer(st.phase === 'over' ? 2 : 1); if (st.lw >= 0) avatars[st.lw].celebrate(); }
-    sfx.say(st.phase === 'over' ? `Game, set and match, ${names[st.winner]}` : st.call);
+    sfx.say(st.phase === 'over' ? `${BAD ? 'Game and match' : 'Game, set and match'}, ${names[st.winner]}` : st.call);
   } else if (st.call && st.phase === 'between') sfx.say(st.call);
   if (st.call) banner(st.phase === 'over' ? `${names[st.winner]} wins!` : st.call, st.phase === 'over' ? (mode === 'client' ? 'Waiting for the host to start a rematch' : '') : '');
   drawBoard();
@@ -313,7 +321,7 @@ function sweep(prevP, f0, f1) {
   const s = cross ? d0 / (d0 - d1) : 1;
   cp.lerpVectors(bA, bB, s); off.lerpVectors(c0, c1, s); off.subVectors(cp, off);
   const m = cfg.assist === 'easy' ? 0.07 : cfg.assist === 'normal' ? 0.045 : 0.025;
-  const u = off.dot(face1.a) / (0.165 + m), w = off.dot(face1.b) / (0.13 + m);
+  const u = off.dot(face1.a) / (RACKET.semiL + m), w = off.dot(face1.b) / (RACKET.semiW + m);
   if (u * u + w * w > 1) return false;
   // bounce off a moving string bed
   const nOut = face1.n.clone().multiplyScalar(d0 > 0 || (d0 === 0 && d1 > 0) ? 1 : -1);
@@ -321,10 +329,10 @@ function sweep(prevP, f0, f1) {
   const rel = vb.clone().sub(vr), vn = rel.dot(nOut);
   if (vn > 0.5) return false;
   const vt = rel.clone().addScaledVector(nOut, -vn);
-  const E = 0.45;
-  const out = vr.clone().addScaledVector(nOut, -E * vn).addScaledVector(vt, 0.55);
-  if (out.length() > 52) out.setLength(52);
-  const spin = nOut.clone().cross(vt).multiplyScalar(0.35 / R); if (spin.length() > 380) spin.setLength(380);
+  const E = BAD ? 0.62 : 0.45; // a 5 g shuttle leaves the strings much faster than the racket head
+  const out = vr.clone().addScaledVector(nOut, -E * vn).addScaledVector(vt, BAD ? 0.3 : 0.55);
+  if (out.length() > (BAD ? 95 : 52)) out.setLength(BAD ? 95 : 52);
+  const spin = nOut.clone().cross(vt).multiplyScalar(BAD ? 0 : 0.35 / R); if (spin.length() > 380) spin.setLength(380);
   const p = cp.clone().addScaledVector(nOut, R + 0.005).toArray();
   let v = out.toArray(); const w3 = spin.toArray();
   v = assist(p, v, w3, ball.toss);
@@ -349,12 +357,14 @@ function assist(p, v, w, serve) {
   let tx, tz;
   if (ok) { tx = L.x; tz = L.z; }
   else {
-    const depth = serve ? COURT.service - 1 : clamp(6 + (hs - 10) * 0.3, 6, 10.6);
+    const depth = BAD ? (serve ? (hs < 9 ? 2.4 : 5.9) : clamp(2.6 + hs * 0.12, 2.4, 6.2)) : serve ? COURT.service - 1 : clamp(6 + (hs - 10) * 0.3, 6, 10.6);
     tz = -f * depth; const t = (tz - p[2]) / dz; tx = p[0] + dx * t;
   }
-  if (serve) { tx = serveX > 0 ? clamp(tx, -COURT.halfW + 0.35, -0.35) : clamp(tx, 0.35, COURT.halfW - 0.35); tz = -f * clamp(Math.abs(tz), 2.5, COURT.service - 0.45); }
-  else { tx = clamp(tx, -COURT.halfW + 0.45, COURT.halfW - 0.45); tz = -f * clamp(Math.abs(tz), 4, COURT.halfLen - 0.5); }
-  const va = solveShot(p, tx, tz, clamp(hs, serve ? 14 : 9, serve ? 46 : 34), w, 0.18);
+  const inset = BAD ? 0.25 : 0.35, zLo = BAD ? (serve ? 2.2 : 2.1) : serve ? 2.5 : 4, zHi = BAD ? COURT.halfLen - 0.3 : serve ? COURT.service - 0.45 : COURT.halfLen - 0.5;
+  if (serve) { tx = serveX > 0 ? clamp(tx, -COURT.halfW + inset, -inset) : clamp(tx, inset, COURT.halfW - inset); tz = -f * clamp(Math.abs(tz), zLo, zHi); }
+  else { tx = clamp(tx, -COURT.halfW + 0.45, COURT.halfW - 0.45); tz = -f * clamp(Math.abs(tz), zLo, zHi); }
+  // badminton keeps your intent: a downward swing stays a smash, an upward one a clear
+  const va = BAD ? solveShot(p, tx, tz, clamp(hs, 5, 45), w, 0.15, clamp(v[1] + 3, 0, 14)) : solveShot(p, tx, tz, clamp(hs, serve ? 14 : 9, serve ? 46 : 34), w, 0.18);
   return v.map((c, i) => c + (va[i] - c) * k);
 }
 
@@ -412,23 +422,33 @@ addEventListener('keydown', e => {
   if (e.code === 'ArrowRight' || e.code === 'KeyD') aimX = clamp(aimX + 0.25, -1, 1);
 });
 const sw = new THREE.Vector3();
+// badminton on a flat screen: aim high for a clear, low for a drop, the middle to smash (or drive)
+function shuttleShot(b, f) {
+  const tx = aimX * f * (COURT.halfW - 0.4), high = b.p[1] > 1.9;
+  if (aimY > 0.35) return solveShot(b.p, tx, -f * 6.0, 15, [0, 0, 0], 0.4, 14);
+  if (aimY < -0.35) return solveShot(b.p, tx * 0.6, -f * 2.4, 6, [0, 0, 0], 0.15, 3);
+  if (high) return solveShot(b.p, tx, -f * 4.4, 34, [0, 0, 0], 0.15, 0);
+  return solveShot(b.p, tx, -f * 4.8, 15, [0, 0, 0], 0.3, 6);
+}
 function flatPlay(dt) {
   const f = face(me), b = ball;
   // run to the ball
   if (S?.phase === 'play' && b.live && !b.toss && b.lastHitter !== me && b.lastHitter >= 0) {
     if (runner.flight !== b.flight) { runner.flight = b.flight; runner.plan = planContact(b, me); }
-    if (runner.plan) runner.goTo(runner.plan.x, runner.plan.z);
-  } else if (S?.phase === 'play' && !b.held && !b.toss && b.lastHitter === me) runner.target.set(runner.pos.x * 0.5, 0, f * (COURT.halfLen + 0.6));
+    if (runner.plan) runner.goTo(runner.plan.x, runner.plan.z, runner.plan.y);
+  } else if (S?.phase === 'play' && !b.held && !b.toss && b.lastHitter === me) runner.target.set(runner.pos.x * 0.5, 0, f * COURT.base);
   runner.speed = 5.6;
   runner.update(dt);
   // serve
-  if (serveQueued && b.toss && S.srv === me && b.v[1] < 0 && b.p[1] < 2.8) {
+  if (serveQueued && b.toss && S.srv === me && (BAD ? b.p[1] < 0.8 : b.v[1] < 0 && b.p[1] < 2.8)) {
     serveQueued = false; runner.swing();
     const serveX = (S.srv === 0 ? 1 : -1) * S.side;
     // the box is cross-court; screen right is your right (+x for player 0, -x for player 1)
     const lo = serveX > 0 ? -COURT.halfW + 0.3 : 0.3, hi = serveX > 0 ? -0.3 : COURT.halfW - 0.3;
     const tx = lo + (hi - lo) * (aimX * f + 1) / 2;
-    const v = solveShot(b.p, tx, -f * (COURT.service - 0.7), S.serveNo === 1 ? 31 : 22, [0, 0, 0], 0.12);
+    // badminton: aim high on the screen for a long serve, low for a short one
+    const v = BAD ? (aimY > 0.2 ? solveShot(b.p, tx, -f * 6.1, 12, [0, 0, 0], 0.5, 14) : solveShot(b.p, tx, -f * 2.4, 6, [0, 0, 0], 0.15, 3))
+      : solveShot(b.p, tx, -f * (COURT.service - 0.7), S.serveNo === 1 ? 31 : 22, [0, 0, 0], 0.12);
     doHit(me, b.p.slice(), v, [0, 0, 0]);
   }
   if (swingWin > 0) {
@@ -436,17 +456,20 @@ function flatPlay(dt) {
     if (canHit(me)) {
       runner.sweet(sw);
       if (Math.hypot(b.p[0] - sw.x, b.p[2] - sw.z) < 1.1 && Math.abs(b.p[1] - sw.y) < 0.95) {
-        const tx = aimX * f * (COURT.halfW - 0.7), tz = -f * clamp(8.8 + aimY * 2, 6, 11);
-        const w = [-f * 110, 0, 0];
-        const v = solveShot(b.p, tx, tz, 22 + Math.max(0, aimY) * 6, w, 0.2);
-        if (doHit(me, b.p.slice(), v, w)) swingWin = 0;
+        if (BAD) { if (doHit(me, b.p.slice(), shuttleShot(b, f), [0, 0, 0])) swingWin = 0; }
+        else {
+          const tx = aimX * f * (COURT.halfW - 0.7), tz = -f * clamp(8.8 + aimY * 2, 6, 11);
+          const w = [-f * 110, 0, 0];
+          const v = solveShot(b.p, tx, tz, 22 + Math.max(0, aimY) * 6, w, 0.2);
+          if (doHit(me, b.p.slice(), v, w)) swingWin = 0;
+        }
       }
     }
   }
   // chase camera behind you
-  const cx = runner.pos.x * 0.75, cz = runner.pos.z + f * 5.4;
-  camera.position.lerp(tv.set(cx, 3.3, cz), 1 - Math.exp(-dt * 5));
-  camera.lookAt(runner.pos.x * 0.35, 0.4, -f * 7);
+  const cx = runner.pos.x * 0.75, cz = runner.pos.z + f * (BAD ? 4.3 : 5.4);
+  camera.position.lerp(tv.set(cx, BAD ? 3.0 : 3.3, cz), 1 - Math.exp(-dt * 5));
+  camera.lookAt(runner.pos.x * 0.35, BAD ? 1.0 : 0.4, -f * (BAD ? 3.5 : 7));
 }
 
 // where the ball sits when a server holds it
@@ -531,7 +554,7 @@ async function createRoom() {
           if (guest && guest.conn !== conn) { conn.send({ t: 'full' }); setTimeout(() => conn.close(), 300); return; }
           guest = { conn, name: cleanName(d.name), voice: false }; names[1] = guest.name;
           lobbyList(); lobbyMsg(guest.name + ' joined. Press Start when you are ready.'); sfx.beep();
-          conn.send({ t: 'lobby', names, playing: inGame }); shareVoice();
+          conn.send({ t: 'lobby', names, playing: inGame, sport: SPORT }); shareVoice();
           if (inGame && S) { conn.send({ t: 'start' }); publish(S.phase === 'over' ? 'over' : 'between', 'Welcome ' + guest.name, 2); }
           return;
         }
@@ -560,6 +583,8 @@ async function joinCode() {
   try {
     const r = await joinRoom(code, code === q?.toUpperCase() ? keyFromLink() : '', {
       onData(d) {
+        // the host plays the other sport: reload into it and join again
+        if (d.t === 'lobby' && d.sport && d.sport !== SPORT) { location.replace(location.pathname + '?sport=' + d.sport + '&room=' + code + '&go=1' + location.hash); return; }
         if (d.t === 'lobby') { names = d.names; lobbyList(); lobbyMsg(d.playing ? 'Match in progress, joining…' : 'Waiting for the host to start…'); }
         else if (d.t === 'peers') { peerIds = d.ids; voice?.sync(d.ids); }
         else if (d.t === 'full') { err('That room already has two players.'); leave(); }
@@ -586,9 +611,10 @@ function startGame() {
   inGame = true; show('hud'); opp.seen = !!bot; micLabel();
   avatars[1 - me].group.visible = true;
   avatars.forEach((a, i) => a.setName(names[i]));
-  runner.player = me; runner.face = face(me); runner.place(0, face(me) * (COURT.halfLen + 0.6));
-  camera.position.set(0, 3.3, face(me) * 18); camera.lookAt(0, 0.4, -face(me) * 7);
-  $('help').textContent = touch ? 'Tap left or right to aim, then tap to swing as the ball arrives.' : 'Move the mouse to aim. Space or click to swing as the ball arrives.';
+  runner.player = me; runner.face = face(me); runner.place(0, face(me) * COURT.base);
+  camera.position.set(0, 3.3, face(me) * (BAD ? 11 : 18)); camera.lookAt(0, 0.4, -face(me) * (BAD ? 3.5 : 7));
+  $('help').textContent = BAD ? (touch ? 'Tap to swing as the shuttle arrives. Tap high on the screen to clear, low to drop, the middle to smash.' : 'Move the mouse to aim: high clears, low drops, middle smashes. Space or click to swing.')
+    : touch ? 'Tap left or right to aim, then tap to swing as the ball arrives.' : 'Move the mouse to aim. Space or click to swing as the ball arrives.';
 }
 function stopGame() {
   inGame = false; S = null; match = null; bot = null; ballView.show(true);
@@ -604,11 +630,23 @@ $('create').onclick = createRoom; $('join').onclick = joinCode; $('solo').onclic
 $('start').onclick = () => { if (!guest) return; send({ t: 'start' }); startGame(); newMatch('Play!'); };
 $('back').onclick = leave; $('quit').onclick = leave; $('again').onclick = rematch;
 $('share').onclick = async () => {
-  const url = location.origin + location.pathname + '?room=' + $('code').textContent + '#k=' + room.key;
-  try { if (navigator.share && touch) await navigator.share({ title: 'Grand Slam VR', text: 'Play tennis with me', url }); else { await navigator.clipboard.writeText(url); lobbyMsg('Invite link copied.'); } }
+  const url = location.origin + location.pathname + '?sport=' + SPORT + '&room=' + $('code').textContent + '#k=' + room.key;
+  try { if (navigator.share && touch) await navigator.share({ title: 'Grand Slam VR', text: `Play ${SPORT} with me`, url }); else { await navigator.clipboard.writeText(url); lobbyMsg('Invite link copied.'); } }
   catch { lobbyMsg(url); }
 };
 const q = new URLSearchParams(location.search).get('room'); if (q) $('joinCode').value = q.toUpperCase().slice(0, 4);
+if (q && new URLSearchParams(location.search).get('go')) setTimeout(joinCode, 300);
+// the sport switch reloads the page into the other game
+for (const b of $('sport').children) {
+  b.classList.toggle('on', b.dataset.v === SPORT);
+  b.onclick = () => { if (b.dataset.v === SPORT) return; const u = new URLSearchParams(location.search); u.set('sport', b.dataset.v); u.delete('go'); location.search = u.toString(); };
+}
+for (const b of $('format').children) b.textContent = FORMATS[b.dataset.v].btn;
+if (BAD) {
+  document.title = 'Grand Slam VR · Badminton with friends';
+  $('tag').textContent = 'Real badminton on Meta Quest 3. Swing for real, play your friends, talk while you play.';
+  $('howto').textContent = 'On Quest 3: open this page in the Quest browser, create or join a room, then tap Enter VR. Swing your real arm to hit · thumbstick to move · trigger drops the shuttle for your serve (hit it underarm) · B/Y to recenter · stick click to mute.';
+}
 setInterval(() => { if (multi() && inGame) send({ t: 'ping', c: performance.now() }); }, 2000);
 
 // ---------- frame ----------

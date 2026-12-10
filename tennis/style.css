@@ -46,3 +46,4 @@ body.xr .vrbig{display:block;position:fixed;left:50%;bottom:70px;transform:trans
 #mic.live,#mic2.live{background:#14a866;box-shadow:0 0 18px #2dff9b}
 @media(max-height:560px){h1{font-size:32px}.card{padding:14px;width:min(520px,100%)}.sub{margin:6px 0}.small{display:none}#code{font-size:36px}button,input[type=text]{padding:9px}}
 @media(max-width:600px){#score span{font-size:12px;padding:6px 8px}#lobby{padding-top:62px}}
+#sport{margin:2px 0 12px}#sport button{font-size:16px;padding:11px 6px;font-weight:800}

@@ -6,7 +6,8 @@
 <canvas id="c"></canvas>
 <div id="menu" class="screen"><div class="card">
   <h1>GRAND SLAM <span>VR</span></h1>
-  <p class="sub">Real tennis on Meta Quest 3. Swing for real, play your friends, talk while you play.</p>
+  <p class="sub" id="tag">Real tennis on Meta Quest 3. Swing for real, play your friends, talk while you play.</p>
+  <div class="seg" id="sport"><button data-v="tennis">🎾 Tennis</button><button data-v="badminton">🏸 Badminton</button></div>
   <input id="name" type="text" maxlength="10" placeholder="Your name" autocomplete="off">
   <button id="create" class="main">Create room</button>
   <div class="row"><input id="joinCode" type="text" maxlength="4" placeholder="CODE" autocomplete="off" autocapitalize="characters"><button id="join">Join</button></div>
@@ -19,7 +20,7 @@
     <p class="lbl">Racket angle in hand <b id="angleV"></b></p><input id="angle" type="range" min="-45" max="45" step="5">
     <button id="quality" class="wide"></button>
   </details>
-  <p class="small">On Quest 3: open this page in the Quest browser, create or join a room, then tap Enter VR.
+  <p class="small" id="howto">On Quest 3: open this page in the Quest browser, create or join a room, then tap Enter VR.
   Swing your real arm to hit · thumbstick to move · trigger to toss your serve · B/Y to recenter · stick click to mute.</p>
 </div></div>
 <div id="lobby" class="screen hidden"><div class="card">

@@ -1,6 +1,6 @@
 // The stadium, ball, rackets, avatars and in-world text panels.
 import * as THREE from 'three';
-import { COURT, R, netHeight } from './physics.js';
+import { COURT, R, BAD, netHeight } from './physics.js';
 import { buildArena } from './stadium.js';
 
 export function makeRenderer(canvas, high) {
@@ -31,6 +31,7 @@ function courtTexture(high) {
     g.fillStyle = '#2f7a55'; g.fillRect(0, 0, w, h);
     // grain
     for (let i = 0; i < 26000; i++) { g.fillStyle = `rgba(${Math.random() < .5 ? '255,255,255' : '0,0,0'},${Math.random() * 0.05})`; g.fillRect(Math.random() * w, Math.random() * h, 2, 2); }
+    if (BAD) { badmintonLines(g, X, Z, ppm); return; }
     g.fillStyle = '#2c5fb0';
     g.fillRect(X(-COURT.halfWD - 0.2), Z(-COURT.halfLen - 0.2), (COURT.halfWD * 2 + 0.4) * ppm, (COURT.halfLen * 2 + 0.4) * ppm);
     for (let i = 0; i < 14000; i++) { g.fillStyle = `rgba(255,255,255,${Math.random() * 0.04})`; g.fillRect(X(-5.6) + Math.random() * 11.2 * ppm, Z(-12) + Math.random() * 24 * ppm, 2, 2); }
@@ -47,6 +48,29 @@ function courtTexture(high) {
     g.save(); g.translate(X(0), Z(15.2)); g.fillText('NEON ALLEY OPEN', 0, 0); g.restore();
     g.save(); g.translate(X(0), Z(-15.2)); g.rotate(Math.PI); g.fillText('NEON ALLEY OPEN', 0, 0); g.restore();
   });
+}
+
+// badminton: a green competition mat with BWF lines on a maple hall floor
+function badmintonLines(g, X, Z, ppm) {
+  const hl = COURT.halfLen, hw = COURT.halfW, hd = COURT.halfWD, sn = COURT.boxNear, ld = COURT.longDoubles;
+  // maple boards around the mat
+  g.fillStyle = '#b5834e'; g.fillRect(X(-11), Z(-20), 22 * ppm, 40 * ppm);
+  for (let z = -20; z < 20; z += 0.14) { g.fillStyle = `rgba(${Math.random() < .5 ? '90,50,20' : '255,220,170'},${0.05 + Math.random() * 0.08})`; g.fillRect(X(-11), Z(z), 22 * ppm, 0.012 * ppm); }
+  for (let i = 0; i < 900; i++) { g.fillStyle = 'rgba(70,35,10,.18)'; g.fillRect(X(-11 + Math.random() * 22), Z(-20 + Math.random() * 40), 0.01 * ppm, 0.14 * ppm); }
+  g.fillStyle = '#167a4a'; g.fillRect(X(-hd - 1.6), Z(-hl - 2.2), (hd + 1.6) * 2 * ppm, (hl + 2.2) * 2 * ppm);
+  for (let i = 0; i < 9000; i++) { g.fillStyle = `rgba(255,255,255,${Math.random() * 0.035})`; g.fillRect(X(-hd - 1.6) + Math.random() * (hd + 1.6) * 2 * ppm, Z(-hl - 2.2) + Math.random() * (hl + 2.2) * 2 * ppm, 2, 2); }
+  g.fillStyle = '#f4f6f8'; const lw = 0.04 * ppm;
+  const line = (x0, z0, x1, z1) => g.fillRect(X(Math.min(x0, x1)) - lw / 2, Z(Math.min(z0, z1)) - lw / 2, Math.abs(x1 - x0) * ppm + lw, Math.abs(z1 - z0) * ppm + lw);
+  for (const s of [-1, 1]) {
+    line(-hd, s * hl, hd, s * hl); // back boundary
+    line(-hd, s * ld, hd, s * ld); // doubles long service line
+    line(-hd, s * sn, hd, s * sn); // short service line
+    line(0, s * sn, 0, s * hl); // centre line
+    line(s * hd, -hl, s * hd, hl); line(s * hw, -hl, s * hw, hl); // side lines
+  }
+  g.font = `900 ${0.8 * ppm}px system-ui,sans-serif`; g.textAlign = 'center'; g.fillStyle = 'rgba(255,255,255,.2)';
+  g.save(); g.translate(X(0), Z(hl + 1.5)); g.fillText('NEON ALLEY OPEN', 0, 0); g.restore();
+  g.save(); g.translate(X(0), Z(-hl - 1.5)); g.rotate(Math.PI); g.fillText('NEON ALLEY OPEN', 0, 0); g.restore();
 }
 
 function merge(geos) {
@@ -101,22 +125,28 @@ export function buildStadium(scene, high) {
   apron.rotation.x = -Math.PI / 2; apron.position.y = -0.02; scene.add(apron);
 
   // net
-  const netTex = canvasTex(64, 64, (g, w, h) => { g.clearRect(0, 0, w, h); g.strokeStyle = 'rgba(20,20,24,.95)'; g.lineWidth = 5; g.strokeRect(0, 0, w, h); }, [12.8 / 0.045, 1 / 0.045]);
+  const netTex = canvasTex(64, 64, (g, w, h) => { g.clearRect(0, 0, w, h); g.strokeStyle = 'rgba(20,20,24,.95)'; g.lineWidth = 5; g.strokeRect(0, 0, w, h); }, BAD ? [6.1 / 0.02, 0.76 / 0.02] : [12.8 / 0.045, 1 / 0.045]);
   const netGeo = new THREE.PlaneGeometry(COURT.netPost * 2, 1, 40, 1);
   const pos = netGeo.attributes.position;
-  for (let i = 0; i < pos.count; i++) { const x = pos.getX(i), top = pos.getY(i) > 0; pos.setY(i, top ? netHeight(x) - 0.03 : 0.02); }
+  for (let i = 0; i < pos.count; i++) { const x = pos.getX(i), top = pos.getY(i) > 0; pos.setY(i, top ? netHeight(x) - 0.03 : (BAD ? 0.79 : 0.02)); }
   netGeo.computeVertexNormals();
   const netMesh = new THREE.Mesh(netGeo, new THREE.MeshBasicMaterial({ map: netTex, transparent: true, alphaTest: 0.3, side: THREE.DoubleSide }));
   scene.add(netMesh);
   const white = new THREE.MeshStandardMaterial({ color: '#f5f5f2', roughness: 0.6 });
-  const tapeGeo = new THREE.BoxGeometry(COURT.netPost * 2, 0.06, 0.02, 40, 1, 1);
+  const tapeGeo = new THREE.BoxGeometry(COURT.netPost * 2, BAD ? 0.075 : 0.06, 0.02, 40, 1, 1);
   const tp = tapeGeo.attributes.position;
   for (let i = 0; i < tp.count; i++) tp.setY(i, tp.getY(i) + netHeight(tp.getX(i)) - 0.03);
   tapeGeo.computeVertexNormals();
   scene.add(new THREE.Mesh(tapeGeo, white));
-  const strap = new THREE.Mesh(new THREE.BoxGeometry(0.05, 0.9, 0.025), white); strap.position.y = 0.45; scene.add(strap);
+  const strap = new THREE.Mesh(new THREE.BoxGeometry(0.05, 0.9, 0.025), white); strap.position.y = 0.45; if (!BAD) scene.add(strap);
   const postMat = new THREE.MeshStandardMaterial({ color: '#1d3b2c', roughness: 0.4, metalness: 0.5 });
   for (const s of [-1, 1]) {
+    if (BAD) {
+      // slim badminton posts on weighted bases
+      const p = new THREE.Mesh(new THREE.CylinderGeometry(0.02, 0.022, 1.55, 12), postMat); p.position.set(s * COURT.netPost, 0.775, 0); p.castShadow = true; scene.add(p);
+      const base = new THREE.Mesh(new THREE.CylinderGeometry(0.2, 0.24, 0.07, 20), new THREE.MeshStandardMaterial({ color: '#1b2233', roughness: 0.5, metalness: 0.4 })); base.position.set(s * (COURT.netPost + 0.08), 0.035, 0); scene.add(base);
+      continue;
+    }
     const p = new THREE.Mesh(new THREE.CylinderGeometry(0.045, 0.05, 1.08, 16), postMat); p.position.set(s * COURT.netPost, 0.54, 0); p.castShadow = true; scene.add(p);
     const cap = new THREE.Mesh(new THREE.SphereGeometry(0.05, 12, 8, 0, Math.PI * 2, 0, Math.PI / 2), postMat); cap.position.set(s * COURT.netPost, 1.08, 0); scene.add(cap);
     const crank = new THREE.Mesh(new THREE.BoxGeometry(0.03, 0.12, 0.09), new THREE.MeshStandardMaterial({ color: '#c9ced6', metalness: 1, roughness: 0.25 })); crank.position.set(s * (COURT.netPost + 0.06), 0.85, 0); scene.add(crank);
@@ -143,6 +173,7 @@ export function buildStadium(scene, high) {
 
 // ---------- ball ----------
 export function makeBall(scene) {
+  if (BAD) return makeShuttle(scene);
   const tex = canvasTex(256, 128, (g, w, h) => {
     g.fillStyle = '#d7f03c'; g.fillRect(0, 0, w, h);
     for (let i = 0; i < 2500; i++) { g.fillStyle = `rgba(255,255,200,${Math.random() * 0.25})`; g.fillRect(Math.random() * w, Math.random() * h, 1, 1); }
@@ -175,9 +206,52 @@ export function makeBall(scene) {
   };
 }
 
+// ---------- shuttlecock: cork nose and a skirt of 16 feathers; it always flies cork first ----------
+function makeShuttle(scene) {
+  const mesh = new THREE.Group();
+  const corkMat = new THREE.MeshStandardMaterial({ color: '#f2eee6', roughness: 0.8 });
+  const cork = new THREE.Mesh(new THREE.SphereGeometry(0.0135, 16, 10, 0, Math.PI * 2, 0, Math.PI / 2), corkMat); cork.rotation.x = Math.PI / 2; mesh.add(cork); // dome points along +z
+  const band = new THREE.Mesh(new THREE.CylinderGeometry(0.0135, 0.0135, 0.012, 16, 1, true), new THREE.MeshStandardMaterial({ color: '#1f6fd6', roughness: 0.5 })); band.rotation.x = Math.PI / 2; band.position.z = -0.006; mesh.add(band);
+  const featherTex = canvasTex(64, 128, (g, w, h) => {
+    g.clearRect(0, 0, w, h); g.fillStyle = 'rgba(255,255,255,.92)';
+    g.beginPath(); g.moveTo(w * 0.5, h); g.lineTo(w * 0.08, h * 0.12); g.quadraticCurveTo(w * 0.5, -h * 0.05, w * 0.92, h * 0.12); g.closePath(); g.fill();
+    g.strokeStyle = 'rgba(200,200,200,1)'; g.lineWidth = 3; g.beginPath(); g.moveTo(w / 2, h); g.lineTo(w / 2, 4); g.stroke();
+  });
+  // an open cone of feathers from the cork (r 13 mm) out to the skirt (r 34 mm), 70 mm long
+  const skirt = new THREE.CylinderGeometry(0.034, 0.0125, 0.07, 16, 1, true); skirt.rotateX(-Math.PI / 2); skirt.translate(0, 0, -0.047);
+  mesh.add(new THREE.Mesh(skirt, new THREE.MeshStandardMaterial({ map: featherTex, transparent: true, alphaTest: 0.25, side: THREE.DoubleSide, roughness: 0.9 })));
+  for (const z of [-0.03, -0.045]) { const ring = new THREE.Mesh(new THREE.TorusGeometry(0.0125 + (-0.012 - z) * 0.3, 0.0012, 4, 20), new THREE.MeshBasicMaterial({ color: '#d8d8d8' })); ring.position.z = z; mesh.add(ring); }
+  mesh.traverse(o => { o.castShadow = true; });
+  const shadow = new THREE.Mesh(new THREE.CircleGeometry(0.04, 16), new THREE.MeshBasicMaterial({ color: '#000', transparent: true, opacity: 0.5, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -2 }));
+  shadow.rotation.x = -Math.PI / 2; shadow.position.y = 0.003;
+  const TN = 10, tpos = new Float32Array(TN * 3);
+  const trailGeo = new THREE.BufferGeometry(); trailGeo.setAttribute('position', new THREE.BufferAttribute(tpos, 3));
+  const tcol = new Float32Array(TN * 3); for (let i = 0; i < TN; i++) { const a = 1 - i / TN; tcol.set([a, a, a], i * 3); }
+  trailGeo.setAttribute('color', new THREE.BufferAttribute(tcol, 3));
+  const trail = new THREE.Line(trailGeo, new THREE.LineBasicMaterial({ vertexColors: true, transparent: true, opacity: 0.45, blending: THREE.AdditiveBlending, depthWrite: false }));
+  trail.frustumCulled = false;
+  scene.add(mesh, shadow, trail);
+  const last = new THREE.Vector3(), dir = new THREE.Vector3(), look = new THREE.Vector3();
+  return {
+    mesh,
+    show(v) { mesh.visible = shadow.visible = trail.visible = v; },
+    set(p, speed, dt) {
+      dir.set(p[0], p[1], p[2]).sub(last);
+      if (p[1] < 0.04) { mesh.position.set(p[0], 0.03, p[2]); if (dir.lengthSq() > 1e-8) { dir.y = 0; if (dir.lengthSq() > 1e-8) mesh.lookAt(look.set(p[0], 0.03, p[2]).add(dir)); } } // lying on its side
+      else { mesh.position.set(p[0], p[1], p[2]); if (dir.lengthSq() > 1e-8) mesh.lookAt(look.set(p[0], p[1], p[2]).add(dir)); }
+      last.set(p[0], p[1], p[2]);
+      shadow.position.set(p[0], 0.003, p[2]); const s = Math.max(0.4, 1 - p[1] * 0.12); shadow.scale.setScalar(s); shadow.material.opacity = 0.5 * s;
+      tpos.copyWithin(3, 0, (TN - 1) * 3); tpos[0] = p[0]; tpos[1] = p[1]; tpos[2] = p[2];
+      trailGeo.attributes.position.needsUpdate = true; trail.visible = mesh.visible && speed > 8;
+    },
+    resetTrail(p) { for (let i = 0; i < TN; i++) tpos.set(p, i * 3); last.set(p[0], p[1], p[2]); mesh.lookAt(look.set(p[0], p[1] - 1, p[2])); },
+  };
+}
+
 // ---------- racket: handle along -Z from the hand, face normal along +X ----------
-export const RACKET = { head: 0.47, semiL: 0.165, semiW: 0.13 };
+export const RACKET = BAD ? { head: 0.525, semiL: 0.125, semiW: 0.1 } : { head: 0.47, semiL: 0.165, semiW: 0.13 };
 export function makeRacket(color = '#ff2d6f') {
+  if (BAD) return makeBadmintonRacket(color);
   const g = new THREE.Group();
   const frameMat = new THREE.MeshStandardMaterial({ color, roughness: 0.35, metalness: 0.3 });
   const gripMat = new THREE.MeshStandardMaterial({ color: '#15171c', roughness: 0.9 });
@@ -200,6 +274,32 @@ export function makeRacket(color = '#ff2d6f') {
   const strGeo = new THREE.PlaneGeometry(RACKET.semiL * 2, RACKET.semiW * 2); strGeo.rotateY(Math.PI / 2);
   const strings = new THREE.Mesh(strGeo, new THREE.MeshBasicMaterial({ map: strTex, transparent: true, side: THREE.DoubleSide, depthWrite: false }));
   strings.position.z = -RACKET.head; g.add(strings);
+  const face = new THREE.Object3D(); face.position.z = -RACKET.head; g.add(face); g.userData.face = face;
+  return g;
+}
+
+// badminton racket: 665 mm, a thin graphite shaft, a T-joint and an oval head
+function makeBadmintonRacket(color) {
+  const g = new THREE.Group();
+  const frameMat = new THREE.MeshStandardMaterial({ color, roughness: 0.3, metalness: 0.45 });
+  const shaftMat = new THREE.MeshStandardMaterial({ color: '#20232b', roughness: 0.25, metalness: 0.6 });
+  const grip = new THREE.Mesh(new THREE.CylinderGeometry(0.0135, 0.015, 0.2, 8), new THREE.MeshStandardMaterial({ color: '#f1f1f1', roughness: 0.95 }));
+  grip.rotation.x = Math.PI / 2; grip.position.z = -0.04; g.add(grip);
+  const cap = new THREE.Mesh(new THREE.CylinderGeometry(0.016, 0.016, 0.015, 8), frameMat); cap.rotation.x = Math.PI / 2; cap.position.z = 0.065; g.add(cap);
+  const shaft = new THREE.Mesh(new THREE.CylinderGeometry(0.0038, 0.0045, 0.27, 6), shaftMat); shaft.rotation.x = Math.PI / 2; shaft.position.z = -0.275; g.add(shaft);
+  const T = new THREE.Mesh(new THREE.CylinderGeometry(0.004, 0.008, 0.03, 6), frameMat); T.rotation.x = Math.PI / 2; T.position.z = -0.405; g.add(T);
+  const ring = new THREE.TorusGeometry(0.15, 0.0055, 6, 44); ring.rotateY(Math.PI / 2); ring.scale(1, RACKET.semiW / 0.15, RACKET.semiL / 0.15);
+  const head = new THREE.Mesh(ring, frameMat); head.position.z = -RACKET.head; g.add(head);
+  const strTex = canvasTex(256, 256, (c, w, h) => {
+    c.clearRect(0, 0, w, h); c.save(); c.beginPath(); c.ellipse(w / 2, h / 2, w / 2 - 2, h / 2 - 2, 0, 0, Math.PI * 2); c.clip();
+    c.fillStyle = 'rgba(255,255,255,.05)'; c.fillRect(0, 0, w, h); c.strokeStyle = 'rgba(245,245,255,.9)'; c.lineWidth = 1.4;
+    for (let i = 6; i < w; i += 10) { c.beginPath(); c.moveTo(i, 0); c.lineTo(i, h); c.stroke(); c.beginPath(); c.moveTo(0, i); c.lineTo(w, i); c.stroke(); }
+    c.fillStyle = color; c.font = '900 80px system-ui'; c.textAlign = 'center'; c.textBaseline = 'middle'; c.globalAlpha = 0.45; c.fillText('A', w / 2, h / 2); c.restore();
+  });
+  const strGeo = new THREE.PlaneGeometry(RACKET.semiL * 2, RACKET.semiW * 2); strGeo.rotateY(Math.PI / 2);
+  const strings = new THREE.Mesh(strGeo, new THREE.MeshBasicMaterial({ map: strTex, transparent: true, side: THREE.DoubleSide, depthWrite: false }));
+  strings.position.z = -RACKET.head; g.add(strings);
+  g.traverse(o => { if (o.isMesh && o !== strings) o.castShadow = true; });
   const face = new THREE.Object3D(); face.position.z = -RACKET.head; g.add(face); g.userData.face = face;
   return g;
 }

@@ -82,3 +82,10 @@ export function say(text) {
   } catch {}
 }
 export const duck = d => { if (crowd) crowd.gain.value = d ? 0.012 : 0.035; };
+// badminton: the high, dry "tock" of a shuttle off tight strings
+export function shuttle(power, pan = 0, dist = 1) {
+  if (!init() || !on) return; const t = ctx.currentTime, out = voice(att(dist), pan);
+  const p = Math.min(1, power / 60);
+  burst(t, 0.035, 3200 + p * 1800, 2.2, 0.8 * (0.45 + p), out);
+  tone(t, 0.05, 1500 + p * 600, 700, 0.25 * (0.5 + p), out, 'triangle');
+}

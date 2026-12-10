@@ -111,6 +111,8 @@ export class Bot extends Runner {
       const legal = b.serve ? b.bounces === 1 : b.bounces <= 1;
       if (legal && !this.leave) {
         const sp = this.sweet(tmp);
+        // start the swing just before the ball arrives so the racket meets it on the way through
+        if (Math.hypot(b.p[0] - sp.x, b.p[2] - sp.z) < Math.hypot(b.v[0], b.v[2]) * 0.16 + 0.4) this.swing();
         const dx = b.p[0] - sp.x, dz = b.p[2] - sp.z, dy = b.p[1] - sp.y;
         if (Math.hypot(dx, dz) < 0.85 && Math.abs(dy) < 0.75 && b.v[2] * this.face > 0) {
           if (Math.random() < L.miss) { this.leave = true; return; }
@@ -122,7 +124,7 @@ export class Bot extends Runner {
           const tz = -this.face * (L.depth[0] + Math.random() * (L.depth[1] - L.depth[0]) + (Math.random() - 0.5) * L.err);
           const w = [this.face * -110, 0, 0];
           const v = solveShot(b.p, tx, tz, L.pace[0] + Math.random() * (L.pace[1] - L.pace[0]), w, 0.2);
-          this.swing(); g.hit(me, b.p.slice(), v, w, false);
+          g.hit(me, b.p.slice(), v, w, false);
         }
       }
     } else {

@@ -1,5 +1,7 @@
 import * as THREE from 'three';
-import { makeRenderer, buildStadium, makeBall, makeRacket, makeAvatar, makePanel } from './scene.js';
+import { makeRenderer, buildStadium, makeBall, makeRacket, makePanel } from './scene.js';
+import { makePerson, courtside } from './people.js';
+import { HDRLoader } from './vendor/jsm/loaders/HDRLoader.js';
 import { Ball, COURT, R, inCourt, inServiceBox, landing, solveShot } from './physics.js';
 import { Match, FORMATS, pointLabel, serveSide, standSpot } from './rules.js';
 import * as sfx from './audio.js';
@@ -23,16 +25,19 @@ const renderer = makeRenderer($('c'), quality === 'high');
 const scene = new THREE.Scene();
 const camera = new THREE.PerspectiveCamera(68, innerWidth / innerHeight, 0.03, 500);
 const rig = new THREE.Group(); rig.add(camera); scene.add(rig);
-const { crowd } = buildStadium(scene, quality === 'high');
+const { crowd, arena } = buildStadium(scene, quality === 'high');
+courtside(scene);
+// real sunset light for reflections (CC0 HDRI from Poly Haven)
+new HDRLoader().load('./assets/env.hdr', t => { const pm = new THREE.PMREMGenerator(renderer); scene.environment = pm.fromEquirectangular(t).texture; scene.environmentIntensity = 0.75; t.dispose(); pm.dispose(); });
 const ballView = makeBall(scene);
-const avatars = [makeAvatar(COLORS[0], 'Player 1'), makeAvatar(COLORS[1], 'Player 2')];
+const avatars = [makePerson(COLORS[0], 'Player 1'), makePerson(COLORS[1], 'Player 2')];
 avatars.forEach(a => { a.group.visible = false; scene.add(a.group); });
 addEventListener('resize', () => { camera.aspect = innerWidth / innerHeight; camera.updateProjectionMatrix(); renderer.setSize(innerWidth, innerHeight); });
 
 // scoreboards at both ends (one canvas, two screens) and a message panel over the net
-const board = makePanel(12, 6, 1024, 512);
-board.mesh.position.set(0, 12.5, -31); scene.add(board.mesh);
-const board2 = new THREE.Mesh(board.mesh.geometry, board.mesh.material); board2.position.set(0, 12.5, 31); board2.rotation.y = Math.PI; scene.add(board2);
+const board = makePanel(12.8, 6.8, 1024, 512);
+board.mesh.material.side = THREE.FrontSide;
+for (const sc of arena.screens) sc.material = board.mesh.material;
 const status = makePanel(3.6, 0.9, 1024, 256); status.mesh.position.set(0, 3.1, 0); scene.add(status.mesh);
 
 // ---------- VR controllers ----------
@@ -56,7 +61,7 @@ function attachHands() {
 
 // ---------- state ----------
 let mode = 'menu', me = 0, room = null, voice = null, voiceBusy = false, guest = null, peerIds = [];
-let match = null, S = null, phaseEnd = 0, names = ['Player 1', 'Player 2'], bot = null, rtt = 0.12, inGame = false;
+let lastWinner = -1, match = null, S = null, phaseEnd = 0, names = ['Player 1', 'Player 2'], bot = null, rtt = 0.12, inGame = false;
 const ball = Object.assign(new Ball(), { live: false, held: true, toss: false, serve: false, lastHitter: -1, bounces: 0, netTouch: false, serveX: 1, flight: 0 });
 const runner = new Runner(0); // you, when not in VR
 const cool = [0, 0];
@@ -145,7 +150,7 @@ function doHit(p, pos, v, w, local = true) {
   const serve = ball.toss;
   ball.set(pos, v, w);
   Object.assign(ball, { held: false, toss: false, live: true, serve, lastHitter: p, bounces: 0, netTouch: false }); ball.flight++;
-  if (serve) ball.serveX = (S.srv === 0 ? 1 : -1) * S.side;
+  if (serve) { ball.serveX = (S.srv === 0 ? 1 : -1) * S.side; status2(`Serve ${Math.round(Math.hypot(...v) * 3.6)} km/h`, 1800); }
   cool[p] = 0.25;
   const sp = Math.hypot(...v); hitSound(pos, sp);
   if (p === me && local && multi()) send({ t: 'hit', p: pos, v, w, s: serve ? 1 : 0, sx: ball.serveX, n: S.n, by: p });
@@ -185,7 +190,7 @@ function outcome(o) {
 // ---------- scoring (host or solo only) ----------
 function snap(phase, call) {
   const s = match.state;
-  return { pts: [...s.pts], games: [...s.games], srv: match.serverNow(), serveNo: s.serveNo, tb: s.tb, winner: s.winner, n: s.n, phase, call: call ?? '', side: serveSide(s), names: [...names], format: match.format };
+  return { lw: lastWinner, pts: [...s.pts], games: [...s.games], srv: match.serverNow(), serveNo: s.serveNo, tb: s.tb, winner: s.winner, n: s.n, phase, call: call ?? '', side: serveSide(s), names: [...names], format: match.format };
 }
 function publish(phase, call, wait = 2.4) {
   phaseEnd = performance.now() + wait * 1000;
@@ -199,6 +204,7 @@ function resolve(o, n) {
   else if (o.k === 'fault') {
     if (match.fault()) { match.point(rcv); call = 'Double fault. ' + s.call; } else { call = 'Fault'; wait = 1.3; }
   } else { match.point(o.w); call = s.call; }
+  lastWinner = o.k === 'pt' ? o.w : o.k === 'fault' && s.serveNo === 1 && call.startsWith('Double') ? rcv : -1;
   publish(s.winner >= 0 ? 'over' : 'between', call, wait);
 }
 function newMatch(intro = 'Play!') {
@@ -221,7 +227,7 @@ function applyState(st) {
   if (st.phase === 'between' || st.phase === 'over') ball.live = false;
   if (prev && st.n !== prev.n && st.call) {
     const small = /^(Fault|Let)$/.test(st.call);
-    if (small) sfx.beep(); else { sfx.cheer(st.phase === 'over' ? 1.6 : 1); crowd.cheer(st.phase === 'over' ? 2 : 1); }
+    if (small) sfx.beep(); else { sfx.cheer(st.phase === 'over' ? 1.6 : 1); crowd.cheer(st.phase === 'over' ? 2 : 1); if (st.lw >= 0) avatars[st.lw].celebrate(); }
     sfx.say(st.phase === 'over' ? `Game, set and match, ${names[st.winner]}` : st.call);
   } else if (st.call && st.phase === 'between') sfx.say(st.call);
   if (st.call) banner(st.phase === 'over' ? `${names[st.winner]} wins!` : st.call, st.phase === 'over' ? (mode === 'client' ? 'Waiting for the host to start a rematch' : '') : '');
@@ -501,7 +507,7 @@ function lobbyList() {
 function gameMsg(d) {
   if (!S) return;
   if (d.t === 'pose') {
-    const t = opp.t; t.hp.fromArray(d.h, 0); t.hq.fromArray(d.h, 3); t.rp.fromArray(d.r, 0); t.rq.fromArray(d.r, 3); t.op.fromArray(d.o);
+    opp.left = !!d.l; const t = opp.t; t.hp.fromArray(d.h, 0); t.hq.fromArray(d.h, 3); t.rp.fromArray(d.r, 0); t.rq.fromArray(d.r, 3); t.op.fromArray(d.o);
     if (!opp.seen) { opp.hp.copy(t.hp); opp.hq.copy(t.hq); opp.rp.copy(t.rp); opp.rq.copy(t.rq); opp.op.copy(t.op); opp.seen = true; }
   } else if (d.t === 'toss' && d.n === S.n) { ball.held = true; doToss(1 - me, d.p, d.v); }
   else if (d.t === 'retoss' && d.n === S.n) { Object.assign(ball, { held: true, live: false, toss: false }); }
@@ -626,7 +632,7 @@ renderer.setAnimationLoop(() => {
       const before = opp.hp.clone();
       opp.hp.lerp(t.hp, k); opp.hq.slerp(t.hq, k); opp.rp.lerp(t.rp, k); opp.rq.slerp(t.rq, k); opp.op.lerp(t.op, k);
       opp.speed = opp.speed * 0.9 + 0.1 * before.distanceTo(opp.hp) / dt;
-      avatars[1 - me].pose(opp.hp, opp.hq, opp.rp, opp.rq, opp.op, dt, opp.speed);
+      avatars[1 - me].pose(opp.hp, opp.hq, opp.rp, opp.rq, opp.op, dt, opp.speed, { left: opp.left });
     }
     avatars[1 - me].group.visible = !!bot || opp.seen;
     // you: a full body on a flat screen, just racket and glove in VR
@@ -640,16 +646,16 @@ renderer.setAnimationLoop(() => {
       if (vr) { camera.getWorldPosition(hp2); camera.getWorldQuaternion(hq2); myRacket.getWorldPosition(rp2); myRacket.getWorldQuaternion(rq2); glove.getWorldPosition(op2); }
       else { hp2.copy(runner.hp); hq2.copy(runner.hq); rp2.copy(runner.rp); rq2.copy(runner.rq); op2.copy(runner.op); }
       const r3 = a => Math.round(a * 1000) / 1000;
-      send({ t: 'pose', h: [...hp2.toArray(), ...hq2.toArray()].map(r3), r: [...rp2.toArray(), ...rq2.toArray()].map(r3), o: op2.toArray().map(r3) });
+      send({ t: 'pose', l: cfg.hand === 'left' ? 1 : 0, h: [...hp2.toArray(), ...hq2.toArray()].map(r3), r: [...rp2.toArray(), ...rq2.toArray()].map(r3), o: op2.toArray().map(r3) });
     }
     drawStatus();
   } else if (!vr) {
     // menu backdrop: slow orbit
     const t = performance.now() / 1000 * 0.06;
-    camera.position.set(Math.sin(t) * 26, 9, Math.cos(t) * 26); camera.lookAt(0, 0, 0);
+    camera.position.set(Math.sin(t) * 19, 6.5, Math.cos(t) * 19); camera.lookAt(0, 1.5, 0);
     status.mesh.visible = false;
   }
-  crowd.update(dt);
+  arena.update(dt, performance.now() / 1000);
   renderer.render(scene, camera);
 });
 show('menu');

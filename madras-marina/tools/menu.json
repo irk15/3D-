@@ -1,0 +1,1103 @@
+[
+{
+"cat": "Soups",
+"items": [
+{
+"n": "Hot & Sour Vegetable Soup",
+"d": "Spicy, tangy soup with vegetables and spices",
+"p": 8.99
+},
+{
+"n": "Sweet Corn Vegetable Soup",
+"d": "Comforting sweet corn soup with veggies",
+"p": 8.99
+},
+{
+"n": "Hot & Sour Chicken Soup",
+"d": "Comforting chicken broth with herbs and spices",
+"p": 11.99
+},
+{
+"n": "Chettinad Chicken Soup",
+"d": "A robust aromatic chicken soup",
+"p": 11.99
+},
+{
+"n": "Mutton Bone Soup",
+"d": "Slow-boiled mutton bones with aromatic spices",
+"p": 12.99
+},
+{
+"n": "Milagu Rasam",
+"d": "",
+"p": 7.99
+},
+{
+"n": "Sweet Corn Chicken Soup",
+"d": "",
+"p": 11.99
+}
+]
+},
+{
+"cat": "Salads",
+"items": [
+{
+"n": "Green Salads",
+"d": "Fresh garden vegetables tossed lightly",
+"p": 7.99
+},
+{
+"n": "Masala Onion",
+"d": "Chopped onions mixed with spice seasoning",
+"p": 5.99
+},
+{
+"n": "Kachumber Salad",
+"d": "",
+"p": 7.99
+}
+]
+},
+{
+"cat": "Chaats",
+"items": [
+{
+"n": "Vada Pav",
+"d": "Spicy potato fritter in soft pav",
+"p": 8.99
+},
+{
+"n": "Bhel Puri",
+"d": "Puffed rice mixed with chutneys",
+"p": 9.49
+},
+{
+"n": "Samosa Chana Chaat",
+"d": "Crushed samosa with spiced chickpeas",
+"p": 11.99
+},
+{
+"n": "Chat Papdi",
+"d": "Crisp papdi topped with chutneys and curd",
+"p": 11.99
+},
+{
+"n": "Dahi Bhalla (Sweet or Salt)",
+"d": "Soft lentil dumplings in seasoned curd",
+"p": 11.49
+},
+{
+"n": "Pav Bhaji",
+"d": "Buttered pav with spicy mashed vegetables",
+"p": 12.49
+},
+{
+"n": "Potato Fries",
+"d": "",
+"p": 5.99
+},
+{
+"n": "Masala Fries",
+"d": "",
+"p": 6.99
+}
+]
+},
+{
+"cat": "Veg Appetizers",
+"items": [
+{
+"n": "Veg Samosa",
+"d": "Crispy pastry filled with spiced potatoes",
+"p": 7.99
+},
+{
+"n": "Medhu Vada Plate",
+"d": "Soft lentil fritters served with chutney",
+"p": 9.49
+},
+{
+"n": "Sambar Vada Plate",
+"d": "Medhu vada soaked in hot sambar",
+"p": 10.99
+},
+{
+"n": "Rasam Vada Plate",
+"d": "Soft vada dipped in peppery rasam",
+"p": 10.99
+},
+{
+"n": "Curd Vada Plate",
+"d": "Vada immersed in seasoned curd",
+"p": 10.99
+},
+{
+"n": "Onion Pakoda",
+"d": "Crispy onion fritters with Indian spices",
+"p": 11.49
+},
+{
+"n": "Cauliflower 65",
+"d": "Crispy cauliflower tossed in spicy masala",
+"p": 14.49
+},
+{
+"n": "Baby Corn 65",
+"d": "Fried baby corn with spicy coating",
+"p": 14.49
+},
+{
+"n": "Paneer 65",
+"d": "Spicy fried paneer cubes",
+"p": 15.99
+},
+{
+"n": "Mix Veg Pakoda",
+"d": "Assorted vegetables deep fried crispy",
+"p": 11.99
+},
+{
+"n": "Veg Manchurian (Dry)",
+"d": "Tossed vegetable balls in spicy coating",
+"p": 14.49
+},
+{
+"n": "Gobi Manchurian (Dry)",
+"d": "Crispy cauliflower tossed with sauces",
+"p": 15.49
+},
+{
+"n": "Chilli Paneer (Dry)",
+"d": "Crispy paneer with chilli seasoning",
+"p": 16.99
+}
+]
+},
+{
+"cat": "Non-Veg Appetizers",
+"items": [
+{
+"n": "Chicken Dumpling",
+"d": "Steamed dumplings filled with seasoned chicken",
+"p": 11.99
+},
+{
+"n": "Chicken 65",
+"d": "Deep-fried chicken tossed in spicy masala",
+"p": 15.49
+},
+{
+"n": "Curry Leaf Chicken",
+"d": "Chicken tossed with curry leaves and spices",
+"p": 15.99
+},
+{
+"n": "Chicken Pepper Fry",
+"d": "Spicy chicken stir-fried with crushed pepper",
+"p": 15.99
+},
+{
+"n": "Chicken Manchurian",
+"d": "Chicken tossed in Indo-Chinese sauces",
+"p": 16.49
+},
+{
+"n": "Chilli Chicken",
+"d": "Spicy chicken cooked with chillies and sauce",
+"p": 16.49
+},
+{
+"n": "Chicken Lollipop (6 pieces)",
+"d": "Crispy fried chicken drumettes",
+"p": 16.99
+},
+{
+"n": "Hakka Chilli Wings (8 pieces)",
+"d": "Spicy tossed chicken wings, hakka style",
+"p": 15.99
+},
+{
+"n": "Mutton Chukka",
+"d": "Dry spiced mutton stir-fry",
+"p": 20.99
+},
+{
+"n": "Mutton Pepper Fry",
+"d": "Spicy mutton tossed with crushed pepper",
+"p": 20.99
+}
+]
+},
+{
+"cat": "Sea Food Delight",
+"items": [
+{
+"n": "Fish Pakoda",
+"d": "Crispy fish fritters with Indian spices",
+"p": 16.99
+},
+{
+"n": "Chilli Fish",
+"d": "Crispy fish tossed with chilly sauce",
+"p": 16.99
+},
+{
+"n": "Tawa Fish Fry (Day's Special)",
+"d": "Tawa-fried fish with spice crust",
+"p": 19.99
+},
+{
+"n": "Prawn 65",
+"d": "Crispy prawns tossed in spicy masala",
+"p": 16.49
+},
+{
+"n": "Prawn Manchurian",
+"d": "Prawns cooked in tangy Manchurian sauce",
+"p": 16.99
+},
+{
+"n": "Crab Masala",
+"d": "Fresh crab cooked in a rich, aromatic gravy blend of traditional Indian spices",
+"p": 19.99
+},
+{
+"n": "Squid Fry",
+"d": "",
+"p": 17.99
+},
+{
+"n": "Eral Thokku(Prawn Masala)",
+"d": "",
+"p": 19.99
+},
+{
+"n": "Vanjaram Meen Kuzhambu(King Fish)",
+"d": "",
+"p": 18.99
+}
+]
+},
+{
+"cat": "Egg Specials",
+"items": [
+{
+"n": "Kalakki",
+"d": "Soft and creamy street-style scrambled egg with mild spices",
+"p": 7.99
+},
+{
+"n": "Egg Pepper Masala",
+"d": "Boiled eggs cooked in spicy black pepper masala gravy",
+"p": 9.99
+},
+{
+"n": "Masala Omelet",
+"d": "Fluffy omelet with onions, chilies, and traditional spices",
+"p": 8.99
+},
+{
+"n": "Pocket Chicken Keema Omelet",
+"d": "Omelet stuffed with spicy chicken keema filling",
+"p": 10.99
+}
+]
+},
+{
+"cat": "Nattu Kozhi",
+"items": [
+{
+"n": "Nattu Kozhi Kari Kulambu",
+"d": "Traditional village-style country chicken curry cooked with roasted spices.",
+"p": 18.99
+},
+{
+"n": "Nattu Kozhi Pepper Masala",
+"d": "Spicy country chicken curry cooked with black pepper, onions and curry leaves.",
+"p": 19.99
+},
+{
+"n": "Nattu Kozhi Sukka",
+"d": "Dry roasted country chicken with bold South Indian spices and coconut.",
+"p": 19.99
+}
+],
+"note": "Country Chicken Specials"
+},
+{
+"cat": "Dosa Corner",
+"items": [
+{
+"n": "Plain Dosa",
+"d": "Classic crispy fermented rice crepe",
+"p": 11.99
+},
+{
+"n": "Kara Dosa",
+"d": "Spicy dosa topped with chilly paste",
+"p": 13.99
+},
+{
+"n": "Masala Dosa",
+"d": "Crispy dosa filled with spiced potato",
+"p": 13.99
+},
+{
+"n": "Mysore Dosa",
+"d": "Dosa spread with spicy red chutney",
+"p": 12.99
+},
+{
+"n": "Butter Dosa",
+"d": "Crispy dosa roasted with butter",
+"p": 14.49
+},
+{
+"n": "Podi Dosa",
+"d": "Dosa sprinkled with spicy Podi",
+"p": 13.99
+},
+{
+"n": "Paper Dosa",
+"d": "Extra thin crisp and long dosa",
+"p": 13.99
+},
+{
+"n": "Kal Dosa",
+"d": "Soft spongy dosa cooked on tawa",
+"p": 13.49
+},
+{
+"n": "Onion Dosa",
+"d": "Crispy dosa topped with chopped onions",
+"p": 14.49
+},
+{
+"n": "Onion Masala Dosa",
+"d": "Masala dosa topped with onions",
+"p": 14.99
+},
+{
+"n": "Rava Dosa",
+"d": "Crispy semolina dosa with pepper",
+"p": 13.99
+},
+{
+"n": "Ghee Roast Dosa",
+"d": "Crispy dosa roasted in pure ghee",
+"p": 14.99
+},
+{
+"n": "Rava Onion Dosa",
+"d": "Crispy Rava dosa with onions",
+"p": 14.49
+},
+{
+"n": "Rava Masala Dosa",
+"d": "Crispy Rava dosa with potato masala",
+"p": 14.99
+},
+{
+"n": "Onion Rava Masala Dosa",
+"d": "Rava dosa with onion potato filling",
+"p": 15.99
+},
+{
+"n": "Egg Dosa",
+"d": "Dosa topped with seasoned egg",
+"p": 14.49
+},
+{
+"n": "Chicken Keema Dosa",
+"d": "Dosa stuffed with minced chicken",
+"p": 16.99
+},
+{
+"n": "Madurai Chicken Kari Dosa",
+"d": "Dosa filled with spicy Madurai chicken",
+"p": 16.99
+},
+{
+"n": "Baahubali Dosa (4 Feet) - Butter/Ghee/Plain",
+"d": "Classic crispy fermented rice crepe",
+"p": 22.99
+},
+{
+"n": "Ghee Mysore Dosa",
+"d": "",
+"p": 14.49
+},
+{
+"n": "Ghee Mysore Masala Dosa",
+"d": "",
+"p": 15.49
+},
+{
+"n": "Onion Mysore Masala Dosa",
+"d": "",
+"p": 15.49
+},
+{
+"n": "Cheese Mysore Dosa",
+"d": "",
+"p": 14.49
+},
+{
+"n": "Mysore Cheese Chilli Garlic Dosa",
+"d": "",
+"p": 15.49
+},
+{
+"n": "Panner Mysore Dosa",
+"d": "",
+"p": 15.99
+},
+{
+"n": "Ghee Rava Masala Dosa",
+"d": "",
+"p": 16.49
+},
+{
+"n": "Butter Garlic Rava Dosa",
+"d": "",
+"p": 15.49
+},
+{
+"n": "Butter Chicken Dosa",
+"d": "",
+"p": 17.99
+},
+{
+"n": "Mutta Kalki Dosa",
+"d": "",
+"p": 15.99
+},
+{
+"n": "Plain Uttapam",
+"d": "",
+"p": 11.49
+},
+{
+"n": "Onion Uttapam",
+"d": "",
+"p": 12.99
+},
+{
+"n": "Tomato Onion Uttapam",
+"d": "",
+"p": 13.49
+},
+{
+"n": "Podi Uttapam",
+"d": "",
+"p": 13.99
+},
+{
+"n": "Mixed Veg Uttapam",
+"d": "",
+"p": 14.99
+}
+]
+},
+{
+"cat": "Kids Corner",
+"items": [
+{
+"n": "Mickey Mouse Dosa",
+"d": "Fun-shaped dosa, mildly crisp and kid-friendly",
+"p": 9.49
+},
+{
+"n": "Chocolate Dosa",
+"d": "Soft dosa filled with melted chocolate spread",
+"p": 9.99
+},
+{
+"n": "kids Ghee Dosa",
+"d": "",
+"p": 9.49
+},
+{
+"n": "Kids Masala Dosa",
+"d": "",
+"p": 10.49
+}
+]
+},
+{
+"cat": "Idly Special",
+"items": [
+{
+"n": "Idly Plate (3 Pieces)",
+"d": "Soft steamed idli served with chutney and sambar",
+"p": 9.99
+},
+{
+"n": "Mini Sambar Idly (12 Pieces)",
+"d": "Mini idli soaked in flavorful hot sambar",
+"p": 11.49
+},
+{
+"n": "Mini Podi Idly (12 Pieces)",
+"d": "Mini idli tossed with Podi, steamed or fried",
+"p": 12.99
+},
+{
+"n": "Chilli Idly",
+"d": "Fried idli tossed in spicy chilly sauce",
+"p": 13.99
+},
+{
+"n": "Idly Vada Combo (2 Idli & 1 Vada)",
+"d": "Classic idly vada combo with chutney and sambar",
+"p": 12.49
+},
+{
+"n": "Idly with Chicken Salna (3 Pcs)",
+"d": "Idli paired with flavorful chicken salsa",
+"p": 13.99
+},
+{
+"n": "Idly with Mutton Salna (3 Pcs)",
+"d": "Idli served with rich mutton salsa",
+"p": 14.99
+},
+{
+"n": "Poori with Chenna Masala and Aloo Baji (3 Pieces)",
+"d": "Choice of bread served with chana or kuruma",
+"p": 14.99
+},
+{
+"n": "Mini Tiffin Combo - Idly(2), Vada(1), Mini Masala Dosa(1) + Kesari",
+"d": "Mini tiffin combo with idly, vada, mini masala dosa and kesari",
+"p": 15.99
+}
+]
+},
+{
+"cat": "Meals Special",
+"items": [
+{
+"n": "Special Veg Thali",
+"d": "Plain rice and parotta or chapati with sambar, rasam, veg poriyal, potato/veg masala, sweet, pickle, yogurt, apala with veg curry",
+"p": 17.99
+},
+{
+"n": "Chicken Special Thali",
+"d": "Plain rice and parotta or chapati with sambar, rasam, poriyal, sweet, pickle, yogurt, apala with chicken curry",
+"p": 19.99
+},
+{
+"n": "Jeera Rice / Veg Pulao / Mutter Pulao",
+"d": "Lightly spiced rice cooked with cumin or vegetables",
+"p": 8.99
+},
+{
+"n": "Steamed Rice",
+"d": "Plain steamed rice, light and fluffy",
+"p": 5.99
+}
+]
+},
+{
+"cat": "Biryani Special",
+"items": [
+{
+"n": "Madras Marina Spl Veg Biryani",
+"d": "Fragrant basmati rice cooked with mixed vegetables",
+"p": 14.99
+},
+{
+"n": "Madras Chicken Dum Biryani",
+"d": "Authentic Madras-style chicken biryani with fragrant rice, tender chicken, and bold South Indian spices",
+"p": 17.99
+},
+{
+"n": "Chicken 65 Dum Biryani",
+"d": "Authentic Madras-style chicken biryani with fragrant rice, tender chicken 65, and bold South Indian spices",
+"p": 18.99
+},
+{
+"n": "Chicken Keema Biryani",
+"d": "Fragrant basmati rice cooked with spiced minced chicken and traditional biryani masala",
+"p": 18.99
+},
+{
+"n": "Paneer 65 Biryani",
+"d": "Crispy Paneer 65 tossed with aromatic biryani rice and South Indian spices",
+"p": 18.49
+},
+{
+"n": "Dindigul Mutton Biryani",
+"d": "Traditional Dindigul-style mutton biryani with tender mutton, seeraga samba rice, and robust peppery spices",
+"p": 20.99
+},
+{
+"n": "Plain Kushka",
+"d": "Flavorful biryani rice served without meat",
+"p": 10.99
+}
+]
+},
+{
+"cat": "Chinese Main",
+"items": [
+{
+"n": "Veg Fried Rice",
+"d": "Wok-tossed rice with vegetables and light seasoning",
+"p": 14.99
+},
+{
+"n": "Veg Noodles",
+"d": "Stir-fried noodles with mixed vegetables",
+"p": 14.99
+},
+{
+"n": "Egg Fried Rice",
+"d": "Wok-fried rice tossed with scrambled eggs",
+"p": 15.99
+},
+{
+"n": "Egg Noodles",
+"d": "Stir-fried noodles tossed with egg and seasoning",
+"p": 15.99
+},
+{
+"n": "Chicken Fried Rice",
+"d": "Wok-tossed rice with tender chicken pieces",
+"p": 16.99
+},
+{
+"n": "Chicken Noodles",
+"d": "Stir-fried noodles with seasoned chicken",
+"p": 16.99
+},
+{
+"n": "Shrimp Fried Rice",
+"d": "Wok-fried rice tossed with juicy shrimp",
+"p": 18.49
+},
+{
+"n": "Shrimp Noodles",
+"d": "Stir-fried noodles with succulent shrimp",
+"p": 18.49
+}
+]
+},
+{
+"cat": "Madras Breads Special",
+"items": [
+{
+"n": "Malabari Parotta (2pcs) - Veg Kuruma/Chicken Salna",
+"d": "Soft layered Malabari parottas with kuruma or salna",
+"p": 12.99
+},
+{
+"n": "Poricha Parotta (2pcs) - Veg Kuruma/Chicken Salna",
+"d": "Crispy fried parottas served with kuruma or salna",
+"p": 12.99
+},
+{
+"n": "Veg Kothu Parotta",
+"d": "Shredded parotta stir-fried with vegetables and spices",
+"p": 14.49
+},
+{
+"n": "Egg Kothu Parotta",
+"d": "Shredded parotta tossed with egg and masala",
+"p": 15.99
+},
+{
+"n": "Chicken Kothu Parotta",
+"d": "Shredded parotta stir-fried with spiced chicken",
+"p": 17.49
+},
+{
+"n": "Malabari/Poricha Parotta (2 Pcs)",
+"d": "",
+"p": 6.99
+}
+]
+},
+{
+"cat": "Indian Breads Special",
+"items": [
+{
+"n": "Plain Naan",
+"d": "Soft tandoor-baked naan served plain",
+"p": 3.49
+},
+{
+"n": "Butter Naan",
+"d": "Soft naan brushed generously with butter",
+"p": 3.49
+},
+{
+"n": "Plain Roti",
+"d": "Whole wheat roti cooked in tandoor",
+"p": 3.49
+},
+{
+"n": "Butter Roti",
+"d": "Whole wheat roti finished with butter",
+"p": 3.49
+},
+{
+"n": "Garlic Naan",
+"d": "Naan flavored with garlic and herbs",
+"p": 3.49
+},
+{
+"n": "Garlic Roti",
+"d": "Whole wheat roti flavored with garlic",
+"p": 3.49
+},
+{
+"n": "Chenna Bhatura - 2 Piece",
+"d": "",
+"p": 14.99
+}
+]
+},
+{
+"cat": "Veg Curry",
+"items": [
+{
+"n": "Veg Kurma",
+"d": "Mixed vegetables cooked in coconut-based gravy",
+"p": 14.99
+},
+{
+"n": "Dal Thadukka",
+"d": "Yellow lentils tempered with ghee and spices",
+"p": 14.49
+},
+{
+"n": "Dal Makhani",
+"d": "Creamy black lentils slow-cooked with butter",
+"p": 14.99
+},
+{
+"n": "Aloo Gobi",
+"d": "Potato and cauliflower cooked with dry spices",
+"p": 14.99
+},
+{
+"n": "Chana Masala",
+"d": "White chickpeas cooked in onion tomato gravy",
+"p": 14.99
+},
+{
+"n": "Soya Chap Curry",
+"d": "Soya chap cooked in rich spiced gravy",
+"p": 15.99
+},
+{
+"n": "Palak Paneer",
+"d": "Paneer cooked in smooth spinach gravy",
+"p": 16.99
+},
+{
+"n": "Mutter Paneer",
+"d": "Paneer and peas in tomato onion gravy",
+"p": 16.99
+},
+{
+"n": "Shahi Paneer",
+"d": "Paneer cooked in rich cashew gravy",
+"p": 16.99
+},
+{
+"n": "Karahi Paneer",
+"d": "Paneer tossed in spicy tomato masala",
+"p": 16.99
+},
+{
+"n": "Paneer Butter Masala",
+"d": "",
+"p": 17.49
+},
+{
+"n": "Paneer Tikka Masala",
+"d": "",
+"p": 17.99
+}
+]
+},
+{
+"cat": "Non-Veg Curry",
+"items": [
+{
+"n": "Madras Chicken Curry",
+"d": "Spicy South Indian style chicken curry",
+"p": 16.99
+},
+{
+"n": "Chettinadu Chicken Curry",
+"d": "Chicken cooked in bold Chettinad spices",
+"p": 17.99
+},
+{
+"n": "Chicken Kurma",
+"d": "Chicken simmered in coconut-based gravy",
+"p": 17.99
+},
+{
+"n": "Pepper Chicken Curry",
+"d": "Chicken cooked with crushed black pepper",
+"p": 17.99
+},
+{
+"n": "Butter Chicken",
+"d": "Creamy tomato-based chicken curry",
+"p": 18.49
+},
+{
+"n": "Chicken Pepper Masala",
+"d": "Spicy chicken masala with pepper heat",
+"p": 17.99
+},
+{
+"n": "Chicken Tikka Masala",
+"d": "Grilled chicken cooked in rich masala",
+"p": 17.99
+},
+{
+"n": "Madras Fish Curry",
+"d": "Classic South Indian fish curry",
+"p": 17.49
+},
+{
+"n": "Madras Mutton Curry",
+"d": "Spicy slow-cooked Madras style mutton curry",
+"p": 19.99
+},
+{
+"n": "Chettinadu Mutton Curry",
+"d": "Mutton cooked in robust Chettinad spices",
+"p": 19.99
+},
+{
+"n": "Mutton Pepper Masala",
+"d": "Spicy mutton masala with crushed pepper",
+"p": 20.99
+}
+]
+},
+{
+"cat": "Tandoori",
+"items": [
+{
+"n": "Paneer Tikka",
+"d": "Grilled paneer cubes marinated in tandoori spices",
+"p": 14.99
+},
+{
+"n": "Tandoori Soya Chaap",
+"d": "Chargrilled soya chaap in classic tandoori marinade",
+"p": 14.99
+},
+{
+"n": "Malai Soya Chaap",
+"d": "Creamy marinated soya chaap grilled till tender",
+"p": 14.99
+},
+{
+"n": "Chicken Tikka",
+"d": "Boneless chicken grilled with tandoori spices",
+"p": 16.99
+},
+{
+"n": "Malai Chicken Tikka",
+"d": "Creamy cashew-marinated chicken grilled gently",
+"p": 16.99
+},
+{
+"n": "Tandoori Leg Quarter (1 Pc)",
+"d": "",
+"p": 8.99
+},
+{
+"n": "Tandoori Leg Quarter (2 Pcs)",
+"d": "",
+"p": 15.99
+}
+]
+},
+{
+"cat": "Momos",
+"items": [
+{
+"n": "Veg Steamed Momos (6 pieces)",
+"d": "Steamed momos filled with seasoned vegetables",
+"p": 12.49
+},
+{
+"n": "Veg Fried Momos (6 pieces)",
+"d": "Crispy fried momos stuffed with vegetables",
+"p": 11.49
+},
+{
+"n": "Madras Marina Spl Veg Momos (6 pieces)",
+"d": "Signature veg momos with special house flavour",
+"p": 15.49
+},
+{
+"n": "Chicken Steamed Momos (6 pieces)",
+"d": "Steamed momos filled with seasoned chicken",
+"p": 13.99
+},
+{
+"n": "Chicken Fried Momos (6 pieces)",
+"d": "Crispy fried momos stuffed with chicken",
+"p": 12.99
+},
+{
+"n": "Madras Marina Spl Chicken Momos (6 pieces)",
+"d": "Signature chicken momos with special house flavour",
+"p": 15.99
+},
+{
+"n": "Chilli Veg Momos (7 Pieces)",
+"d": "",
+"p": 14.49
+},
+{
+"n": "Kurkure Veg Momos (7 Pieces)",
+"d": "",
+"p": 14.99
+},
+{
+"n": "Chilli Chicken Momos (7 Pieces)",
+"d": "",
+"p": 14.99
+},
+{
+"n": "Kurkure Chicken Momos (7 Pieces)",
+"d": "",
+"p": 15.49
+}
+]
+},
+{
+"cat": "Desserts",
+"items": [
+{
+"n": "Gulab Jamun (3 Pieces)",
+"d": "Soft milk dumplings soaked in sugar syrup",
+"p": 4.99
+},
+{
+"n": "Rasmalai (3 Pieces)",
+"d": "Soft paneer discs soaked in sweetened milk",
+"p": 5.99
+},
+{
+"n": "Pineapple Kesari",
+"d": "Semolina dessert flavoured with pineapple essence",
+"p": 5.99
+},
+{
+"n": "Gulab Jamun + Ice Cream",
+"d": "Warm gulab jamun served with vanilla ice cream",
+"p": 7.99
+},
+{
+"n": "Ice Cream (Chocolate Delight)",
+"d": "Decadent chocolate ice cream crafted with premium cocoa for a deep, velvety taste",
+"p": 4.99
+},
+{
+"n": "Ice Cream (Strawberry Flavour)",
+"d": "Rich and creamy ice cream made with strawberry flavor",
+"p": 4.99
+},
+{
+"n": "Ice Cream (Mango Flavour)",
+"d": "Rich and creamy ice cream made with mango flavor",
+"p": 4.99
+},
+{
+"n": "Ice Cream (Classic Vanilla)",
+"d": "Rich and creamy vanilla ice cream made with real vanilla for a smooth, timeless flavor",
+"p": 4.99
+}
+]
+},
+{
+"cat": "Drinks",
+"items": [
+{
+"n": "Bottled Water",
+"d": "Premium bottled water",
+"p": 1.59
+},
+{
+"n": "All Soft Drinks",
+"d": "Coke, Diet Coke, Pepsi, Fanta, Ginger Ale, Soda",
+"p": 1.99
+},
+{
+"n": "Masala Tea",
+"d": "Made with tea leaves, cardamom and ginger",
+"p": 2.99
+},
+{
+"n": "Madras Marina Coffee",
+"d": "Coffee made to taste just like South Indian coffee",
+"p": 2.99
+},
+{
+"n": "Buttermilk",
+"d": "Cool yogurt drink blended with water, salt, and traditional South Indian spices",
+"p": 3.99
+},
+{
+"n": "Lime Soda",
+"d": "Fresh lime juice mixed with chilled soda, light and refreshing",
+"p": 3.99
+},
+{
+"n": "Masala Soda",
+"d": "Tangy lime soda with Indian spices and a pinch of salt",
+"p": 3.99
+},
+{
+"n": "Sweet Lassi",
+"d": "House made special yoghurt sweetened",
+"p": 4.49
+},
+{
+"n": "Salt Lassi",
+"d": "House made special yoghurt salted",
+"p": 4.49
+},
+{
+"n": "Milkshakes",
+"d": "Rich, thick milkshake with classic flavours",
+"p": 4.49
+},
+{
+"n": "Mango Lassi",
+"d": "Yoghurt blended with mango pulp and served cold",
+"p": 4.99
+},
+{
+"n": "Rose Milk",
+"d": "Tamil Nadu style specially blended rose flavored milk drink",
+"p": 4.99
+},
+{
+"n": "Badam Milk",
+"d": "Rich milk flavored with almonds, saffron, and cardamom, served chilled",
+"p": 4.99
+},
+{
+"n": "Tender Coconut Water",
+"d": "",
+"p": 7.99
+}
+]
+}
+]

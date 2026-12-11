@@ -234,8 +234,8 @@ home = f'''<section class="hero">
     <h2>Authentic South Indian flavours</h2>
     <p>Madras Marina brings together South Indian classics and North Indian favourites, all cooked fresh each day. Chef Anandhababu builds each gravy, batter and masala from scratch, so every dish tastes the way it should. Guests who love bold spice find plenty to enjoy, while those who prefer mild food get gentle options too. Menu choices draw on Chennai and Madurai traditions, served with warm hospitality and generous portions on Rexdale Blvd.</p>
     <dl class="stats">
-      <div><dt>Chef’s experience</dt><dd><span class="count" data-to="20">20</span>+ years</dd></div>
-      <div><dt>Dishes on the menu</dt><dd><span class="count" data-to="{total}">{total}</span></dd></div>
+      <div><dt>Years of chef experience</dt><dd><span class="count" data-to="20">20</span>+</dd></div>
+      <div><dt>Dishes on our menu</dt><dd><span class="count" data-to="{total}">{total}</span></dd></div>
       <div><dt>Kinds of dosa</dt><dd><span class="count" data-to="{dosa_count}">{dosa_count}</span></dd></div>
     </dl>
   </div>
@@ -437,6 +437,8 @@ visit = f'''<section class="visit">
     <h1 class="rise">Visit Madras Marina</h1>
     <p class="lede">We’re inside the lower level parking of Costco on Rexdale Blvd, a landmark most locals already know. Park on site and walk straight to your table.</p>
     <div class="btns"><a class="btn btn-gold magnetic" href="{MAP}" target="_blank" rel="noopener">Get directions</a><a class="btn btn-line-ink" href="{TEL}">Call {PHONE}</a></div>
+  </div>
+  {hours_card()}
     <dl class="v-info">
       <div><dt>Address</dt><dd>Lower Level Parking of Costco, 21 Rexdale Blvd Unit 4006, Etobicoke, ON M9W 0G5</dd></div>
       <div><dt>Phone</dt><dd><a href="{TEL}">{PHONE}</a></dd></div>
@@ -445,8 +447,6 @@ visit = f'''<section class="visit">
       <div><dt>Coming from</dt><dd>Etobicoke and Rexdale, Woodbine and Pearson Airport, Humber College, Mississauga and Brampton</dd></div>
       <div><dt>Order and reserve</dt><dd>Dine-in, takeout and online ordering. Call ahead for larger groups.</dd></div>
     </dl>
-  </div>
-  {hours_card()}
 </section>
 <section class="msg">
   <div><p class="kicker">Reach out</p><h2>Send us a message</h2><p>Reservations, takeout questions or anything else. Your message opens ready to send on WhatsApp or email.</p></div>

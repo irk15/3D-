@@ -523,3 +523,97 @@ input[type=range]{width:100%;accent-color:var(--kumkum);height:28px}
   .kt{width:72px;margin:-36px 0 0 -36px}
   .hero-title{font-size:clamp(42px,11.5vw,64px)}
 }
+
+/* ================= mobile polish ================= */
+.cta-band>.kolam{position:absolute}
+.visit .v-copy{grid-column:1;grid-row:1}
+.visit .hcard{grid-column:2;grid-row:1/span 2}
+.visit .v-info{grid-column:1;grid-row:2;align-self:start}
+@media (max-width:900px){
+  :root{--pad:20px}
+  /* rhythm: less empty scrolling */
+  .story,.favs,.dosa,.chef,.rail-sec,.gal-sec,.visit-home,.arows,.pillars,.planner{padding-top:56px;padding-bottom:56px}
+  .cater-band,.cta-band{padding-top:56px;padding-bottom:60px}
+  .duo{padding-bottom:56px}
+  .faq-sec{padding-bottom:64px}
+  .story,.favs,.dosa,.chef,.cater-band,.visit-home,.planner,.msg,.visit{gap:26px}
+  .arows{gap:52px}
+  .arow{gap:18px}
+  .sec-head{margin-bottom:24px}
+  h2{font-size:clamp(30px,8.4vw,40px)}
+  .lede{font-size:16.5px;margin-top:16px}
+  .kicker{margin-bottom:10px}
+  /* buttons: pairs sit side by side at equal width, singles go full width */
+  .btns,.hero-ctas,.foot-btns,.pn-btns,.di-btns{display:grid;grid-template-columns:1fr 1fr;gap:10px;width:100%}
+  .btns>.btn:only-child,.hero-ctas>.btn:only-child{grid-column:1/-1}
+  .btn{min-height:50px;padding:0 12px;font-size:14.5px}
+  .pn-btns>.link-line{grid-column:1/-1;justify-self:center;margin-top:4px}
+  .mnote .btns{width:100%}
+  .favs .btn-ink,.bahu .btn,.chef .link-line{width:100%;text-align:center}
+  .favs .btn-ink,.bahu .btn{display:flex}
+  /* hero */
+  .hero{gap:28px;padding-bottom:40px}
+  .hero-ctas{margin-top:24px}
+  .hero-status{margin-top:14px}
+  /* stats */
+  .stats{gap:8px;margin-top:24px;padding-top:18px}
+  .stats div{display:flex;flex-direction:column-reverse;justify-content:flex-end}
+  .stats dt{font-size:12.5px;line-height:1.35}
+  .stats dd{font-size:30px;line-height:1.1;margin-bottom:4px}
+  .story-img{aspect-ratio:16/10}
+  /* home favourites */
+  .fv-b{padding:14px 0}
+  .fv-n{font-size:22px}
+  /* chef badges in an even row */
+  .badges{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+  .badges li{padding:10px 10px;border-radius:12px}
+  .badges b{font-size:16px;line-height:1.25}
+  .badges span{font-size:12px}
+  .chef-img{aspect-ratio:1/1;max-width:none}
+  /* baahubali */
+  .bahu{border-radius:22px}
+  .bahu-n{margin-bottom:14px}
+  .bahu-track{height:96px}
+  /* tickets */
+  .tk{width:78vw;max-width:300px}
+  /* duo + catering band */
+  .duo-c>div{padding:18px 18px 22px}
+  .cater-band figure{aspect-ratio:16/10}
+  /* visit + hours */
+  .visit{padding-top:calc(var(--nav) + 28px)}
+  .visit .v-copy,.visit .hcard,.visit .v-info{grid-column:1;grid-row:auto}
+  .visit .btns{margin:22px 0 0}
+  .v-info{padding-top:22px}
+  .visit-home address{font-size:20px}
+  .hcard{padding:22px 18px;border-radius:22px}
+  .hc-top{margin-bottom:44px}
+  .hc-week li{font-size:15px;padding:10px 12px;margin:0 -12px}
+  /* pages heads */
+  .pagehead{padding-top:calc(var(--nav) + 30px);padding-bottom:36px;gap:22px}
+  .ph-img{aspect-ratio:16/10}
+  /* menu */
+  .mbar{padding:8px var(--pad) 10px;gap:8px}
+  .msearch{height:44px}
+  .mchips a{padding:7px 13px;font-size:13.5px}
+  .menu-wrap{padding-top:26px}
+  .mcat-h h2{font-size:30px}
+  .mi{padding:11px 0}
+  .mi-n{font-size:15.5px;line-height:1.35}
+  .mi-d{font-size:14px}
+  .mnote{padding:20px}
+  /* forms */
+  .pn{padding:20px 16px;border-radius:22px}
+  .pn legend{font-size:19px}
+  .chip span{padding:8px 13px;font-size:14px}
+  /* footer */
+  .brand-badge.big{padding:10px 18px}
+  .brand-badge.big img{height:60px}
+  .foot-word{font-size:12.4vw;white-space:nowrap;margin:44px 0 18px}
+  .foot-cols{gap:22px 16px}
+  .foot-cols p,.foot-cols a{font-size:14.5px}
+  .cta-band .kolam{width:420px}
+}
+@media (max-width:380px){
+  .btns,.hero-ctas,.foot-btns,.pn-btns{grid-template-columns:1fr}
+  .badges{grid-template-columns:1fr 1fr}
+}

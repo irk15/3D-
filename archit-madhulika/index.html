@@ -1,0 +1,307 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Archit weds Madhulika</title>
+<meta name="robots" content="noindex">
+<meta name="description" content="Together with their families. 25 to 29 January 2027.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Archit weds Madhulika">
+<meta property="og:description" content="Together with their families. 25 to 29 January 2027.">
+<meta property="og:url" content="https://irk15.github.io/3D-/archit-madhulika/">
+<meta property="og:image" content="https://irk15.github.io/3D-/archit-madhulika/share.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700&family=Cormorant+Garamond:ital,wght@0,600;1,600&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+html{background:#f1e4cb}
+body{font-family:'Cormorant Garamond',Georgia,serif;font-weight:600;color:#6b4a17;overflow-x:hidden}
+#stage{position:fixed;inset:0;overflow:hidden}
+.scene{position:absolute;inset:0;background:var(--bg);display:none}
+.back{position:absolute;inset:-40px;background:var(--art) center/cover;filter:blur(30px) saturate(.8);opacity:.45}
+.poster{position:absolute;overflow:hidden;container-type:size;box-shadow:0 0 40px rgba(60,35,5,.22)}
+.poster>img.base,.poster canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.tx{position:absolute;display:block;pointer-events:none;will-change:transform,opacity,clip-path}
+.shine{position:absolute;pointer-events:none;mix-blend-mode:screen;-webkit-mask-size:100% 100%;mask-size:100% 100%;background:linear-gradient(105deg,transparent 40%,#fff3c4 50%,transparent 60%) no-repeat;background-size:300% 100%}
+.pill[hidden]{display:none}
+.pill{position:absolute;left:0;right:0;bottom:max(14px,env(safe-area-inset-bottom));display:flex;flex-direction:column;align-items:center;gap:7px;padding:0 12px;text-align:center;color:var(--ink);text-shadow:0 0 8px var(--bg)}
+.pill b{font-size:15px;font-weight:600}
+.pill div{display:flex;gap:8px}
+.pill a{font:600 15px 'Cormorant Garamond',Georgia,serif;color:var(--ink);text-decoration:none;border:1px solid currentColor;border-radius:40px;padding:7px 16px;background:var(--bg)}
+#end{background:#14233f;color:#f4e7c4;--bg:#14233f}
+#end .in{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:24px;gap:14px;overflow:hidden}
+#end h2{font-family:'Cinzel Decorative',serif;font-size:clamp(28px,8.5vw,52px);line-height:1.2;color:#e8c578}
+#end p{font-size:19px;max-width:30ch}
+#end .count{display:flex;gap:22px}
+#end .count b{display:block;font-size:36px;color:#e8c578;font-variant-numeric:tabular-nums}
+#end a{color:#f4e7c4;text-decoration:none;border:1px solid #b9954f;border-radius:40px;padding:8px 18px;font-size:17px}
+#end nav{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
+.ui{position:fixed;z-index:20;top:max(10px,env(safe-area-inset-top));width:40px;height:40px;border-radius:50%;border:1px solid #a9843f;background:rgba(250,242,222,.9);color:#6b4a17;font:600 18px serif;cursor:pointer}
+#snd{right:10px}#play{left:10px}
+.ui:focus-visible,a:focus-visible{outline:2px solid #c0392b;outline-offset:2px}
+#cue{position:fixed;z-index:10;left:0;right:0;bottom:max(16px,env(safe-area-inset-bottom));text-align:center;font-size:18px;pointer-events:none;animation:bob 1.8s ease-in-out infinite;text-shadow:0 0 8px #f6ecd4}
+@keyframes bob{50%{transform:translateY(-6px)}}
+#track{position:relative}
+#rim{position:fixed;inset:0;width:100%;height:100%;z-index:12;pointer-events:none;fill:none;stroke-linejoin:round}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+</style>
+</head>
+<body>
+<div class="sr">
+<h1>Archit weds Madhulika</h1>
+<p>Haldi and Sangeet, 25 January, 10 AM onwards. Dress code: pastels and ice blue.</p>
+<p>Mehendi and Gharoli, 25 January, 3 PM onwards. Dress code: bright and pop colours.</p>
+<p>The wedding, 27 January. Baraat at 8 PM. Ladkiwale: ivory, gold and champagne gold.</p>
+<p>The reception, 29 January.</p>
+</div>
+<div id="stage"></div>
+<svg id="rim" aria-hidden="true"><polygon id="r1" stroke="#b98f3e" stroke-width="7"/><polygon id="r2" stroke="#fbe9b5" stroke-width="2"/></svg>
+<button class="ui" id="play" aria-label="Play the invitation">▶</button>
+<button class="ui" id="snd" aria-label="Turn music on" aria-pressed="false">♪</button>
+<div id="cue">Scroll to begin</div>
+<div id="track"></div>
+<audio id="bgm" src="music.mp3" loop preload="none"></audio>
+<script>
+const LINES={"haldi": [[363, 531, 348, 89, 72], [357, 620, 365, 105, 88], [423, 738, 230, 45, 25], [309, 793, 464, 57, 42], [406, 850, 271, 44, 29], [423, 910, 236, 44, 24], [373, 983, 335, 45, 25], [405, 1037, 271, 47, 27], [354, 1086, 374, 41, 27], [377, 1127, 409, 37, 23]], "mehendi": [[313, 658, 448, 55, 39], [516, 713, 242, 45, 34], [413, 758, 254, 56, 40], [400, 857, 283, 65, 50], [422, 922, 238, 43, 28], [368, 1062, 344, 50, 30], [372, 1113, 337, 57, 37], [307, 1186, 467, 112, 92]], "wedding": [[315, 621, 451, 143, 123], [400, 791, 282, 89, 69], [426, 881, 230, 50, 30], [457, 954, 167, 48, 29], [497, 1002, 86, 43, 24], [424, 1069, 235, 46, 28], [325, 1115, 432, 51, 32], [463, 1178, 156, 51, 31], [292, 1239, 431, 44, 29], [372, 1283, 337, 43, 28]], "reception": [[455, 564, 158, 80, 65], [318, 644, 438, 104, 89], [387, 831, 310, 77, 57], [383, 978, 310, 54, 40], [354, 1032, 372, 54, 40], [368, 1173, 345, 49, 33], [338, 1222, 405, 54, 38]], "cover": [[332, 533, 416, 56, 36], [416, 591, 249, 58, 38], [397, 665, 286, 98, 78], [469, 764, 144, 73, 53], [305, 840, 473, 99, 79], [419, 963, 241, 58, 38], [383, 1028, 316, 53, 33]]};
+const R=(x,y)=>[x/1448,y/2576];
+const rect=(x0,y0,x1,y1)=>[x0/1448,y0/2576,x1/1448,y1/2576];
+const S='https://maps.app.goo.gl/z28ApCmsjBiKKj9F9',C='https://maps.app.goo.gl/NagEcUYSPswy1PZj6';
+const SP='Starview Resort, Sri Muktsar Sahib',CG='City Garden, Fazilka';
+const SC=[
+{id:'cover',len:1.0,bg:'#f4e9d0',ink:'#7a4d12',in:rect(108,105,1340,2470),
+ petals:['#f2a900','#f08c00','#fff1c2','#b8243c'],
+ depth:[[.75,rect(108,105,1340,520)],[.4,rect(108,520,330,1400)],[.4,rect(1120,520,1340,1400)],[.7,rect(108,1420,400,2100)],[.7,rect(1050,1420,1340,2100)],[.95,rect(440,1500,1020,2440)],[.55,rect(108,2200,1340,2470)]],
+ sway:[[rect(115,150,170,480),150/2576],[rect(1285,150,1340,480),150/2576],[rect(395,150,445,320),150/2576],[rect(1005,150,1055,320),150/2576],[rect(320,440,420,760),440/2576],[rect(1030,440,1130,760),440/2576]],
+ dance:[],water:[rect(125,2130,420,2260),rect(1030,2130,1325,2260)],
+ glow:[[371,665,75],[1077,665,75],[170,2250,45],[273,2250,45],[1157,2250,45],[1275,2250,45],[254,2070,35],[1192,2070,35]].map(g=>[g[0]/1448,g[1]/2576,g[2]/1448]),
+ spark:[R(645,1610),R(660,1760),R(830,1760),R(800,1545),R(230,2150),R(1190,2160)],
+ types:['line','orn','title','script','title','orn','line']},
+{id:'haldi',len:1.25,bg:'#f4e9d0',ink:'#3f466f',in:rect(96,100,1352,2478),venue:SP,map:S,name:'Haldi & Sangeet',when:'20270125T043000Z/20270125T083000Z',
+ petals:['#f2a900','#ffc93c','#f08c00','#fff1c2'],
+ depth:[[.5,rect(130,130,1318,700)],[.35,rect(120,700,400,1700)],[.35,rect(1048,700,1328,1700)],[.95,rect(120,1760,1328,2460)],[.55,rect(180,1600,640,1900)]],
+ sway:[[rect(215,270,1235,660),270/2576],[rect(140,600,330,1250),350/2576],[rect(1120,600,1310,1250),350/2576]],
+ dance:[[rect(470,1800,1020,2340),2340/2576],[rect(900,1760,1210,2100),2100/2576]],
+ water:[rect(180,1760,620,1870),rect(330,1610,420,1750)],
+ glow:[],spark:[R(375,1615),R(378,1700),R(250,1800),R(480,1800)],
+ types:['title','title','orn','line','line','orn','line','line','line','line']},
+{id:'mehendi',len:1.25,bg:'#f4e6c8',ink:'#7a4d12',in:rect(110,110,1340,2468),venue:SP,map:S,name:'Mehendi & Gharoli',when:'20270125T093000Z/20270125T133000Z',
+ petals:['#e63973','#ff8a1f','#ffb000','#d6246e'],
+ depth:[[.85,rect(120,120,1330,520)],[.6,rect(420,520,570,950)],[.6,rect(930,520,1060,950)],[.25,rect(120,520,1330,950)],[1,rect(120,1780,1330,2460)]],
+ sway:[[rect(120,330,330,560),250/2576],[rect(1120,330,1330,560),250/2576],[rect(430,270,500,380),150/2576],[rect(580,270,880,400),200/2576],[rect(960,250,1010,380),150/2576]],
+ dance:[[rect(470,1900,940,2280),2280/2576],[rect(850,2000,1090,2250),2250/2576]],
+ water:[],glow:[[297,385,75],[1152,385,75],[588,650,35],[722,640,35],[858,650,35]].map(g=>[g[0]/1448,g[1]/2576,g[2]/1448]),spark:[],
+ types:['title','title','title','line','line','line','line','script']},
+{id:'wedding',len:1.3,bg:'#f3e6ca',ink:'#7a5a1c',in:rect(122,122,1328,2452),venue:SP,map:S,name:'Wedding of Archit & Madhulika',when:'20270127T143000Z/20270127T193000Z',
+ petals:['#fffdf4','#f7e3a6','#e9c66b','#ffffff'],
+ depth:[[.7,rect(130,130,1318,460)],[.45,rect(130,460,350,1600)],[.45,rect(1100,460,1318,1600)],[.7,rect(130,1150,330,1900)],[.7,rect(1120,1150,1318,1900)],[1,rect(130,1850,1318,2440)]],
+ sway:[[rect(135,1580,375,1800),1560/2576],[rect(1075,1580,1320,1800),1560/2576]],
+ dance:[[rect(520,1850,1000,2370),2370/2576],[rect(300,1760,500,2000),2150/2576],[rect(900,1760,1130,2000),2150/2576]],
+ water:[],glow:[[338,590,70],[724,478,75],[1112,590,70],[185,1862,65],[1262,1862,65],[860,1975,60],[652,512,55]].map(g=>[g[0]/1448,g[1]/2576,g[2]/1448]),
+ spark:[R(300,740),R(440,700),R(1010,720),R(1180,760),R(540,660),R(930,690),R(250,780),R(305,1425),R(1155,1330)],
+ fire:[R(605,590),R(822,530),R(878,628),R(735,575)],
+ types:['title','date','orn','line','line','line','line','orn','line','line']},
+{id:'reception',len:1.3,bg:'#101d37',ink:'#f0dfb2',in:rect(140,140,1310,2436),venue:CG,map:C,name:'Archit & Madhulika: Reception',when:'20270129T143000Z/20270129T183000Z',
+ petals:['#fff6e6','#f4e2c0','#9c2f48','#ffffff'],
+ depth:[[.75,rect(145,145,1305,640)],[.6,rect(145,1450,440,2430)],[.6,rect(1050,1440,1305,2430)],[.2,rect(420,1830,1030,2150)],[1,rect(145,2180,1305,2430)]],
+ sway:[[rect(145,620,300,1180),145/2576],[rect(1180,620,1305,1180),145/2576],[rect(340,390,540,600),250/2576],[rect(940,390,1130,600),250/2576]],
+ dance:[],
+ water:[rect(440,2030,1010,2120),rect(540,2150,910,2430),rect(665,2050,780,2290)],
+ glow:[[297,665,75],[585,388,70],[1152,668,75],[437,470,85],[1035,485,85],[910,1990,60]].map(g=>[g[0]/1448,g[1]/2576,g[2]/1448]),
+ spark:[R(272,785),R(885,460),R(960,610),R(330,700),R(1100,760),R(520,640),R(600,1880),R(820,1875),R(560,1920),R(722,2062),R(200,1050),R(1250,1100)],
+ types:['title','title','date','line','line','line','line']}
+];
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const clamp=(v,a=0,b=1)=>Math.min(b,Math.max(a,v)),ease=t=>t*t*(3-2*t),span=(p,a,b)=>ease(clamp((p-a)/(b-a)));
+const stage=document.getElementById('stage');
+
+/* depth / motion map: R depth, G hanging sway, B dance sway ; second map: water */
+function makeMaps(c){
+ const W=270,H=480,layer=()=>{const x=document.createElement('canvas');x.width=W;x.height=H;const g=x.getContext('2d');g.fillStyle='#000';g.fillRect(0,0,W,H);return g};
+ const soft=(src,blur)=>{const g=layer();g.filter=`blur(${blur}px)`;g.drawImage(src.canvas,0,0);return g.getImageData(0,0,W,H).data};
+ const dep=layer(),sw=layer(),da=layer(),wa=layer();
+ const fill=(g,r,col)=>{g.fillStyle=col;g.fillRect(r[0]*W,r[1]*H,(r[2]-r[0])*W,(r[3]-r[1])*H)};
+ c.depth.forEach(([v,r])=>fill(dep,r,`rgb(${v*255|0},0,0)`));
+ const ramp=(g,r,anchor,far)=>{const gr=g.createLinearGradient(0,anchor*H,0,far*H);gr.addColorStop(0,'#000');gr.addColorStop(1,'#fff');fill(g,r,gr)};
+ c.sway.forEach(([r,a])=>ramp(sw,r,a,r[3]));
+ c.dance.forEach(([r,a])=>ramp(da,r,a,r[1]));
+ c.water.forEach(r=>fill(wa,r,'#fff'));
+ const d=soft(dep,9),s=soft(sw,4),b=soft(da,5),w=soft(wa,2);
+ const out=new Uint8Array(W*H*4),out2=new Uint8Array(W*H*4);
+ for(let i=0;i<W*H*4;i+=4){out[i]=d[i];out[i+1]=s[i];out[i+2]=b[i];out[i+3]=255;out2[i]=w[i];out2[i+3]=255}
+ return {a:out,b:out2,W,H};
+}
+const VS='attribute vec2 p;varying vec2 v;void main(){v=vec2(p.x*.5+.5,.5-p.y*.5);gl_Position=vec4(p,0.,1.);}';
+const FS=`precision highp float;varying vec2 v;uniform sampler2D art,map,map2;uniform vec4 inner;uniform vec2 tilt;uniform float t,zoom,paint,live;uniform vec3 glow[8];
+float h(vec2 p){return fract(sin(dot(p,vec2(41.3,289.1)))*43758.5);}
+float n(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h(i),h(i+vec2(1,0)),f.x),mix(h(i+vec2(0,1)),h(i+1.),f.x),f.y);}
+void main(){
+ vec2 uv=v;
+ float inside=step(inner.x,v.x)*step(v.x,inner.z)*step(inner.y,v.y)*step(v.y,inner.w);
+ if(inside>.5){
+  vec3 m=texture2D(map,v).rgb;vec2 c=vec2(.5,.44);
+  uv=c+(v-c)/(1.+zoom*(.25+m.r))+tilt*(m.r-.1);
+  uv.x+=live*(m.g*.0065*sin(t*1.5+v.x*17.+v.y*4.)+m.b*.0045*sin(t*2.6+floor(v.x*6.)*1.9));
+  uv.y+=live*m.b*.0022*sin(t*5.2+floor(v.x*6.));
+  float w=texture2D(map2,uv).r*live;
+  uv.x+=w*.0022*sin(uv.y*420.-t*3.);uv.y+=w*.0011*sin(uv.x*90.+t*2.2);
+  uv=clamp(uv,inner.xy,inner.zw);
+ }
+ vec3 col=texture2D(art,uv).rgb;
+ for(int i=0;i<8;i++){vec3 g=glow[i];if(g.z>0.){vec2 d=(uv-g.xy)*vec2(1.,1.7778);float fl=.75+.25*sin(t*3.1+float(i)*2.3)*sin(t*7.3+float(i));col+=live*vec3(1.,.66,.22)*exp(-dot(d,d)/(g.z*g.z)*2.2)*.34*fl;}}
+ if(paint<1.){
+  float lum=dot(col,vec3(.3,.59,.11));
+  vec3 sketch=mix(vec3(.95,.91,.82),vec3(.62,.5,.32),clamp((.9-lum)*1.9,0.,1.));
+  float d=length((v-vec2(.5,.92))*vec2(1.,1.5))*.72+(n(v*vec2(9.,16.))-.5)*.28+(n(v*vec2(34.,60.))-.5)*.08;
+  float k=smoothstep(paint*1.5-.06,paint*1.5+.06,d);
+  float edge=(1.-abs(k*2.-1.))*step(.001,paint);
+  col=mix(col,sketch,k)+vec3(.3,.2,.04)*edge*.3*smoothstep(0.,.25,paint);
+ }
+ gl_FragColor=vec4(col,1.);
+}`;
+function initGL(o){
+ const cv=o.glc,gl=cv.getContext('webgl',{antialias:false,alpha:false});if(!gl)return;
+ const sh=(ty,src)=>{const s=gl.createShader(ty);gl.shaderSource(s,src);gl.compileShader(s);if(!gl.getShaderParameter(s,gl.COMPILE_STATUS))console.error(gl.getShaderInfoLog(s));return s};
+ const pr=gl.createProgram();gl.attachShader(pr,sh(gl.VERTEX_SHADER,VS));gl.attachShader(pr,sh(gl.FRAGMENT_SHADER,FS));gl.linkProgram(pr);gl.useProgram(pr);
+ const bf=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,bf);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,3,-1,-1,3]),gl.STATIC_DRAW);
+ const loc=gl.getAttribLocation(pr,'p');gl.enableVertexAttribArray(loc);gl.vertexAttribPointer(loc,2,gl.FLOAT,false,0,0);
+ const tex=(unit,name,img,raw)=>{const tx=gl.createTexture();gl.activeTexture(gl.TEXTURE0+unit);gl.bindTexture(gl.TEXTURE_2D,tx);
+  for(const [k,v] of [[gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE],[gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE],[gl.TEXTURE_MIN_FILTER,gl.LINEAR],[gl.TEXTURE_MAG_FILTER,gl.LINEAR]])gl.texParameteri(gl.TEXTURE_2D,k,v);
+  if(raw)gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,raw.W,raw.H,0,gl.RGBA,gl.UNSIGNED_BYTE,img);else gl.texImage2D(gl.TEXTURE_2D,0,gl.RGB,gl.RGB,gl.UNSIGNED_BYTE,img);
+  gl.uniform1i(gl.getUniformLocation(pr,name),unit)};
+ const m=makeMaps(o.c);
+ try{tex(0,'art',o.img);tex(1,'map',m.a,m);tex(2,'map2',m.b,m)}catch(e){console.error(e);return}
+ gl.uniform4fv(gl.getUniformLocation(pr,'inner'),o.c.in);
+ const g=new Float32Array(24);o.c.glow.slice(0,8).forEach((q,i)=>g.set(q,i*3));gl.uniform3fv(gl.getUniformLocation(pr,'glow[0]'),g);
+ const U={};['tilt','t','zoom','paint','live'].forEach(k=>U[k]=gl.getUniformLocation(pr,k));
+ o.gl=gl;o.U=U;o.ready=true;
+}
+
+const scenes=SC.map((c,i)=>{
+ const el=document.createElement('section');el.className='scene';el.style.cssText=`--bg:${c.bg};--ink:${c.ink};--art:url(img/${c.id}.jpg);z-index:${i+1}`;
+ el.innerHTML=`<div class="back"></div><div class="poster"><img class="base" alt="" src="img/${c.id}.jpg"><canvas class="gl"></canvas><canvas class="fx"></canvas></div>`;
+ const poster=el.querySelector('.poster');
+ const lines=LINES[c.id].map((l,j)=>{const [x,y,w,h]=l,type=c.types[j]||'line';
+  const css=`left:${x/10.8}%;top:${y/19.2}%;width:${w/10.8}%;height:${h/19.2}%`;
+  const im=new Image();im.className='tx';im.alt='';im.src=`img/${c.id}_t${j}.png`;im.style.cssText=css;poster.appendChild(im);
+  let shine=null;if(type==='title'||type==='date'){shine=document.createElement('div');shine.className='shine';shine.style.cssText=css+`;-webkit-mask-image:url(img/${c.id}_t${j}.png);mask-image:url(img/${c.id}_t${j}.png)`;poster.appendChild(shine)}
+  return {im,shine,type}});
+ const pill=document.createElement('div');pill.className='pill';if(!c.venue)pill.hidden=true;
+ const cal='https://calendar.google.com/calendar/render?action=TEMPLATE&text='+encodeURIComponent(c.name)+'&dates='+c.when+'&location='+encodeURIComponent(c.venue);
+ pill.innerHTML=`<b>${c.venue}</b><div><a target="_blank" rel="noopener" href="${c.map}">Directions</a><a target="_blank" rel="noopener" href="${cal}">Add to calendar</a></div>`;
+ el.appendChild(pill);stage.appendChild(el);
+ const o={c,el,poster,lines,pill,glc:el.querySelector('.gl'),fx:el.querySelector('.fx'),img:el.querySelector('.base'),parts:[],rockets:[]};
+ o.g=o.fx.getContext('2d');
+ const go=()=>initGL(o);o.img.complete&&o.img.naturalWidth?go():o.img.addEventListener('load',go);
+ return o});
+/* closing */
+const end=document.createElement('section');end.className='scene';end.id='end';end.style.zIndex=9;
+end.innerHTML=`<div class="in"><h2>Archit &amp; Madhulika</h2><p>We can't wait to celebrate with you.</p><div class="count" aria-label="Time left until the baraat"></div>
+<p>25 and 27 January<br>${SP}</p><nav><a target="_blank" rel="noopener" href="${S}">Directions to Starview</a></nav>
+<p>29 January<br>${CG}</p><nav><a target="_blank" rel="noopener" href="${C}">Directions to City Garden</a></nav></div>`;
+stage.appendChild(end);
+function count(){let s=Math.max(0,(new Date('2027-01-27T20:00:00+05:30')-Date.now())/1000|0);
+ end.querySelector('.count').innerHTML=[['days',s/86400],['hours',s%86400/3600],['minutes',s%3600/60]].map(([n,v])=>`<div><b>${v|0}</b>${n}</div>`).join('')}
+count();setInterval(count,20000);
+
+let VW,VH,PW,PH,PX,PY,unit,total;
+const starts=[];{let a=0;SC.forEach(c=>{starts.push(a);a+=c.len});starts.push(a);total=a}
+function layout(){
+ VW=stage.clientWidth;VH=stage.clientHeight;
+ PW=Math.min(VW,(VH-78)*9/16);PH=PW*16/9;PX=(VW-PW)/2;PY=Math.max(0,(VH-78-PH)/2);
+ unit=Math.max(VH,600)*3;
+ document.getElementById('track').style.height=(total*unit+VH)+'px';
+ const dpr=Math.min(devicePixelRatio||1,2);
+ scenes.forEach(o=>{o.poster.style.cssText=`left:${PX}px;top:${PY}px;width:${PW}px;height:${PH}px`;
+  for(const cv of [o.glc,o.fx]){cv.width=Math.min(1080,PW*dpr)|0;cv.height=cv.width*16/9|0}});
+}
+addEventListener('resize',layout);layout();
+let tx=0,ty=0,cx=0,cy=0;
+addEventListener('pointermove',e=>{tx=e.clientX/innerWidth-.5;ty=e.clientY/innerHeight-.5},{passive:true});
+addEventListener('deviceorientation',e=>{if(e.gamma!=null){tx=clamp(e.gamma/40,-.5,.5);ty=clamp((e.beta-45)/40,-.5,.5)}},{passive:true});
+
+/* arch-shaped opening into the next scene */
+function arch(k){
+ const w=(PW*.2+k*Math.max(VW,VH)*2.4),h=w*1.7,x=VW/2,y=PY+PH*.46+h*.04*(1-k);
+ const half=[[.5,.5],[.5,-.06],[.44,-.09],[.45,-.17],[.37,-.2],[.37,-.28],[.27,-.3],[.24,-.37],[.13,-.39],[.07,-.44],[0,-.5]];
+ const pts=half.concat(half.slice(0,-1).reverse().map(([a,b])=>[-a,b]));
+ const out=[];for(let i=0;i<pts.length-1;i++){const [ax,ay]=pts[i],[bx,by]=pts[i+1],mx=(ax+bx)/2,my=(ay+by)/2;
+  let nx=-(by-ay),ny=bx-ax;const L=Math.hypot(nx,ny)||1;if(nx*mx+ny*my<0){nx=-nx;ny=-ny}
+  const bulge=i===0||i===pts.length-2?0:.22*L;
+  for(let j=0;j<8;j++){const u=j/8,v=1-u,qx=v*v*ax+2*u*v*(mx+nx/L*bulge)+u*u*bx,qy=v*v*ay+2*u*v*(my+ny/L*bulge)+u*u*by;out.push([(x+qx*w).toFixed(1),(y+qy*h).toFixed(1)])}}
+ out.push([(x+.5*w).toFixed(1),(y+.5*h).toFixed(1)]);return out;
+}
+function texts(o,p){
+ const a=.28,b=.68,n=o.lines.length,step=(b-a)/(n+1);
+ o.lines.forEach((l,j)=>{const k=span(p,a+j*step,a+j*step+step*2),s=l.im.style;
+  s.opacity=k<=0?0:Math.min(1,k*1.6);
+  if(l.type==='orn'){s.clipPath=`inset(0 ${50-50*k}% 0 ${50-50*k}%)`;s.transform='none';s.filter='none'}
+  else if(l.type==='title'||l.type==='script'){s.clipPath=k>=1?'none':`inset(-10% ${100-100*k}% -10% 0)`;s.transform=`translateY(${(1-k)*PH*.008}px) scale(${1+(1-k)*.06})`;s.filter='none';s.opacity=k>0?1:0}
+  else{s.clipPath='none';s.transform=`translateY(${(1-k)*PH*.018}px)`;s.filter=k<1?`blur(${(1-k)*4}px)`:'none'}
+  if(l.shine){const sw=clamp((p-(a+j*step+step))/.16);l.shine.style.opacity=sw>0&&sw<1?.9:0;l.shine.style.backgroundPosition=`${100-100*sw}% 0`}
+ });
+}
+function effects(o,t,dt,p){
+ const g=o.g,W=o.fx.width,H=o.fx.height;g.clearRect(0,0,W,H);
+ if(reduce)return;
+ const c=o.c;
+ if(o.parts.length<34)o.parts.push({x:Math.random(),y:o.parts.length<10?Math.random():-.05,r:.006+Math.random()*.008,v:.03+Math.random()*.045,a:Math.random()*6,s:Math.random()*2-1,c:c.petals[Math.random()*c.petals.length|0]});
+ for(const q of o.parts){q.y+=q.v*dt;q.a+=dt*(1+q.s);if(q.y>1.05){q.y=-.05;q.x=Math.random()}
+  const x=(q.x+Math.sin(q.a*.7)*.02)*W;
+  g.save();g.translate(x,q.y*H);g.rotate(q.a*.6);g.scale(1,.35+.65*Math.abs(Math.cos(q.a)));g.globalAlpha=.85;g.fillStyle=q.c;g.beginPath();g.ellipse(0,0,q.r*W,q.r*W*.62,0,0,7);g.fill();g.restore()}
+ g.globalCompositeOperation='lighter';
+ c.spark.forEach((s,i)=>{const k=Math.max(0,Math.sin(t*1.7+i*2.4));if(k<.3)return;const x=s[0]*W,y=s[1]*H,r=W*.012*k;
+  g.strokeStyle=`rgba(255,226,150,${k*.8})`;g.lineWidth=W*.0016;g.beginPath();g.moveTo(x-r,y);g.lineTo(x+r,y);g.moveTo(x,y-r);g.lineTo(x,y+r);g.stroke()});
+ if(c.fire&&p>.12){o.next=(o.next||0)-dt;
+  if(o.next<=0){o.next=.7+Math.random()*.9;const f=c.fire[Math.random()*c.fire.length|0];o.rockets.push({x:f[0],y:f[1],t:0,col:Math.random()<.5?'255,214,130':'255,244,214',r:.045+Math.random()*.035})}
+  o.rockets=o.rockets.filter(r=>(r.t+=dt)<1.5);
+  for(const r of o.rockets){const k=r.t/1.5,rad=r.r*W*(1-Math.pow(1-k,3));g.fillStyle=`rgba(${r.col},${(1-k)*.95})`;
+   for(let i=0;i<28;i++){const a=i/28*6.283,rr=rad*(i%2?1:.68);g.beginPath();g.arc(r.x*W+Math.cos(a)*rr,r.y*H+Math.sin(a)*rr+k*k*H*.008,W*.0028*(1-k*.5),0,7);g.fill()}}}
+ g.globalCompositeOperation='source-over';
+}
+
+let s=0,last=performance.now(),auto=false,intro=reduce;
+const cue=document.getElementById('cue');
+function frame(now){
+ const dt=Math.min(.05,(now-last)/1000);last=now;const t=now/1000;
+ if(auto){scrollBy(0,Math.max(1,unit*dt/6.5));if(scrollY>=total*unit-2)setAuto(false)}
+ const target=scrollY/unit;s+=(target-s)*Math.min(1,dt*9);if(Math.abs(target-s)<.0004)s=target;
+ cx+=(tx-cx)*.05;cy+=(ty-cy)*.05;
+ cue.style.opacity=s<.04&&!auto&&intro?1:0;
+ let rim='';
+ scenes.concat({el:end}).forEach((o,i)=>{
+  const from=starts[i],len=i<SC.length?SC[i].len:1;
+  const open=i===0?1:span(s,from-.16,from+.02);
+  const next=i<SC.length?span(s,starts[i+1]-.16,starts[i+1]+.02):0;
+  const vis=open>0&&next<1;
+  o.el.style.display=vis?'block':'none';if(!vis)return;
+  if(open<1){const a=arch(open*open);o.el.style.clipPath=`polygon(${a.map(([x,y])=>`${x}px ${y}px`).join(',')})`;rim=a.map(q=>q.join(',')).join(' ')}else o.el.style.clipPath='none';
+  if(!o.c)return;
+  const p=clamp((s-from)/len);
+  /* the cover plays by itself on arrival: artwork blooms, then the lettering writes in */
+  let k=9;if(i===0&&!reduce){if(!o.t0&&o.img.complete&&o.img.naturalWidth)o.t0=now;k=o.t0?(now-o.t0)/1000:0;intro=k>4}
+  texts(o,i===0?.28+clamp((k-1.3)/2.8)*.54:p);
+  const pk=span(p,.7,.8);o.pill.style.opacity=pk;o.pill.style.visibility=pk>0?'visible':'hidden';o.pill.style.transform=`translateY(${(1-pk)*16}px)`;
+  const zoom=reduce?0:i===0?.14*(1-span(k,0,4.5)):.2*(1-span(p,-.05,.4));
+  const raw=(s-from)/len,paint=i===0?span(k,.15,2.1):span(raw,.0,.32);
+  if(o.ready){const {gl,U}=o;gl.viewport(0,0,o.glc.width,o.glc.height);
+   gl.uniform1f(U.t,t);gl.uniform1f(U.zoom,zoom+(reduce?0:.004*(1+Math.sin(t*.6))));gl.uniform1f(U.paint,reduce?1:paint);gl.uniform1f(U.live,reduce?0:1);
+   gl.uniform2f(U.tilt,reduce?0:cx*.012,reduce?0:cy*.008);gl.drawArrays(gl.TRIANGLES,0,3)}
+  effects(o,t,dt,p);
+ });
+ r1.setAttribute('points',rim);r2.setAttribute('points',rim);
+ requestAnimationFrame(frame);
+}
+requestAnimationFrame(frame);
+
+const bgm=document.getElementById('bgm'),snd=document.getElementById('snd'),play=document.getElementById('play');
+function music(on){if(on)bgm.play().catch(()=>{});else bgm.pause();snd.setAttribute('aria-pressed',on);snd.setAttribute('aria-label',on?'Turn music off':'Turn music on');snd.textContent=on?'♫':'♪'}
+snd.onclick=()=>music(bgm.paused);
+function setAuto(v){auto=v;play.textContent=v?'❚❚':'▶';play.setAttribute('aria-label',v?'Pause':'Play the invitation')}
+play.onclick=()=>{if(!auto){if(scrollY>=total*unit-4)scrollTo(0,0);music(true)}setAuto(!auto)};
+['wheel','touchstart'].forEach(e=>addEventListener(e,ev=>{if(ev.target!==play)setAuto(false)},{passive:true}));
+</script>
+</body>
+</html>

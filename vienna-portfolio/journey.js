@@ -98,7 +98,7 @@
       while (hi - lo > 1) { m = (lo + hi) >> 1; if (sx[m] < xx) lo = m; else hi = m; }
       return (lo + (xx - sx[lo]) / ((sx[hi] - sx[lo]) || 1)) / N;
     }
-    var pS = Xs.map(pAtX);
+    var pS = Xs.map(pAtX); sec.__pS = pS;
 
     /* ---- stations ---- */
     var dots = [], halos = [], labels = [];
@@ -148,7 +148,7 @@
     }
     row(.05, 60, 190, 24, 60); row(.09, 22, 100, 16, 44);
     function lm(name, xt, off, sc) {
-      var p = el('path', { d: LM[name], fill: 'currentColor', opacity: .2, 'fill-rule': 'evenodd', transform: 'translate(' + (Lx(fs, xt) + off * vw) + ' ' + H + ') scale(' + (k * sc) + ')' });
+      var p = el('path', { d: LM[name], fill: 'currentColor', opacity: .2, 'fill-rule': 'evenodd', transform: 'translate(' + (Lx(fs, xt) + off * vw) + ' ' + H + ') scale(' + (k * sc * (mob ? .55 : 1)) + ')' });
       sv.appendChild(p);
     }
     lm('gateway', Xs[1], .22, 1.1); lm('towers', Xs[2], .2, 1); lm('hall', Xs[3], .2, 1.1); lm('cn', Xs[4], .18, 1.1); lm('cluster', Xs[5], .2, 1);
@@ -163,6 +163,10 @@
     var cw = mob ? .84 * vw : Math.min(.56 * vw, 780), ctop = (mob ? .155 : .17) * H;
     chaps.forEach(function (c, i2) {
       c.style.left = (Xs[i2] - lock * vw + .08 * vw) + 'px'; c.style.top = ctop + 'px'; c.style.width = cw + 'px';
+      if (mob) {
+        var ch = c.offsetHeight, area = baseY - 70 - 112;
+        c.style.top = Math.max(112, 112 + (area - ch) * .38) + 'px';
+      }
     });
     /* hero letters */
     var heroChars = [];
@@ -300,5 +304,5 @@
   }
   function go() { setTimeout(start, 60); }
   if (document.readyState === 'complete') go(); else window.addEventListener('load', go);
-  if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { if (started) ScrollTrigger.refresh(); });
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { if (started) { build(); ScrollTrigger.sort(); ScrollTrigger.refresh(); } });
 })();

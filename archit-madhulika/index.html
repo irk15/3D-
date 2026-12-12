@@ -189,18 +189,18 @@ function makeMaps(c){
  return {a:out,b:out2,W,H};
 }
 const VS='attribute vec2 p;varying vec2 v;void main(){v=vec2(p.x*.5+.5,.5-p.y*.5);gl_Position=vec4(p,0.,1.);}';
-const FS=`precision highp float;varying vec2 v;uniform sampler2D art,map,map2,door;uniform float open;uniform vec4 inner;uniform vec2 tilt;uniform float t,zoom,paint,live;uniform vec3 glow[8];
+const FS=`precision highp float;varying vec2 v;uniform sampler2D art,map,map2,door;uniform float open;uniform vec4 inner;uniform vec2 tilt;uniform float t,zoom,paint,live,warp;uniform vec3 glow[8];
 float h(vec2 p){return fract(sin(dot(p,vec2(41.3,289.1)))*43758.5);}
 float n(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h(i),h(i+vec2(1,0)),f.x),mix(h(i+vec2(0,1)),h(i+1.),f.x),f.y);}
 void main(){
  vec2 uv=v;
  float inside=step(inner.x,v.x)*step(v.x,inner.z)*step(inner.y,v.y)*step(v.y,inner.w);
  if(inside>.5){
-  vec3 m=texture2D(map,v).rgb;vec2 c=vec2(.5,.44);
+  vec3 m=texture2D(map,v).rgb*warp;vec2 c=vec2(.5,.44);
   uv=c+(v-c)/(1.+zoom*(.25+m.r))+tilt*(m.r-.1);
   uv.x+=live*(m.g*.0065*sin(t*1.5+v.x*17.+v.y*4.)+m.b*.0045*sin(t*2.6+floor(v.x*6.)*1.9));
   uv.y+=live*m.b*.0022*sin(t*5.2+floor(v.x*6.));
-  float w=texture2D(map2,uv).r*live;
+  float w=texture2D(map2,uv).r*live*warp;
   uv.x+=w*.0022*sin(uv.y*420.-t*3.);uv.y+=w*.0011*sin(uv.x*90.+t*2.2);
   uv=clamp(uv,inner.xy,inner.zw);
  }
@@ -231,7 +231,7 @@ function initGL(o){
  try{tex(0,'art',o.img);tex(1,'map',m.a,m);tex(2,'map2',m.b,m)}catch(e){console.error(e);return}
  gl.uniform4fv(gl.getUniformLocation(pr,'inner'),o.c.in);
  const g=new Float32Array(24);o.c.glow.slice(0,8).forEach((q,i)=>g.set(q,i*3));gl.uniform3fv(gl.getUniformLocation(pr,'glow[0]'),g);
- const U={};['tilt','t','zoom','paint','live','open'].forEach(k=>U[k]=gl.getUniformLocation(pr,k));
+ const U={};['tilt','t','zoom','paint','live','open','warp'].forEach(k=>U[k]=gl.getUniformLocation(pr,k));
  const d=new Image();d.onload=()=>{tex(3,'door',d);o.gl=gl;o.U=U;o.ready=true;o.img.style.visibility='hidden'};d.src=`img/${o.c.id}_hole.png`;
 }
 
@@ -372,9 +372,9 @@ function frame(now){
   const pk=span(p,.52,.62)*(1-gone);o.pill.style.opacity=pk;o.pill.style.visibility=pk>0?'visible':'hidden';o.pill.style.transform=`translateY(${(1-pk)*16}px)`;
   const zoom=reduce?0:i===0?.14*(1-span(k,0,4.5)):.16*(1-span(s-from,-BEFORE,.5));
   if(o.ready){const {gl,U}=o;gl.viewport(0,0,o.glc.width,o.glc.height);
-   gl.uniform1f(U.t,t);gl.uniform1f(U.zoom,zoom+(reduce?0:.004*(1+Math.sin(t*.6))));gl.uniform1f(U.paint,reduce||i?1:span(k,.15,2.1));gl.uniform1f(U.live,reduce?0:1);
+   gl.uniform1f(U.t,t);gl.uniform1f(U.zoom,zoom+(reduce?0:.004*(1+Math.sin(t*.6))));gl.uniform1f(U.paint,reduce||i?1:span(k,.15,2.1));gl.uniform1f(U.live,reduce?0:1);gl.uniform1f(U.warp,i?0:1);
    gl.uniform1f(U.open,reduce?0:span(kout,.03,.34));
-   gl.uniform2f(U.tilt,reduce?0:cx*.012,reduce?0:cy*.008);gl.drawArrays(gl.TRIANGLES,0,3)}
+   gl.uniform2f(U.tilt,reduce||i?0:cx*.012,reduce||i?0:cy*.008);gl.drawArrays(gl.TRIANGLES,0,3)}
   effects(o,t,dt,Math.max(0,p));
  });
  /* finale plays only while it can be seen */

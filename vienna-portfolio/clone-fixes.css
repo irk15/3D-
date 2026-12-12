@@ -53,9 +53,9 @@
 /* ===== Mobile polish ===== */
 @media screen and (max-width: 767px) {
   .navbar-wrap { background: rgba(244,239,230,.55); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); }
-  .hero-pill.one   { top: 118px !important; left: 0% !important; right: auto !important; bottom: auto !important; margin: 0 !important; }
-  .hero-pill.two   { top: 128px !important; left: 35% !important; right: auto !important; bottom: auto !important; margin: 0 !important; }
-  .hero-pill.three { top: 116px !important; right: 0% !important; left: auto !important; bottom: auto !important; margin: 0 !important; }
+  .hero-pill.one   { top: calc(100% - 8px) !important; left: 0% !important; right: auto !important; bottom: auto !important; margin: 0 !important; }
+  .hero-pill.two   { top: calc(100% + 4px) !important; left: 35% !important; right: auto !important; bottom: auto !important; margin: 0 !important; }
+  .hero-pill.three { top: calc(100% - 10px) !important; right: 0% !important; left: auto !important; bottom: auto !important; margin: 0 !important; }
   .hero-pill, .hero-pill-text { font-size: 11px !important; }
   .hero-pill { padding-left: 10px !important; padding-right: 10px !important; }
   .about-pill, .about-pill * { font-size: 13px !important; }
@@ -74,4 +74,11 @@
   .showcase-slide, .showcase-slide-img { width: 270px !important; height: 360px !important; }
   .showcase-slide-img { object-fit: cover; border-radius: 18px; }
   .section-slider-wrapper { height: auto !important; }
+}
+
+/* iOS Safari: keep the hero headline to two lines and stop text auto-inflation */
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+@media screen and (max-width: 767px) {
+  .hero-line, .hero-line * { font-size: min(72px, 18.4vw) !important; line-height: 0.95 !important; }
+  .hero-text { max-width: 100%; }
 }

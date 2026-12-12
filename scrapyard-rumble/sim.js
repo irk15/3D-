@@ -9,6 +9,7 @@ export const CAR = { hx: 0.95, hy: 0.42, hz: 2.1, wheelR: 0.42, wheelX: 0.98, wh
 export const MAX_HP = 100;
 export const KILL_LIMIT = 10;
 export const NAMES = ['YOU', 'Rustler', 'Vandal', 'Grinder', 'Mauler', 'Scrap', 'Viper', 'Hex'];
+export const DEFAULT_NAMES = [...NAMES];
 export const COLORS = [0xff7a00, 0xd62828, 0x2a9d8f, 0xf4d35e, 0x6c5ce7, 0x8ecae6, 0xe56b9f, 0x9ad65b];
 
 const ENGINE = 3300, BRAKE = 2600;
@@ -62,7 +63,7 @@ export const PICKUPS = [[30, 30, 0.7], [-30, 30, 0.7], [30, -30, 0.7], [-30, -30
 
 export class Sim {
   constructor(opts = {}) {
-    this.R = RAPIER; this.time = 0; this.events = []; this.cars = []; this.hcar = new Map(); this.kills = [];
+    this.R = RAPIER; this.mode = 'host'; this.me = 0; this.time = 0; this.events = []; this.cars = []; this.hcar = new Map(); this.kills = [];
     this.layout = buildLayout();
     this.match = { state: 'play', t: 0, winner: -1, overT: 0 };
     this.pickups = PICKUPS.map(p => ({ x: p[0], y: p[2], z: p[1], cd: 0 }));
@@ -109,6 +110,7 @@ export class Sim {
   carPos(car) { const p = car.body.translation(); return p; }
   // ---------- main tick ----------
   step() {
+    if (this.mode === 'client') return this.stepClient();
     const dt = DT; this.time += dt; this.match.t += dt;
     for (const [k, v] of this.pairCd) { if (v - dt <= 0) this.pairCd.delete(k); else this.pairCd.set(k, v - dt); }
     const over = this.match.state === 'over';
@@ -211,6 +213,22 @@ export class Sim {
         this.events.push({ t: 'crash', pos: [p.x + vx / vl * 1.6, p.y, p.z + vz / vl * 1.6], power: drop });
       }
     });
+  }
+  // ---------- multiplayer helpers ----------
+  setName(id, name) { NAMES[id] = name; this.cars[id].name = name; }
+  becomeHuman(id, name) { const c = this.cars[id]; c.brain = null; c.isPlayer = true; c.human = true; c.input = { steer: 0, throttle: 0, fire: false, boost: false, flip: false }; this.setName(id, name); }
+  becomeBot(id) { const c = this.cars[id]; c.brain = makeBrain(id); c.isPlayer = false; c.human = false; c.input = { steer: 0, throttle: 0, fire: false, boost: false, flip: false }; this.setName(id, DEFAULT_NAMES[id]); }
+  // client mode: only my own car is simulated locally (for instant response); everyone else follows the host
+  setNet(me) {
+    this.mode = 'client'; this.me = me;
+    for (const c of this.cars) { c.brain = null; c.isPlayer = c.id === me; if (c.id !== me) { c.remote = true; c.wheelRot = 0; c.body.setBodyType(RAPIER.RigidBodyType.KinematicPositionBased, true); } else c.remote = false; }
+  }
+  stepClient() {
+    const dt = DT; this.time += dt; const car = this.cars[this.me];
+    if (car.alive) { const p = car.body.translation(), q = car.body.rotation(); car.prevP = [p.x, p.y, p.z]; car.prevQ = [q.x, q.y, q.z, q.w]; this.drive(car, dt); }
+    for (const c of this.cars) if (!c.alive) c.respawnT = Math.max(0, c.respawnT - dt);
+    this.world.step(this.eq); this.eq.drainContactForceEvents(() => {}); this.events.length = 0;
+    if (car.alive) { const lv = car.body.linvel(), q = car.body.rotation(), f = qrot(q, 0, 0, 1); car.fwdSpeed = lv.x * f[0] + lv.y * f[1] + lv.z * f[2]; car.speed = Math.hypot(lv.x, lv.y, lv.z); }
   }
   // helper for bots
   ray(o, d, max, exclude) { return this.world.castRay(new RAPIER.Ray(o, d), max, true, undefined, undefined, undefined, exclude); }

@@ -21,3 +21,6 @@ Original game inspired by the "vehicular combat" genre; all code and art here ar
 
 ## Not done yet
 Online multiplayer (the sim is built so a server could run it authoritatively), more maps, and proper car models.
+
+## Multiplayer
+Press **Host a game**, then **Invite** and send the link to friends anywhere. They open it and press **Join** (up to 8 cars; bots fill empty seats and a friend takes over a bot's seat). The host runs the match, so the host must keep the tab open; if the host leaves, the match ends. Connection uses the shared `lib/relaypeer.js` (direct peer-to-peer, with an encrypted relay fallback).

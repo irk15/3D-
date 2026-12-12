@@ -7,7 +7,7 @@
 <title>Scrapyard Rumble — 8-car arena combat</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230d0b08'/%3E%3Cpath d='M5 21l3-8h16l3 8z' fill='%23ffb02e'/%3E%3C/svg%3E">
 <link rel="stylesheet" href="style.css">
-<script type="importmap">{ "imports": { "three": "./vendor/three/three.module.js" } }</script>
+<script type="importmap">{ "imports": { "three": "./vendor/three/three.module.js", "peerjs": "./vendor/peerjs.js" } }</script>
 </head>
 <body>
 <canvas id="c"></canvas>
@@ -15,6 +15,7 @@
 
 <div id="hud">
   <div id="feed"></div>
+  <div id="roomBox"><span id="roomInfo"></span><button id="invite">INVITE</button><button id="leave">LEAVE</button></div>
   <div id="top"><small>FIRST TO <span class="kc">10</span> WRECKS</small><b><span class="kc" id="mykills">0</span></b><div id="timer">0:00</div></div>
   <div id="board"></div>
   <div id="plates"></div>
@@ -47,9 +48,15 @@
       <div><span>Mute</span><b>M</b></div><div><span>Performance report</span><b>F8</b></div>
       <div><span>Touch</span><b>stick + buttons</b></div><div><span>Gamepad</span><b>RT · RB · A · Y</b></div>
     </div>
-    <button class="play" id="playBtn">Drop in</button>
+    <input id="name" type="text" maxlength="10" placeholder="Your name" autocomplete="off">
+    <button class="play" id="playBtn">Drop in · solo vs bots</button>
+    <div class="mp">
+      <button class="alt" id="hostBtn">Host a game</button>
+      <div class="join"><input id="joinCode" type="text" maxlength="4" placeholder="CODE" autocomplete="off" autocapitalize="characters"><button class="alt" id="joinBtn">Join</button></div>
+    </div>
+    <div id="netErr"></div><div id="menuHint"></div>
     <div class="opts"><label>Quality <select id="qsel"><option value="auto">Auto</option><option value="high">High</option><option value="med">Medium</option><option value="low">Low</option></select></label><span id="gpuName"></span></div>
-    <div class="fine">Dent your enemies: hits crumple the bodywork where they land. Keep boosting into the side of someone for the biggest ram. Repair packs glow green.</div>
+    <div class="fine">Host a game and send the invite link: friends anywhere take over a bot seat, and leave any time. Keep the host tab open. Hits crumple the bodywork where they land; repair packs glow green.</div>
   </div>
 </div>
 <div id="loading"><div>Loading physics<i></i></div></div>

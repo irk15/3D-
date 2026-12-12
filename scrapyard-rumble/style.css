@@ -1,6 +1,7 @@
 :root { --amber: #ffb02e; --red: #f0453a; --green: #46d37b; --ink: #0d0e10; --panel: rgba(14, 15, 17, 0.62); font-family: "Bahnschrift", "Roboto Condensed", "Arial Narrow", "Impact", system-ui, sans-serif; }
 * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; user-select: none; -webkit-user-select: none; }
-html, body { margin: 0; height: 100%; overflow: hidden; background: #14110d; color: #fff; touch-action: none; overscroll-behavior: none; }
+html, body { margin: 0; height: 100%; overflow: hidden; background: #14110d; color: #fff; touch-action: none; overscroll-behavior: none; -webkit-touch-callout: none; -webkit-text-size-adjust: 100%; position: fixed; width: 100%; }
+#c, #hud, #touch, #menu, #over, .tb, #stickzone { touch-action: none; }
 #c { position: fixed; inset: 0; width: 100%; height: 100%; display: block; }
 #vig { position: fixed; inset: 0; pointer-events: none; background: radial-gradient(ellipse at center, transparent 55%, rgba(0, 0, 0, 0.55) 100%); }
 #flash { position: fixed; inset: 0; pointer-events: none; opacity: 0; background: radial-gradient(ellipse at center, transparent 35%, rgba(240, 40, 30, 0.75) 100%); }

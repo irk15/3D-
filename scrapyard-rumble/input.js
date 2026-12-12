@@ -6,11 +6,19 @@ export class Input {
     addEventListener('keyup', (e) => this.k.delete(e.code)); addEventListener('blur', () => { this.k.clear(); this.mouseFire = false; });
     addEventListener('mousedown', (e) => { if (e.button === 0 && this.enabled && e.target.id === 'c') this.mouseFire = true; }); addEventListener('mouseup', () => (this.mouseFire = false));
     addEventListener('contextmenu', (e) => { if (e.target.id === 'c') e.preventDefault(); });
-    this.initTouch();
+    this.initTouch(); this.lockZoom();
+  }
+  lockZoom() { // iOS Safari ignores user-scalable=no, so block double-tap and pinch zoom ourselves
+    const stop = (e) => e.preventDefault();
+    for (const t of ['gesturestart', 'gesturechange', 'gestureend', 'dblclick']) document.addEventListener(t, stop, { passive: false });
+    let lastEnd = 0;
+    document.addEventListener('touchend', (e) => { const n = Date.now(); if (n - lastEnd < 350) e.preventDefault(); lastEnd = n; }, { passive: false });
+    document.addEventListener('touchmove', (e) => { if (e.touches.length > 1 || document.body.classList.contains('playing')) e.preventDefault(); }, { passive: false });
+    document.addEventListener('touchstart', (e) => { if (e.touches.length > 1) e.preventDefault(); }, { passive: false });
   }
   initTouch() {
     const zone = document.getElementById('stickzone'), knob = document.getElementById('knob'), base = document.getElementById('stick'); if (!zone) return; let pid = null, ox = 0, oy = 0; const R = 56;
-    zone.addEventListener('pointerdown', (e) => { if (pid !== null) return; pid = e.pointerId; zone.setPointerCapture(pid); const r = zone.getBoundingClientRect(); ox = e.clientX; oy = e.clientY; base.style.left = ox - r.left + 'px'; base.style.top = oy - r.top + 'px'; base.classList.add('on'); this.touch.active = true; this.touch.x = this.touch.y = 0; knob.style.transform = 'translate(0,0)'; });
+    zone.addEventListener('pointerdown', (e) => { e.preventDefault(); if (pid !== null) return; pid = e.pointerId; zone.setPointerCapture(pid); const r = zone.getBoundingClientRect(); ox = e.clientX; oy = e.clientY; base.style.left = ox - r.left + 'px'; base.style.top = oy - r.top + 'px'; base.classList.add('on'); this.touch.active = true; this.touch.x = this.touch.y = 0; knob.style.transform = 'translate(0,0)'; });
     zone.addEventListener('pointermove', (e) => { if (e.pointerId !== pid) return; let dx = e.clientX - ox, dy = e.clientY - oy; const l = Math.hypot(dx, dy); if (l > R) { dx = dx / l * R; dy = dy / l * R; } this.touch.x = dx / R; this.touch.y = dy / R; knob.style.transform = `translate(${dx}px,${dy}px)`; });
     const end = (e) => { if (e.pointerId !== pid) return; pid = null; this.touch.x = this.touch.y = 0; this.touch.active = false; base.classList.remove('on'); };
     zone.addEventListener('pointerup', end); zone.addEventListener('pointercancel', end);

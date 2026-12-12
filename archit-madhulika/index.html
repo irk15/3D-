@@ -370,9 +370,9 @@ function frame(now){
   let k=9;if(i===0&&!reduce){if(!o.t0&&o.img.complete&&o.img.naturalWidth)o.t0=now;k=o.t0?(now-o.t0)/1000:0;intro=k>4}
   texts(o,i===0?.1+clamp((k-1.3)/2.8)*.56:reduce?1:p);
   const pk=span(p,.52,.62)*(1-gone);o.pill.style.opacity=pk;o.pill.style.visibility=pk>0?'visible':'hidden';o.pill.style.transform=`translateY(${(1-pk)*16}px)`;
-  const zoom=reduce?0:i===0?.14*(1-span(k,0,4.5)):.16*(1-span(s-from,-BEFORE,.5));
+  const zoom=reduce?0:i===0?.14*(1-span(k,0,4.5)):0;
   if(o.ready){const {gl,U}=o;gl.viewport(0,0,o.glc.width,o.glc.height);
-   gl.uniform1f(U.t,t);gl.uniform1f(U.zoom,zoom+(reduce?0:.004*(1+Math.sin(t*.6))));gl.uniform1f(U.paint,reduce||i?1:span(k,.15,2.1));gl.uniform1f(U.live,reduce?0:1);gl.uniform1f(U.warp,i?0:1);
+   gl.uniform1f(U.t,t);gl.uniform1f(U.zoom,zoom+(reduce||i?0:.004*(1+Math.sin(t*.6))));gl.uniform1f(U.paint,reduce||i?1:span(k,.15,2.1));gl.uniform1f(U.live,reduce?0:1);gl.uniform1f(U.warp,i?0:1);
    gl.uniform1f(U.open,reduce?0:span(kout,.03,.34));
    gl.uniform2f(U.tilt,reduce||i?0:cx*.012,reduce||i?0:cy*.008);gl.drawArrays(gl.TRIANGLES,0,3)}
   effects(o,t,dt,Math.max(0,p));

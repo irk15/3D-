@@ -82,3 +82,8 @@ html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
   .hero-line, .hero-line * { font-size: min(72px, 18.4vw) !important; line-height: 0.95 !important; }
   .hero-text { max-width: 100%; }
 }
+
+/* Tighter gap between the hero strap and the About text */
+.section-about { margin-top: -17svh; position: relative; z-index: 1; pointer-events: none; }
+.section-about * { pointer-events: auto; }
+@media screen and (max-width: 991px) { .section-about { margin-top: -12svh; } }

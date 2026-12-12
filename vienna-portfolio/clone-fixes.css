@@ -65,3 +65,13 @@
   .footer-heading { overflow-wrap: break-word; }
   html, body, .page { overflow-x: hidden; max-width: 100vw; }
 }
+
+/* ===== Mobile: hero strap + showcase carousel sizing ===== */
+@media screen and (max-width: 767px) {
+  .hero-marquee { overflow: hidden !important; }
+  .hero-marquee > svg, .hero-marquee svg:not([class]) { width: 185% !important; max-width: none !important; margin-left: -42.5% !important; }
+  .section-slider-showcase { padding-top: 36px !important; padding-bottom: 36px !important; height: auto !important; }
+  .showcase-slide, .showcase-slide-img { width: 270px !important; height: 360px !important; }
+  .showcase-slide-img { object-fit: cover; border-radius: 18px; }
+  .section-slider-wrapper { height: auto !important; }
+}

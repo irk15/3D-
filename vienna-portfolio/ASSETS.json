@@ -1,0 +1,553 @@
+{
+  "downloaded": [
+    {
+      "url": "https://cdn.prod.website-files.com/6aaad679fdb9d914f7f52049/6aacffa1e7b44d6c40b6bd60_preview.png",
+      "local": "assets/cdn.prod.website-files.com/6aaad679fdb9d914f7f52049/6aacffa1e7b44d6c40b6bd60_preview.png",
+      "bytes": 111962
+    },
+    {
+      "url": "https://cdn.prod.website-files.com/6aaad679fdb9d914f7f52049/css/two-26-1dc3272b155235f70ebef7d3d0fb78a1.webflow.shared.b7bbff796.css",
+      "local": "assets/cdn.prod.website-files.com/6aaad679fdb9d914f7f52049/css/two-26-1dc3272b155235f70ebef7d3d0fb78a1.webflow.shared.b7bbff796.css",
+      "bytes": 131748
+    },
+    {
+      "url": "https://cdn.prod.website-files.com/6aaad679fdb9d914f7f52049/6aacf0809a19493af8364ae5_fav1.jpg",
+      "local": "assets/cdn.prod.website-files.com/6aaad679fdb9d914f7f52049/6aacf0809a19493af8364ae5_fav1.jpg",
+      "bytes": 1208
+    },
+    {
+      "url": "https://cdn.prod.website-files.com/6aaad679fdb9d914f7f52049/6aacf080da331fae491cc660_fav1.jpg",
+      "local": "assets/cdn.prod.website-files.com/6aaad679fdb9d914f7f52049/6aacf080da331fae491cc660_fav1.jpg",
+      "bytes": 2166
+    },
+    {
+      "url": "https://cdn.prod.website-files.com/6aaad679fdb9d914f7f52049/6aacf080692aed4a28203a8d_fav1.jpg",
+      "local": "assets/cdn.prod.website-files.com/6aaad679fdb9d914f7f52049/6aacf080692aed4a28203a8d_fav1.jpg",
+      "bytes": 9922
+    },
+    {
+      "url": "https://cdn.prod.website-files.com/6aaad679fdb9d914f7f52049/6aacf0809a19493af8364aea_fav1.jpg",
+      "local": "assets/cdn.prod.website-files.com/6aaad679fdb9d914f7f52049/6aacf0809a19493af8364aea_fav1.jpg",
+      "bytes": 10656
+    },
+    {
+      "url": "https://cdn.prod.website-files.com/6aaad679fdb9d914f7f52049/6aacf080c64ccb6375b45d05_fav1.jpg",
+      "local": "assets/cdn.prod.website-files.com/6aaad679fdb9d914f7f52049/6aacf080c64ccb6375b45d05_fav1.jpg",
+      "bytes": 51692
+    },
+    {
+      "url": "https://cdn.prod.website-files.com/6aaad679fdb9d914f7f52049/6aaad679fdb9d914f7f5206b_contact.svg",
+      "local": "assets/cdn.prod.website-files.com/6aaad679fdb9d914f7f52049/6aaad679fdb9d914f7f5206b_contact.svg",
+      "bytes": 8208
+    },
+    {
+      "url": "https://cdn.prod.website-files.com/6a7d9d7d7c99784ba2cac874%2F6a7db9b17a581584f4171aad_Hero_poster.0000000.jpg",
+      "local": "assets/cdn.prod.website-files.com/6a7d9d7d7c99784ba2cac874/6a7db9b17a581584f4171aad_Hero_poster.0000000.jpg",
+      "bytes": 55995
+    },
+    {
+      "url": "https://cdn.prod.website-files.com/6aaad679fdb9d914f7f52049/6aaad679fdb9d914f7f52055_Hero_mp4.mp4",
+      "local": "assets/cdn.prod.website-files.com/6aaad679fdb9d914f7f52049/6aaad679fdb9d914f7f52055_Hero_mp4.mp4",
+      "bytes": 854886
+    },
+    {
+      "url": "https://cdn.prod.website-files.com/6aaad679fdb9d914f7f52049/6aaad679fdb9d914f7f52055_Hero_webm.webm",
+      "local": "assets/cdn.prod.website-files.com/6aaad679fdb9d914f7f52049/6aaad679fdb9d914f7f52055_Hero_webm.webm",
+      "bytes": 1245463
+    },
+    {
+      "url": "https://cdn.prod.website-files.com/6aaad679fdb9d914f7f52049%2F6ab26381b5a759b6db4cec12_Shot%201_poster.0000000.jpg",
+      "local": "assets/cdn.prod.website-files.com/6aaad679fdb9d914f7f52049/6ab26381b5a759b6db4cec12_Shot_1_poster.0000000.jpg",
+      "bytes": 26852
+    },
+    {
+      "url": "https://cdn.prod.website-files.com/6aaad679fdb9d914f7f52049%2F6ab26381b5a759b6db4cec12_Shot%201_mp4.mp4",
+      "local": "assets/cdn.prod.website-files.com/6aaad679fdb9d914f7f52049/6ab26381b5a759b6db4cec12_Shot_1_mp4.mp4",
+      "bytes": 915565
+    },
+    {
+      "url": "https://cdn.prod.website-files.com/6aaad679fdb9d914f7f52049%2F6ab26381b5a759b6db4cec12_Shot%201_webm.webm",
+      "local": "assets/cdn.prod.website-files.com/6aaad679fdb9d914f7f52049/6ab26381b5a759b6db4cec12_Shot_1_webm.webm",
+      "bytes": 1443715
+    },
+    {
+      "url": "https://cdn.prod.website-files.com/6aaad679fdb9d914f7f52049/6ab263498b14a38a7a109afc_Shot%202.jpg",
+      "local": "assets/cdn.prod.website-files.com/6aaad679fdb9d914f7f52049/6ab263498b14a38a7a109afc_Shot_2.jpg",
+      "bytes": 1049609
+    },
+    {
+      "url": "https://cdn.prod.website-files.com/6aaad679fdb9d914f7f52049/6ab263498b14a38a7a109afc_Shot%202-p-500.jpg",
+      "local": "assets/cdn.prod.website-files.com/6aaad679fdb9d914f7f52049/6ab263498b14a38a7a109afc_Shot_2-p-500.jpg",
+      "bytes": 53763
+    },
+    {
+      "url": "https://cdn.prod.website-files.com/6aaad679fdb9d914f7f52049/6ab263498b14a38a7a109afc_Shot%202-p-800.jpg",
+      "local": "assets/cdn.prod.website-files.com/6aaad679fdb9d914f7f52049/6ab263498b14a38a7a109afc_Shot_2-p-800.jpg",
+      "bytes": 110376
+    },
+    {
+      "url": "https://cdn.prod.website-files.com/6aaad679fdb9d914f7f52049/6ab263498b14a38a7a109afc_Shot%202-p-1080.jpg",
+      "local": "assets/cdn.prod.website-files.com/6aaad679fdb9d914f7f52049/6ab263498b14a38a7a109afc_Shot_2-p-1080.jpg",
+      "bytes": 175079
+    },
+    {
+      "url": "https://cdn.prod.website-files.com/6aaad679fdb9d914f7f52049%2F6ab263f29cc7204d5832b66d_Shot%203_poster.0000000.jpg",
+      "local": "assets/cdn.prod.website-files.com/6aaad679fdb9d914f7f52049/6ab263f29cc7204d5832b66d_Shot_3_poster.0000000.jpg",
+      "bytes": 48582
+    },
+    {
+      "url": "https://cdn.prod.website-files.com/6aaad679fdb9d914f7f52049%2F6ab263f29cc7204d5832b66d_Shot%203_mp4.mp4",
+      "local": "assets/cdn.prod.website-files.com/6aaad679fdb9d914f7f52049/6ab263f29cc7204d5832b66d_Shot_3_mp4.mp4",
+      "bytes": 2089781
+    },
+    {
+      "url": "https://cdn.prod.website-files.com/6aaad679fdb9d914f7f52049%2F6ab263f29cc7204d5832b66d_Shot%203_webm.webm",
+      "local": "assets/cdn.prod.website-files.com/6aaad679fdb9d914f7f52049/6ab263f29cc7204d5832b66d_Shot_3_webm.webm",
+      "bytes": 2144272
+    },
+    {
+      "url": "https://cdn.prod.website-files.com/6aaad679fdb9d914f7f52049/6ab2633da8fa39ec5216880b_Shot%204.jpg",
+      "local": "assets/cdn.prod.website-files.com/6aaad679fdb9d914f7f52049/6ab2633da8fa39ec5216880b_Shot_4.jpg",
+      "bytes": 74472
+    },
+    {
+      "url": "https://cdn.prod.website-files.com/6aaad679fdb9d914f7f52049/6ab2633da8fa39ec5216880b_Shot%204-p-500.jpg",
+      "local": "assets/cdn.prod.website-files.com/6aaad679fdb9d914f7f52049/6ab2633da8fa39ec5216880b_Shot_4-p-500.jpg",
+      "bytes": 17294
+    },
+    {
+      "url": "https://cdn.prod.website-files.com/6aaad679fdb9d914f7f52049/6ab2633da8fa39ec5216880b_Shot%204-p-800.jpg",
+      "local": "assets/cdn.prod.website-files.com/6aaad679fdb9d914f7f52049/6ab2633da8fa39ec5216880b_Shot_4-p-800.jpg",
+      "bytes": 40535
+    },
+    {
+      "url": "https://cdn.prod.website-files.com/6aaad679fdb9d914f7f52049/6ab2633da8fa39ec5216880b_Shot%204-p-1080.jpg",
+      "local": "assets/cdn.prod.website-files.com/6aaad679fdb9d914f7f52049/6ab2633da8fa39ec5216880b_Shot_4-p-1080.jpg",
+      "bytes": 70329
+    },
+    {
+      "url": "https://cdn.prod.website-files.com/6aaad679fdb9d914f7f52049/6ab2633d3e5b6a35a15d74d7_Shot%205.jpg",
+      "local": "assets/cdn.prod.website-files.com/6aaad679fdb9d914f7f52049/6ab2633d3e5b6a35a15d74d7_Shot_5.jpg",
+      "bytes": 687318
+    },
+    {
+      "url": "https://cdn.prod.website-files.com/6aaad679fdb9d914f7f52049/6ab2633d3e5b6a35a15d74d7_Shot%205-p-500.jpg",
+      "local": "assets/cdn.prod.website-files.com/6aaad679fdb9d914f7f52049/6ab2633d3e5b6a35a15d74d7_Shot_5-p-500.jpg",
+      "bytes": 38133
+    },
+    {
+      "url": "https://cdn.prod.website-files.com/6aaad679fdb9d914f7f52049/6ab2633d3e5b6a35a15d74d7_Shot%205-p-800.jpg",
+      "local": "assets/cdn.prod.website-files.com/6aaad679fdb9d914f7f52049/6ab2633d3e5b6a35a15d74d7_Shot_5-p-800.jpg",
+      "bytes": 82127
+    },
+    {
+      "url": "https://cdn.prod.website-files.com/6aaad679fdb9d914f7f52049/6ab2633d3e5b6a35a15d74d7_Shot%205-p-1080.jpg",
+      "local": "assets/cdn.prod.website-files.com/6aaad679fdb9d914f7f52049/6ab2633d3e5b6a35a15d74d7_Shot_5-p-1080.jpg",
+      "bytes": 133171
+    },
+    {
+      "url": "https://cdn.prod.website-files.com/6aaad679fdb9d914f7f52049/6ab2634dc8995221637e120c_Shot%206.png",
+      "local": "assets/cdn.prod.website-files.com/6aaad679fdb9d914f7f52049/6ab2634dc8995221637e120c_Shot_6.png",
+      "bytes": 2979284
+    },
+    {
+      "url": "https://cdn.prod.website-files.com/6aaad679fdb9d914f7f52049/6ab2634dc8995221637e120c_Shot%206-p-500.png",
+      "local": "assets/cdn.prod.website-files.com/6aaad679fdb9d914f7f52049/6ab2634dc8995221637e120c_Shot_6-p-500.png",
+      "bytes": 74865
+    },
+    {
+      "url": "https://cdn.prod.website-files.com/6aaad679fdb9d914f7f52049/6ab2634dc8995221637e120c_Shot%206-p-800.png",
+      "local": "assets/cdn.prod.website-files.com/6aaad679fdb9d914f7f52049/6ab2634dc8995221637e120c_Shot_6-p-800.png",
+      "bytes": 158542
+    },
+    {
+      "url": "https://cdn.prod.website-files.com/6aaad679fdb9d914f7f52049/6ab2634dc8995221637e120c_Shot%206-p-1080.png",
+      "local": "assets/cdn.prod.website-files.com/6aaad679fdb9d914f7f52049/6ab2634dc8995221637e120c_Shot_6-p-1080.png",
+      "bytes": 262672
+    },
+    {
+      "url": "https://cdn.prod.website-files.com/6aaad679fdb9d914f7f5203c/6ab393770c697e34bcc4e4fb_Vertical6.jpg",
+      "local": "assets/cdn.prod.website-files.com/6aaad679fdb9d914f7f5203c/6ab393770c697e34bcc4e4fb_Vertical6.jpg",
+      "bytes": 1614282
+    },
+    {
+      "url": "https://cdn.prod.website-files.com/6aaad679fdb9d914f7f5203c/6ab393770c697e34bcc4e4fb_Vertical6-p-500.jpg",
+      "local": "assets/cdn.prod.website-files.com/6aaad679fdb9d914f7f5203c/6ab393770c697e34bcc4e4fb_Vertical6-p-500.jpg",
+      "bytes": 46888
+    },
+    {
+      "url": "https://cdn.prod.website-files.com/6aaad679fdb9d914f7f5203c/6ab393770c697e34bcc4e4fb_Vertical6-p-800.jpg",
+      "local": "assets/cdn.prod.website-files.com/6aaad679fdb9d914f7f5203c/6ab393770c697e34bcc4e4fb_Vertical6-p-800.jpg",
+      "bytes": 99634
+    },
+    {
+      "url": "https://cdn.prod.website-files.com/6aaad679fdb9d914f7f5203c/6ab393770c697e34bcc4e4fb_Vertical6-p-1080.jpg",
+      "local": "assets/cdn.prod.website-files.com/6aaad679fdb9d914f7f5203c/6ab393770c697e34bcc4e4fb_Vertical6-p-1080.jpg",
+      "bytes": 163203
+    },
+    {
+      "url": "https://cdn.prod.website-files.com/6aaad679fdb9d914f7f5203c/6ab393770c697e34bcc4e4fb_Vertical6-p-1600.jpg",
+      "local": "assets/cdn.prod.website-files.com/6aaad679fdb9d914f7f5203c/6ab393770c697e34bcc4e4fb_Vertical6-p-1600.jpg",
+      "bytes": 320012
+    },
+    {
+      "url": "https://cdn.prod.website-files.com/6aaad679fdb9d914f7f5203c/6ab393770c697e34bcc4e4fb_Vertical6-p-2000.jpg",
+      "local": "assets/cdn.prod.website-files.com/6aaad679fdb9d914f7f5203c/6ab393770c697e34bcc4e4fb_Vertical6-p-2000.jpg",
+      "bytes": 472688
+    },
+    {
+      "url": "https://cdn.prod.website-files.com/6aaad679fdb9d914f7f5203c/6ab393770c697e34bcc4e4fb_Vertical6-p-2600.jpg",
+      "local": "assets/cdn.prod.website-files.com/6aaad679fdb9d914f7f5203c/6ab393770c697e34bcc4e4fb_Vertical6-p-2600.jpg",
+      "bytes": 737496
+    },
+    {
+      "url": "https://cdn.prod.website-files.com/6aaad679fdb9d914f7f5203c/6ab392697fe7cc9c077d1bb5_HeyGluco_2_hover.jpg",
+      "local": "assets/cdn.prod.website-files.com/6aaad679fdb9d914f7f5203c/6ab392697fe7cc9c077d1bb5_HeyGluco_2_hover.jpg",
+      "bytes": 274746
+    },
+    {
+      "url": "https://cdn.prod.website-files.com/6aaad679fdb9d914f7f5203c/6ab392697fe7cc9c077d1bb5_HeyGluco_2_hover-p-500.jpg",
+      "local": "assets/cdn.prod.website-files.com/6aaad679fdb9d914f7f5203c/6ab392697fe7cc9c077d1bb5_HeyGluco_2_hover-p-500.jpg",
+      "bytes": 26615
+    },
+    {
+      "url": "https://cdn.prod.website-files.com/6aaad679fdb9d914f7f5203c/6ab392697fe7cc9c077d1bb5_HeyGluco_2_hover-p-800.jpg",
+      "local": "assets/cdn.prod.website-files.com/6aaad679fdb9d914f7f5203c/6ab392697fe7cc9c077d1bb5_HeyGluco_2_hover-p-800.jpg",
+      "bytes": 59166
+    },
+    {
+      "url": "https://cdn.prod.website-files.com/6aaad679fdb9d914f7f5203c/6ab392697fe7cc9c077d1bb5_HeyGluco_2_hover-p-1080.jpg",
+      "local": "assets/cdn.prod.website-files.com/6aaad679fdb9d914f7f5203c/6ab392697fe7cc9c077d1bb5_HeyGluco_2_hover-p-1080.jpg",
+      "bytes": 103079
+    },
+    {
+      "url": "https://cdn.prod.website-files.com/6aaad679fdb9d914f7f5203c/6ab266d33e964df940c04833_HeyGluco.png",
+      "local": "assets/cdn.prod.website-files.com/6aaad679fdb9d914f7f5203c/6ab266d33e964df940c04833_HeyGluco.png",
+      "bytes": 47480
+    },
+    {
+      "url": "https://cdn.prod.website-files.com/6aaad679fdb9d914f7f5203c/6ab266d33e964df940c04833_HeyGluco-p-500.png",
+      "local": "assets/cdn.prod.website-files.com/6aaad679fdb9d914f7f5203c/6ab266d33e964df940c04833_HeyGluco-p-500.png",
+      "bytes": 10350
+    },
+    {
+      "url": "https://cdn.prod.website-files.com/6aaad679fdb9d914f7f5203c/6ab266d33e964df940c04833_HeyGluco-p-800.png",
+      "local": "assets/cdn.prod.website-files.com/6aaad679fdb9d914f7f5203c/6ab266d33e964df940c04833_HeyGluco-p-800.png",
+      "bytes": 16238
+    },
+    {
+      "url": "https://cdn.prod.website-files.com/6aaad679fdb9d914f7f5203c/6ab270be80849a0a23faa24a_6ab2707cc2a53666310f52d2_Bagel_2_hover.jpeg",
+      "local": "assets/cdn.prod.website-files.com/6aaad679fdb9d914f7f5203c/6ab270be80849a0a23faa24a_6ab2707cc2a53666310f52d2_Bagel_2_hover.jpeg",
+      "bytes": 558578
+    },
+    {
+      "url": "https://cdn.prod.website-files.com/6aaad679fdb9d914f7f5203c/6ab270be80849a0a23faa24d_6ab27078c47da30c0af6b000_Bagel_1.jpeg",
+      "local": "assets/cdn.prod.website-files.com/6aaad679fdb9d914f7f5203c/6ab270be80849a0a23faa24d_6ab27078c47da30c0af6b000_Bagel_1.jpeg",
+      "bytes": 592678
+    },
+    {
+      "url": "https://cdn.prod.website-files.com/6aaad679fdb9d914f7f5203c/6ab2675e0b996d1415be46a3_The%20Bagel%20Bar.png",
+      "local": "assets/cdn.prod.website-files.com/6aaad679fdb9d914f7f5203c/6ab2675e0b996d1415be46a3_The_Bagel_Bar.png",
+      "bytes": 38853
+    },
+    {
+      "url": "https://cdn.prod.website-files.com/6aaad679fdb9d914f7f5203c/6ab2675e0b996d1415be46a3_The%20Bagel%20Bar-p-500.png",
+      "local": "assets/cdn.prod.website-files.com/6aaad679fdb9d914f7f5203c/6ab2675e0b996d1415be46a3_The_Bagel_Bar-p-500.png",
+      "bytes": 7499
+    },
+    {
+      "url": "https://cdn.prod.website-files.com/6aaad679fdb9d914f7f5203c/6ab2675e0b996d1415be46a3_The%20Bagel%20Bar-p-800.png",
+      "local": "assets/cdn.prod.website-files.com/6aaad679fdb9d914f7f5203c/6ab2675e0b996d1415be46a3_The_Bagel_Bar-p-800.png",
+      "bytes": 12889
+    },
+    {
+      "url": "https://cdn.prod.website-files.com/6aaad679fdb9d914f7f5203c/6ab2723d53bb370f04afa391_6ab2722d77656a8e8b50e941_Tanti_2_hover.jpeg",
+      "local": "assets/cdn.prod.website-files.com/6aaad679fdb9d914f7f5203c/6ab2723d53bb370f04afa391_6ab2722d77656a8e8b50e941_Tanti_2_hover.jpeg",
+      "bytes": 1023487
+    },
+    {
+      "url": "https://cdn.prod.website-files.com/6aaad679fdb9d914f7f5203c/6ab2723d53bb370f04afa38a_6ab2722877656a8e8b50e7c0_Tanti_1.jpeg",
+      "local": "assets/cdn.prod.website-files.com/6aaad679fdb9d914f7f5203c/6ab2723d53bb370f04afa38a_6ab2722877656a8e8b50e7c0_Tanti_1.jpeg",
+      "bytes": 523890
+    },
+    {
+      "url": "https://cdn.prod.website-files.com/6aaad679fdb9d914f7f5203c/6ab266e293685f22fedc573a_Tanti%20Maria.png",
+      "local": "assets/cdn.prod.website-files.com/6aaad679fdb9d914f7f5203c/6ab266e293685f22fedc573a_Tanti_Maria.png",
+      "bytes": 118713
+    },
+    {
+      "url": "https://cdn.prod.website-files.com/6aaad679fdb9d914f7f5203c/6ab266e293685f22fedc573a_Tanti%20Maria-p-500.png",
+      "local": "assets/cdn.prod.website-files.com/6aaad679fdb9d914f7f5203c/6ab266e293685f22fedc573a_Tanti_Maria-p-500.png",
+      "bytes": 26392
+    },
+    {
+      "url": "https://cdn.prod.website-files.com/6aaad679fdb9d914f7f5203c/6ab266e293685f22fedc573a_Tanti%20Maria-p-800.png",
+      "local": "assets/cdn.prod.website-files.com/6aaad679fdb9d914f7f5203c/6ab266e293685f22fedc573a_Tanti_Maria-p-800.png",
+      "bytes": 46885
+    },
+    {
+      "url": "https://cdn.prod.website-files.com/6aaad679fdb9d914f7f5203c/6ab2723d53bb370f04afa375_6ab27223e0afaf640fd855d7_Munchies_2_hover.jpeg",
+      "local": "assets/cdn.prod.website-files.com/6aaad679fdb9d914f7f5203c/6ab2723d53bb370f04afa375_6ab27223e0afaf640fd855d7_Munchies_2_hover.jpeg",
+      "bytes": 431873
+    },
+    {
+      "url": "https://cdn.prod.website-files.com/6aaad679fdb9d914f7f5203c/6ab2723d53bb370f04afa381_6ab2721e4694c5c1d617273d_Munchies_1.jpeg",
+      "local": "assets/cdn.prod.website-files.com/6aaad679fdb9d914f7f5203c/6ab2723d53bb370f04afa381_6ab2721e4694c5c1d617273d_Munchies_1.jpeg",
+      "bytes": 582079
+    },
+    {
+      "url": "https://cdn.prod.website-files.com/6aaad679fdb9d914f7f5203c/6ab26718a85417b42d23712f_Munchies%20%26%20Cream.png",
+      "local": "assets/cdn.prod.website-files.com/6aaad679fdb9d914f7f5203c/6ab26718a85417b42d23712f_Munchies_Cream.png",
+      "bytes": 105084
+    },
+    {
+      "url": "https://cdn.prod.website-files.com/6aaad679fdb9d914f7f5203c/6ab26718a85417b42d23712f_Munchies%20%26%20Cream-p-500.png",
+      "local": "assets/cdn.prod.website-files.com/6aaad679fdb9d914f7f5203c/6ab26718a85417b42d23712f_Munchies_Cream-p-500.png",
+      "bytes": 23314
+    },
+    {
+      "url": "https://cdn.prod.website-files.com/6aaad679fdb9d914f7f5203c/6ab26718a85417b42d23712f_Munchies%20%26%20Cream-p-800.png",
+      "local": "assets/cdn.prod.website-files.com/6aaad679fdb9d914f7f5203c/6ab26718a85417b42d23712f_Munchies_Cream-p-800.png",
+      "bytes": 40378
+    },
+    {
+      "url": "https://cdn.prod.website-files.com/6aaad679fdb9d914f7f5203c/6ab270be80849a0a23faa29e_6ab27093a089e1fd370a7310_MVP_Thumbnail2_hover.jpeg",
+      "local": "assets/cdn.prod.website-files.com/6aaad679fdb9d914f7f5203c/6ab270be80849a0a23faa29e_6ab27093a089e1fd370a7310_MVP_Thumbnail2_hover.jpeg",
+      "bytes": 685049
+    },
+    {
+      "url": "https://cdn.prod.website-files.com/6aaad679fdb9d914f7f5203c/6ab270be80849a0a23faa284_6ab270907f6e9d96146209a1_MVP_Thumbnail1.jpeg",
+      "local": "assets/cdn.prod.website-files.com/6aaad679fdb9d914f7f5203c/6ab270be80849a0a23faa284_6ab270907f6e9d96146209a1_MVP_Thumbnail1.jpeg",
+      "bytes": 450851
+    },
+    {
+      "url": "https://cdn.prod.website-files.com/6aaad679fdb9d914f7f5203c/6ab26733f2ee3f3da2d70eeb_MVP.png",
+      "local": "assets/cdn.prod.website-files.com/6aaad679fdb9d914f7f5203c/6ab26733f2ee3f3da2d70eeb_MVP.png",
+      "bytes": 167815
+    },
+    {
+      "url": "https://cdn.prod.website-files.com/6aaad679fdb9d914f7f5203c/6ab26733f2ee3f3da2d70eeb_MVP-p-500.png",
+      "local": "assets/cdn.prod.website-files.com/6aaad679fdb9d914f7f5203c/6ab26733f2ee3f3da2d70eeb_MVP-p-500.png",
+      "bytes": 29751
+    },
+    {
+      "url": "https://cdn.prod.website-files.com/6aaad679fdb9d914f7f5203c/6ab26733f2ee3f3da2d70eeb_MVP-p-800.png",
+      "local": "assets/cdn.prod.website-files.com/6aaad679fdb9d914f7f5203c/6ab26733f2ee3f3da2d70eeb_MVP-p-800.png",
+      "bytes": 58978
+    },
+    {
+      "url": "https://cdn.prod.website-files.com/6aaad679fdb9d914f7f5203c/6ab2723d53bb370f04afa372_6ab2723985afb9378f444d8b_YumYum_2_hover.jpeg",
+      "local": "assets/cdn.prod.website-files.com/6aaad679fdb9d914f7f5203c/6ab2723d53bb370f04afa372_6ab2723985afb9378f444d8b_YumYum_2_hover.jpeg",
+      "bytes": 413357
+    },
+    {
+      "url": "https://cdn.prod.website-files.com/6aaad679fdb9d914f7f5203c/6ab2723d53bb370f04afa37d_6ab272335c44422412d81fb1_YumYum_1.jpeg",
+      "local": "assets/cdn.prod.website-files.com/6aaad679fdb9d914f7f5203c/6ab2723d53bb370f04afa37d_6ab272335c44422412d81fb1_YumYum_1.jpeg",
+      "bytes": 262269
+    },
+    {
+      "url": "https://cdn.prod.website-files.com/6aaad679fdb9d914f7f5203c/6ab266f1e1ea593718edc309_YumYum.png",
+      "local": "assets/cdn.prod.website-files.com/6aaad679fdb9d914f7f5203c/6ab266f1e1ea593718edc309_YumYum.png",
+      "bytes": 52861
+    },
+    {
+      "url": "https://cdn.prod.website-files.com/6aaad679fdb9d914f7f5203c/6ab266f1e1ea593718edc309_YumYum-p-500.png",
+      "local": "assets/cdn.prod.website-files.com/6aaad679fdb9d914f7f5203c/6ab266f1e1ea593718edc309_YumYum-p-500.png",
+      "bytes": 9456
+    },
+    {
+      "url": "https://cdn.prod.website-files.com/6aaad679fdb9d914f7f5203c/6ab266f1e1ea593718edc309_YumYum-p-800.png",
+      "local": "assets/cdn.prod.website-files.com/6aaad679fdb9d914f7f5203c/6ab266f1e1ea593718edc309_YumYum-p-800.png",
+      "bytes": 16035
+    },
+    {
+      "url": "https://cdn.prod.website-files.com/6aaad679fdb9d914f7f52049/6aaad679fdb9d914f7f52071_Brand%20strategy.json",
+      "local": "assets/cdn.prod.website-files.com/6aaad679fdb9d914f7f52049/6aaad679fdb9d914f7f52071_Brand_strategy.json",
+      "bytes": 31764
+    },
+    {
+      "url": "https://cdn.prod.website-files.com/6aaad679fdb9d914f7f52049/6aaad679fdb9d914f7f52076_Brand%20Identity.json",
+      "local": "assets/cdn.prod.website-files.com/6aaad679fdb9d914f7f52049/6aaad679fdb9d914f7f52076_Brand_Identity.json",
+      "bytes": 19120
+    },
+    {
+      "url": "https://cdn.prod.website-files.com/6aaad679fdb9d914f7f52049/6aaad679fdb9d914f7f52079_Web%20design.json",
+      "local": "assets/cdn.prod.website-files.com/6aaad679fdb9d914f7f52049/6aaad679fdb9d914f7f52079_Web_design.json",
+      "bytes": 28352
+    },
+    {
+      "url": "https://cdn.prod.website-files.com/6aaad679fdb9d914f7f52049/6aaad679fdb9d914f7f5207a_Illustration.json",
+      "local": "assets/cdn.prod.website-files.com/6aaad679fdb9d914f7f52049/6aaad679fdb9d914f7f5207a_Illustration.json",
+      "bytes": 28305
+    },
+    {
+      "url": "https://cdn.prod.website-files.com/6aaad679fdb9d914f7f52049/6aaad679fdb9d914f7f52078_Motion%20Design.json",
+      "local": "assets/cdn.prod.website-files.com/6aaad679fdb9d914f7f52049/6aaad679fdb9d914f7f52078_Motion_Design.json",
+      "bytes": 25341
+    },
+    {
+      "url": "https://cdn.prod.website-files.com/6aaad679fdb9d914f7f52049/6aaad679fdb9d914f7f52077_Packaging.json",
+      "local": "assets/cdn.prod.website-files.com/6aaad679fdb9d914f7f52049/6aaad679fdb9d914f7f52077_Packaging.json",
+      "bytes": 38110
+    },
+    {
+      "url": "https://cdn.prod.website-files.com/6aaad679fdb9d914f7f52049/6aaad679fdb9d914f7f5207b_Art%20Direction.json",
+      "local": "assets/cdn.prod.website-files.com/6aaad679fdb9d914f7f52049/6aaad679fdb9d914f7f5207b_Art_Direction.json",
+      "bytes": 31520
+    },
+    {
+      "url": "https://cdn.prod.website-files.com/6aaad679fdb9d914f7f5203c/6ab3d538dbdbc6a5f1d1d3f4_Rux.jpg",
+      "local": "assets/cdn.prod.website-files.com/6aaad679fdb9d914f7f5203c/6ab3d538dbdbc6a5f1d1d3f4_Rux.jpg",
+      "bytes": 327751
+    },
+    {
+      "url": "https://cdn.prod.website-files.com/6aaad679fdb9d914f7f5203c/6ab3d538dbdbc6a5f1d1d3f4_Rux-p-500.jpg",
+      "local": "assets/cdn.prod.website-files.com/6aaad679fdb9d914f7f5203c/6ab3d538dbdbc6a5f1d1d3f4_Rux-p-500.jpg",
+      "bytes": 26438
+    },
+    {
+      "url": "https://cdn.prod.website-files.com/6aaad679fdb9d914f7f5203c/6ab3d1f99d28cf11d2e8f501_luiza.jpg",
+      "local": "assets/cdn.prod.website-files.com/6aaad679fdb9d914f7f5203c/6ab3d1f99d28cf11d2e8f501_luiza.jpg",
+      "bytes": 313322
+    },
+    {
+      "url": "https://cdn.prod.website-files.com/6aaad679fdb9d914f7f5203c/6ab3d1f99d28cf11d2e8f501_luiza-p-500.jpg",
+      "local": "assets/cdn.prod.website-files.com/6aaad679fdb9d914f7f5203c/6ab3d1f99d28cf11d2e8f501_luiza-p-500.jpg",
+      "bytes": 35366
+    },
+    {
+      "url": "https://cdn.prod.website-files.com/6aaad679fdb9d914f7f5203c/6ab3d5ec9cfd634776e95758_Vlad.jpg",
+      "local": "assets/cdn.prod.website-files.com/6aaad679fdb9d914f7f5203c/6ab3d5ec9cfd634776e95758_Vlad.jpg",
+      "bytes": 265274
+    },
+    {
+      "url": "https://cdn.prod.website-files.com/6aaad679fdb9d914f7f5203c/6ab3d5ec9cfd634776e95758_Vlad-p-500.jpg",
+      "local": "assets/cdn.prod.website-files.com/6aaad679fdb9d914f7f5203c/6ab3d5ec9cfd634776e95758_Vlad-p-500.jpg",
+      "bytes": 28581
+    },
+    {
+      "url": "https://cdn.prod.website-files.com/6aaad679fdb9d914f7f5203c/6ab3d72a667c6ab560a03d5b_Ionut.jpg",
+      "local": "assets/cdn.prod.website-files.com/6aaad679fdb9d914f7f5203c/6ab3d72a667c6ab560a03d5b_Ionut.jpg",
+      "bytes": 176578
+    },
+    {
+      "url": "https://cdn.prod.website-files.com/6aaad679fdb9d914f7f5203c/6ab3d72a667c6ab560a03d5b_Ionut-p-500.jpg",
+      "local": "assets/cdn.prod.website-files.com/6aaad679fdb9d914f7f5203c/6ab3d72a667c6ab560a03d5b_Ionut-p-500.jpg",
+      "bytes": 23227
+    },
+    {
+      "url": "https://cdn.prod.website-files.com/6aaad679fdb9d914f7f5203c/6ab3d7f19cfd634776eaf212_Monica.jpg",
+      "local": "assets/cdn.prod.website-files.com/6aaad679fdb9d914f7f5203c/6ab3d7f19cfd634776eaf212_Monica.jpg",
+      "bytes": 324443
+    },
+    {
+      "url": "https://cdn.prod.website-files.com/6aaad679fdb9d914f7f5203c/6ab3d7f19cfd634776eaf212_Monica-p-500.jpg",
+      "local": "assets/cdn.prod.website-files.com/6aaad679fdb9d914f7f5203c/6ab3d7f19cfd634776eaf212_Monica-p-500.jpg",
+      "bytes": 29627
+    },
+    {
+      "url": "https://cdn.prod.website-files.com/6aaad679fdb9d914f7f52049/6aaad679fdb9d914f7f52067_footer-texture.svg",
+      "local": "assets/cdn.prod.website-files.com/6aaad679fdb9d914f7f52049/6aaad679fdb9d914f7f52067_footer-texture.svg",
+      "bytes": 25746
+    },
+    {
+      "url": "https://d3e54v103j8qbb.cloudfront.net/js/jquery-3.5.1.min.dc5e7f18c8.js?site=6aaad679fdb9d914f7f52049",
+      "local": "assets/d3e54v103j8qbb.cloudfront.net/js/jquery-3.5.1.min.dc5e7f18c8.js",
+      "bytes": 89476
+    },
+    {
+      "url": "https://cdn.prod.website-files.com/6aaad679fdb9d914f7f52049/js/webflow.schunk.6b343d7253fa0d10.js",
+      "local": "assets/cdn.prod.website-files.com/6aaad679fdb9d914f7f52049/js/webflow.schunk.6b343d7253fa0d10.js",
+      "bytes": 304841
+    },
+    {
+      "url": "https://cdn.prod.website-files.com/6aaad679fdb9d914f7f52049/js/webflow.schunk.5492a5754ae0e558.js",
+      "local": "assets/cdn.prod.website-files.com/6aaad679fdb9d914f7f52049/js/webflow.schunk.5492a5754ae0e558.js",
+      "bytes": 35587
+    },
+    {
+      "url": "https://cdn.prod.website-files.com/6aaad679fdb9d914f7f52049/js/webflow.0f9afed3.4a5b0d900d796527.js",
+      "local": "assets/cdn.prod.website-files.com/6aaad679fdb9d914f7f52049/js/webflow.0f9afed3.4a5b0d900d796527.js",
+      "bytes": 21475
+    },
+    {
+      "url": "https://cdn.prod.website-files.com/gsap/3.15.0/gsap.min.js",
+      "local": "assets/cdn.prod.website-files.com/gsap/3.15.0/gsap.min.js",
+      "bytes": 72927
+    },
+    {
+      "url": "https://cdn.prod.website-files.com/gsap/3.15.0/SplitText.min.js",
+      "local": "assets/cdn.prod.website-files.com/gsap/3.15.0/SplitText.min.js",
+      "bytes": 7732
+    },
+    {
+      "url": "https://cdn.prod.website-files.com/gsap/3.15.0/ScrollTrigger.min.js",
+      "local": "assets/cdn.prod.website-files.com/gsap/3.15.0/ScrollTrigger.min.js",
+      "bytes": 44575
+    },
+    {
+      "url": "https://cdn.prod.website-files.com/gsap/3.15.0/DrawSVGPlugin.min.js",
+      "local": "assets/cdn.prod.website-files.com/gsap/3.15.0/DrawSVGPlugin.min.js",
+      "bytes": 4351
+    },
+    {
+      "url": "https://cdn.prod.website-files.com/gsap/3.15.0/MotionPathPlugin.min.js",
+      "local": "assets/cdn.prod.website-files.com/gsap/3.15.0/MotionPathPlugin.min.js",
+      "bytes": 22002
+    },
+    {
+      "url": "https://cdn.prod.website-files.com/gsap/3.15.0/CustomEase.min.js",
+      "local": "assets/cdn.prod.website-files.com/gsap/3.15.0/CustomEase.min.js",
+      "bytes": 7143
+    },
+    {
+      "url": "https://cdn.prod.website-files.com/gsap/3.15.0/CustomBounce.min.js",
+      "local": "assets/cdn.prod.website-files.com/gsap/3.15.0/CustomBounce.min.js",
+      "bytes": 2068
+    },
+    {
+      "url": "https://cdn.jsdelivr.net/npm/lenis@1.1.20/dist/lenis.min.js",
+      "local": "assets/cdn.jsdelivr.net/npm/lenis_1.1.20/dist/lenis.min.js",
+      "bytes": 14242
+    },
+    {
+      "url": "https://cdn.prod.website-files.com/6aaad679fdb9d914f7f52049/6aaad679fdb9d914f7f52054_NeueMontreal-Medium.otf",
+      "local": "assets/cdn.prod.website-files.com/6aaad679fdb9d914f7f52049/6aaad679fdb9d914f7f52054_NeueMontreal-Medium.otf",
+      "bytes": 41940
+    },
+    {
+      "url": "https://cdn.prod.website-files.com/6aaad679fdb9d914f7f52049/6aaad679fdb9d914f7f52053_NeueMontreal-Regular.otf",
+      "local": "assets/cdn.prod.website-files.com/6aaad679fdb9d914f7f52049/6aaad679fdb9d914f7f52053_NeueMontreal-Regular.otf",
+      "bytes": 40516
+    },
+    {
+      "url": "https://cdn.prod.website-files.com/6aaad679fdb9d914f7f52049/6aaad679fdb9d914f7f52051_MDNichromeTest-Bold.woff",
+      "local": "assets/cdn.prod.website-files.com/6aaad679fdb9d914f7f52049/6aaad679fdb9d914f7f52051_MDNichromeTest-Bold.woff",
+      "bytes": 8044
+    },
+    {
+      "url": "https://cdn.prod.website-files.com/6aaad679fdb9d914f7f52049/6aaad679fdb9d914f7f52052_MDNichromeTest-Dark.woff",
+      "local": "assets/cdn.prod.website-files.com/6aaad679fdb9d914f7f52049/6aaad679fdb9d914f7f52052_MDNichromeTest-Dark.woff",
+      "bytes": 7508
+    },
+    {
+      "url": "https://d3e54v103j8qbb.cloudfront.net/img/webflow-badge-icon-d2.89e12c322e.svg",
+      "local": "assets/d3e54v103j8qbb.cloudfront.net/img/webflow-badge-icon-d2.89e12c322e.svg",
+      "bytes": 421
+    },
+    {
+      "url": "https://d3e54v103j8qbb.cloudfront.net/img/webflow-badge-text-d2.c82cec3b78.svg",
+      "local": "assets/d3e54v103j8qbb.cloudfront.net/img/webflow-badge-text-d2.c82cec3b78.svg",
+      "bytes": 9912
+    }
+  ],
+  "failed": [],
+  "skipped": [
+    "https://cdn.prod.website-files.com/6a7d9d7d7c99784ba2cac874%2F6a7db9b17a581584f4171aad_Hero_poster.0000000.jpg&quot;",
+    "https://cdn.prod.website-files.com/6aaad679fdb9d914f7f52049%2F6ab26381b5a759b6db4cec12_Shot%201_poster.0000000.jpg&quot;",
+    "https://cdn.prod.website-files.com/6aaad679fdb9d914f7f52049%2F6ab263f29cc7204d5832b66d_Shot%203_poster.0000000.jpg&quot;",
+    "https://two26.studio/"
+  ],
+  "blocked": [],
+  "remainingRemoteInHtml": []
+}

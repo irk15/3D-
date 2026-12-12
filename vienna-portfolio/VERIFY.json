@@ -1,0 +1,146 @@
+{
+  "date": "2026-12-06",
+  "localUrl": "http://localhost:8226/",
+  "source": "https://two26.studio/",
+  "loopIterations": 1,
+  "assets": {
+    "downloaded": 108,
+    "failed": 0,
+    "bytes": 27944758
+  },
+  "clone": {
+    "desktop": {
+      "localFailed": 0,
+      "remoteRequests": 0,
+      "pageErrors": 0,
+      "consoleErrorsUnique": [
+        "Error: <svg> attribute height: Expected length, \"auto\"."
+      ],
+      "gsap": "3.15.0",
+      "plugins": [
+        "ScrollTrigger",
+        "SplitText",
+        "DrawSVGPlugin",
+        "MotionPathPlugin",
+        "CustomEase",
+        "CustomBounce"
+      ],
+      "lenis": true,
+      "scrollTriggers": 12,
+      "splitTextNodes": 302,
+      "lenisLimit": 12203,
+      "videos": 7,
+      "fonts": [
+        "webflow-icons:unloaded",
+        "Mdnichrometest:loaded",
+        "Mdnichrometest Dark:loaded",
+        "Neuemontreal:loaded",
+        "Neuemontreal:loaded"
+      ],
+      "canvases": 0
+    },
+    "mobile": {
+      "localFailed": 0,
+      "remoteRequests": 0,
+      "pageErrors": 0,
+      "consoleErrorsUnique": [
+        "Error: <svg> attribute height: Expected length, \"auto\"."
+      ],
+      "gsap": "3.15.0",
+      "plugins": [
+        "ScrollTrigger",
+        "SplitText",
+        "DrawSVGPlugin",
+        "MotionPathPlugin",
+        "CustomEase",
+        "CustomBounce"
+      ],
+      "lenis": true,
+      "scrollTriggers": 12,
+      "splitTextNodes": 302,
+      "lenisLimit": 11257,
+      "videos": 7,
+      "fonts": [
+        "webflow-icons:unloaded",
+        "Mdnichrometest:loaded",
+        "Mdnichrometest Dark:loaded",
+        "Neuemontreal:loaded",
+        "Neuemontreal:loaded"
+      ],
+      "canvases": 0
+    }
+  },
+  "sourceParity": {
+    "desktop": {
+      "localFailed": 0,
+      "remoteRequests": 58,
+      "pageErrors": 0,
+      "consoleErrorsUnique": [
+        "Error: <svg> attribute height: Expected length, \"auto\"."
+      ],
+      "gsap": "3.15.0",
+      "plugins": [
+        "ScrollTrigger",
+        "SplitText",
+        "DrawSVGPlugin",
+        "MotionPathPlugin",
+        "CustomEase",
+        "CustomBounce"
+      ],
+      "lenis": true,
+      "scrollTriggers": 12,
+      "splitTextNodes": 302,
+      "lenisLimit": 12203,
+      "videos": 7,
+      "fonts": [
+        "webflow-icons:unloaded",
+        "Mdnichrometest:loaded",
+        "Mdnichrometest Dark:loaded",
+        "Neuemontreal:loaded",
+        "Neuemontreal:loaded"
+      ],
+      "canvases": 0
+    },
+    "mobile": {
+      "localFailed": 0,
+      "remoteRequests": 58,
+      "pageErrors": 0,
+      "consoleErrorsUnique": [
+        "Error: <svg> attribute height: Expected length, \"auto\"."
+      ],
+      "gsap": "3.15.0",
+      "plugins": [
+        "ScrollTrigger",
+        "SplitText",
+        "DrawSVGPlugin",
+        "MotionPathPlugin",
+        "CustomEase",
+        "CustomBounce"
+      ],
+      "lenis": true,
+      "scrollTriggers": 12,
+      "splitTextNodes": 302,
+      "lenisLimit": 11257,
+      "videos": 7,
+      "fonts": [
+        "webflow-icons:unloaded",
+        "Mdnichrometest:loaded",
+        "Mdnichrometest Dark:loaded",
+        "Neuemontreal:loaded",
+        "Neuemontreal:loaded"
+      ],
+      "canvases": 0
+    }
+  },
+  "interactions": {
+    "faqAccordion": "opens",
+    "contactModal": "contact-page is-active",
+    "cardHover": "hover image swaps, loads locally",
+    "badResponses": 0,
+    "pageErrors": 0
+  },
+  "notes": [
+    "Console error <svg> height=auto (x17) is emitted identically by the live site (Webflow markup), not a clone defect.",
+    "Fixed-offset lenis.scrollTo screenshots at 10/20/30/45/60/75% are visually identical source vs clone (see _verify/)."
+  ]
+}

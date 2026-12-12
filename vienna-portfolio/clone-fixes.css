@@ -1,0 +1,51 @@
+/* local clone compatibility fixes + Vienna content fit */
+
+/* About paragraph: fit inside the pinned 100svh section, centered, never cut off */
+.section-about-wrapper {
+  box-sizing: border-box;
+  padding: 0 4vw;
+  justify-content: center !important;
+  align-items: center !important;
+}
+.about-pinned {
+  box-sizing: border-box;
+  width: min(1280px, 100%) !important;
+  max-width: 100%;
+  padding: 3.2em 0;
+  grid-row-gap: 1em !important;
+  grid-column-gap: 1em !important;
+}
+.about-para {
+  max-width: 100% !important;
+  font-size: clamp(26px, min(3.7vw, 7.8svh), 72px) !important;
+  line-height: 1.1 !important;
+  letter-spacing: -0.02em !important;
+  text-wrap: balance;
+  overflow-wrap: normal;
+  word-break: normal;
+  hyphens: none;
+}
+
+@media screen and (max-width: 991px) {
+  .about-para { font-size: clamp(26px, min(5.9vw, 6.8svh), 52px) !important; }
+}
+@media screen and (max-width: 767px) {
+  .about-para { font-size: clamp(23px, min(7.1vw, 6.2svh), 41px) !important; }
+}
+@media screen and (max-width: 479px) {
+  .about-para { font-size: clamp(22px, min(7.6vw, 5.5svh), 33px) !important; }
+}
+
+/* Pills: overlap only the paragraph's edges (top-right and bottom corners) so words stay readable */
+
+/* Palette C: violet + lime on warm sand */
+:root { --pal-lime: #B8F04A; --pal-coral: #FF7A59; --pal-ink: #14102B; }
+.about-pill.first { background-color: var(--pal-lime) !important; color: var(--pal-ink) !important; }
+.about-pill.second { background-color: var(--pal-coral) !important; color: var(--pal-ink) !important; }
+::selection { background: var(--pal-lime); color: var(--pal-ink); }
+
+/* readable pill labels */
+.about-pill, .about-pill * { font-weight: 600 !important; letter-spacing: 0 !important; }
+.about-pill.first, .about-pill.first *, .about-pill.second, .about-pill.second * { color: #14102B !important; }
+.about-pill.third, .about-pill.third * { color: #FFFFFF !important; }
+.about-pill { box-shadow: 0 6px 18px rgba(20,16,43,.18); }

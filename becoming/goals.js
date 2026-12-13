@@ -66,6 +66,6 @@ const baseHome=home;
 home=function(){baseHome();
   strip.replaceChildren(...Object.entries(PATHS).map(([k,p])=>{const b=el('button','card');
     b.append(el('b','',k==='french'?`${Math.max(0,daysLeft())}d`:`${count(k)}/${p.do.length}`),el('span','',k==='french'?'to CLB 7':p.title));
-    b.onclick=()=>{path=k;[...$('nav').children][1].click()};return b}))};
-$('nav').children[1].addEventListener('click',goals);
+    b.onclick=()=>{path=k;[...$('nav').children][2].click()};return b}))};
+$('nav').children[2].addEventListener('click',goals);
 home();

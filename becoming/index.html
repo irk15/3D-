@@ -165,7 +165,7 @@ function row(dot,title,desc,right,fn){
 }
 
 /* tabs */
-['today','goals','vision','sounds','proof'].forEach((id,n)=>{const b=document.createElement('button');b.textContent=['Today','Goals','Vision','Sounds','Proof'][n];b.onclick=()=>{
+['today','guide','goals','vision','proof'].forEach((id,n)=>{const b=document.createElement('button');b.textContent=['Today','Guide','Goals','Vision','Proof'][n];b.onclick=()=>{
   document.querySelectorAll('.view').forEach(v=>v.classList.toggle('on',v.id==='v-'+id));
   [...$('nav').children].forEach(c=>c.classList.toggle('on',c===b));if(id==='today')home();if(id==='proof')proof()};if(!n)b.className='on';$('nav').append(b)});
 
@@ -280,5 +280,6 @@ requestAnimationFrame(draw);
 loops();home();proof();setInterval(()=>{if($('v-today').classList.contains('on'))home()},6e5);
 </script>
 <script src="goals.js"></script>
+<script src="guide.js"></script>
 </body>
 </html>

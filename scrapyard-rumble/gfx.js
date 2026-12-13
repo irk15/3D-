@@ -3,6 +3,7 @@ import * as THREE from 'three';
 import { mergeGeometries } from './vendor/three/BufferGeometryUtils.js';
 import { ARENA, CAR, SPAWNS, eulerYX, MAX_HP } from './sim.js';
 import { buildDetail } from './props.js';
+import { buildCarModel } from './carmodel.js';
 
 const TAU = Math.PI * 2;
 function canvasTex(size, draw, repeat, srgb = true, aniso = 8) {
@@ -162,24 +163,7 @@ export class Gfx {
   }
   // ---------- cars ----------
   buildCar(car) {
-    const root = new THREE.Group(), paint = new THREE.MeshPhysicalMaterial({ color: car.color, metalness: 0.55, roughness: 0.42, clearcoat: 0.7, clearcoatRoughness: 0.25, vertexColors: true, envMapIntensity: 1.1 });
-    const dark = new THREE.MeshStandardMaterial({ color: 0x15171a, roughness: 0.55, metalness: 0.8 }), glass = new THREE.MeshPhysicalMaterial({ color: 0x0b1118, roughness: 0.08, metalness: 0.9, vertexColors: true, envMapIntensity: 1.6 });
-    const mkBody = (w, h, l, sx, sy, sz, ox, oy, oz, taper) => { const g = new THREE.BoxGeometry(w, h, l, sx, sy, sz); const p = g.attributes.position; for (let i = 0; i < p.count; i++) { let x = p.getX(i), y = p.getY(i), z = p.getZ(i); if (taper) taper(p, i, x, y, z, w, h, l); } g.translate(ox, oy, oz); g.setAttribute('color', new THREE.BufferAttribute(new Float32Array(p.count * 3).fill(1), 3)); g.computeVertexNormals(); return g; };
-    const lower = mkBody(1.76, 0.66, 4.3, 8, 3, 18, 0, -0.02, 0, (p, i, x, y, z, w, h, l) => { const ty = (y + h / 2) / h; const f = 1 - 0.1 * ty; p.setX(i, x * f); if (z > 1.0 && y > 0) p.setY(i, y - (z - 1.0) * 0.17); if (z < -1.4 && y > 0) p.setY(i, y - (-1.4 - z) * 0.1); if (Math.abs(z) > 2.0) p.setX(i, p.getX(i) * (1 - (Math.abs(z) - 2.0) * 0.08)); });
-    const cab = mkBody(1.5, 0.5, 2.0, 6, 3, 8, 0, 0.55, -0.35, (p, i, x, y, z, w, h, l) => { const ty = (y + h / 2) / h; p.setX(i, x * (1 - 0.2 * ty)); p.setZ(i, z * (1 - 0.18 * ty) - (z > 0 ? 0 : 0)); });
-    const body = new THREE.Mesh(lower, paint), cabin = new THREE.Mesh(cab, glass); body.castShadow = cabin.castShadow = true; root.add(body, cabin);
-    const roof = new THREE.Mesh(new THREE.BoxGeometry(1.14, 0.07, 1.42), paint.clone()); roof.material.vertexColors = false; roof.position.set(0, 0.83, -0.35); roof.castShadow = true; root.add(roof);
-    const add = (geo, mat, x, y, z, rx = 0, ry = 0) => { const m = new THREE.Mesh(geo, mat); m.position.set(x, y, z); m.rotation.set(rx, ry, 0); m.castShadow = true; root.add(m); return m; };
-    add(new THREE.BoxGeometry(2.05, 0.3, 0.38), dark, 0, -0.18, 2.2); add(new THREE.BoxGeometry(2.0, 0.26, 0.34), dark, 0, -0.18, -2.2);
-    for (const sx of [-0.7, 0, 0.7]) add(new THREE.ConeGeometry(0.13, 0.55, 6), dark, sx, -0.16, 2.55, Math.PI / 2);
-    for (const sx of [-1, 1]) { add(new THREE.CylinderGeometry(0.06, 0.06, 0.95, 8), dark, sx * 0.55, 0.36, 1.85, Math.PI / 2); add(new THREE.BoxGeometry(0.1, 0.5, 0.9), dark, sx * 0.93, -0.12, 0, 0, 0); add(new THREE.CylinderGeometry(0.07, 0.07, 0.5, 8), dark, sx * 0.5, 0.1, -2.28, Math.PI / 2); }
-    const lamp = new THREE.MeshBasicMaterial({ color: 0xfff4d0, toneMapped: false }), tail = new THREE.MeshBasicMaterial({ color: 0xff2a1a, toneMapped: false });
-    for (const sx of [-0.62, 0.62]) { add(new THREE.BoxGeometry(0.34, 0.12, 0.05), lamp, sx, 0.0, 2.15); add(new THREE.BoxGeometry(0.34, 0.1, 0.05), tail, sx, 0.05, -2.16); }
-    const bar = add(new THREE.BoxGeometry(1.2, 0.09, 0.14), dark, 0, 0.9, -0.1); void bar;
-    // wheels
-    const wheels = [], tireGeo = new THREE.CylinderGeometry(CAR.wheelR, CAR.wheelR, 0.38, 20), tire = new THREE.MeshStandardMaterial({ color: 0x0c0c0d, roughness: 0.92 }), hub = new THREE.MeshStandardMaterial({ color: 0xb8bcc2, roughness: 0.35, metalness: 0.9 });
-    tireGeo.rotateZ(Math.PI / 2); const spokeGeo = new THREE.BoxGeometry(0.06, 0.5, 0.07);
-    for (let k = 0; k < 4; k++) { const steer = new THREE.Group(), spin = new THREE.Group(); const t = new THREE.Mesh(tireGeo, tire); t.castShadow = true; spin.add(t); for (let s = 0; s < 3; s++) { const sp = new THREE.Mesh(spokeGeo, hub); sp.rotation.x = s * Math.PI / 3; sp.position.x = k % 2 === 0 ? 0.2 : -0.2; spin.add(sp); } steer.add(spin); root.add(steer); wheels.push({ steer, spin }); }
+    const { root, body, cabin, paint, wheels } = buildCarModel(car);
     this.scene.add(root);
     const view = { car, root, body, cabin, paint, wheels, dent: [body, cabin].map(m => ({ mesh: m, orig: m.geometry.attributes.position.array.slice(), acc: new Float32Array(m.geometry.attributes.position.count), dirty: false })), smokeT: 0, pos: new THREE.Vector3(), quat: new THREE.Quaternion(), wasAlive: true };
     return view;

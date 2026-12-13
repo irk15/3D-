@@ -28,11 +28,14 @@ body{font-family:'Figtree',system-ui,sans-serif;font-weight:400;color:#6b4a17;ov
 .scene{position:absolute;inset:0;display:none}
 .bgw{position:absolute;inset:0;background:var(--bg);overflow:hidden}
 .ink{position:absolute;inset:0;pointer-events:none}
+/* layers on a card: painting, clip (0-1), petals (2), lettering (3) */
+.poster>canvas.fx{z-index:2}
+.poster>.ink{z-index:3}
 .poster{will-change:transform,opacity}
 .back{position:absolute;inset:-40px;background:var(--art) center/cover;filter:blur(30px) saturate(.8);opacity:.45}
 .poster{position:absolute;overflow:hidden;container-type:size;box-shadow:0 0 40px rgba(60,35,5,.22)}
 .poster>img.base,.poster canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
-.poster>video{position:absolute;inset:0;width:100%;height:100%;object-fit:fill;pointer-events:none;opacity:0;-webkit-mask-size:100% 100%;mask-size:100% 100%}
+.poster>video{position:absolute;inset:0;width:100%;height:100%;object-fit:fill;pointer-events:none;opacity:0}
 .tx{position:absolute;display:block;pointer-events:none;will-change:transform,opacity,clip-path}
 .shine{position:absolute;pointer-events:none;mix-blend-mode:screen;-webkit-mask-size:100% 100%;mask-size:100% 100%;background:linear-gradient(105deg,transparent 40%,#fff3c4 50%,transparent 60%) no-repeat;background-size:300% 100%}
 .pill[hidden]{display:none}
@@ -169,7 +172,7 @@ const SC=[
  spark:[R(272,785),R(885,460),R(960,610),R(330,700),R(1100,760),R(520,640),R(600,1880),R(820,1875),R(560,1920),R(722,2062),R(200,1050),R(1250,1100)],
  types:['title','title','date','line','line','line','line']}
 ];
-/* living paintings: one short clip per event, shown around the blank text panel.
+/* living paintings: one short clip per event, shown in full, with the lettering on its blank panel.
    Hosted by Higgsfield for now; if a clip cannot load, the still painting stays. */
 const HF='https://d8j0ntlcm91z4.cloudfront.net/user_355sPeGv3fZqoAzD3le366vLl4M/hf_';
 const CLIP={
@@ -255,10 +258,10 @@ const DRESS=(who,colours)=>GP(`<span>${who}</span>`,`<b>${colours}</b>`,'dress')
 /* box = [left, top, width, height] in % of the card: the blank panel of each painting */
 const SET={
 cover:{box:[19,24.5,62,32],u:.88,head:'#8a5f1c',body:'#23305a',accent:'#a9772c',html:W('kk','Together with their families')+TS('Archit',15)+W('sc','weds')+TS('Madhulika',14)+RL+WHEN('25 – 29 January 2027')},
-haldi:{box:[26,25,48,37],u:.98,head:'#23305a',body:'#2f3a63',accent:'#a9772c',html:TS('Haldi &amp;')+TS('Sangeet')+RL+WHEN('25 January','10 AM onwards')+DRESS('Dress code','Pastels &amp; Ice Blue')},
-mehendi:{box:[18,40,64,28],u:.78,head:'#8c1d52',body:'#5a2a12',accent:'#c4601a',html:TS('Mehendi &amp;')+TS('Gharoli')+RL+WHEN('25 January','3 PM onwards')+DRESS('Dress code','Bright &amp; Pop Colours')},
-wedding:{box:[25,32,50,34],u:1,head:'#6e1f2e',body:'#4d3511',accent:'#a9772c',html:TS('Wedding',13)+RL+WHEN('27 January','Baraat at 8 PM')+DRESS('Ladkiwale dress code','Ivory, Gold &amp; Champagne')},
-reception:{box:[25,31,50,35],u:1,head:'#16244a',body:'#27365c',accent:'#a9772c',html:TS('Reception',11.4)+RL+WHEN('29 January')+GP('<span>An evening of love, laughter and celebration.</span>','','note')}};
+haldi:{box:[26,24.5,48,37.5],u:.98,head:'#23305a',body:'#2f3a63',accent:'#a9772c',html:TS('Haldi &amp;')+TS('Sangeet')+RL+WHEN('25 January','10 AM onwards')+DRESS('Dress code','Pastels &amp; Ice Blue')},
+mehendi:{box:[18,38,64,30.5],u:.84,head:'#8c1d52',body:'#5a2a12',accent:'#c4601a',html:TS('Mehendi &amp;')+TS('Gharoli')+RL+WHEN('25 January','3 PM onwards')+DRESS('Dress code','Bright &amp; Pop Colours')},
+wedding:{box:[25,30,50,39],u:1,head:'#6e1f2e',body:'#4d3511',accent:'#a9772c',html:TS('Wedding',13)+RL+WHEN('27 January','Baraat at 8 PM')+DRESS('Ladkiwale dress code','Ivory, Gold &amp; Champagne')},
+reception:{box:[25,28.5,50,40],u:1,head:'#16244a',body:'#27365c',accent:'#a9772c',html:TS('Reception',11.4)+RL+WHEN('29 January')+GP('<span>An evening of love, laughter and celebration.</span>','','note')}};
 const scenes=SC.map((c,i)=>{
  const el=document.createElement('section');el.className='scene';el.style.cssText=`--bg:${c.bg};--ink:${c.ink};--art:url(img/${c.id}.jpg);z-index:${10-i}`;
  el.innerHTML=`<div class="bgw"><div class="back"></div></div><div class="poster"><img class="base" alt="" src="img/${c.id}.jpg"><canvas class="gl"></canvas><canvas class="fx"></canvas><div class="ink"></div></div>`;
@@ -273,7 +276,7 @@ const scenes=SC.map((c,i)=>{
  const o={c,el,poster,ink,bgw:el.querySelector('.bgw'),lines,pill,glc:el.querySelector('.gl'),fx:el.querySelector('.fx'),img:el.querySelector('.base'),parts:[],rockets:[]};
  o.g=o.fx.getContext('2d');
  if(CLIP[c.id]&&!reduce){o.vids=[0,1].map(()=>{const v=document.createElement('video');v.muted=true;v.playsInline=true;v.setAttribute('muted','');v.setAttribute('playsinline','');v.preload='none';
-   v.style.webkitMaskImage=v.style.maskImage=`url(img/${c.id}_vmask.png)`;v.dataset.src=CLIP[c.id];poster.insertBefore(v,o.fx);return v});o.cur=0;o.mix=1}
+   v.dataset.src=CLIP[c.id];poster.insertBefore(v,o.fx);return v});o.cur=0;o.mix=1}
  const go=()=>initGL(o);o.img.complete&&o.img.naturalWidth?go():o.img.addEventListener('load',go);
  return o});
 /* closing: looping video with the lettering over it, then the details */

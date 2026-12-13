@@ -39,7 +39,7 @@ export function buildLayout() {
   const PH = 2.4;
   add({ kind: 'platform', x: 0, y: PH / 2, z: 0, hx: 12, hy: PH / 2, hz: 12, ry: 0, rx: 0 });
   const ramp = (bx, bz, dirx, dirz, len, wid, rise, kind = 'ramp') => {
-    const th = Math.asin(rise / len), hy = 0.3, c = Math.cos(th), ry = Math.atan2(dirx, dirz);
+    const th = Math.asin(rise / len), c = Math.cos(th), hy = rise / c / 2 + 0.05, /* solid wedge: nothing to drive under */ ry = Math.atan2(dirx, dirz);
     const hl = len * c / 2; // horizontal half length
     add({ kind, x: bx + dirx * hl, y: rise / 2 - hy * c, z: bz + dirz * hl, hx: wid / 2, hy, hz: len / 2, ry, rx: -th });
   };

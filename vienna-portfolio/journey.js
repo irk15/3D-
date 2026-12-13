@@ -36,7 +36,7 @@
   var LABEL = ['START', 'MUMBAI 2016', 'MUMBAI 2021', 'KINGSTON 2023', 'TORONTO 2025', 'NEXT STOP'];
   var YEARS = [2016, 2018, 2022, 2024, 2026, 2026];
   var GAP = [1, 1, 1.7, 1, 1];
-  var BEND = [[.06, .1], [-.1, .08], [-.34, -.34], [.1, -.08], [-.06, .06]];
+  var BEND = [[.06, .1], [-.1, .08], [-.34, 0], [.1, -.08], [-.06, .06]];
   var DY = [0, -.03, .02, -.05, 0, -.02];
   var rgb = function (a) { return 'rgb(' + a.join(',') + ')'; };
   var clamp = function (v, a, b) { return Math.max(a, Math.min(b, v)); };
@@ -70,7 +70,7 @@
     var vw = scene.clientWidth, H = scene.clientHeight;
     W0 = vw;
     var mob = vw < 768, lock = mob ? .5 : .3, sp = (mob ? 1 : .95) * vw;
-    var baseY = (mob ? .8 : .74) * H;
+    var baseY = (mob ? .8 : .78) * H;
     var x0 = lock * vw, Xs = [], Ys = [], x = x0;
     for (var i = 0; i < n; i++) { Xs.push(x); Ys.push(baseY + DY[i] * H); if (i < n - 1) x += GAP[i] * sp; }
     var last = Xs[n - 1], endX = last + .5 * vw, W = endX + (1 - lock) * vw;
@@ -126,7 +126,7 @@
     /* stars + clouds */
     sv = el('svg', { width: Lw(.15), height: H }); L_stars.appendChild(sv);
     for (i = 0; i < 150; i++) sv.appendChild(el('circle', { cx: r() * Lw(.15), cy: r() * H * .62, r: .7 + r() * 1.6, fill: 'currentColor', opacity: (.12 + r() * .4).toFixed(2) }));
-    for (i = 0; i < 12; i++) sv.appendChild(el('ellipse', { cx: r() * Lw(.15), cy: H * (.1 + r() * .5), rx: 90 + r() * 200, ry: 14 + r() * 26, fill: 'currentColor', opacity: .05 }));
+    for (i = 0; i < 7; i++) sv.appendChild(el('ellipse', { cx: r() * Lw(.15), cy: H * (.1 + r() * .5), rx: 90 + r() * 200, ry: 14 + r() * 26, fill: 'currentColor', opacity: .05 }));
 
     /* ghost city names */
     [['MUMBAI', (Xs[1] + Xs[2]) / 2], ['KINGSTON', Xs[3]], ['TORONTO', (Xs[4] + Xs[5]) / 2]].forEach(function (w) {
@@ -163,10 +163,8 @@
     var cw = mob ? .84 * vw : Math.min(.56 * vw, 780), ctop = (mob ? .155 : .17) * H;
     chaps.forEach(function (c, i2) {
       c.style.left = (Xs[i2] - lock * vw + .08 * vw) + 'px'; c.style.top = ctop + 'px'; c.style.width = cw + 'px';
-      if (mob) {
-        var ch = c.offsetHeight, area = baseY - 70 - 112;
-        c.style.top = Math.max(112, 112 + (area - ch) * .38) + 'px';
-      }
+      var tmin = mob ? 112 : 150, ch = c.offsetHeight, area = baseY - (mob ? 70 : 100) - tmin;
+      c.style.top = Math.max(tmin, tmin + (area - ch) * (mob ? .38 : .3)) + 'px';
     });
     /* hero letters */
     var heroChars = [];

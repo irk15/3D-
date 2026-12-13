@@ -51,7 +51,7 @@ textarea.big{font:300 italic 20px/1.45 var(--serif)}
 .week i{display:block;aspect-ratio:1;border-radius:50%;border:1px solid var(--line);margin-bottom:5px}
 .week i.on{background:radial-gradient(circle at 35% 30%,#fff,var(--a) 45%,var(--b));border:0}
 .ev{border-top:1px solid var(--line);padding:12px 0}.ev time{font-size:11px;color:var(--soft);display:block}
-nav{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(env(safe-area-inset-bottom) + 14px);width:min(92%,440px);display:grid;grid-template-columns:repeat(4,1fr);padding:6px;border-radius:99px;z-index:3}
+nav{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(env(safe-area-inset-bottom) + 14px);width:min(92%,440px);display:grid;grid-template-columns:repeat(5,1fr);padding:6px;border-radius:99px;z-index:3}
 nav button{padding:11px 0;border-radius:99px;font-size:13px;font-weight:600;color:var(--soft)}
 nav button.on{background:rgba(255,255,255,.16);color:var(--ink)}
 #player{position:fixed;inset:0;z-index:5;display:none;flex-direction:column;align-items:center;justify-content:space-between;text-align:center;
@@ -77,6 +77,14 @@ body.full main,body.full nav{visibility:hidden}
 #hold{width:170px;height:170px;border-radius:50%;font:400 19px var(--serif);background:conic-gradient(var(--a) calc(var(--p,0)*1%),rgba(255,255,255,.1) 0);padding:7px;touch-action:none;user-select:none;-webkit-user-select:none}
 #hold span{display:grid;place-items:center;height:100%;border-radius:50%;background:#181130;pointer-events:none}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+.goalstrip{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:16px}
+.goalstrip button{padding:12px 6px;border-radius:18px;text-align:center}.goalstrip b{display:block;font:400 22px var(--serif)}.goalstrip span{font-size:11.5px;color:var(--soft)}
+#v-goals .chips{margin-top:14px}#v-goals a{text-decoration:none;color:var(--ink)}
+label.tick{display:flex;gap:12px;align-items:center;padding:9px 0;margin:0;font-size:15px;color:var(--ink)}.tick input{width:22px;height:22px;accent-color:#ffd59a;flex:none}
+.skill{display:flex;justify-content:space-between;align-items:center;gap:10px}.skill b{display:block;font:400 19px var(--serif)}.skill span{font-size:12.5px;color:var(--soft)}
+.bar{height:6px;border-radius:9px;background:rgba(255,255,255,.12);margin:12px 0;overflow:hidden}.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--b),var(--a))}
+input.score,input[type=date]{width:128px;background:rgba(0,0,0,.24);border:1px solid var(--line);border-radius:12px;padding:8px 10px;font-size:16px;color-scheme:dark}
+input[type=date]{width:100%;margin-top:12px}
 </style>
 </head>
 <body>
@@ -126,6 +134,7 @@ body.full main,body.full nav{visibility:hidden}
 <audio id="au" preload="metadata" playsinline></audio><audio id="amb" loop playsinline></audio><audio id="own" playsinline></audio>
 
 <script src="sessions.js"></script>
+<script src="goals-data.js"></script>
 <script>
 const $=id=>document.getElementById(id);
 const store={get(k,d){try{return JSON.parse(localStorage.getItem('becoming.'+k))??d}catch(e){return d}},set(k,v){try{localStorage.setItem('becoming.'+k,JSON.stringify(v))}catch(e){}}};
@@ -147,7 +156,7 @@ function home(){
   $('line').textContent=v.main?'“'+v.main+'”':'Add your intention under Vision, and it will meet you here.';
   $('nowName').textContent=INFO[k].name;$('nowMeta').textContent=mins(k)+' · headphones recommended';
   $('begin').onclick=()=>open_(k);
-  $('list').replaceChildren(...Object.keys(INFO).map(id=>row(INFO[id].dot,INFO[id].name,INFO[id].desc,mins(id),()=>open_(id))));
+  $('list').replaceChildren(...['morning','anytime','night'].map(id=>row(INFO[id].dot,INFO[id].name,INFO[id].desc,mins(id),()=>open_(id))));
 }
 function row(dot,title,desc,right,fn){
   const b=document.createElement('button');b.className='card row';
@@ -156,7 +165,7 @@ function row(dot,title,desc,right,fn){
 }
 
 /* tabs */
-['today','vision','sounds','proof'].forEach((id,n)=>{const b=document.createElement('button');b.textContent=['Today','Vision','Sounds','Evidence'][n];b.onclick=()=>{
+['today','goals','vision','sounds','proof'].forEach((id,n)=>{const b=document.createElement('button');b.textContent=['Today','Goals','Vision','Sounds','Proof'][n];b.onclick=()=>{
   document.querySelectorAll('.view').forEach(v=>v.classList.toggle('on',v.id==='v-'+id));
   [...$('nav').children].forEach(c=>c.classList.toggle('on',c===b));if(id==='today')home();if(id==='proof')proof()};if(!n)b.className='on';$('nav').append(b)});
 
@@ -169,10 +178,10 @@ const au=$('au'),amb=$('amb'),own=$('own');
 let cur=null,mix=store.get('mix','soft'),lastCue=-1;
 const MIX={soft:'Sound: soft',rich:'Sound: rich',voice:'Voice only'};
 const fmt=s=>Math.floor(s/60)+':'+String(Math.floor(s%60)).padStart(2,'0');
-function load(at){au.src=`audio/${cur}-${mix}.mp3`;if(at)au.addEventListener('loadedmetadata',()=>au.currentTime=at,{once:true});au.play().catch(()=>{$('pp').textContent='Play'})}
+function load(at){au.src=SESSIONS[cur].single?`audio/${cur}.mp3`:`audio/${cur}-${mix}.mp3`;if(at)au.addEventListener('loadedmetadata',()=>au.currentTime=at,{once:true});au.play().catch(()=>{$('pp').textContent='Play'})}
 function open_(k){
   stopLoop();own.pause();cur=k;lastCue=-1;load(0);
-  $('player').classList.add('on');document.body.classList.add('full');$('mix').textContent=MIX[mix];$('t1').textContent=fmt(SESSIONS[k].dur);
+  $('player').classList.add('on');document.body.classList.add('full');$('mix').textContent=MIX[mix];$('mix').style.visibility=SESSIONS[k].single?'hidden':'';$('t1').textContent=fmt(SESSIONS[k].dur);
   if('mediaSession'in navigator){navigator.mediaSession.metadata=new MediaMetadata({title:INFO[k].name,artist:'Becoming'});
     [['play',()=>au.play()],['pause',()=>au.pause()],['seekbackward',()=>au.currentTime-=15],['seekforward',()=>au.currentTime+=15]].forEach(([a,f])=>{try{navigator.mediaSession.setActionHandler(a,f)}catch(e){}})}
   tick();
@@ -190,12 +199,12 @@ function tick(){
   orb.style.transitionDuration=c&&c.breath?c.d+'s':'3s';
   if(!c||c.breath!=='hold')orb.style.transform=`scale(${c&&c.breath?size[c.breath]:1.08})`;
   const tag=c&&c.tag;
-  $('mine').textContent=tag==='intention'?(v.main||''):tag==='heart'?(v.feel||''):tag==='action'?(v.step||''):'';
+  $('mine').textContent=c&&c.en?c.en:tag==='intention'?(v.main||''):tag==='heart'?(v.feel||''):tag==='action'?(v.step||''):'';
 }
 au.ontimeupdate=tick;
 au.onplay=()=>$('pp').textContent='Pause';au.onpause=()=>$('pp').textContent='Play';
 au.onerror=()=>{$('cap').textContent='The audio did not load. Check your connection and tap Play.'};
-au.onended=()=>{mark(cur);$('dim').classList.remove('on');if(cur==='night'){$('cap').textContent='Sleep well.';$('mine').textContent=''}else{$('player').classList.remove('on');$('sealText').textContent=store.get('i',{}).main||'It is already on its way.';$('seal').classList.add('on')}};
+au.onended=()=>{mark(cur);$('dim').classList.remove('on');if(cur==='night'){$('cap').textContent='Sleep well.';$('mine').textContent=''}else if(SESSIONS[cur].deck){close_()}else{$('player').classList.remove('on');$('sealText').textContent=store.get('i',{}).main||'It is already on its way.';$('seal').classList.add('on')}};
 $('pp').onclick=()=>{if(au.paused){if(au.error)load(0);else au.play()}else au.pause()};
 $('back').onclick=()=>au.currentTime=Math.max(0,au.currentTime-15);
 $('fwd').onclick=()=>au.currentTime=Math.min(SESSIONS[cur].dur-.5,au.currentTime+15);
@@ -257,7 +266,7 @@ function draw(ms){
   if(key!==prev){prev=key;const r=document.documentElement.style;r.setProperty('--a',s.a);r.setProperty('--b',s.b)}
   const hz=H*.74;let q=g.createLinearGradient(0,0,0,hz);s.c.forEach((c,i)=>q.addColorStop(i/2,c));g.fillStyle=q;g.fillRect(0,0,W,hz);
   for(const [x,y,r,ph] of stars){g.globalAlpha=s.stars*(.45+.4*Math.sin(t*1.2+ph));g.fillStyle='#fff';g.beginPath();g.arc(x*W,y*H,r,0,7);g.fill()}g.globalAlpha=1;
-  const sx=W*.86,sy=key==='night'||key==='day'?H*.05:hz-H*.045;
+  const sx=W*.86,sy=key==='night'?H*.045:hz-H*.045;
   q=g.createRadialGradient(sx,sy,8,sx,sy,W*.7);q.addColorStop(0,`rgba(${s.glow},.55)`);q.addColorStop(1,`rgba(${s.glow},0)`);g.fillStyle=q;g.fillRect(0,0,W,hz);
   g.fillStyle=s.sun;g.beginPath();g.arc(sx,sy,key==='night'?19:27,0,7);g.fill();
   q=g.createLinearGradient(0,hz,0,H);q.addColorStop(0,s.c[1]);q.addColorStop(.6,s.c[0]);q.addColorStop(1,'#07061a');g.fillStyle=q;g.fillRect(0,hz,W,H-hz);
@@ -270,5 +279,6 @@ function draw(ms){
 requestAnimationFrame(draw);
 loops();home();proof();setInterval(()=>{if($('v-today').classList.contains('on'))home()},6e5);
 </script>
+<script src="goals.js"></script>
 </body>
 </html>

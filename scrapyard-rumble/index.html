@@ -39,24 +39,30 @@
 <div id="over"><div class="card"><div id="overTitle"></div><div id="overList"></div><div id="overNext"></div></div></div>
 
 <div id="menu" style="display:none">
-  <div class="card">
-    <h1>Scrapyard<span>Rumble</span></h1>
-    <div class="sub">8 cars · guns · rams · bots fill every seat · no lobby</div>
-    <div class="keys">
-      <div><span>Drive</span><b>W A S D / arrows</b></div><div><span>Fire guns</span><b>Space / click</b></div>
-      <div><span>Boost &amp; ram</span><b>Shift</b></div><div><span>Flip upright</span><b>R</b></div>
-      <div><span>Mute</span><b>M</b></div><div><span>Performance report</span><b>F8</b></div>
-      <div><span>Touch</span><b>stick + buttons</b></div><div><span>Gamepad</span><b>RT · RB · A · Y</b></div>
-    </div>
-    <input id="name" type="text" maxlength="10" placeholder="Your name" autocomplete="off">
-    <button class="play" id="playBtn">Drop in · solo vs bots</button>
-    <div class="mp">
-      <button class="alt" id="hostBtn">Host a game</button>
-      <div class="join"><input id="joinCode" type="text" maxlength="4" placeholder="CODE" autocomplete="off" autocapitalize="characters"><button class="alt" id="joinBtn">Join</button></div>
-    </div>
-    <div id="netErr"></div><div id="menuHint"></div>
-    <div class="opts"><label>Quality <select id="qsel"><option value="auto">Auto</option><option value="high">High</option><option value="med">Medium</option><option value="low">Low</option></select></label><span id="gpuName"></span></div>
-    <div class="fine">Host a game and send the invite link: friends anywhere take over a bot seat, and leave any time. Keep the host tab open. Hits crumple the bodywork where they land; repair packs glow green.</div>
+  <div class="shell">
+    <section class="hero">
+      <div class="eyebrow"><i></i>8-car arena combat</div>
+      <h1>Scrapyard<span>Rumble</span></h1>
+      <p class="lede">Dent, ram and gun down seven rivals in a floodlit junkyard arena. Bots fill every seat, friends can drop in from anywhere.</p>
+      <div class="keys">
+        <div><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd><span>Drive</span></div><div><kbd>Space</kbd><span>Fire guns</span></div>
+        <div><kbd>Shift</kbd><span>Boost + ram</span></div><div><kbd>R</kbd><span>Flip upright</span></div>
+        <div><kbd>M</kbd><span>Mute</span></div><div><kbd>F8</kbd><span>Perf report</span></div>
+      </div>
+      <div class="fine">Touch: stick + buttons · Gamepad: RT, RB, A, Y</div>
+    </section>
+    <section class="card">
+      <label class="fld"><span>Callsign</span><input id="name" type="text" maxlength="10" placeholder="Your name" autocomplete="off"></label>
+      <button class="play" id="playBtn">Drop in <small>solo vs bots</small></button>
+      <div class="or"><span>or play with friends</span></div>
+      <div class="mp">
+        <button class="alt" id="hostBtn">Host a game</button>
+        <div class="join"><input id="joinCode" type="text" maxlength="4" placeholder="CODE" autocomplete="off" autocapitalize="characters"><button class="alt" id="joinBtn">Join</button></div>
+      </div>
+      <div id="netErr"></div><div id="menuHint"></div>
+      <div class="opts"><label>Graphics <select id="qsel"><option value="auto">Auto</option><option value="high">High</option><option value="med">Medium</option><option value="low">Low</option></select></label><span id="gpuName"></span></div>
+      <div class="fine">Hosting? Send the invite link and keep this tab open. Friends take over a bot seat and can leave any time.</div>
+    </section>
   </div>
 </div>
 <div id="loading"><div>Loading physics<i></i></div></div>

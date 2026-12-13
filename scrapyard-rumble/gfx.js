@@ -2,6 +2,7 @@
 import * as THREE from 'three';
 import { mergeGeometries } from './vendor/three/BufferGeometryUtils.js';
 import { ARENA, CAR, SPAWNS, eulerYX, MAX_HP } from './sim.js';
+import { buildDetail } from './props.js';
 
 const TAU = Math.PI * 2;
 function canvasTex(size, draw, repeat, srgb = true, aniso = 8) {
@@ -74,7 +75,7 @@ export class Gfx {
     this.scene = new THREE.Scene(); this.scene.fog = new THREE.Fog(0xcbb79a, 140, 520);
     this.camera = new THREE.PerspectiveCamera(70, 1, 0.3, 1200); this.camPos = new THREE.Vector3(0, 10, -20); this.camLook = new THREE.Vector3(); this.shake = 0; this.fov = 70; this.camMode = 'chase'; this.orbit = 0; this.camInit = false;
     this.sunDir = new THREE.Vector3(-0.55, 0.62, 0.45).normalize();
-    this.buildSky(); this.buildLights(); this.buildTextures(); this.buildArena(); this.buildBackdrop(); this.buildPickups();
+    this.buildSky(); this.buildLights(); this.buildTextures(); this.buildArena(); this.buildBackdrop(); this.buildPickups(); buildDetail(this);
     this.carViews = sim.cars.map((c) => this.buildCar(c));
     this.sparks = new Particles(this.scene, q.particles, true, 0.0); this.smoke = new Particles(this.scene, q.particles, false, 0.2);
     this.buildTracers(); this.buildDebris(); this.t = 0; this.alpha = 1; this.tmpV = new THREE.Vector3(); this.tmpQ = new THREE.Quaternion(); this.tmpQ2 = new THREE.Quaternion();
@@ -149,7 +150,7 @@ export class Gfx {
   buildBackdrop() {
     const r = rnd(99), cols = [0x7b3f2a, 0x8d5a34, 0x5d6168, 0x39506b, 0x7a2f2a, 0x8a7f6a, 0x4d5a45, 0xa07a2a]; const N = 520;
     const mesh = new THREE.InstancedMesh(new THREE.BoxGeometry(1, 1, 1), new THREE.MeshStandardMaterial({ roughness: 0.75, metalness: 0.4, map: this.rib }), N); const m = new THREE.Matrix4(), q = new THREE.Quaternion(), e = new THREE.Euler(), c = new THREE.Color();
-    for (let i = 0; i < N; i++) { const a = r() * TAU, d = ARENA + 14 + Math.pow(r(), 1.6) * 150, tier = Math.floor(r() * 4); const sx = 3 + r() * 8, sy = 1.5 + r() * 1.2, sz = 2 + r() * 5; const x = Math.cos(a) * d, z = Math.sin(a) * d; const y = sy / 2 + tier * 1.9 * (1 - Math.min(1, (d - ARENA) / 100));
+    for (let i = 0; i < N; i++) { const a = r() * TAU, d = ARENA + 36 + Math.pow(r(), 1.6) * 130, tier = Math.floor(r() * 4); const sx = 3 + r() * 8, sy = 1.5 + r() * 1.2, sz = 2 + r() * 5; const x = Math.cos(a) * d, z = Math.sin(a) * d; const y = sy / 2 + tier * 1.9 * (1 - Math.min(1, (d - ARENA) / 100));
       e.set((r() - 0.5) * 0.25, r() * TAU, (r() - 0.5) * 0.25); q.setFromEuler(e); m.compose(new THREE.Vector3(x, y, z), q, new THREE.Vector3(sx, sy, sz)); mesh.setMatrixAt(i, m); mesh.setColorAt(i, c.setHex(cols[(r() * cols.length) | 0])); }
     mesh.castShadow = false; mesh.receiveShadow = true; this.scene.add(mesh);
     const crane = []; for (const [x, z, a] of [[-150, -110, 0.6], [140, 130, 2.4], [160, -90, 3.9]]) { const mast = new THREE.BoxGeometry(2.4, 60, 2.4); mast.translate(x, 30, z); const arm = new THREE.BoxGeometry(70, 1.8, 1.8); arm.rotateY(a); arm.translate(x, 58, z); crane.push(mast, arm); }

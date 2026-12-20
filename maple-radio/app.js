@@ -175,7 +175,7 @@ document.addEventListener("click",e=>{
   else if(a==="edit")openEd(JSON.parse(JSON.stringify(A.list.find(x=>x.id===d.id))));
   else if(a==="atoggle"){e.stopPropagation();A.toggle(d.id)}
   else if(a==="day"){const n=+d.n;ed.time=$("#et").value||ed.time;ed.st=find($("#es").value)||ed.st;ed.days=ed.days.includes(n)?ed.days.filter(x=>x!==n):[...ed.days,n];rEdit()}
-  else if(a==="esave"){ed.time=$("#et").value||ed.time;ed.st=find($("#es").value)||ed.st;ed.on=true;A.upsert(ed);closeEd();const n=A.nextOcc(ed);toast(n?`Alarm in ${away(n-Date.now())}`:"Alarm saved")}
+  else if(a==="esave"){if("Notification" in window&&Notification.permission==="default")Notification.requestPermission();ed.time=$("#et").value||ed.time;ed.st=find($("#es").value)||ed.st;ed.on=true;A.upsert(ed);closeEd();const n=A.nextOcc(ed);toast(n?`Alarm in ${away(n-Date.now())}`:"Alarm saved")}
   else if(a==="edel"){A.remove(ed.id);closeEd()}
   else if(a==="edx")closeEd();
   else if(a==="cfg"){const v=d.v==="true"?true:d.v==="false"?false:+d.v;A.setCfg(d.k,v)}
@@ -187,6 +187,7 @@ document.addEventListener("click",e=>{
 let ty=0;document.addEventListener("touchstart",e=>{ty=e.target.closest("#grab")?e.touches[0].clientY:0},{passive:true});
 document.addEventListener("touchend",e=>{if(ty&&e.changedTouches[0].clientY-ty>70)closeNp();ty=0});
 
+navigator.serviceWorker&&navigator.serviceWorker.addEventListener("message",e=>{if(e.data==="stop")A.stop();if(e.data==="snooze")A.snooze()});
 P.on(refresh);A.on(refresh);
 setInterval(()=>{if(view==="alarm"&&!document.hidden)rAlarm();if(view==="home"&&!document.hidden&&A.next())rHome()},30000);
 

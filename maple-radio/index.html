@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Maple Radio</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0b0d12">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Maple Radio">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icon-192.png">
+<style>
+:root{--bg:#0b0d12;--card:#151922;--card2:#1c2230;--tx:#f2f4f8;--mut:#8b93a7;--red:#ff4d4f;--sa:#ff9933;--g:#2bd576;--r:16px}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%;background:var(--bg);color:var(--tx);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;overscroll-behavior:none}
+header{position:sticky;top:0;z-index:5;padding:calc(env(safe-area-inset-top) + 14px) 16px 8px;background:linear-gradient(var(--bg) 80%,transparent)}
+h1{margin:0 0 10px;font-size:22px;letter-spacing:.2px;display:flex;align-items:center;gap:8px}
+h1 i{font-style:normal;background:linear-gradient(90deg,var(--red),var(--sa));-webkit-background-clip:text;background-clip:text;color:transparent}
+.tabs{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;padding-bottom:4px}
+.tabs::-webkit-scrollbar{display:none}
+.tab{flex:none;border:0;background:var(--card);color:var(--mut);padding:9px 15px;border-radius:999px;font:600 14px inherit;font-family:inherit}
+.tab.on{background:var(--tx);color:#0b0d12}
+main{padding:6px 12px calc(150px + env(safe-area-inset-bottom))}
+.row{display:flex;align-items:center;gap:12px;padding:10px;border-radius:var(--r);cursor:pointer;margin-bottom:4px}
+.row:active{background:var(--card)}
+.row.on{background:var(--card2)}
+.av{flex:none;width:48px;height:48px;border-radius:14px;display:grid;place-items:center;font-weight:800;font-size:15px;color:#fff;text-shadow:0 1px 2px #0005}
+.meta{flex:1;min-width:0}
+.nm{font-weight:650;font-size:15.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sb{color:var(--mut);font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:2px}
+.eq{display:none;gap:2px;align-items:flex-end;height:16px;width:18px}
+.row.on.live .eq{display:flex}
+.eq b{flex:1;background:var(--g);border-radius:2px;animation:eq 0.9s infinite ease-in-out}
+.eq b:nth-child(2){animation-delay:.2s}.eq b:nth-child(3){animation-delay:.4s}
+@keyframes eq{0%,100%{height:20%}50%{height:100%}}
+.hb{flex:none;border:0;background:none;color:var(--mut);font-size:22px;padding:6px 4px;line-height:1}
+.hb.on{color:var(--red)}
+.sec{color:var(--mut);font:700 12px inherit;font-family:inherit;letter-spacing:.8px;text-transform:uppercase;margin:16px 6px 6px}
+.search{display:flex;gap:8px;margin:4px 4px 8px}
+.search input{flex:1;background:var(--card);border:0;color:var(--tx);padding:13px 14px;border-radius:12px;font-size:16px;outline:none}
+.chips{display:flex;gap:8px;margin:0 4px 8px}
+.chip{border:1px solid #2a3142;background:none;color:var(--mut);padding:6px 12px;border-radius:999px;font:600 13px inherit;font-family:inherit}
+.chip.on{border-color:var(--tx);color:var(--tx)}
+.empty{color:var(--mut);text-align:center;padding:40px 20px;line-height:1.5}
+#bar{position:fixed;left:0;right:0;bottom:0;z-index:10;padding:10px 14px calc(env(safe-area-inset-bottom) + 12px);background:rgba(21,25,34,.94);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);border-top:1px solid #232a3a}
+#now{display:flex;align-items:center;gap:12px}
+#now .av{width:52px;height:52px}
+#bn{font-weight:700;font-size:16px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#bs{font-size:13px;color:var(--mut);margin-top:2px}
+#bs.live{color:var(--g)}#bs.err{color:var(--red)}
+.ctl{display:flex;align-items:center;gap:4px;flex:none}
+.ib{border:0;background:none;color:var(--tx);width:42px;height:42px;border-radius:50%;font-size:20px;display:grid;place-items:center}
+.ib:active{background:#ffffff14}
+#pp{width:56px;height:56px;background:var(--tx);color:#0b0d12;font-size:24px}
+#pp:active{background:#cfd3dc}
+#sl{position:absolute;right:16px;top:-30px;background:var(--card2);color:var(--mut);border:0;border-radius:999px;padding:6px 12px;font:600 12px inherit;font-family:inherit}
+#sl.on{color:var(--sa)}
+</style>
+</head>
+<body>
+<header>
+  <h1>🍁 <i>Maple Radio</i></h1>
+  <nav class="tabs" id="tabs"></nav>
+</header>
+<main id="list"></main>
+
+<div id="bar">
+  <button id="sl">😴 Sleep: off</button>
+  <div id="now">
+    <div class="av" id="bav">♪</div>
+    <div class="meta"><div id="bn">Pick a station</div><div id="bs">Tap any station to tune in</div></div>
+    <div class="ctl">
+      <button class="ib" id="prev" aria-label="Previous">⏮</button>
+      <button class="ib" id="pp" aria-label="Play">▶</button>
+      <button class="ib" id="next" aria-label="Next">⏭</button>
+    </div>
+  </div>
+</div>
+<audio id="au" preload="none" playsinline></audio>
+
+<script>
+/* ---------- STATIONS ---------- */
+const S = [
+ // Canada
+ {n:"CBC Radio One Toronto",s:"News & talk · 99.1 FM",c:"ca",u:"https://26733.live.streamtheworld.com/CBLAFM_CBC_SC"},
+ {n:"CBC Music",s:"Canadian music · Eastern",c:"ca",u:"https://cbcradiolive.akamaized.net/hls/live/2041057/ES_R2ETR/master.m3u8"},
+ {n:"CBC Radio One Vancouver",s:"News & talk",c:"ca",u:"https://cbcradiolive.akamaized.net/hls/live/2041050/ES_R1PVC/master.m3u8"},
+ {n:"CBC Radio One Calgary",s:"News & talk",c:"ca",u:"https://cbcradiolive.akamaized.net/hls/live/2041039/ES_R1MCG/master.m3u8"},
+ {n:"CBC Radio One Ottawa",s:"News & talk",c:"ca",u:"https://26183.live.streamtheworld.com/CBOFM_CBC_SC"},
+ {n:"CBC Radio One Winnipeg",s:"News & talk",c:"ca",u:"https://27033.live.streamtheworld.com/CBWAM_CBC_SC"},
+ {n:"680 News Toronto",s:"News · CFTR",c:"ca",u:"https://rogers-hls.leanstream.co/rogers/tor680.stream/playlist.m3u8"},
+ {n:"Global News Radio 640",s:"News & talk · Toronto",c:"ca",u:"https://corus.leanstream.co/CFIQAM-MP3"},
+ {n:"CKNW 730",s:"News & talk · Vancouver",c:"ca",u:"https://corus.leanstream.co/CKNWAM-MP3?type=.mp3&playertype=dplayer"},
+ {n:"KISS 92.5",s:"Hit music · Toronto",c:"ca",u:"https://rogers-hls.leanstream.co/rogers/tor925.stream/playlist.m3u8"},
+ {n:"CHFI 98.1",s:"Soft hits · Toronto",c:"ca",u:"https://rogers-hls.leanstream.co/rogers/tor981.stream/playlist.m3u8"},
+ {n:"Indie88",s:"Indie · Toronto",c:"ca",u:"https://localradio.streamb.live/SB00348"},
+ {n:"The New Classical FM 96.3",s:"Classical · Toronto",c:"ca",u:"https://live.amperwave.net/direct/mzmedia-cfmzfmmp3-ibc2"},
+ {n:"98.5 FM Montréal",s:"Talk · français",c:"ca",u:"https://14133.live.streamtheworld.com/CHMPFMAAC/HLS/playlist.m3u8"},
+ {n:"ICI Première Montréal",s:"Radio-Canada · français",c:"ca",u:"https://rcavliveaudio.akamaized.net/hls/live/2006635/P-2QMTL0_MTL/master.m3u8"},
+ {n:"ICI Musique Québec",s:"Radio-Canada · musique",c:"ca",u:"https://rcavliveaudio.akamaized.net/hls/live/2006650/M-7QQUE0_QUE/master.m3u8"},
+ // India
+ {n:"Vividh Bharati",s:"All India Radio · Mumbai",c:"in",u:"https://airhlspush.pc.cdn.bitgravity.com/httppush/hlspbaudio011/hlspbaudio011_Auto.m3u8"},
+ {n:"AIR FM Gold",s:"Classic Hindi · Delhi",c:"in",u:"https://airhlspush.pc.cdn.bitgravity.com/httppush/hlspbaudio005/hlspbaudio00564kbps.m3u8"},
+ {n:"AIR News 24x7",s:"News · All India Radio",c:"in",u:"https://airhlspush.pc.cdn.bitgravity.com/httppush/hlspbaudio002/hlspbaudio002_Auto.m3u8"},
+ {n:"Aaj Tak Radio",s:"Hindi news",c:"in",u:"https://feeds.intoday.in/aajtak/api/master.m3u8"},
+ {n:"Radio Udaan",s:"Bollywood · Delhi",c:"in",u:"https://stream.radioudaan.com/listen/radio_udaan/radio.mp3"},
+ {n:"Hindi Gold Radio",s:"Old is gold",c:"in",u:"https://azuracast.vibesounds.in:8010/radio.mp3"},
+ {n:"Bollywood Gaane Purane",s:"Evergreen Hindi",c:"in",u:"https://stream.zeno.fm/6n6ewddtad0uv"},
+ {n:"Hungama Bollywood Dil Se",s:"Bollywood hits",c:"in",u:"https://stream.zeno.fm/143d7gty24zuv"},
+ {n:"Retro Bollywood",s:"Retro Hindi",c:"in",u:"https://stream.zeno.fm/v2zfmxef798uv"},
+ {n:"Bollywood 2010s",s:"2010s hits",c:"in",u:"https://drive.uber.radio/uber/bollywood2010s/icecast.audio"},
+ {n:"Free FM Top 100",s:"India top hits",c:"in",u:"https://stream.zeno.fm/a5h7vfret68uv"},
+ {n:"Radio Mirchi Chennai",s:"98.3 · Tamil",c:"in",u:"https://listen.openstream.co/4543/audio"},
+ {n:"Kalai FM",s:"Tamil",c:"in",u:"https://stream.zenolive.com/2vghnwshsqzuv.aac"},
+ {n:"AIR Telugu",s:"Telugu hits",c:"in",u:"https://stream-151.zeno.fm/7kbt507d3qzuv"},
+ {n:"Digital Malayali",s:"Malayalam",c:"in",u:"https://radio.digitalmalayali.in/listen/stream/radio.mp3"},
+ {n:"Radio Nev",s:"Punjabi & Hindi hits",c:"in",u:"https://a7.asurahosting.com:8140/radio.mp3"},
+ {n:"Bhakti Sangeet",s:"Devotional",c:"in",u:"https://stream.zeno.fm/epylmeu4zf7vv"},
+ // Desi in Canada
+ {n:"Red FM 88.9",s:"Desi · Brampton/Toronto",c:"desi",u:"https://ice9.securenetsystems.net/CIRVFM"},
+ {n:"Red FM Vancouver",s:"Punjabi & Hindi",c:"desi",u:"https://ice24.securenetsystems.net/CKYE"},
+ {n:"Radio CINA 102.3",s:"South Asian · Toronto",c:"desi",u:"https://ice9.securenetsystems.net/CINAFM3"},
+];
+const TABS=[["ca","🇨🇦 Canada"],["in","🇮🇳 India"],["desi","🪔 Desi in Canada"],["fav","♥ Saved"],["find","🔍 Find"]];
+
+/* ---------- STATE ---------- */
+const $=id=>document.getElementById(id), au=$("au");
+const ls={get(k,d){try{return JSON.parse(localStorage.getItem(k))??d}catch{return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch{}}};
+let tab=ls.get("tab","ca"), favs=ls.get("favs",[]), cur=ls.get("cur",null), q=[], hls=null, results=[], fc="", sleepT=null, sleepI=0;
+const SLEEP=[0,15,30,60];
+
+const hue=s=>{let h=0;for(const ch of s)h=(h*31+ch.charCodeAt(0))%360;return h};
+const ini=n=>n.replace(/[^A-Za-z0-9 ]/g,"").split(" ").filter(Boolean).slice(0,2).map(w=>w[0]).join("").toUpperCase()||"♪";
+const bg=n=>`linear-gradient(135deg,hsl(${hue(n)} 70% 52%),hsl(${(hue(n)+40)%360} 70% 38%))`;
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const isFav=u=>favs.some(f=>f.u===u);
+
+/* ---------- RENDER ---------- */
+function renderTabs(){
+  $("tabs").innerHTML=TABS.map(([k,l])=>`<button class="tab ${k===tab?"on":""}" data-t="${k}">${l}</button>`).join("");
+}
+function rowHTML(st){
+  const on=cur&&cur.u===st.u;
+  return `<div class="row ${on?"on":""} ${on&&playing?"live":""}" data-u="${esc(st.u)}">
+    <div class="av" style="background:${bg(st.n)}">${esc(ini(st.n))}</div>
+    <div class="meta"><div class="nm">${esc(st.n)}</div><div class="sb">${esc(st.s||"")}</div></div>
+    <div class="eq"><b></b><b></b><b></b></div>
+    <button class="hb ${isFav(st.u)?"on":""}" data-f="${esc(st.u)}" aria-label="Save">${isFav(st.u)?"♥":"♡"}</button>
+  </div>`;
+}
+function list(){
+  if(tab==="fav") return favs;
+  if(tab==="find") return results;
+  return S.filter(s=>s.c===tab);
+}
+function render(){
+  renderTabs();
+  const m=$("list");let h="";
+  if(tab==="find"){
+    h+=`<div class="search"><input id="qi" type="search" placeholder="Search any station worldwide…" value="${esc(ls.get("q",""))}" enterkeyhint="search"></div>
+    <div class="chips">${[["","All"],["CA","Canada"],["IN","India"]].map(([v,l])=>`<button class="chip ${fc===v?"on":""}" data-fc="${v}">${l}</button>`).join("")}</div>`;
+  }
+  const L=list();
+  if(!L.length) h+=`<div class="empty">${tab==="fav"?"Tap ♡ on any station to save it here.":tab==="find"?"Search by name, city or genre.":""}</div>`;
+  else h+=L.map(rowHTML).join("");
+  m.innerHTML=h;
+  if(tab==="find"){const i=$("qi");i.onkeydown=e=>{if(e.key==="Enter"){i.blur();search(i.value)}};}
+}
+
+/* ---------- PLAYBACK ---------- */
+let playing=false, errored=false;
+function status(t,c=""){const e=$("bs");e.textContent=t;e.className=c}
+function setBar(){
+  $("bn").textContent=cur?cur.n:"Pick a station";
+  const a=$("bav");a.textContent=cur?ini(cur.n):"♪";a.style.background=cur?bg(cur.n):"var(--card2)";
+  $("pp").textContent=playing?"⏸":"▶";
+  if("mediaSession" in navigator&&cur){
+    navigator.mediaSession.metadata=new MediaMetadata({title:cur.n,artist:cur.s||"Live radio",album:"Maple Radio",artwork:[{src:"icon-512.png",sizes:"512x512",type:"image/png"}]});
+    navigator.mediaSession.playbackState=playing?"playing":"paused";
+  }
+}
+function killHls(){if(hls){hls.destroy();hls=null}}
+function loadHlsLib(){return new Promise((res,rej)=>{if(window.Hls)return res();const s=document.createElement("script");s.src="https://cdn.jsdelivr.net/npm/hls.js@1/dist/hls.min.js";s.onload=res;s.onerror=rej;document.head.appendChild(s)})}
+
+async function tune(st,fromList=true){
+  cur=st;ls.set("cur",st);q=list();playing=false;errored=false;setBar();render();
+  status("Connecting…");killHls();
+  const u=st.u;
+  try{
+    if(/\.m3u8(\?|$)/i.test(u)&&!au.canPlayType("application/vnd.apple.mpegurl")){
+      await loadHlsLib();
+      if(Hls.isSupported()){
+        hls=new Hls({lowLatencyMode:false});
+        hls.loadSource(u);hls.attachMedia(au);
+        hls.on(Hls.Events.ERROR,(_,d)=>{if(d.fatal)fail()});
+      }else return fail();
+    }else{au.src=u}
+    await au.play();
+  }catch(e){if(e&&e.name==="NotAllowedError"){status("Tap ▶ to start","");}else fail()}
+}
+function fail(){errored=true;playing=false;setBar();render();status("Can't reach this station — try another","err")}
+function toggle(){
+  if(!cur){const l=list();return l.length?tune(l[0]):0}
+  if(playing){au.pause()}
+  else if((!au.src&&!hls)||errored){tune(cur)}
+  else au.play().catch(()=>tune(cur));
+}
+function step(d){
+  const l=q.length?q:list();if(!l.length)return;
+  let i=l.findIndex(s=>cur&&s.u===cur.u);i=(i+d+l.length)%l.length;tune(l[i]);
+}
+au.addEventListener("playing",()=>{playing=true;status("● LIVE","live");setBar();render()});
+au.addEventListener("pause",()=>{playing=false;status("Paused");setBar();render()});
+au.addEventListener("waiting",()=>{if(playing)status("Buffering…")});
+au.addEventListener("error",()=>{if(au.src&&!hls)fail()});
+au.addEventListener("stalled",()=>{if(playing)status("Buffering…")});
+if("mediaSession" in navigator){
+  const ms=navigator.mediaSession;
+  ms.setActionHandler("play",()=>au.play());ms.setActionHandler("pause",()=>au.pause());
+  ms.setActionHandler("previoustrack",()=>step(-1));ms.setActionHandler("nexttrack",()=>step(1));
+}
+
+/* ---------- SEARCH (radio-browser, live from the phone) ---------- */
+async function search(term){
+  term=term.trim();ls.set("q",term);if(!term)return;
+  $("list").querySelector(".empty")?.remove();
+  results=[];render();$("list").insertAdjacentHTML("beforeend",`<div class="empty">Searching…</div>`);
+  const p=new URLSearchParams({name:term,limit:40,hidebroken:true,is_https:true,order:"clickcount",reverse:true});
+  if(fc)p.set("countrycode",fc);
+  for(const h of ["de1","at1","nl1"]){
+    try{
+      const r=await fetch(`https://${h}.api.radio-browser.info/json/stations/search?${p}`);
+      const j=await r.json();
+      const seen=new Set();
+      results=j.filter(x=>x.url_resolved&&!seen.has(x.url_resolved)&&seen.add(x.url_resolved)).map(x=>({n:x.name.trim(),s:[x.state,x.country,x.tags&&x.tags.split(",")[0]].filter(Boolean).join(" · "),u:x.url_resolved}));
+      return render();
+    }catch{}
+  }
+  render();$("list").insertAdjacentHTML("beforeend",`<div class="empty">Couldn't reach the station directory. Check your connection.</div>`);
+}
+
+/* ---------- SLEEP TIMER ---------- */
+function sleepUI(){const m=SLEEP[sleepI];$("sl").textContent="😴 Sleep: "+(m?m+" min":"off");$("sl").className=m?"on":""}
+$("sl").onclick=()=>{
+  sleepI=(sleepI+1)%SLEEP.length;clearTimeout(sleepT);sleepUI();
+  if(SLEEP[sleepI])sleepT=setTimeout(()=>{au.pause();sleepI=0;sleepUI()},SLEEP[sleepI]*60000);
+};
+
+/* ---------- EVENTS ---------- */
+document.addEventListener("click",e=>{
+  const t=e.target.closest("[data-t]");if(t){tab=t.dataset.t;ls.set("tab",tab);render();scrollTo(0,0);return}
+  const c=e.target.closest("[data-fc]");if(c){fc=c.dataset.fc;render();const v=$("qi")?.value;if(v)search(v);return}
+  const f=e.target.closest("[data-f]");
+  if(f){
+    const u=f.dataset.f;
+    if(isFav(u))favs=favs.filter(x=>x.u!==u);
+    else{const st=[...S,...results,...favs].find(x=>x.u===u);if(st)favs.push({n:st.n,s:st.s,u:st.u})}
+    ls.set("favs",favs);render();return;
+  }
+  const r=e.target.closest(".row");
+  if(r){const st=list().find(x=>x.u===r.dataset.u);if(st){if(cur&&cur.u===st.u&&playing)au.pause();else tune(st)}}
+});
+$("pp").onclick=toggle;$("prev").onclick=()=>step(-1);$("next").onclick=()=>step(1);
+
+/* ---------- INIT ---------- */
+render();setBar();sleepUI();
+if(cur)status("Ready — tap ▶ to resume");
+if("serviceWorker" in navigator)addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}));
+</script>
+</body>
+</html>

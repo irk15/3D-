@@ -81,7 +81,7 @@ function rAlarm(){
    </div>`;
 }
 function rNav(){
-  const T=[["home","home","Home"],["stations","radio","Stations"],["alarm","alarm","Alarm"],["saved","heart","Saved"]];
+  const T=[["home","home","Home"],["dial","dial","Tuner"],["stations","list","Stations"],["alarm","alarm","Alarm"],["saved","heart","Saved"]];
   $("#nav").innerHTML=T.map(([k,i,l])=>`<button class="${view===k?"on":""}" data-act="tab" data-k="${k}">${ic(i,23)}<span>${l}</span>${k==="alarm"&&A.list.some(a=>a.on)?'<i class="bdg"></i>':""}</button>`).join("");
 }
 function rMini(){
@@ -133,10 +133,11 @@ function rEdit(){
 function setHue(){document.documentElement.style.setProperty("--h",hue((P.cur||S[0]).n))}
 function refresh(){
   setHue();rNav();rMini();rNp();rRing();
-  if(view==="home")rHome();else if(view==="saved")rSaved();else if(view==="alarm")rAlarm();else if(view==="stations")rList();
+  if(view==="home")rHome();else if(view==="saved")rSaved();else if(view==="alarm")rAlarm();else if(view==="stations")rList();else if(view==="dial")D.sync();
 }
 function go(v){
-  view=v;ls.set("view",v);$$(".view").forEach(e=>e.classList.toggle("on",e.id==="v-"+v));
+  if(view==="dial"&&v!=="dial")D.hide();
+  view=v;document.body.dataset.v=v;if(v==="dial")D.show();ls.set("view",v);$$(".view").forEach(e=>e.classList.toggle("on",e.id==="v-"+v));
   if(v==="stations")rStations();scrollTo(0,0);refresh();
 }
 async function doWorld(){
@@ -193,7 +194,7 @@ setInterval(()=>{if(view==="alarm"&&!document.hidden)rAlarm();if(view==="home"&&
 
 /* ---------- init ---------- */
 (function(){
-  const h=location.hash.slice(1);if(["home","stations","alarm","saved"].includes(h))view=h;
+  const h=location.hash.slice(1);if(["home","dial","stations","alarm","saved"].includes(h))view=h;
   go(view);
   if(h==="np"&&P.cur)openNp();
   if(h==="edit")openEd(newAl());

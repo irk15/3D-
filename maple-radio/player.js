@@ -25,8 +25,8 @@ const P=(()=>{
     m.playbackState=state==="live"?"playing":"paused";
   }
   function recent(st){let r=ls.get("recent",[]).filter(x=>x.u!==st.u);r.unshift({n:st.n,s:st.s,u:st.u,c:st.c});ls.set("recent",r.slice(0,10))}
-  async function tune(st){
-    sil=false;au.loop=false;cur=st;ls.set("cur",st);recent(st);switching=true;set("connecting");kill();
+  async function tune(st,o){
+    au.muted=!!(o&&o.muted);sil=false;au.loop=false;cur=st;ls.set("cur",st);recent(st);switching=true;set("connecting");kill();
     try{
       if(/\.m3u8/i.test(st.u)&&!au.canPlayType("application/vnd.apple.mpegurl")){
         await loadHls();if(!Hls.isSupported())throw 0;
@@ -58,7 +58,7 @@ const P=(()=>{
     m.setActionHandler("previoustrack",()=>P.step(-1));m.setActionHandler("nexttrack",()=>ringH?ringH.snooze():P.step(1));}
   function sleep(min){clearTimeout(sleepT);sleepMin=min;if(min)sleepT=setTimeout(()=>{pause();sleepMin=0;subs.forEach(f=>f())},min*6e4);subs.forEach(f=>f())}
   return{
-    on:f=>subs.push(f),tune,toggle,pause,meta,sleep,silence,set idle(f){idle=f},set ring(v){ringH=v},get ring(){return ringH},
+    on:f=>subs.push(f),tune,toggle,pause,meta,sleep,silence,mute:b=>{au.muted=b},get muted(){return au.muted},set idle(f){idle=f},set ring(v){ringH=v},get ring(){return ringH},
     get cur(){return cur},get state(){return state},get live(){return state==="live"},get sleepMin(){return sleepMin},
     get on_(){return state==="live"||state==="connecting"||state==="buffering"},
     vol:v=>{au.volume=Math.max(0,Math.min(1,v))},

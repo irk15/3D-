@@ -131,3 +131,38 @@ svg{display:block}
 #ring .btn{height:60px;font-size:17px}
 #toast{position:fixed;left:50%;bottom:calc(var(--sab) + 170px);transform:translate(-50%,20px);background:#fff;color:#000;padding:11px 18px;border-radius:99px;font-weight:650;font-size:14px;opacity:0;pointer-events:none;transition:.35s var(--ease);z-index:200;white-space:nowrap}
 #toast.show{opacity:1;transform:translate(-50%,0)}
+/* ---------- Tuner ---------- */
+body[data-v=dial] #mini{display:none!important}
+#v-dial{padding-bottom:20px}
+.tn{display:flex;flex-direction:column;align-items:center}
+.dsp{width:100%;padding:18px 20px;text-align:center;border-radius:28px;background:linear-gradient(160deg,rgba(255,255,255,.07),rgba(255,255,255,.02));border:1px solid var(--bd);position:relative;overflow:hidden}
+.dsp::before{content:"";position:absolute;inset:0;background:radial-gradient(80% 120% at 50% -20%,hsl(var(--h) 90% 55% / .28),transparent 70%)}
+.dsp>*{position:relative}
+.dsp .bd{font:700 11px inherit;letter-spacing:1.4px;text-transform:uppercase;color:var(--mut);display:flex;justify-content:space-between}
+.dsp .bd b{color:var(--ac)}
+.dsp .nm{font-size:27px;font-weight:800;letter-spacing:-.5px;margin:10px 0 3px;min-height:34px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;transition:opacity .15s}
+.dsp .nm.dim{opacity:.35}
+.dsp .sb{color:var(--mut);font-size:13.5px;min-height:18px}
+.dsp .stt{display:inline-flex;gap:7px;align-items:center;margin-top:10px;font:700 11.5px inherit;letter-spacing:1.2px;text-transform:uppercase;color:var(--mut)}
+.dsp .stt i{width:8px;height:8px;border-radius:50%;background:currentColor}
+.dsp .stt.live{color:#2bd576}.dsp .stt.live i{box-shadow:0 0 10px #2bd576}.dsp .stt.err{color:#ff6b6b}.dsp .stt.tune{color:#ffb020}.dsp .stt.tune i{animation:pulse .7s infinite}
+#dwin{position:relative;width:calc(100% + 36px);margin:22px -18px 0;height:112px;overflow:hidden;touch-action:pan-y;cursor:grab;-webkit-mask-image:linear-gradient(90deg,transparent,#000 18%,#000 82%,transparent);mask-image:linear-gradient(90deg,transparent,#000 18%,#000 82%,transparent)}
+#dstrip{position:absolute;left:50%;top:0;height:100%;will-change:transform}
+.st{position:absolute;top:0;width:0}
+.st .mj{position:absolute;left:-1px;top:14px;width:2px;height:34px;background:#cfd3de;border-radius:1px}
+.st b{position:absolute;left:-30px;width:60px;text-align:center;top:52px;font:700 12px inherit;color:#cfd3de}
+.st span{position:absolute;left:-42px;width:84px;text-align:center;top:70px;font-size:11px;color:var(--mut);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mn{position:absolute;top:26px;width:1px;height:14px;background:#5b6174}
+.st.cx .mj{background:var(--ac)}
+#needle{position:absolute;left:50%;top:0;bottom:0;width:2px;margin-left:-1px;background:linear-gradient(var(--ac),var(--ac2));box-shadow:0 0 14px var(--ac),0 0 36px var(--ac);pointer-events:none;border-radius:2px}
+#needle::before{content:"";position:absolute;top:-1px;left:-5px;border:6px solid transparent;border-top-color:var(--ac)}
+.knobwrap{margin:18px 0 2px;position:relative;touch-action:none}
+#knob{width:min(56vw,224px);aspect-ratio:1;border-radius:50%;position:relative;cursor:grab;touch-action:none;background:repeating-conic-gradient(#2a2e3b 0 3deg,#141720 3deg 6deg);box-shadow:0 30px 60px -10px #000c,inset 0 0 0 3px #ffffff10,0 0 0 6px #0b0d14,0 0 0 7px #ffffff14}
+#knob::before{content:"";position:absolute;inset:11%;border-radius:50%;background:conic-gradient(from 20deg,#3a3f50,#1b1e29,#444a5c,#1b1e29,#3a3f50);box-shadow:inset 0 3px 12px #fff3,inset 0 -8px 20px #0009,0 6px 18px #000a}
+#knob::after{content:"";position:absolute;left:50%;top:15%;width:12px;height:12px;margin-left:-6px;border-radius:50%;background:var(--ac);box-shadow:0 0 14px var(--ac)}
+.kc{position:absolute;inset:0;border-radius:50%;pointer-events:none;background:radial-gradient(circle at 50% 28%,rgba(255,255,255,.12),transparent 55%)}
+.tbtn{display:flex;gap:12px;align-items:center;justify-content:center;margin-top:10px}
+.tbtn button{width:52px;height:52px;border-radius:50%;display:grid;place-items:center;background:var(--gl);border:1px solid var(--bd)}
+.tbtn button:active{background:#ffffff1f}.tbtn .pl{width:68px;height:68px;background:var(--tx);color:#000}
+.tbtn .on{color:var(--ac)}.tbtn .on svg{fill:currentColor}
+.hint{color:var(--mut);font-size:12.5px;margin-top:12px;text-align:center}

@@ -1,0 +1,877 @@
+[
+ {
+  "cat": "Tandoori Swaad",
+  "items": [
+   {
+    "n": "Malai Chaap",
+    "d": "Authentic indian style chaap pieces marinated in curd and authentic spices with authentic creamy gravy",
+    "p": 14.99,
+    "two": false,
+    "img": "https://img.cdn4dd.com/cdn-cgi/image/fit=contain,width=640,height=420,format=auto/https://doordash-static.s3.amazonaws.com/media/photosV2/658bffbf-7ef2-443a-90ec-a8e3dfb84ea0-retina-large.jpeg",
+    "like": "#2 Most liked"
+   },
+   {
+    "n": "Amritsari Chaap",
+    "d": "",
+    "p": 14.99,
+    "two": false,
+    "img": "https://img.cdn4dd.com/cdn-cgi/image/fit=contain,width=640,height=420,format=auto/https://doordash-static.s3.amazonaws.com/media/photosV2/b28d1342-473f-4c70-8caf-59fbd28b3344-retina-large.jpeg",
+    "like": null
+   },
+   {
+    "n": "India Wali Malai Chaap",
+    "d": "",
+    "p": 15.49,
+    "two": false,
+    "img": "https://img.cdn4dd.com/cdn-cgi/image/fit=contain,width=640,height=420,format=auto/https://doordash-static.s3.amazonaws.com/media/photosV2/1bf4165a-607c-4f28-ac19-1f128222ed1f-retina-large.jpeg",
+    "like": null
+   },
+   {
+    "n": "Tandoori Chaap",
+    "d": "Authentic indian style chaap pieces marinated in curd and authentic spices",
+    "p": 13.99,
+    "two": false,
+    "img": "https://img.cdn4dd.com/cdn-cgi/image/fit=contain,width=640,height=420,format=auto/https://doordash-static.s3.amazonaws.com/media/photosV2/20b39a98-988e-405f-bb0f-12d4a068f78b-retina-large.jpeg",
+    "like": null
+   },
+   {
+    "n": "Butter Masala Chaap",
+    "d": "Authentic indian style chaap pieces marinated in curd and authentic spices with authentic homemade butter masala gravy",
+    "p": 14.99,
+    "two": false,
+    "img": "https://img.cdn4dd.com/cdn-cgi/image/fit=contain,width=640,height=420,format=auto/https://doordash-static.s3.amazonaws.com/media/photosV2/e14ff03b-e3a8-4e0e-a209-c3a1cba17fe8-retina-large.jpeg",
+    "like": null
+   },
+   {
+    "n": "Achari Chaap",
+    "d": "Authentic indian style chaap pieces marinated in curd and authentic spices with authentic homemade chatpata flavor",
+    "p": 14.49,
+    "two": false,
+    "img": "https://img.cdn4dd.com/cdn-cgi/image/fit=contain,width=640,height=420,format=auto/https://doordash-static.s3.amazonaws.com/media/photosV2/1653e85e-8eba-445b-969a-088df7092192-retina-large.jpeg",
+    "like": null
+   },
+   {
+    "n": "Chicken Tikka",
+    "d": "Tandoori chicken marinated in spiced yogurt, served with roasted bell peppers and garnished with fresh cilantro and julienned ginger.",
+    "p": 14.99,
+    "two": false,
+    "img": "https://img.cdn4dd.com/cdn-cgi/image/fit=contain,width=640,height=420,format=auto/https://doordash-static.s3.amazonaws.com/media/photosV2/795e99a2-cd18-4ede-b8ed-606068b05a82-retina-large.jpeg",
+    "like": null
+   },
+   {
+    "n": "Achari Chicken Tikka",
+    "d": "",
+    "p": 15.99,
+    "two": false,
+    "img": "https://img.cdn4dd.com/cdn-cgi/image/fit=contain,width=640,height=420,format=auto/https://doordash-static.s3.amazonaws.com/media/photosV2/2887972e-f9de-449c-b721-d1cfec608aae-retina-large.jpeg",
+    "like": null
+   }
+  ]
+ },
+ {
+  "cat": "Chef's Special Momos",
+  "items": [
+   {
+    "n": "Fried Momos",
+    "d": "Veg/paneer/chicken hand made dumplings, fried to golden perfection.",
+    "p": 14.99,
+    "two": true,
+    "img": "https://img.cdn4dd.com/cdn-cgi/image/fit=contain,width=640,height=420,format=auto/https://doordash-static.s3.amazonaws.com/media/photosV2/9b940f3d-73b3-46de-a068-112a1cc7162f-retina-large.jpeg",
+    "like": null
+   },
+   {
+    "n": "Tandoori Momos",
+    "d": "",
+    "p": 13.99,
+    "two": false,
+    "img": "https://img.cdn4dd.com/cdn-cgi/image/fit=contain,width=640,height=420,format=auto/https://doordash-static.s3.amazonaws.com/media/photosV2/7674a6c9-ed24-496b-bbc0-af7a209bf3a9-retina-large.jpeg",
+    "like": null
+   },
+   {
+    "n": "Steam Momos",
+    "d": "",
+    "p": 11.49,
+    "two": false,
+    "img": "https://img.cdn4dd.com/cdn-cgi/image/fit=contain,width=640,height=420,format=auto/https://doordash-static.s3.amazonaws.com/media/photosV2/5465b04e-6b64-44cb-8df7-46a96d061d8b-retina-large.jpeg",
+    "like": null
+   },
+   {
+    "n": "Makhni Momos",
+    "d": "",
+    "p": 16.49,
+    "two": false,
+    "img": "https://img.cdn4dd.com/cdn-cgi/image/fit=contain,width=640,height=420,format=auto/https://doordash-static.s3.amazonaws.com/media/photosV2/fff920eb-b061-4451-9629-12efea5ca8f2-retina-large.jpeg",
+    "like": null
+   },
+   {
+    "n": "Malai Momos",
+    "d": "",
+    "p": 14.99,
+    "two": false,
+    "img": null,
+    "like": null
+   },
+   {
+    "n": "Butter Chicken Momos",
+    "d": "",
+    "p": 17.49,
+    "two": false,
+    "img": "https://img.cdn4dd.com/cdn-cgi/image/fit=contain,width=640,height=420,format=auto/https://doordash-static.s3.amazonaws.com/media/photosV2/59684594-a7dc-40a6-a678-7f29d394aa5b-retina-large.jpeg",
+    "like": null
+   },
+   {
+    "n": "Delhi Masala Momos",
+    "d": "",
+    "p": 16.49,
+    "two": false,
+    "img": "https://img.cdn4dd.com/cdn-cgi/image/fit=contain,width=640,height=420,format=auto/https://doordash-static.s3.amazonaws.com/media/photosV2/7310ac81-eb57-4788-8476-ab1bc817d725-retina-large.jpeg",
+    "like": null
+   },
+   {
+    "n": "Honey Chilli Momos",
+    "d": "",
+    "p": 16.49,
+    "two": false,
+    "img": "https://img.cdn4dd.com/cdn-cgi/image/fit=contain,width=640,height=420,format=auto/https://doordash-static.s3.amazonaws.com/media/photosV2/1a2f8113-f4e9-48f4-b257-93198e548760-retina-large.jpeg",
+    "like": null
+   }
+  ]
+ },
+ {
+  "cat": "Burgers",
+  "items": [
+   {
+    "n": "Desi Noodle Burger",
+    "d": "",
+    "p": 11.99,
+    "two": true,
+    "img": "https://img.cdn4dd.com/cdn-cgi/image/fit=contain,width=640,height=420,format=auto/https://doordash-static.s3.amazonaws.com/media/photosV2/6152155c-3e1c-4474-bf61-422051edfd7f-retina-large.png",
+    "like": null
+   },
+   {
+    "n": "Paneer Tikka Burger",
+    "d": "Crispy bun sliced with our special paneer tikka pieces, paneer tikka gravy, cheese, onion, tomato and spices",
+    "p": 10.49,
+    "two": false,
+    "img": "https://img.cdn4dd.com/cdn-cgi/image/fit=contain,width=640,height=420,format=auto/https://doordash-static.s3.amazonaws.com/media/photosV2/c026fa14-7a0a-4a7e-92a4-bb691efefc0d-retina-large.png",
+    "like": "#3 Most liked"
+   },
+   {
+    "n": "Veggie Burger",
+    "d": "",
+    "p": 8.49,
+    "two": false,
+    "img": "https://img.cdn4dd.com/cdn-cgi/image/fit=contain,width=640,height=420,format=auto/https://doordash-static.s3.amazonaws.com/media/photosV2/98ed34f8-115d-40e1-9129-39769a071ebf-retina-large.png",
+    "like": null
+   },
+   {
+    "n": "Crispy Chicken Burger",
+    "d": "",
+    "p": 9.99,
+    "two": true,
+    "img": "https://img.cdn4dd.com/cdn-cgi/image/fit=contain,width=640,height=420,format=auto/https://doordash-static.s3.amazonaws.com/media/photosV2/e1b9de2e-fd81-4bf1-ab44-4597024a4bf5-retina-large.png",
+    "like": null
+   },
+   {
+    "n": "Butter Chicken Burger",
+    "d": "",
+    "p": 11.49,
+    "two": false,
+    "img": "https://img.cdn4dd.com/cdn-cgi/image/fit=contain,width=640,height=420,format=auto/https://doordash-static.s3.amazonaws.com/media/photosV2/65795d15-5e66-4c30-985b-028097466d3f-retina-large.png",
+    "like": null
+   }
+  ]
+ },
+ {
+  "cat": "Rock & Rolls",
+  "items": [
+   {
+    "n": "Tandoori Chaap Roll",
+    "d": "Wrap filled with tandoori chaap with special ingredients",
+    "p": 11.49,
+    "two": false,
+    "img": "https://img.cdn4dd.com/cdn-cgi/image/fit=contain,width=640,height=420,format=auto/https://doordash-static.s3.amazonaws.com/media/photosV2/d48c0419-a47a-4f9b-8164-65ab46922570-retina-large.jpeg",
+    "like": null
+   },
+   {
+    "n": "Malai Chaap Roll",
+    "d": "Malai chaap in a tortilla, typically tossed with onions, butter, and cream.",
+    "p": 11.49,
+    "two": false,
+    "img": "https://img.cdn4dd.com/cdn-cgi/image/fit=contain,width=640,height=420,format=auto/https://doordash-static.s3.amazonaws.com/media/photosV2/ed7d4668-7a6e-4281-afd7-9fa3fbf9d3d5-retina-large.jpeg",
+    "like": null
+   },
+   {
+    "n": "Paneer Tikka Roll",
+    "d": "Wrap filled with creamy paneer tikka with special ingredients",
+    "p": 11.99,
+    "two": false,
+    "img": "https://img.cdn4dd.com/cdn-cgi/image/fit=contain,width=640,height=420,format=auto/https://doordash-static.s3.amazonaws.com/media/photosV2/28ea74e0-d8e3-4a52-b8b1-c18143928f2f-retina-large.jpg",
+    "like": null
+   },
+   {
+    "n": "Street Style Noodle Roll",
+    "d": "",
+    "p": 11.49,
+    "two": false,
+    "img": null,
+    "like": null
+   },
+   {
+    "n": "Veggie Roll",
+    "d": "Wrap filled with creamy veggies, allo tikki and special ingredients",
+    "p": 9.99,
+    "two": false,
+    "img": "https://img.cdn4dd.com/cdn-cgi/image/fit=contain,width=640,height=420,format=auto/https://doordash-static.s3.amazonaws.com/media/photosV2/e71aa1a8-7d10-4da4-92a4-399ace81778e-retina-large.jpeg",
+    "like": null
+   },
+   {
+    "n": "Chicken Tikka Roll",
+    "d": "",
+    "p": 13.99,
+    "two": false,
+    "img": null,
+    "like": null
+   },
+   {
+    "n": "Crispy Chicken Roll",
+    "d": "",
+    "p": 10.99,
+    "two": false,
+    "img": "https://img.cdn4dd.com/cdn-cgi/image/fit=contain,width=640,height=420,format=auto/https://doordash-static.s3.amazonaws.com/media/photosV2/b7f0ca0c-032c-46f5-8be3-3bccb3df2842-retina-large.jpeg",
+    "like": null
+   }
+  ]
+ },
+ {
+  "cat": "Street Food",
+  "items": [
+   {
+    "n": "Chaat Papri",
+    "d": "",
+    "p": 7.49,
+    "two": false,
+    "img": "https://img.cdn4dd.com/cdn-cgi/image/fit=contain,width=640,height=420,format=auto/https://doordash-static.s3.amazonaws.com/media/photosV2/7281ec1c-b4dc-472b-8d79-14159b272b71-retina-large.jpeg",
+    "like": null
+   },
+   {
+    "n": "Samosa (2 Pc)",
+    "d": "",
+    "p": 4.49,
+    "two": false,
+    "img": "https://img.cdn4dd.com/cdn-cgi/image/fit=contain,width=640,height=420,format=auto/https://doordash-static.s3.amazonaws.com/media/photosV2/7c6a1147-7ff8-412b-88c1-b05fac22ed14-retina-large.jpeg",
+    "like": null
+   },
+   {
+    "n": "Bhel Puri",
+    "d": "Savory Indian street snack bursting with flavorful ingredients like puffed rice, tangy chutneys, and mixed vegetables.",
+    "p": 6.99,
+    "two": false,
+    "img": "https://img.cdn4dd.com/cdn-cgi/image/fit=contain,width=640,height=420,format=auto/https://doordash-static.s3.amazonaws.com/media/photosV2/0e04dd0c-402b-460a-8441-04fdfde0ca10-retina-large.jpeg",
+    "like": null
+   },
+   {
+    "n": "Bhala Papri Chaat",
+    "d": "Crispy fried flour wafers topped with potatoes, chickpeas, yogurt, and a variety of tangy and spicy chutneys.",
+    "p": 8.49,
+    "two": false,
+    "img": "https://img.cdn4dd.com/cdn-cgi/image/fit=contain,width=640,height=420,format=auto/https://doordash-static.s3.amazonaws.com/media/photosV2/41093b51-3998-417b-ba66-e93d5bc76b26-retina-large.jpeg",
+    "like": null
+   },
+   {
+    "n": "Special Tikki Chaat",
+    "d": "Crispy potato patties topped with yogurt, tamarind chutney, mint chutney, onions, and fresh pomegranate.",
+    "p": 8.49,
+    "two": false,
+    "img": "https://img.cdn4dd.com/cdn-cgi/image/fit=contain,width=640,height=420,format=auto/https://doordash-static.s3.amazonaws.com/media/photosV2/f4e7b18c-15fb-40f0-8820-9fb0dc3e5545-retina-large.jpeg",
+    "like": null
+   },
+   {
+    "n": "Samosa Chaat",
+    "d": "",
+    "p": 8.49,
+    "two": false,
+    "img": "https://img.cdn4dd.com/cdn-cgi/image/fit=contain,width=640,height=420,format=auto/https://doordash-static.s3.amazonaws.com/media/photosV2/8855eac2-4b71-438f-b130-5d9e9f174d7b-retina-large.jpeg",
+    "like": null
+   },
+   {
+    "n": "Dahi Bhala",
+    "d": "",
+    "p": 8.99,
+    "two": false,
+    "img": "https://img.cdn4dd.com/cdn-cgi/image/fit=contain,width=640,height=420,format=auto/https://doordash-static.s3.amazonaws.com/media/photosV2/5c4a373d-95fb-4320-ac2b-d5c12780de87-retina-large.png",
+    "like": null
+   }
+  ]
+ },
+ {
+  "cat": "Hunger More",
+  "items": [
+   {
+    "n": "Noodles",
+    "d": "",
+    "p": 14.99,
+    "two": false,
+    "img": "https://img.cdn4dd.com/cdn-cgi/image/fit=contain,width=640,height=420,format=auto/https://doordash-static.s3.amazonaws.com/media/photosV2/0cb1bbee-2c0e-4c75-a437-a368b1231cff-retina-large.jpeg",
+    "like": null
+   },
+   {
+    "n": "Pahado Wali Maggi",
+    "d": "",
+    "p": 6.99,
+    "two": false,
+    "img": null,
+    "like": null
+   },
+   {
+    "n": "Peri-Peri Fries",
+    "d": "",
+    "p": 6.99,
+    "two": false,
+    "img": null,
+    "like": null
+   },
+   {
+    "n": "Chaapwala Special Maggi",
+    "d": "",
+    "p": 10.49,
+    "two": false,
+    "img": null,
+    "like": null
+   },
+   {
+    "n": "Mix Veg Spring Roll (2 Pc)",
+    "d": "",
+    "p": 2.49,
+    "two": false,
+    "img": "https://img.cdn4dd.com/cdn-cgi/image/fit=contain,width=640,height=420,format=auto/https://doordash-static.s3.amazonaws.com/media/ugc/af89626e-0aea-47ce-bc43-472fcf856013-22589cb6-7424-4be8-a967-04d8be3ba69d.jpg",
+    "like": null
+   },
+   {
+    "n": "French Fries",
+    "d": "Crispy golden strips of deliciousness served hot and seasoned to perfection.",
+    "p": 3.49,
+    "two": false,
+    "img": null,
+    "like": null
+   },
+   {
+    "n": "Garlic Honey Chilli Fries",
+    "d": "",
+    "p": 11.49,
+    "two": false,
+    "img": null,
+    "like": null
+   },
+   {
+    "n": "Desi Noodle Spring Roll",
+    "d": "",
+    "p": 13.99,
+    "two": true,
+    "img": "https://img.cdn4dd.com/cdn-cgi/image/fit=contain,width=640,height=420,format=auto/https://doordash-static.s3.amazonaws.com/media/photosV2/9ff4106e-2cf6-483e-bf74-37e93766a489-retina-large.jpeg",
+    "like": null
+   },
+   {
+    "n": "Veg Manchurian",
+    "d": "",
+    "p": 12.99,
+    "two": false,
+    "img": "https://img.cdn4dd.com/cdn-cgi/image/fit=contain,width=640,height=420,format=auto/https://doordash-static.s3.amazonaws.com/media/photosV2/2ef86c64-4dd0-4059-b92b-61ca2dac104b-retina-large.jpeg",
+    "like": null
+   }
+  ]
+ },
+ {
+  "cat": "Rice Bowls",
+  "items": [
+   {
+    "n": "Dal Makhni Rice Bowl",
+    "d": "",
+    "p": 12.64,
+    "two": false,
+    "img": "https://img.cdn4dd.com/cdn-cgi/image/fit=contain,width=640,height=420,format=auto/https://doordash-static.s3.amazonaws.com/media/photosV2/ff62e8e2-aa5b-485d-ab49-aa4963285c81-retina-large.png",
+    "like": null
+   },
+   {
+    "n": "Shahi Chaap Rice Bowl",
+    "d": "",
+    "p": 15.16,
+    "two": false,
+    "img": "https://img.cdn4dd.com/cdn-cgi/image/fit=contain,width=640,height=420,format=auto/https://doordash-static.s3.amazonaws.com/media/photosV2/362ce085-45ef-441b-ba25-16e7021fd23c-retina-large.jpeg",
+    "like": null
+   },
+   {
+    "n": "Shahi Paneer Rice Bowl",
+    "d": "",
+    "p": 14.14,
+    "two": false,
+    "img": "https://img.cdn4dd.com/cdn-cgi/image/fit=contain,width=640,height=420,format=auto/https://doordash-static.s3.amazonaws.com/media/photosV2/43824cbf-4d45-4df0-893a-57d2d7b19efe-retina-large.jpeg",
+    "like": null
+   },
+   {
+    "n": "Malai Kofta Rice Bowl",
+    "d": "",
+    "p": 14.94,
+    "two": false,
+    "img": null,
+    "like": null
+   },
+   {
+    "n": "Butter Chicken Rice Bowl",
+    "d": "",
+    "p": 14.99,
+    "two": false,
+    "img": null,
+    "like": null
+   },
+   {
+    "n": "Veg Manchurian Rice Bowl",
+    "d": "",
+    "p": 16.49,
+    "two": false,
+    "img": "https://img.cdn4dd.com/cdn-cgi/image/fit=contain,width=640,height=420,format=auto/https://doordash-static.s3.amazonaws.com/media/photosV2/98ac8e68-bda4-4124-8884-1a0e869a71a0-retina-large.jpeg",
+    "like": null
+   }
+  ]
+ },
+ {
+  "cat": "Main Course",
+  "items": [
+   {
+    "n": "Shahi Chaap",
+    "d": "",
+    "p": 12.99,
+    "two": false,
+    "img": "https://img.cdn4dd.com/cdn-cgi/image/fit=contain,width=640,height=420,format=auto/https://doordash-static.s3.amazonaws.com/media/photosV2/c23fa1d6-186e-492d-b4d6-c3163335dbd5-retina-large.jpeg",
+    "like": null
+   },
+   {
+    "n": "Shahi Paneer",
+    "d": "",
+    "p": 12.99,
+    "two": false,
+    "img": "https://img.cdn4dd.com/cdn-cgi/image/fit=contain,width=640,height=420,format=auto/https://doordash-static.s3.amazonaws.com/media/photosV2/dd215189-ba2f-4f15-a61e-f5a96a14b051-retina-large.jpeg",
+    "like": null
+   },
+   {
+    "n": "Dal Makhni",
+    "d": "",
+    "p": 11.49,
+    "two": false,
+    "img": "https://img.cdn4dd.com/cdn-cgi/image/fit=contain,width=640,height=420,format=auto/https://doordash-static.s3.amazonaws.com/media/photosV2/1a1438be-c22b-4bd5-927c-e0171ea32ed6-retina-large.jpeg",
+    "like": null
+   },
+   {
+    "n": "Butter Chicken",
+    "d": "",
+    "p": 14.99,
+    "two": false,
+    "img": "https://img.cdn4dd.com/cdn-cgi/image/fit=contain,width=640,height=420,format=auto/https://doordash-static.s3.amazonaws.com/media/photosV2/4d09c8ca-36d1-4af8-934b-ecf63a1a58a5-retina-large.jpeg",
+    "like": null
+   },
+   {
+    "n": "Malai Kofta",
+    "d": "",
+    "p": 12.99,
+    "two": false,
+    "img": "https://img.cdn4dd.com/cdn-cgi/image/fit=contain,width=640,height=420,format=auto/https://doordash-static.s3.amazonaws.com/media/photosV2/71b5dcae-6016-4f5d-b952-990d80cc773f-retina-large.jpeg",
+    "like": null
+   }
+  ]
+ },
+ {
+  "cat": "Lunch Specials (Till 5pm Everyday)",
+  "items": [
+   {
+    "n": "Veg Thali",
+    "d": "Typically includes two curries, rice, 3x tawa roti, dessert, raita (curd), pickle, and salad.",
+    "p": 12.99,
+    "two": false,
+    "img": "https://img.cdn4dd.com/cdn-cgi/image/fit=contain,width=640,height=420,format=auto/https://doordash-static.s3.amazonaws.com/media/photosV2/8ff84e88-b914-4cc5-8eab-5803bf8cbba9-retina-large.jpeg",
+    "like": null
+   },
+   {
+    "n": "Non Veg Thali",
+    "d": "Typically includes chicken curry, dal, rice, naan, raita, salad, and a dessert like gulab jamun.",
+    "p": 14.99,
+    "two": false,
+    "img": "https://img.cdn4dd.com/cdn-cgi/image/fit=contain,width=640,height=420,format=auto/https://doordash-static.s3.amazonaws.com/media/photosV2/8ff84e88-b914-4cc5-8eab-5803bf8cbba9-retina-large.jpeg",
+    "like": null
+   },
+   {
+    "n": "Veg Tiffin",
+    "d": "Typically includes two curries, rice, 5x tawa roti, dessert, raita (curd), pickle, and salad.",
+    "p": 17.49,
+    "two": false,
+    "img": null,
+    "like": null
+   },
+   {
+    "n": "Non Veg Tiffin",
+    "d": "",
+    "p": 19.99,
+    "two": false,
+    "img": null,
+    "like": null
+   }
+  ]
+ },
+ {
+  "cat": "Bread",
+  "items": [
+   {
+    "n": "Lachha Parantha",
+    "d": "",
+    "p": 3.49,
+    "two": false,
+    "img": "https://img.cdn4dd.com/cdn-cgi/image/fit=contain,width=640,height=420,format=auto/https://doordash-static.s3.amazonaws.com/media/photosV2/b21e1794-03a5-466b-bdb9-36623000724a-f21a4ab5-0520-4807-9cad-0539b7edbfe7-retina-large.jpg",
+    "like": null
+   },
+   {
+    "n": "Tawa Roti",
+    "d": "Traditional whole wheat flatbread, freshly baked.",
+    "p": 1.99,
+    "two": false,
+    "img": "https://img.cdn4dd.com/cdn-cgi/image/fit=contain,width=640,height=420,format=auto/https://doordash-static.s3.amazonaws.com/media/photosV2/16c67fe5-1ac4-4d6a-9ac7-ad6638e9ecb5-62ae355c-88d3-40fc-b354-e22d2b034f75-retina-large.jpg",
+    "like": null
+   },
+   {
+    "n": "Garlic Lachha Parantha",
+    "d": "",
+    "p": 4.49,
+    "two": false,
+    "img": "https://img.cdn4dd.com/cdn-cgi/image/fit=contain,width=640,height=420,format=auto/https://doordash-static.s3.amazonaws.com/media/photosV2/5d744514-74d2-48c2-a0ee-df09d1cb1795-retina-large.png",
+    "like": null
+   },
+   {
+    "n": "Chilli Lachha Parantha",
+    "d": "",
+    "p": 4.49,
+    "two": false,
+    "img": "https://img.cdn4dd.com/cdn-cgi/image/fit=contain,width=640,height=420,format=auto/https://doordash-static.s3.amazonaws.com/media/photosV2/5a1005a5-c0d8-423e-871e-2d2e5d7aac79-88a7764a-7a03-4856-a56d-964f3acc9afb-retina-large.jpg",
+    "like": null
+   }
+  ]
+ },
+ {
+  "cat": "Rice",
+  "items": [
+   {
+    "n": "Rice",
+    "d": "Flavorful rice dish prepared to perfection, showcasing an ideal complement for any meal.",
+    "p": 4.49,
+    "two": false,
+    "img": "https://img.cdn4dd.com/cdn-cgi/image/fit=contain,width=640,height=420,format=auto/https://doordash-static.s3.amazonaws.com/media/photosV2/000a5993-618b-441b-81ad-091d05e56e37-retina-large.jpeg",
+    "like": null
+   }
+  ]
+ },
+ {
+  "cat": "Dessert",
+  "items": [
+   {
+    "n": "Rasmalai",
+    "d": "",
+    "p": 3.49,
+    "two": false,
+    "img": null,
+    "like": null
+   },
+   {
+    "n": "Rose Rasmalai",
+    "d": "",
+    "p": 4.99,
+    "two": false,
+    "img": null,
+    "like": null
+   },
+   {
+    "n": "Gulab Jamun",
+    "d": "",
+    "p": 3.49,
+    "two": false,
+    "img": null,
+    "like": null
+   },
+   {
+    "n": "Mango Rasmalai",
+    "d": "Soft, spongy rasmalai soaked in rich, creamy mango-flavored milk. A perfect fusion of traditional sweetness and tropical indulgence in every bite.",
+    "p": 4.49,
+    "two": false,
+    "img": null,
+    "like": null
+   },
+   {
+    "n": "Gazar ka halwa",
+    "d": "",
+    "p": 6.99,
+    "two": false,
+    "img": null,
+    "like": null
+   },
+   {
+    "n": "Rasgulla",
+    "d": "",
+    "p": 3.49,
+    "two": false,
+    "img": null,
+    "like": null
+   }
+  ]
+ },
+ {
+  "cat": "Drinks",
+  "items": [
+   {
+    "n": "Karak Chai",
+    "d": "Strong Indian tea made with black tea leaves, milk, and typically infused with cardamom and other aromatic spices.",
+    "p": 3.49,
+    "two": false,
+    "img": null,
+    "like": null
+   },
+   {
+    "n": "Mango Lassi",
+    "d": "Traditional Indian drink with mango and yogurt.",
+    "p": 6.99,
+    "two": false,
+    "img": "https://img.cdn4dd.com/cdn-cgi/image/fit=contain,width=640,height=420,format=auto/https://doordash-static.s3.amazonaws.com/media/photosV2/4d64b6da-6993-4aec-b744-d3dac5a3c81d-retina-large.png",
+    "like": null
+   },
+   {
+    "n": "Amul Kool Cafe Classic Latte Coffee Drink Can (200 ml)",
+    "d": "",
+    "p": 4.99,
+    "two": true,
+    "img": "https://img.cdn4dd.com/cdn-cgi/image/fit=contain,width=640,height=420,format=auto/https://doordash-static.s3.amazonaws.com/media/photosV2/7ff2a13b-d6b7-43cd-95b9-7c3ef427f40d-retina-large.jpeg",
+    "like": null
+   },
+   {
+    "n": "Lime Soda",
+    "d": "Lime soda with a bright citrus flavor and fizzy finish.",
+    "p": 5.49,
+    "two": false,
+    "img": "https://img.cdn4dd.com/cdn-cgi/image/fit=contain,width=640,height=420,format=auto/https://doordash-static.s3.amazonaws.com/media/photosV2/6a93efb9-5dc7-46a1-8f97-d934438820ce-retina-large.png",
+    "like": null
+   },
+   {
+    "n": "Virgin Mojito",
+    "d": "Virgin mojito with mint and lime for a crisp, refreshing sip.",
+    "p": 5.49,
+    "two": false,
+    "img": "https://img.cdn4dd.com/cdn-cgi/image/fit=contain,width=640,height=420,format=auto/https://doordash-static.s3.amazonaws.com/media/photosV2/ad137614-5af3-4d08-a53f-11328da590f3-retina-large.png",
+    "like": null
+   },
+   {
+    "n": "Amul Double Chocolate Milkshake Can (200 ml)",
+    "d": "",
+    "p": 4.99,
+    "two": true,
+    "img": "https://img.cdn4dd.com/cdn-cgi/image/fit=contain,width=640,height=420,format=auto/https://doordash-static.s3.amazonaws.com/media/photosV2/b46329f2-8d76-4b29-9b11-ccac506675b0-retina-large.jpeg",
+    "like": null
+   },
+   {
+    "n": "Pop (Regular)",
+    "d": "A selection of carbonated drinks, including Coke, Diet Coke, Sprite, and Ginger Ale.",
+    "p": 1.49,
+    "two": false,
+    "img": null,
+    "like": null
+   },
+   {
+    "n": "Coke bottle (500ml)",
+    "d": "Classic carbonated beverages, typically including cola, ginger ale, or orange soda, known for their refreshing and fizzy taste.",
+    "p": 3.49,
+    "two": false,
+    "img": null,
+    "like": null
+   },
+   {
+    "n": "Milk Tea (Dudh Pati)",
+    "d": "",
+    "p": 4.49,
+    "two": false,
+    "img": null,
+    "like": null
+   },
+   {
+    "n": "Masala Shikanji (Glass bottle)",
+    "d": "Masala shikanji is a traditional Indian lemonade typically includes lemon juice, black salt, roasted cumin powder, and fresh mint, creating a refreshing and tangy beverage.",
+    "p": 4.99,
+    "two": false,
+    "img": null,
+    "like": null
+   },
+   {
+    "n": "Indian Pop (Fanta/thumbs up/Limca)",
+    "d": "A can of Thums Up or Limca, India's favorite sodas.",
+    "p": 2.49,
+    "two": false,
+    "img": null,
+    "like": null
+   },
+   {
+    "n": "Kashmira Jeera",
+    "d": "",
+    "p": 3.49,
+    "two": false,
+    "img": "https://img.cdn4dd.com/cdn-cgi/image/fit=contain,width=640,height=420,format=auto/https://doordash-static.s3.amazonaws.com/media/photosV2/66de28c8-97b3-430b-90e0-3fa4a8b9d94d-retina-large.jpeg",
+    "like": null
+   },
+   {
+    "n": "Water Bottle",
+    "d": "",
+    "p": 0.49,
+    "two": false,
+    "img": null,
+    "like": null
+   },
+   {
+    "n": "Coke Glass bottle",
+    "d": "Classic carbonated soft drink in a glass bottle, offering a sweet and fizzy cola flavor.",
+    "p": 3.49,
+    "two": false,
+    "img": null,
+    "like": null
+   },
+   {
+    "n": "Amul Kool Koko Chocolate Milk (200 ml)",
+    "d": "",
+    "p": 4.99,
+    "two": false,
+    "img": "https://img.cdn4dd.com/cdn-cgi/image/fit=contain,width=640,height=420,format=auto/https://doordash-static.s3.amazonaws.com/media/photosV2/38c6487b-339b-4780-b2b2-6cad95e86cc9-retina-large.jpeg",
+    "like": null
+   },
+   {
+    "n": "Amul Badam shakers Drink Can (200 ml)",
+    "d": "",
+    "p": 3.99,
+    "two": false,
+    "img": "https://img.cdn4dd.com/cdn-cgi/image/fit=contain,width=640,height=420,format=auto/https://doordash-static.s3.amazonaws.com/media/photosV2/a3e09d11-a24a-44ba-a44c-1daf23b9f627-retina-large.jpeg",
+    "like": null
+   },
+   {
+    "n": "Amul Kesariya Doodh Saffron Latte Can (200 ml)",
+    "d": "",
+    "p": 3.99,
+    "two": false,
+    "img": "https://img.cdn4dd.com/cdn-cgi/image/fit=contain,width=640,height=420,format=auto/https://doordash-static.s3.amazonaws.com/media/photosV2/2b79fedd-29ac-464d-9790-7511fc76e706-retina-large.jpeg",
+    "like": null
+   },
+   {
+    "n": "Amul Kadhai Doodh Caramelized Milk (200 ml)",
+    "d": "",
+    "p": 4.99,
+    "two": false,
+    "img": "https://img.cdn4dd.com/cdn-cgi/image/fit=contain,width=640,height=420,format=auto/https://doordash-static.s3.amazonaws.com/media/photosV2/9e3e07c8-d873-44a4-9a1d-5ffca7cb4a46-retina-large.jpeg",
+    "like": null
+   },
+   {
+    "n": "Punjabi Masala Lassi",
+    "d": "Punjabi masala lassi with yogurt and a savoury spice finish.",
+    "p": 5.49,
+    "two": false,
+    "img": null,
+    "like": null
+   },
+   {
+    "n": "Punjabi Sweet Lassi",
+    "d": "Punjabi sweet lassi with a cool, creamy yogurt taste.",
+    "p": 5.49,
+    "two": false,
+    "img": null,
+    "like": null
+   },
+   {
+    "n": "Mango Mojito",
+    "d": "A refreshing fusion of juicy mango, fresh mint, and zesty lime for the perfect summer sip. Cool, fizzy, and bursting with tropical flavor in every sip.",
+    "p": 5.49,
+    "two": false,
+    "img": null,
+    "like": null
+   },
+   {
+    "n": "Red Bull",
+    "d": "",
+    "p": 3.49,
+    "two": false,
+    "img": null,
+    "like": null
+   },
+   {
+    "n": "Coke/Pepsi/Sprite (2L)",
+    "d": "Classic carbonated soft drinks, typically including Coke, Pepsi, or Sprite, providing a refreshing and fizzy beverage.",
+    "p": 5.99,
+    "two": false,
+    "img": null,
+    "like": null
+   }
+  ]
+ },
+ {
+  "cat": "Sides",
+  "items": [
+   {
+    "n": "Dahi (Curd) 3.25oz",
+    "d": "",
+    "p": 1.49,
+    "two": false,
+    "img": null,
+    "like": null
+   },
+   {
+    "n": "Dahi (Curd) 12oz",
+    "d": "Homemade curd, typically includes fresh yogurt, known for its creamy and tangy taste.",
+    "p": 4.99,
+    "two": false,
+    "img": null,
+    "like": null
+   },
+   {
+    "n": "Dahi (Curd) 8oz",
+    "d": "Homemade curd, typically includes fresh yogurt, served plain.",
+    "p": 3.49,
+    "two": false,
+    "img": null,
+    "like": null
+   }
+  ]
+ },
+ {
+  "cat": "Dippings",
+  "items": [
+   {
+    "n": "Mint Chutney",
+    "d": "Fresh mint leaves blended with cilantro, green chilies, garlic, and lemon juice.",
+    "p": 1.49,
+    "two": false,
+    "img": "https://img.cdn4dd.com/cdn-cgi/image/fit=contain,width=640,height=420,format=auto/https://doordash-static.s3.amazonaws.com/media/photosV2/3a17fdb2-789d-4d73-b0ac-d1558e364e82-retina-large.jpeg",
+    "like": null
+   },
+   {
+    "n": "Mayo",
+    "d": "Mayonnaise dip: This creamy dip typically includes a blend of rich mayo and aromatic Indian spices.",
+    "p": 1.49,
+    "two": false,
+    "img": "https://img.cdn4dd.com/cdn-cgi/image/fit=contain,width=640,height=420,format=auto/https://doordash-static.s3.amazonaws.com/media/photosV2/7c86a8bc-5ea0-4885-a0c4-fa449ba502ba-retina-large.jpeg",
+    "like": null
+   },
+   {
+    "n": "Spicy Chutney",
+    "d": "A zesty blend of tomatoes, mint, and coriander with a hint of chili.",
+    "p": 1.49,
+    "two": false,
+    "img": "https://img.cdn4dd.com/cdn-cgi/image/fit=contain,width=640,height=420,format=auto/https://doordash-static.s3.amazonaws.com/media/photosV2/51598e13-90e1-41d6-b870-5f79ad574c00-retina-large.jpeg",
+    "like": null
+   },
+   {
+    "n": "Tamarind Chutney",
+    "d": "Tamarind chutney: A sweet and tangy condiment made from tamarind pulp, jaggery, and a blend of traditional Indian spices.",
+    "p": 1.49,
+    "two": false,
+    "img": "https://img.cdn4dd.com/cdn-cgi/image/fit=contain,width=640,height=420,format=auto/https://doordash-static.s3.amazonaws.com/media/photosV2/77e9247d-412e-44d5-9c56-ce43855edf8e-retina-large.jpeg",
+    "like": null
+   }
+  ]
+ }
+]

@@ -29,15 +29,15 @@ const A=(()=>{
   async function keepScreen(){try{if(cfg.keepScreen&&"wakeLock" in navigator&&!wl){wl=await navigator.wakeLock.request("screen");wl.addEventListener("release",()=>wl=null)}}catch{}}
   function disarmIfIdle(){if(!list.some(a=>a.on)&&!snooze&&armed){armed=false;P.idle=null;P.silence(false)}}
   function ring(a){
-    ringing=a;clearInterval(fadeT);
+    ringing=a;P.ring={stop,snooze:doSnooze};clearInterval(fadeT);
     P.vol(cfg.fade?0.03:1);P.tune(a.st);
     if(cfg.fade){let v=.03;fadeT=setInterval(()=>{v+=1/cfg.fadeSecs;P.vol(v);if(v>=1)clearInterval(fadeT)},1000)}
     if(navigator.vibrate)navigator.vibrate([400,200,400]);
     notify(a);
     subs.forEach(f=>f());
   }
-  function stop(){clearNote();clearInterval(fadeT);P.vol(1);P.pause();ringing=null;snooze=null;save();disarmIfIdle()}
-  function doSnooze(){clearNote();const a=ringing;clearInterval(fadeT);P.vol(1);P.pause();ringing=null;snooze={a,t:Date.now()+cfg.snooze*6e4};save();arm()}
+  function stop(){P.ring=null;clearNote();clearInterval(fadeT);P.vol(1);P.pause();ringing=null;snooze=null;save();disarmIfIdle()}
+  function doSnooze(){P.ring=null;clearNote();const a=ringing;clearInterval(fadeT);P.vol(1);P.pause();ringing=null;snooze={a,t:Date.now()+cfg.snooze*6e4};save();arm()}
   function tick(){
     const now=Date.now();
     if(snooze&&now>=snooze.t&&!ringing){const a=snooze.a;snooze=null;save();return ring(a)}

@@ -1,6 +1,6 @@
 /* Maple Radio — audio engine, lock-screen metadata, sleep timer */
 const P=(()=>{
-  const au=$("#au"); let hls=null, cur=ls.get("cur",null), state="idle", subs=[], switching=false, sleepT=null, sleepMin=0, sil=false, silURL=null, idle=null;
+  const au=$("#au"); let hls=null, cur=ls.get("cur",null), state="idle", subs=[], switching=false, sleepT=null, sleepMin=0, sil=false, silURL=null, idle=null, ringH=null;
   const set=s=>{state=s;subs.forEach(f=>f())};
   const loadHls=()=>window.Hls?Promise.resolve():new Promise((r,j)=>{const s=document.createElement("script");s.src="https://cdn.jsdelivr.net/npm/hls.js@1/dist/hls.min.js";s.onload=r;s.onerror=j;document.head.appendChild(s)});
   const kill=()=>{if(hls){hls.destroy();hls=null}};
@@ -21,7 +21,7 @@ const P=(()=>{
     if(override){m.metadata=new MediaMetadata({title:override.title,artist:override.artist,album:"Maple Radio"});m.playbackState="playing";return}
     if(!cur)return;
     const a=await art(cur);
-    m.metadata=new MediaMetadata({title:cur.n,artist:cur.s||"Live radio",album:"Maple Radio · Live",artwork:[{src:a,sizes:"512x512",type:"image/png"}]});
+    m.metadata=new MediaMetadata({title:cur.n,artist:ringH?"⏸ Stop alarm  ·  ⏭ Snooze":(cur.s||"Live radio"),album:"Maple Radio · Live",artwork:[{src:a,sizes:"512x512",type:"image/png"}]});
     m.playbackState=state==="live"?"playing":"paused";
   }
   function recent(st){let r=ls.get("recent",[]).filter(x=>x.u!==st.u);r.unshift({n:st.n,s:st.s,u:st.u,c:st.c});ls.set("recent",r.slice(0,10))}
@@ -54,11 +54,11 @@ const P=(()=>{
   au.addEventListener("waiting",()=>{if(state==="live")set("buffering")});
   au.addEventListener("error",()=>{if(!sil&&au.src&&!hls){switching=false;set("error")}});
   if("mediaSession" in navigator){const m=navigator.mediaSession;
-    m.setActionHandler("play",toggle);m.setActionHandler("pause",pause);
-    m.setActionHandler("previoustrack",()=>P.step(-1));m.setActionHandler("nexttrack",()=>P.step(1));}
+    m.setActionHandler("play",toggle);m.setActionHandler("pause",()=>ringH?ringH.stop():pause());
+    m.setActionHandler("previoustrack",()=>P.step(-1));m.setActionHandler("nexttrack",()=>ringH?ringH.snooze():P.step(1));}
   function sleep(min){clearTimeout(sleepT);sleepMin=min;if(min)sleepT=setTimeout(()=>{pause();sleepMin=0;subs.forEach(f=>f())},min*6e4);subs.forEach(f=>f())}
   return{
-    on:f=>subs.push(f),tune,toggle,pause,meta,sleep,silence,set idle(f){idle=f},
+    on:f=>subs.push(f),tune,toggle,pause,meta,sleep,silence,set idle(f){idle=f},set ring(v){ringH=v},get ring(){return ringH},
     get cur(){return cur},get state(){return state},get live(){return state==="live"},get sleepMin(){return sleepMin},
     get on_(){return state==="live"||state==="connecting"||state==="buffering"},
     vol:v=>{au.volume=Math.max(0,Math.min(1,v))},

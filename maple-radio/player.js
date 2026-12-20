@@ -1,6 +1,6 @@
 /* Maple Radio — audio engine, lock-screen metadata, sleep timer */
 const P=(()=>{
-  const au=$("#au"); let hls=null, cur=ls.get("cur",null), state="idle", subs=[], switching=false, sleepT=null, sleepMin=0;
+  const au=$("#au"); let hls=null, cur=ls.get("cur",null), state="idle", subs=[], switching=false, sleepT=null, sleepMin=0, sil=false, silURL=null, idle=null;
   const set=s=>{state=s;subs.forEach(f=>f())};
   const loadHls=()=>window.Hls?Promise.resolve():new Promise((r,j)=>{const s=document.createElement("script");s.src="https://cdn.jsdelivr.net/npm/hls.js@1/dist/hls.min.js";s.onload=r;s.onerror=j;document.head.appendChild(s)});
   const kill=()=>{if(hls){hls.destroy();hls=null}};
@@ -26,7 +26,7 @@ const P=(()=>{
   }
   function recent(st){let r=ls.get("recent",[]).filter(x=>x.u!==st.u);r.unshift({n:st.n,s:st.s,u:st.u,c:st.c});ls.set("recent",r.slice(0,10))}
   async function tune(st){
-    cur=st;ls.set("cur",st);recent(st);switching=true;set("connecting");kill();
+    sil=false;au.loop=false;cur=st;ls.set("cur",st);recent(st);switching=true;set("connecting");kill();
     try{
       if(/\.m3u8/i.test(st.u)&&!au.canPlayType("application/vnd.apple.mpegurl")){
         await loadHls();if(!Hls.isSupported())throw 0;
@@ -37,18 +37,28 @@ const P=(()=>{
     }catch(e){switching=false;set(e&&e.name==="NotAllowedError"?"blocked":"error")}
     meta();
   }
-  const pause=()=>{au.pause();switching=false;if(state!=="idle")set("paused")};
+  const pause=()=>{au.pause();switching=false;sil=false;if(state!=="idle")set("paused");if(idle)idle()};
+  const wav=()=>{if(silURL)return silURL;const n=8000,b=new DataView(new ArrayBuffer(44+n*2)),w=(o,t)=>[...t].forEach((c,i)=>b.setUint8(o+i,c.charCodeAt(0)));
+    w(0,"RIFF");b.setUint32(4,36+n*2,true);w(8,"WAVEfmt ");b.setUint32(16,16,true);b.setUint16(20,1,true);b.setUint16(22,1,true);b.setUint32(24,n,true);b.setUint32(28,n*2,true);b.setUint16(32,2,true);b.setUint16(34,16,true);w(36,"data");b.setUint32(40,n*2,true);
+    return silURL=URL.createObjectURL(new Blob([b],{type:"audio/wav"}))};
+  // Alarm keep-alive: loop silence on the SAME element, so iOS lets the radio start later without a tap
+  async function silence(on){
+    if(!on){if(sil){au.pause();au.loop=false;sil=false}return true}
+    if(state==="live"||state==="connecting")return true;
+    kill();sil=true;au.loop=true;au.src=wav();
+    try{await au.play();return true}catch{sil=false;return false}
+  }
   const toggle=()=>{if(!cur)return;(state==="live"||state==="connecting"||state==="buffering")?pause():tune(cur)};
-  au.addEventListener("playing",()=>{switching=false;set("live");meta()});
+  au.addEventListener("playing",()=>{if(sil)return;switching=false;set("live");meta()});
   au.addEventListener("pause",()=>{if(!switching&&state==="live"){set("paused");meta()}});
   au.addEventListener("waiting",()=>{if(state==="live")set("buffering")});
-  au.addEventListener("error",()=>{if(au.src&&!hls){switching=false;set("error")}});
+  au.addEventListener("error",()=>{if(!sil&&au.src&&!hls){switching=false;set("error")}});
   if("mediaSession" in navigator){const m=navigator.mediaSession;
     m.setActionHandler("play",toggle);m.setActionHandler("pause",pause);
     m.setActionHandler("previoustrack",()=>P.step(-1));m.setActionHandler("nexttrack",()=>P.step(1));}
   function sleep(min){clearTimeout(sleepT);sleepMin=min;if(min)sleepT=setTimeout(()=>{pause();sleepMin=0;subs.forEach(f=>f())},min*6e4);subs.forEach(f=>f())}
   return{
-    on:f=>subs.push(f),tune,toggle,pause,meta,sleep,
+    on:f=>subs.push(f),tune,toggle,pause,meta,sleep,silence,set idle(f){idle=f},
     get cur(){return cur},get state(){return state},get live(){return state==="live"},get sleepMin(){return sleepMin},
     get on_(){return state==="live"||state==="connecting"||state==="buffering"},
     vol:v=>{au.volume=Math.max(0,Math.min(1,v))},

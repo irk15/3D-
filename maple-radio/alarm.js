@@ -1,7 +1,7 @@
 /* Maple Radio — radio alarm clock (works while the app runs in the background) */
 const A=(()=>{
   let list=ls.get("alarms",[]), cfg=ls.get("acfg",{fade:true,fadeSecs:45,snooze:9,keepScreen:false}), fired=ls.get("fired",{}),
-      snooze=ls.get("snooze",null), ringing=null, armed=false, ka=null, wl=null, fadeT=null, subs=[];
+      snooze=ls.get("snooze",null), ringing=null, armed=false, wl=null, fadeT=null, subs=[];
   const save=()=>{ls.set("alarms",list);ls.set("acfg",cfg);ls.set("fired",fired);ls.set("snooze",snooze);lockCard();subs.forEach(f=>f())};
   const t12=d=>d.toLocaleTimeString([],{hour:"numeric",minute:"2-digit"});
   function lockCard(){ // lock-screen card while armed and idle
@@ -15,9 +15,6 @@ const A=(()=>{
     }catch{}
   }
   const clearNote=async()=>{try{(await navigator.serviceWorker.ready).getNotifications({tag:"maple-alarm"}).then(l=>l.forEach(n=>n.close()))}catch{}};
-  const wav=()=>{const n=8000,b=new DataView(new ArrayBuffer(44+n*2));const w=(o,s)=>[...s].forEach((c,i)=>b.setUint8(o+i,c.charCodeAt(0)));
-    w(0,"RIFF");b.setUint32(4,36+n*2,true);w(8,"WAVEfmt ");b.setUint32(16,16,true);b.setUint16(20,1,true);b.setUint16(22,1,true);b.setUint32(24,n,true);b.setUint32(28,n*2,true);b.setUint16(32,2,true);b.setUint16(34,16,true);w(36,"data");b.setUint32(40,n*2,true);
-    return URL.createObjectURL(new Blob([b],{type:"audio/wav"}))};
   const hm=a=>{const[h,m]=a.time.split(":").map(Number);return[h,m]};
   const at=(a,d)=>{const[h,m]=hm(a);const t=new Date();t.setDate(t.getDate()+d);t.setHours(h,m,0,0);return t};
   const dayOk=(a,t)=>!a.days.length||a.days.includes(t.getDay());
@@ -26,11 +23,11 @@ const A=(()=>{
     if(snooze&&(!best||snooze.t<best.t.getTime()))best={a:snooze.a,t:new Date(snooze.t),snooze:true};return best}
   async function arm(){ // needs a user gesture once per launch; keeps the page alive while the screen is locked
     if(armed||!list.some(a=>a.on)&&!snooze)return;
-    try{ka=ka||Object.assign(new Audio(wav()),{loop:true});await ka.play();armed=true}catch{}
+    armed=await P.silence(true);if(armed)P.idle=()=>{if(armed)P.silence(true)};
     keepScreen();lockCard();subs.forEach(f=>f());
   }
   async function keepScreen(){try{if(cfg.keepScreen&&"wakeLock" in navigator&&!wl){wl=await navigator.wakeLock.request("screen");wl.addEventListener("release",()=>wl=null)}}catch{}}
-  function disarmIfIdle(){if(!list.some(a=>a.on)&&!snooze&&ka){ka.pause();armed=false}}
+  function disarmIfIdle(){if(!list.some(a=>a.on)&&!snooze&&armed){armed=false;P.idle=null;P.silence(false)}}
   function ring(a){
     ringing=a;clearInterval(fadeT);
     P.vol(cfg.fade?0.03:1);P.tune(a.st);

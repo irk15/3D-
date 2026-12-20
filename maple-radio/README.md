@@ -1,16 +1,13 @@
 # 🍁 Maple Radio
 
-Live Canadian + Indian radio on your phone. One tap to resume your last station.
+Live Canadian + Indian radio PWA with a wake-to-radio alarm.
 
-- Canada: CBC, Radio-Canada, 680 News, KISS 92.5, Indie88, and more
-- India: Vividh Bharati, AIR FM Gold, AIR News, Bollywood, Tamil, Telugu, Malayalam, Punjabi, devotional
-- Desi in Canada: Red FM, Radio CINA
-- Save favourites, sleep timer, lock-screen controls, and a Find tab that searches thousands of stations worldwide (radio-browser.info)
+- Home / Stations / Alarm / Saved tabs, full-screen player, lock-screen controls with generated artwork
+- Radio alarm: multiple alarms, repeat days, gentle volume fade-in, snooze, ring screen
+- Find tab searches thousands of stations worldwide (radio-browser.info)
 
-## Install on your phone
-Open the GitHub Pages link, then:
-- iPhone: Share → Add to Home Screen
-- Android: ⋮ → Install app
+## Alarm: how it works
+Web apps cannot wake a locked phone. Maple Radio arms the alarm with a silent keep-alive audio track, so it keeps running with the screen locked. Open the app, tap once, lock the phone, keep it charging. Best on Android; on iPhone enable "Keep screen on" in Alarm settings for reliability.
 
-## Add or change stations
-Edit the `S` array at the top of the script in `index.html` (`n` name, `s` subtitle, `c` ca/in/desi, `u` https stream URL). HLS (`.m3u8`) and MP3/AAC streams both work.
+## Files
+`index.html` shell · `style.css` · `stations.js` (edit the `S` list to add stations) · `player.js` · `alarm.js` · `app.js` · `sw.js`

@@ -51,6 +51,8 @@ export function createRace(ctx) {
   let camMode = store.get('apex-cam', 0), trauma = 0, shakeT = 0, quality = 2, acc = 0, alpha = 1, hitStop = 0, flash = 0, fovKick = 0, prevNitro = false;
   const S = Input.settings;
   const addTrauma = (x) => { trauma = Math.min(1, trauma + x); };
+  let rumbleT = 0;
+  const s_rough = (st) => Math.abs(st.u) > 8 && (st.surf < 0.8 || st.kerb);
 
   /* ───────── input (action map + rebinding live in input.js) ───────── */
   const rumble = (a, b, ms) => Input.rumble(a, b, ms);
@@ -576,7 +578,7 @@ export function createRace(ctx) {
       r.body.position.set(0, Math.sin(Math.abs(pitch)) * r.sz.z * 0.45, 0);
     } else {
       r.body.rotation.set(trackPitch + pitch, 0, -roll, 'YXZ');
-      r.body.position.y = 0.03 + Math.abs(roll) * r.sz.x * 0.25;
+      r.body.position.y = 0.03 + Math.abs(roll) * r.sz.x * 0.25 + (s.heave || 0);
     }
     for (const w of r.wheels) {
       w.rotation.x = (r.cfg.rotY ? -1 : 1) * s.wheelRot;
@@ -592,6 +594,7 @@ export function createRace(ctx) {
     const s = r.st;
     if (r.ghost) return;
     const sh = Math.sin(s.h), ch = Math.cos(s.h);
+    if (s.surf < 0.8 && Math.abs(s.u) > 6 && Math.random() < dt * 40) W.fx.smoke(s.x - sh * r.sz.z * 0.3, s.y, s.z - ch * r.sz.z * 0.3, s.vx * 0.5, s.vz * 0.5, 0.5 + Math.min(1, Math.abs(s.u) / 40));
     if (s.slip > 0.12 && Math.abs(s.u) > 3) {
       const heading = Math.atan2(s.vx, s.vz);
       const wheels = r.p.bike ? [0] : [-1, 1];
@@ -722,6 +725,7 @@ export function createRace(ctx) {
           }
           r.px = r.st.x; r.py = r.st.y; r.pz = r.st.z; r.ph = r.st.h;
           const ev = advance(r, W.track, i, STEP, hooks);
+          if (r === me && (s_rough(r.st))) { addTrauma(r.st.surf < 0.8 ? 0.0035 : 0.0016); if (!(rumbleT++ % 24)) rumble(r.st.surf < 0.8 ? 0.5 : 0.25, 0.15, 70); }
           if (ev && r === me) {
             const v = r.lastImpact || 0;
             if (ev === 2) { hud.msg('CRASH!', 1.6); sfx.impact(14); rumble(1, 1, 500); addTrauma(1); hitStop = 0.14; flash = 0.35; }

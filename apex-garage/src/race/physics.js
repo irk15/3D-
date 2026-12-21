@@ -41,7 +41,8 @@ export function createParams(cfg, stats, { handling = 'sport', wet = false, auto
     drive: cfg.drive === 'awd' ? [0.38, 0.62] : [0, 1],
     wheelieA: bike ? G * (b + 0.05) / h : 99,
     stoppieA: bike ? G * (a + 0.1) / h : 99,
-    kPow: 1, kLong: 1
+    kPow: 1, kLong: 1,
+    spinK: bike || !H.grip ? 1 : H.id === 'arcade' ? 0.35 : 0.5, engBrk: bike ? 0.07 : 0.11, rollF: bike ? 0.5 : cfg.drive === 'awd' ? 0.54 : 0.5, trk: bike ? 0 : 1.62, loadK: 0.14
   };
   calibrate(p, stats.zero100);
   return p;
@@ -50,7 +51,8 @@ export function createParams(cfg, stats, { handling = 'sport', wet = false, auto
 export function newState() {
   return { x: 0, y: 0, z: 0, h: 0, vx: 0, vz: 0, r: 0, u: 0, v: 0, ax: 0, ay: 0, delta: 0, steer: 0, lean: 0, wheelie: 0, pitch: 0,
     gear: 1, rpm: 900, shiftT: 0, revT: 0, limiter: false, beta: 0, slip: 0, spin: 0, lock: false, draft: 0, boostT: 0,
-    nitroOn: false, crashT: 0, events: 0, upLatch: false, downLatch: false, wheelRot: 0, throttle: 0 };
+    nitroOn: false, crashT: 0, events: 0, upLatch: false, downLatch: false, wheelRot: 0, throttle: 0,
+    grade: 0, surf: 1, rr: 1, kerb: 0, rollV: 0, rollW: 0, pitchW: 0, heave: 0, heaveW: 0, gradePrev: 0 };
 }
 
 // straight-line launch test so the 0-100 time in the game matches the car's stat sheet
@@ -118,6 +120,8 @@ function engine(s, p, inp, u, dt) {
   s.rpm = lerp(s.rpm, rpm, 1 - Math.exp(-30 * dt));
   if (s.shiftT > 0) throttle = 0;
   const f = clamp(rpm / p.redline, 0.18, 1);
+  // lifting off: pumping losses and compression drag slow the car, more at high revs (loads the driven axle)
+  if (throttle < 0.05 && !s.drifting && s.shiftT <= 0 && !s.limiter) { s.throttle = 0; return -p.m * G * p.engBrk * f * Math.min(1, au / 6); }
   let Pe = p.P * p.kPow * f * (2 - f) * throttle;
   if (s.nitroOn) Pe *= 1.55;
   if (s.boostT > 0) Pe *= 1.25;
@@ -164,7 +168,12 @@ function stepCar(s, p, inp, dt) {
   let Fzf = (p.m * G * p.b) / p.wb - (p.m * s.ax * p.h) / p.wb + Fdown * 0.45;
   let Fzr = (p.m * G * p.a) / p.wb + (p.m * s.ax * p.h) / p.wb + Fdown * 0.55;
   Fzf = Math.max(Fzf, p.m * G * 0.12); Fzr = Math.max(Fzr, p.m * G * 0.12);
-  const muF = p.mu * Fzf, muR = p.mu * Fzr * 1.1; // wider rear tyres
+  // tyre grip falls with load (load sensitivity) and an axle that carries more of the lateral load transfer loses grip
+  const F0f = (p.m * G * p.b) / p.wb, F0r = (p.m * G * p.a) / p.wb;
+  const lt = (p.m * Math.abs(s.ay) * p.h) / p.trk;
+  const axleGrip = (Fz, F0, dT) => clamp(1 - p.loadK * (Fz / F0 - 1), 0.75, 1.1) * clamp(1 - 0.5 * (dT / Math.max(Fz, 1)) ** 2, 0.6, 1);
+  const mu0 = p.mu * s.surf;
+  const muF = mu0 * Fzf * axleGrip(Fzf, F0f, lt * p.rollF), muR = mu0 * Fzr * 1.1 * axleGrip(Fzr, F0r, lt * (1 - p.rollF)); // wider rear tyres
   // longitudinal per axle
   let dF = Fdrive * p.drive[0], dR = Fdrive * p.drive[1];
   const limF = muF * p.kLong, limR = muR * p.kLong;
@@ -180,9 +189,9 @@ function stepCar(s, p, inp, dt) {
   const sgn = u > 0.05 ? 1 : u < -0.05 ? -1 : 0;
   let bF = 0, bR = 0, lockF = false;
   if (inp.brake > 0 && s.gear !== -1) {
-    const want = inp.brake * p.m * G * p.mu * 1.05;
-    bF = Math.min(want * 0.64, muF * (H.abs ? 0.95 : 1));
-    bR = Math.min(want * 0.36, muR * (H.abs ? 0.95 : 1));
+    const want = inp.brake * p.m * G * mu0 * 1.14;
+    bF = Math.min(want * 0.64, muF * (H.abs ? 0.95 : 1.1));
+    bR = Math.min(want * 0.36, muR * (H.abs ? 0.95 : 1.1));
     if (!H.abs && inp.brake > 0.85 && Math.abs(u) > 4) lockF = true;
   }
   let rearLat = 1;
@@ -201,9 +210,10 @@ function stepCar(s, p, inp, dt) {
   s.useF = Math.min(1, Math.abs(Fyf) / muF); s.useR = Math.min(1, Math.abs(Fyr) / muR);
   // resistance
   const Faero = p.cd * (1 - 0.35 * s.draft) * u * Math.abs(u);
-  const Froll = Math.abs(u) > 0.3 ? p.crr * sgn : 0;
+  const Froll = Math.abs(u) > 0.3 ? p.crr * s.rr * sgn : 0;
+  const Fgr = Math.abs(u) > 0.8 || inp.gas > 0.05 ? p.m * G * s.grade : 0;
   const cd = Math.cos(delta), sd = Math.sin(delta);
-  const Fx = Fxf * cd - Fyf * sd + Fxr - Faero - Froll;
+  const Fx = Fxf * cd - Fyf * sd + Fxr - Faero - Froll - Fgr;
   const Fy = Fyf * cd + Fxf * sd + Fyr;
   const Mz = p.a * (Fyf * cd + Fxf * sd) - p.b * Fyr + escM + dampM;
   s.FyPrev = Fy;
@@ -252,9 +262,10 @@ function stepGrip(s, p, inp, dt) {
   const Fdown = p.down * u * u;
   const Fzr = (p.m * G * p.a) / p.wb + (p.m * s.ax * p.h) / p.wb + Fdown * 0.55;
   const Fzf = (p.m * G * p.b) / p.wb - (p.m * s.ax * p.h) / p.wb + Fdown * 0.45;
-  const muLong = p.mu * p.kLong;
+  const mu0 = p.mu * s.surf;
+  const muLong = mu0 * p.kLong;
   const traction = muLong * (p.drive[0] * Math.max(Fzf, 0) + p.drive[1] * Math.max(Fzr, 0)) / Math.max(p.drive[0] + p.drive[1] - (p.drive[0] && p.drive[1] ? 0 : 0), 1) + (p.drive[0] && p.drive[1] ? muLong * 0 : 0);
-  const latUse = clamp(Math.abs(s.ay) / (p.mu * H.grip * G), 0, 1);
+  const latUse = clamp(Math.abs(s.ay) / (mu0 * H.grip * G), 0, 1);
   const tracCap = (p.drive[0] ? muLong * Math.max(Fzf, 0) : 0) + muLong * Math.max(Fzr, 0) * (p.drive[1] ? 1 : 0);
   let spin = 0;
   const cap = tracCap * Math.sqrt(Math.max(0.15, 1 - latUse * latUse * 0.6));
@@ -262,11 +273,12 @@ function stepGrip(s, p, inp, dt) {
   void traction;
   const sgn = u > 0.05 ? 1 : u < -0.05 ? -1 : 0;
   let Fb = 0;
-  if (inp.brake > 0 && s.gear !== -1) Fb = inp.brake * p.m * G * p.mu * 1.08;
+  if (inp.brake > 0 && s.gear !== -1) Fb = inp.brake * p.m * G * mu0 * 1.1;
   const Faero = p.cd * (1 - 0.35 * s.draft) * u * Math.abs(u);
-  const Froll = au > 0.3 ? p.crr * sgn : 0;
+  const Froll = au > 0.3 ? p.crr * s.rr * sgn : 0;
+  const Fgr = au > 0.8 || inp.gas > 0.05 ? p.m * G * s.grade : 0;
   const prevU = u;
-  u += ((Fdrive - Fb * sgn - Faero - Froll) / p.m) * dt;
+  u += ((Fdrive - Fb * sgn - Faero - Froll - Fgr) / p.m) * dt;
   if (sgn !== 0 && Math.sign(u) !== sgn && (inp.brake > 0 || !inp.gas) && s.gear !== -1) u = 0;
 
   // steering → yaw rate (kinematic at low speed, grip-limited at speed)
@@ -274,7 +286,7 @@ function stepGrip(s, p, inp, dt) {
   const delta = -s.steer * steerLim;
   s.delta = delta;
   let rCmd = (u * Math.tan(delta)) / p.wb;
-  const aLat = p.mu * H.grip * G * (1 + Fdown / (p.m * G) * 0.6) * (inp.brake > 0.3 ? 0.92 : 1);
+  const aLat = mu0 * H.grip * G * (1 + Fdown / (p.m * G) * 0.6) * (inp.brake > 0.3 ? 0.92 : 1);
   const rMax = aLat / Math.max(au, 4);
   const over = Math.abs(rCmd) / Math.max(rMax, 1e-3); // >1 means asking for more than the tyres give
   rCmd = clamp(rCmd, -rMax, rMax);
@@ -317,12 +329,12 @@ function driftStep(s, p, inp, dt, u, v) {
   const bPrev = d.b;
   d.b += clamp(bTarget - d.b, -1.6 * dt, 1.6 * dt);
   // velocity direction turns with steering; lateral grip of a sliding car ~0.8 mu g
-  const latA = p.mu * G * 0.82 * (0.3 + 0.7 * k);
+  const latA = p.mu * s.surf * G * 0.82 * (0.3 + 0.7 * k);
   const psi = Math.atan2(s.vx, s.vz);
   const w = (d.side * latA) / Math.max(V, 6);
   // keep speed on throttle, lose it slowly otherwise
   const engineF = engine(s, p, inp, V * Math.cos(d.b), dt);
-  const acc = Math.min(engineF / p.m, p.mu * G * 0.6) * Math.cos(d.b) - (p.cd * V * V) / p.m - (inp.hand ? 4 : 0.9) - (1 - inp.gas) * 1.6;
+  const acc = Math.min(engineF / p.m, p.mu * G * 0.6) * Math.cos(d.b) - (p.cd * V * V) / p.m - (inp.hand ? 4 : 0.9) - (1 - inp.gas) * 1.6 - G * s.grade - (s.rr - 1) * 0.6;
   V = Math.max(0, V + acc * dt);
   const npsi = psi + w * dt;
   s.vx = Math.sin(npsi) * V; s.vz = Math.cos(npsi) * V;
@@ -364,7 +376,8 @@ function stepBike(s, p, inp, dt) {
   let Fdrive = engine(s, p, inp, u, dt);
   // weight shifts to the rear tyre with drive thrust (reaction about the CG)
   const Fzr = (p.m * G * p.a) / p.wb + (Math.min(Math.max(Fdrive, 0), p.m * p.wheelieA) * p.h) / p.wb;
-  const limR = p.mu * Fzr * p.kLong;
+  const mu0 = p.mu * s.surf;
+  const limR = mu0 * Fzr * p.kLong;
   let spin = 0;
   if (Fdrive > limR) { spin = (Fdrive - limR) / limR; Fdrive = limR; }
   // wheelie limit (wheelie control keeps the front just off the ground)
@@ -373,18 +386,19 @@ function stepBike(s, p, inp, dt) {
   if (Fdrive > wheelieF) Fdrive = wheelieF;
   const sgn = u > 0.05 ? 1 : u < -0.05 ? -1 : 0;
   let Fb = 0;
-  if (inp.brake > 0 && s.gear !== -1) Fb = Math.min(inp.brake * p.m * G * p.mu, p.m * p.stoppieA * (H.abs ? 0.95 : 1.05));
+  if (inp.brake > 0 && s.gear !== -1) Fb = Math.min(inp.brake * p.m * G * mu0, p.m * p.stoppieA * (H.abs ? 0.95 : 1.05));
   if (inp.hand) Fb += p.m * G * p.mu * 0.35;
   const Faero = (p.cd * (1 - 0.35 * s.draft)) * u * Math.abs(u);
-  const Froll = Math.abs(u) > 0.3 ? p.crr * sgn : 0;
-  const Fx = Fdrive - Fb * sgn - Faero - Froll;
+  const Froll = Math.abs(u) > 0.3 ? p.crr * s.rr * sgn : 0;
+  const Fgr = Math.abs(u) > 0.8 || inp.gas > 0.05 ? p.m * G * s.grade : 0;
+  const Fx = Fdrive - Fb * sgn - Faero - Froll - Fgr;
   const prevU = u;
   u += (Fx / p.m) * dt;
   if (sgn !== 0 && Math.sign(u) !== sgn && (inp.brake > 0 || !inp.gas) && s.gear !== -1) u = 0;
   // lean and yaw
   const au = Math.abs(u);
   const longUse = clamp(Math.abs(s.ax) / (p.mu * G), 0, 0.95);
-  const gripLean = Math.atan(p.mu * Math.sqrt(1 - longUse * longUse));
+  const gripLean = Math.atan(mu0 * Math.sqrt(1 - longUse * longUse));
   const speedK = clamp((au - 2) / 12, 0.12, 1);
   const leanMax = Math.min(p.leanMax, gripLean * (H.id === 'sim' ? 1.08 : 0.98)) * speedK;
   const target = -s.steer * leanMax;
@@ -394,7 +408,7 @@ function stepBike(s, p, inp, dt) {
   const k = clamp((au - 4) / 8, 0, 1);
   let r = lerp(rLow, rLean, k);
   // grip check: leaning past what the tyres hold = low-side
-  const latA = Math.abs(u * r), cap = p.mu * G * Math.sqrt(Math.max(0.05, 1 - longUse * longUse));
+  const latA = Math.abs(u * r), cap = mu0 * G * Math.sqrt(Math.max(0.05, 1 - longUse * longUse));
   s.overGrip = latA > cap * 1.12 ? (s.overGrip || 0) + dt : 0;
   if (latA > cap) r *= cap / latA;
   v *= Math.exp(-9 * dt);
@@ -417,14 +431,29 @@ function stepBike(s, p, inp, dt) {
   if (s.boostT > 0) s.boostT -= dt;
 }
 
-// visual body motion (roll/pitch) from accelerations; returns [pitch, roll]
+// Body motion: pitch, roll and heave are spring-damper systems driven by the real accelerations (dive under braking,
+// squat on power, roll in corners), the road's crests and dips, and kerb or grass rumble. Returns [pitch, roll].
 export function bodyMotion(s, p, dt) {
-  const k = 1 - Math.exp(-7 * dt);
   if (p.bike) {
+    const k = 1 - Math.exp(-7 * dt);
     s.pitch = lerp(s.pitch, s.wheelie, k);
     return [s.pitch, s.lean];
   }
-  s.pitch = lerp(s.pitch, clamp(-s.ax * 0.0016, -0.04, 0.04), k);
-  s.rollV = lerp(s.rollV || 0, clamp(-s.ay * 0.0032, -0.07, 0.07), k);
+  const n = Math.max(1, Math.ceil(dt / 0.008)), h = dt / n;
+  const dGrade = dt > 0 ? (s.grade - (s.gradePrev ?? s.grade)) / dt : 0;
+  s.gradePrev = s.grade;
+  const au = Math.abs(s.u);
+  // vertical acceleration of the road path (crest = negative): the car gets light over crests and loaded in dips
+  const roadAz = clamp(au * dGrade * 0.5, -6, 6);
+  const rough = s.surf < 0.8 ? (0.5 + au * 0.03) : s.kerb ? 1.2 : 0;
+  for (let i = 0; i < n; i++) {
+    // pitch: 1.7 Hz, damping 0.5; roll: 1.5 Hz, damping 0.42; heave: 2.2 Hz, damping 0.55
+    const pT = clamp(-s.ax * 0.0016, -0.045, 0.045), rT = clamp(-s.ay * 0.0032, -0.075, 0.075);
+    s.pitchW += (-(s.pitch - pT) * 114 - s.pitchW * 10.7) * h; s.pitch += s.pitchW * h;
+    s.rollW += (-((s.rollV || 0) - rT) * 89 - s.rollW * 7.9) * h; s.rollV = (s.rollV || 0) + s.rollW * h;
+    const noise = rough ? (Math.random() - 0.5) * rough * 260 : 0;
+    s.heaveW += (-s.heave * 191 - s.heaveW * 15.2 + noise + roadAz * 40) * h; s.heave += s.heaveW * h;
+  }
+  s.heave = clamp(s.heave, -0.05, 0.05);
   return [s.pitch, s.rollV];
 }

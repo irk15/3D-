@@ -32,6 +32,14 @@ Built using techniques from the [awesome-gamedev-agent-skills](https://github.co
 - **Controls:** action-based input with full keyboard and gamepad rebinding (with conflict handling), on-screen prompts that switch to your current device, a radial stick deadzone, steering response curve and keyboard steering speed, and rumble strength
 - **UI:** an Options screen (Controls, Driving, Camera & visuals, Audio volumes, Graphics quality, km/h or mph), every menu navigable with a gamepad (D-pad, A and B), a redesigned speedometer (segmented rev arc, shift lights, nitro arc), and a HUD that scales to the screen and respects safe areas
 
+## v4: realistic physics
+- **Drivetrain:** engine braking when you lift off (stronger at high revs, loads the driven axle, so lifting in a corner can rotate the car)
+- **Tyres:** grip falls as load rises (load sensitivity), and the axle carrying more of the lateral load transfer loses grip, so understeer and oversteer come from the car's balance. Braking is stronger than cornering, as on real tyres
+- **Hills:** gravity along the road slope slows you uphill and speeds you downhill
+- **Surfaces:** asphalt, rumble kerb at the edge (rough, slightly less grip) and grass (about half the grip, heavy drag, dust and shake)
+- **Collisions:** real impulses with yaw response and friction, for car-to-car hits and for walls (all four body corners are tested), so a hit near a corner spins the car. Arcade and Sport resist spinning so contact stays friendly; Simulation does not
+- **Body motion:** pitch, roll and heave are spring-dampers (dive, squat, roll overshoot, light over crests, rumble on kerbs and grass)
+
 ## Online multiplayer
 Press **RACE → Online**, then **Create room**, and share the 5-character code (or the invite link). Friends choose **Online**, enter the code, pick a car or bike in the garage and press **Ready**. The host picks the track, laps, weather and how many AI racers fill the grid (up to 8 racers in total). Each player keeps their own handling and gearbox settings.
 

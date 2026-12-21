@@ -403,3 +403,76 @@ body.inLobby #panel { display: none; }
 .bind:hover { border-color: var(--acc); }
 .bind.wait { border-color: #ffd23f; color: #ffd23f; animation: blink 0.8s infinite; }
 @media (max-width: 760px) { .optRow, .optRow:has(.seg) { grid-template-columns: 1fr; gap: 4px; } }
+
+/* ───────── v4 premium polish (visual layer only; layout and behaviour untouched) ───────── */
+:root {
+  --glass: linear-gradient(160deg, rgba(255,255,255,.085) 0%, rgba(255,255,255,.02) 38%, rgba(255,255,255,0) 100%), rgba(9, 12, 19, .66);
+  --edge: inset 0 1px 0 rgba(255,255,255,.14), inset 0 0 0 1px rgba(255,255,255,.04);
+  --ease: cubic-bezier(.2, .8, .2, 1);
+}
+body { -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility; }
+::-webkit-scrollbar { width: 6px; height: 6px; } ::-webkit-scrollbar-thumb { background: rgba(255,255,255,.18); border-radius: 3px; } ::-webkit-scrollbar-track { background: transparent; }
+
+/* frosted-glass surfaces */
+.rTop > div, .rScore, .rBoard div, .panel, .carCard, .icon, .stats, .rCard, .setupCard, .topbar .btn {
+  background: var(--glass); box-shadow: var(--edge); backdrop-filter: blur(16px) saturate(1.5); -webkit-backdrop-filter: blur(16px) saturate(1.5);
+}
+.rTop > div { border-color: rgba(255,255,255,.1); border-top-color: color-mix(in srgb, var(--acc) 45%, transparent); }
+.rCard, .setupCard { background: var(--glass), rgba(8,10,16,.9); }
+.rCard::before, .setupCard::before { content: ''; position: absolute; left: 0; right: 0; top: 0; height: 2px; background: linear-gradient(90deg, transparent, var(--acc) 30%, var(--acc2) 70%, transparent); opacity: .9; }
+.rCard, .setupCard { position: relative; }
+
+/* cinematic vignette keeps the HUD readable over bright skies */
+#race::before { content: ''; position: absolute; inset: 0; pointer-events: none; z-index: -1;
+  background: radial-gradient(120% 90% at 50% 45%, transparent 55%, rgba(0,0,0,.38) 100%), linear-gradient(180deg, rgba(0,0,0,.34), transparent 22%), linear-gradient(0deg, rgba(0,0,0,.4), transparent 26%); }
+
+/* position, lap and timing */
+.rPos b { background: linear-gradient(180deg, #fff 8%, var(--acc) 85%); -webkit-background-clip: text; background-clip: text; color: transparent; text-shadow: none; filter: drop-shadow(0 0 16px color-mix(in srgb, var(--acc) 55%, transparent)); }
+.rPos span { color: rgba(255,255,255,.45); }
+.rLap b, .rTimes b { text-shadow: 0 1px 12px rgba(0,0,0,.5); }
+.rTimes div { padding-bottom: 3px; border-bottom: 1px solid rgba(255,255,255,.06); } .rTimes div:last-child { border-bottom: 0; padding-bottom: 0; }
+#race em { letter-spacing: .3em; font-weight: 500; }
+
+/* leaderboard */
+.rBoard { gap: 2px; }
+.rBoard div { background: linear-gradient(90deg, rgba(9,12,19,.82), rgba(9,12,19,.55)); border-left-width: 2px; transition: transform .35s var(--ease); backdrop-filter: blur(8px); }
+.rBoard div.me { background: linear-gradient(90deg, color-mix(in srgb, var(--acc) 34%, rgba(9,12,19,.82)), rgba(9,12,19,.5)); box-shadow: inset 2px 0 0 var(--acc), 0 0 22px color-mix(in srgb, var(--acc) 22%, transparent); }
+.rBoard i { box-shadow: 0 0 8px currentColor; }
+
+/* minimap */
+.rMapWrap { border: 1px solid rgba(255,255,255,.16); box-shadow: inset 0 0 36px rgba(0,0,0,.7), 0 0 0 4px rgba(8,10,16,.35), 0 10px 40px rgba(0,0,0,.45); }
+
+/* speedometer */
+.rSpeedo { filter: drop-shadow(0 8px 24px rgba(0,0,0,.55)); }
+.rSpeedo::before { content: ''; position: absolute; left: 14px; top: 14px; width: 242px; height: 242px; border-radius: 50%; background: radial-gradient(circle at 50% 38%, rgba(255,255,255,.07), rgba(8,10,16,.72) 62%); box-shadow: inset 0 0 40px rgba(0,0,0,.6), 0 0 0 1px rgba(255,255,255,.07); }
+.rRead b { font-size: 60px; letter-spacing: -.02em; background: linear-gradient(180deg, #fff 30%, #b9c6dc); -webkit-background-clip: text; background-clip: text; color: transparent; text-shadow: none; }
+.rRead span { letter-spacing: .4em; color: rgba(255,255,255,.5); }
+.rRead i { text-shadow: 0 0 18px var(--acc); }
+.rNos i { border: 1px solid rgba(79,180,255,.3); }
+.rKeys { color: rgba(255,255,255,.55); text-shadow: 0 1px 6px rgba(0,0,0,.8); font-weight: 600; }
+
+/* callouts and countdown */
+.pop { background: linear-gradient(90deg, rgba(0,0,0,.62), rgba(0,0,0,.18)); backdrop-filter: blur(6px); text-shadow: 0 0 14px currentColor; }
+#rCount { background: linear-gradient(180deg, #fff 20%, color-mix(in srgb, var(--acc) 70%, #fff)); -webkit-background-clip: text; background-clip: text; color: transparent; filter: drop-shadow(0 0 40px var(--acc)) drop-shadow(0 0 90px var(--acc2)); text-shadow: none; }
+
+/* buttons */
+.btn { position: relative; clip-path: polygon(0 0, calc(100% - 10px) 0, 100% 10px, 100% 100%, 10px 100%, 0 calc(100% - 10px)); transition: transform .25s var(--ease), background .25s, box-shadow .25s, filter .25s; }
+.btn:hover { transform: translateY(-1px); }
+.btn:active { transform: translateY(1px) scale(.985); }
+.btn.primary { background: linear-gradient(135deg, color-mix(in srgb, var(--acc) 85%, #fff), var(--acc) 55%, color-mix(in srgb, var(--acc) 70%, var(--acc2))); box-shadow: 0 0 34px color-mix(in srgb, var(--acc) 38%, transparent), inset 0 1px 0 rgba(255,255,255,.45); }
+.rBtns button, .rCard button { transition: transform .25s var(--ease), box-shadow .25s, border-color .25s; }
+
+/* garage */
+.carCard { transition: transform .3s var(--ease), background .3s, border-color .3s; }
+.carCard.active { box-shadow: inset 0 1px 0 rgba(255,255,255,.14), 0 0 30px color-mix(in srgb, var(--acc) 16%, transparent); }
+.carTitle .model { text-shadow: 0 4px 40px rgba(0,0,0,.6), 0 0 28px color-mix(in srgb, var(--acc) 22%, transparent); }
+.tabs button { transition: color .25s, border-color .25s; } .tabs button.active { text-shadow: 0 0 14px color-mix(in srgb, var(--acc) 60%, transparent); }
+.seg button, .toggle, .trk { transition: border-color .25s, background .25s, box-shadow .25s, transform .25s var(--ease); }
+.trk:hover { transform: translateY(-2px); border-color: color-mix(in srgb, var(--acc) 55%, transparent); }
+.trk.active, .trk.sel { box-shadow: 0 0 28px color-mix(in srgb, var(--acc) 22%, transparent), inset 0 1px 0 rgba(255,255,255,.12); }
+
+/* loader */
+#loader .logo.big { animation: logoGlow 3.2s ease-in-out infinite; }
+@keyframes logoGlow { 50% { text-shadow: 0 0 46px color-mix(in srgb, var(--acc) 80%, transparent), 0 0 90px color-mix(in srgb, var(--acc2) 35%, transparent); } }
+.loader-bar { height: 4px; border-radius: 2px; } .loader-bar i { box-shadow: 0 0 18px var(--acc); }
+@media (prefers-reduced-motion: reduce) { #loader .logo.big { animation: none; } .btn, .carCard, .trk { transition: none; } }

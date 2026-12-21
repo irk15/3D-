@@ -52,7 +52,7 @@ export function newState() {
   return { x: 0, y: 0, z: 0, h: 0, vx: 0, vz: 0, r: 0, u: 0, v: 0, ax: 0, ay: 0, delta: 0, steer: 0, lean: 0, wheelie: 0, pitch: 0,
     gear: 1, rpm: 900, shiftT: 0, revT: 0, limiter: false, beta: 0, slip: 0, spin: 0, lock: false, draft: 0, boostT: 0,
     nitroOn: false, crashT: 0, events: 0, upLatch: false, downLatch: false, wheelRot: 0, throttle: 0,
-    grade: 0, surf: 1, rr: 1, kerb: 0, rollV: 0, rollW: 0, pitchW: 0, heave: 0, heaveW: 0, gradePrev: 0 };
+    wallT: 0, grade: 0, surf: 1, rr: 1, kerb: 0, rollV: 0, rollW: 0, pitchW: 0, heave: 0, heaveW: 0, gradePrev: 0 };
 }
 
 // straight-line launch test so the 0-100 time in the game matches the car's stat sheet
@@ -282,14 +282,19 @@ function stepGrip(s, p, inp, dt) {
   if (sgn !== 0 && Math.sign(u) !== sgn && (inp.brake > 0 || !inp.gas) && s.gear !== -1) u = 0;
 
   // steering → yaw rate (kinematic at low speed, grip-limited at speed)
-  const steerLim = p.steerMax / (1 + au * H.steerSens * 0.8);
+  const steerLim = Math.max(p.steerMax * 0.28, p.steerMax / (1 + au * H.steerSens * 0.8));
   const delta = -s.steer * steerLim;
   s.delta = delta;
-  let rCmd = (u * Math.tan(delta)) / p.wb;
-  const aLat = mu0 * H.grip * G * (1 + Fdown / (p.m * G) * 0.6) * (inp.brake > 0.3 ? 0.92 : 1);
+  // pivot assist: at a crawl (or pinned against a rail) the car can still rotate when you give it throttle
+  const ue = (s.wallT > 0 || inp.gas > 0.1) && au < 4 ? (u < -0.3 ? -3.4 : 3.4) : u;
+  let rCmd = (ue * Math.tan(delta)) / p.wb;
+  // extra grip at speed (aero and tyre load), so fast corners can actually be taken
+  const aLat = mu0 * H.grip * G * (1 + Fdown / (p.m * G) * 0.6) * (1 + 0.45 * clamp(au / 55, 0, 1)) * (inp.brake > 0.3 ? 0.92 : 1);
   const rMax = aLat / Math.max(au, 4);
   const over = Math.abs(rCmd) / Math.max(rMax, 1e-3); // >1 means asking for more than the tyres give
   rCmd = clamp(rCmd, -rMax, rMax);
+  // tyre scrub: asking for more turn than the tyres give bleeds speed, so a harsh turn at speed tightens by itself
+  if (over > 1 && au > 12) u -= Math.sign(u) * clamp(over - 1, 0, 1.5) * 0.3 * G * dt;
   // trail-braking rotates the car a touch, throttle at the limit pushes wide
   if (inp.brake > 0.2 && au > 10) rCmd *= 1.06;
   const k = 1 - Math.exp(-H.yawK * dt * (au < 6 ? 1.6 : 1));

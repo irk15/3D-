@@ -78,9 +78,17 @@ export function advance(r, track, inp, dt, hooks) {
     const dc = d + rx * l.x + rz * l.z, pen = Math.abs(dc) - WALL;
     if (pen > worst) { worst = pen; wx = rx; wz = rz; wsg = Math.sign(dc); }
   }
+  s.wallT = Math.max(0, (s.wallT || 0) - dt);
   if (worst > 0) {
     s.x -= l.x * wsg * worst; s.z -= l.z * wsg * worst;
-    const vn = impulse(r, wx, wz, -l.x * wsg, -l.z * wsg, r.p.bike ? 0.1 : 0.28, 0.32);
+    const vn = impulse(r, wx, wz, -l.x * wsg, -l.z * wsg, r.p.bike ? 0.1 : 0.2, r.p.spinK < 1 ? 0.16 : 0.32);
+    s.wallT = 0.4;
+    // grip presets: a glancing hit swings the nose along the rail, so you keep going instead of pinning the car
+    if (r.p.spinK < 1 && !r.p.bike) {
+      const tt = T[r.idx], fwd = sh * tt.x + ch * tt.z, dir = fwd >= 0 ? 1 : -1;
+      let dh = Math.atan2(tt.x * dir, tt.z * dir) - s.h; dh = Math.atan2(Math.sin(dh), Math.cos(dh));
+      if (Math.abs(dh) < 1.3) s.h += dh * Math.min(1, dt * 9) * (1 - r.p.spinK);
+    }
     if (vn > 0) {
       s.vx *= 0.995; s.vz *= 0.995;
       if (s.dr && vn > 4) { s.dr = null; s.driftArm = 0; }
@@ -88,6 +96,12 @@ export function advance(r, track, inp, dt, hooks) {
       if (vn > 2) { ev = 1; r.wallHits++; }
       if (r.p.bike && s.crashT <= 0 && vn > 7 * r.p.H.crash) { s.crashT = 2; ev = 2; }
     }
+  }
+  // nose pinned in the rail at a crawl: swing the car round to face along the road so the throttle frees it
+  if (r.p.spinK < 1 && !r.p.bike && s.wallT > 0 && Math.abs(s.u) < 4 && inp.gas > 0.1) {
+    const tt = T[r.idx], dir = sh * tt.x + ch * tt.z >= 0 ? 1 : -1;
+    let dh = Math.atan2(tt.x * dir, tt.z * dir) - s.h; dh = Math.atan2(Math.sin(dh), Math.cos(dh));
+    s.h += clamp(dh, -2.6 * dt, 2.6 * dt);
   }
   if (r.p.bike && !r.p.ai && s.crashT <= 0 && s.overGrip > 0.3 && r.p.H.id === 'sim') { s.crashT = 2; ev = 2; }
   s.y = track.heightAt(r.idx, s.x, s.z);

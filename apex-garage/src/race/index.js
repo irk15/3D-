@@ -48,7 +48,7 @@ export function createRace(ctx) {
   let W = null; // world: { track, scene, fx }
   let racers = [], me = null, opts = null, room = null;
   const race = { phase: 'idle', time: 0, countStart: 0, paused: false, endT: 0, lastBeep: 9, finishOrder: [] };
-  let camMode = store.get('apex-cam', 0), trauma = 0, shakeT = 0, quality = 2, acc = 0, alpha = 1, hitStop = 0, flash = 0, fovKick = 0, prevNitro = false;
+  let camMode = store.get('apex-cam', 0), trauma = 0, driftBlend = 0, driftRoll = 0, shakeT = 0, quality = 2, acc = 0, alpha = 1, hitStop = 0, flash = 0, fovKick = 0, prevNitro = false;
   const S = Input.settings;
   const addTrauma = (x) => { trauma = Math.min(1, trauma + x); };
   let rumbleT = 0;
@@ -468,9 +468,10 @@ export function createRace(ctx) {
     const intro = race.phase === 'countdown' && race.intro < race.introDur && !forceMode;
     const mode = forceMode ?? (intro ? 'intro' : race.phase === 'finished' && race.endT < 3.2 ? 'orbit' : CAMS[camMode]);
     dir.set(sh, 0, ch);
-    if (spd > 5 && s.u > 0) { want.set(s.vx / spd, 0, s.vz / spd); dir.lerp(want, r.p.bike ? 0.15 : s.drifting ? 0.72 : 0.32).normalize(); }
+    if (spd > 5 && s.u > 0) { want.set(s.vx / spd, 0, s.vz / spd); dir.lerp(want, r.p.bike ? 0.15 : lerp(0.32, 0.6, driftBlend)).normalize(); }
     // look-ahead: lead the camera into the corner using the yaw rate (+ free-look)
-    const lead = clamp((s.r || 0) * (s.drifting ? 0.06 : 0.17), -0.22, 0.22) + freeLook.yaw;
+    driftBlend = lerp(driftBlend, s.drifting ? 1 : 0, 1 - Math.exp(-4 * dt)); driftRoll = lerp(driftRoll, s.drifting ? (s.driftSigned || 0) : 0, 1 - Math.exp(-5 * dt));
+    const lead = clamp((s.r || 0) * lerp(0.17, 0.07, driftBlend), -0.22, 0.22) + freeLook.yaw;
     if (lead) { const c = Math.cos(lead), n = Math.sin(lead), x = dir.x; dir.x = x * c + dir.z * n; dir.z = dir.z * c - x * n; }
     let roll = 0, fovBase = 62;
     const back = !!lastInp?.back;
@@ -529,7 +530,7 @@ export function createRace(ctx) {
       }
       camera.position.set(s.x + camOff.x, s.y + camOff.y, s.z + camOff.z);
       if (r.p.bike) roll = (s.lean || 0) * 0.28;
-      else if (s.drifting && r.isPlayer) roll += -(s.driftSide || 0) * (s.driftAngle || 0) * 0.07 * Math.min(1, (s.driftT || 0) * 3);
+      else if (r.isPlayer) roll += -driftRoll * 0.07;
       if (s.drifting && r.isPlayer) trauma = Math.max(trauma, 0.08 + (s.driftAngle || 0) * 0.14);
     }
     // trauma shake: smooth sin-noise, quadratic falloff (impacts + a little speed/nitro rumble)
@@ -549,7 +550,7 @@ export function createRace(ctx) {
     camera.lookAt(look);
     if (s.nitroOn && !prevNitro) fovKick = 7;
     prevNitro = s.nitroOn; fovKick = Math.max(0, fovKick - dt * 9);
-    const fov = !onCar ? fovBase : fovBase + (clamp(spd / r.p.vmax, 0, 1.1) * 14 + (s.nitroOn ? 6 : 0) + (s.drifting ? 5 : 0) + fovKick) * S.fovKick;
+    const fov = !onCar ? fovBase : fovBase + (clamp(spd / r.p.vmax, 0, 1.1) * 14 + (s.nitroOn ? 6 : 0) + driftBlend * 5 + fovKick) * S.fovKick;
     camera.fov = snap ? fov : lerp(camera.fov, fov, 1 - Math.exp(-(mode === 'TV' ? 10 : 3) * dt));
     camera.updateProjectionMatrix();
     const sun = W.track.sun;

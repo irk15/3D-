@@ -336,10 +336,14 @@ function driftStep(s, p, inp, dt, u, v) {
   const H = p.H, d = s.dr;
   let V = Math.hypot(u, v);
   const k = clamp(0.5 - 0.5 * s.steer * d.side, 0, 1); // 1 = steering into the drift, 0 = full countersteer
-  d.lowK = k < 0.12 ? d.lowK + dt : 0;
+  d.lowK = k < 0.16 ? d.lowK + dt : 0;
+  if (d.sg === undefined) d.sg = d.side;
   d.noGas = inp.gas < 0.2 && !inp.hand ? d.noGas + dt : 0;
   d.neutral = Math.abs(s.steer) < 0.2 && !inp.hand ? (d.neutral || 0) + dt : 0;
   if (d.neutral > 0.55) { s.driftArm = 0; s.dr = null; return false; }
+  // full counter-steer at speed on the throttle = transition: swing the tail through to the other side, no hand-off to normal physics
+  if (d.lowK > 0.1 && V > 13 && inp.gas > 0.2 && inp.brake < 0.5) { d.side = -d.side; d.b = -d.b; d.bw = -d.bw; d.lowK = 0; d.flipT = 0.5; }
+  d.flipT = Math.max(0, (d.flipT || 0) - dt);
   if (d.lowK > 0.22 || d.noGas > 0.45 || V < 9 || inp.brake > 0.6) { s.driftArm = 0; s.dr = null; return false; }
   d.t += dt;
   // angle target: steering into the slide and throttle (power oversteer) widen it; speed narrows it
@@ -349,14 +353,15 @@ function driftStep(s, p, inp, dt, u, v) {
   // rear-end inertia: a spring-damper, so the tail swings out, overshoots a little and settles when you catch it
   d.bw += ((bTarget - d.b) * 30 - d.bw * 8.6) * dt;
   d.bw = clamp(d.bw, -2.6, 2.6);
-  d.b = clamp(d.b + d.bw * dt, 0, 1.05);
+  d.b = clamp(d.b + d.bw * dt, -1.05, 1.05);
   // velocity direction turns with steering; lateral grip of a sliding car ~0.8 mu g
   const latA = p.mu * s.surf * G * 0.82 * (0.3 + 0.7 * k);
   const psi = Math.atan2(s.vx, s.vz);
-  const w = (d.side * latA) / Math.max(V, 6);
+  d.sg += (d.side - d.sg) * (1 - Math.exp(-9 * dt)); // path curvature eases across the transition instead of flipping
+  const w = (d.sg * latA) / Math.max(V, 6);
   // keep speed on throttle, lose it slowly otherwise
   const engineF = engine(s, p, inp, V * Math.cos(d.b), dt);
-  const acc = Math.min(engineF / p.m, p.mu * G * 0.6) * Math.cos(d.b) - (p.cd * V * V) / p.m - (inp.hand ? 4 : 0.9) - (1 - inp.gas) * 1.6 - p.mu * s.surf * G * 0.42 * Math.sin(d.b) * (1 - 0.55 * inp.gas) - G * s.grade - (s.rr - 1) * 0.6;
+  const acc = Math.min(engineF / p.m, p.mu * G * 0.6) * Math.cos(d.b) - (p.cd * V * V) / p.m - (inp.hand ? 4 : 0.9) - (1 - inp.gas) * 1.6 - p.mu * s.surf * G * 0.42 * Math.abs(Math.sin(d.b)) * (1 - 0.55 * inp.gas) - G * s.grade - (s.rr - 1) * 0.6;
   V = Math.max(0, V + acc * dt);
   const npsi = psi + w * dt;
   s.vx = Math.sin(npsi) * V; s.vz = Math.cos(npsi) * V;
@@ -366,14 +371,14 @@ function driftStep(s, p, inp, dt, u, v) {
   const sh = Math.sin(s.h), ch = Math.cos(s.h);
   s.u = s.vx * sh + s.vz * ch; s.v = s.vx * ch - s.vz * sh;
   s.ax = lerp(s.ax, acc, 1 - Math.exp(-10 * dt));
-  s.ay = V * w * (1 + 0.5 * d.b);
+  s.ay = V * w * (1 + 0.5 * Math.abs(d.b));
   s.beta = Math.atan2(s.v, Math.max(Math.abs(s.u), 1.5));
   s.delta = clamp(d.side * d.b * 0.8, -p.steerMax, p.steerMax); // wheels countersteer visually
   s.spin = inp.gas > 0.5 ? 0.3 : 0; s.lock = !!inp.hand;
-  s.slip = 0.25 + d.b * 0.6;
+  s.slip = 0.25 + Math.abs(d.b) * 0.6;
   s.useF = s.useR = 1;
   s.wheelRot += (V * dt) / 0.34;
-  s.driftAngle = d.b; s.driftDelta = d.b - bPrev; s.driftSide = d.side; s.driftT = d.t;
+  s.driftAngle = Math.abs(d.b); s.driftDelta = d.b - bPrev; s.driftSide = d.side; s.driftSigned = d.side * d.b; s.driftT = d.t;
   if (s.boostT > 0) s.boostT -= dt;
   return true;
 }

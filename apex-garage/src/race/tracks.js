@@ -1,6 +1,7 @@
 // Track layouts, themes and world building for race mode.
 import * as THREE from 'three';
 import { puddles as puddleMap } from './post.js';
+import { enhance, facadeMaterial, containerMaterial } from './scenery.js';
 
 export const HALF_W = 8;
 export const WALL = HALF_W + 3.2;
@@ -175,6 +176,7 @@ export function buildTrack(def, renderer) {
   scene.add(hemi, sun, sun.target);
 
   // ground / water
+  let waterMesh = null;
   const groundCol = { city: '#0c0d12', coast: '#6b5a3e', docks: '#2a2c31' }[def.theme];
   const groundTex = canvasTex(512, 512, (g, w, h) => {
     g.fillStyle = groundCol; g.fillRect(0, 0, w, h);
@@ -185,7 +187,7 @@ export function buildTrack(def, renderer) {
   const ground = new THREE.Mesh(def.theme === 'city' ? new THREE.PlaneGeometry(3200, 3200) : new THREE.CircleGeometry(landR, 64), new THREE.MeshStandardMaterial({ map: groundTex, roughness: 0.95 }));
   ground.rotation.x = -Math.PI / 2; ground.position.set(cx, 0, cz); ground.receiveShadow = true; scene.add(ground);
   if (def.theme !== 'city') {
-    const water = new THREE.Mesh(new THREE.PlaneGeometry(6000, 6000), new THREE.MeshStandardMaterial({ color: def.theme === 'coast' ? 0x1d4a6e : 0x101a2a, roughness: 0.12, metalness: 0.6, envMapIntensity: 1.4 }));
+    const water = waterMesh = new THREE.Mesh(new THREE.PlaneGeometry(6000, 6000), new THREE.MeshStandardMaterial({ color: def.theme === 'coast' ? 0x1d4a6e : 0x101a2a, roughness: 0.12, metalness: 0.6, envMapIntensity: 1.4 }));
     water.rotation.x = -Math.PI / 2; water.position.set(cx, -1.2, cz); scene.add(water);
     if (def.theme === 'coast') {
       const beach = new THREE.Mesh(new THREE.RingGeometry(landR - 2, landR + 40, 64), new THREE.MeshStandardMaterial({ color: 0xd9c08f, roughness: 1 }));
@@ -283,44 +285,12 @@ export function buildTrack(def, renderer) {
   const distTrack = (x, z) => { let m = Infinity; for (const p of coarse) m = Math.min(m, Math.hypot(p.x - x, p.z - z)); return m; };
 
   const boxG = new THREE.BoxGeometry(1, 1, 1); boxG.translate(0, 0.5, 0);
+  let citySpots = [];
   if (def.theme === 'city') buildCity();
   if (def.theme === 'coast') buildCoast();
   if (def.theme === 'docks') buildDocks();
 
-  function windowMaterial(lit = 0.32, facadeCol = '#16171d') {
-    const winTex = canvasTex(512, 512, (g) => {
-      g.fillStyle = '#000'; g.fillRect(0, 0, 512, 512);
-      for (let y = 0; y < 16; y++) for (let x = 0; x < 16; x++) {
-        const r = Math.random();
-        if (r < lit) { g.fillStyle = r < 0.05 ? '#7fe9ff' : r < 0.08 ? '#ff7ad9' : `hsl(${35 + Math.random() * 15},80%,${55 + Math.random() * 25}%)`; g.fillRect(x * 32 + 6, y * 32 + 8, 20, 18); }
-      }
-    });
-    const facade = canvasTex(256, 256, (g) => {
-      g.fillStyle = facadeCol; g.fillRect(0, 0, 256, 256);
-      g.fillStyle = 'rgba(0,0,0,.45)'; for (let y = 0; y < 8; y++) for (let x = 0; x < 8; x++) g.fillRect(x * 32 + 6, y * 32 + 8, 20, 18);
-      g.fillStyle = 'rgba(255,255,255,.06)'; for (let x = 0; x < 256; x += 32) g.fillRect(x, 0, 3, 256);
-    });
-    const mat = new THREE.MeshStandardMaterial({ map: facade, emissiveMap: winTex, emissive: new THREE.Color(1.6, 1.6, 1.6), roughness: 0.75, metalness: 0.3 });
-    mat.onBeforeCompile = (sh) => {
-      sh.vertexShader = sh.vertexShader.replace('#include <uv_vertex>', `#include <uv_vertex>
-        #ifdef USE_INSTANCING
-          vec3 bs = vec3(length(instanceMatrix[0].xyz), length(instanceMatrix[1].xyz), length(instanceMatrix[2].xyz));
-          vec2 bo = instanceMatrix[3].xz * 0.0137;
-        #else
-          vec3 bs = vec3(1.0); vec2 bo = vec2(0.0);
-        #endif
-        vec3 bn = abs(normal);
-        vec2 buv = bn.y > 0.5 ? vec2(0.01) : (bn.x > 0.5 ? vec2(uv.x * bs.z, uv.y * bs.y) : vec2(uv.x * bs.x, uv.y * bs.y));
-        buv = buv / vec2(32.0, 32.0) + bo;
-        #ifdef USE_MAP
-          vMapUv = buv * 2.0;
-        #endif
-        #ifdef USE_EMISSIVEMAP
-          vEmissiveMapUv = buv;
-        #endif`);
-    };
-    return mat;
-  }
+  function windowMaterial(lit = 0.32, facadeCol = '#16171d') { return facadeMaterial(lit, facadeCol); }
 
   function scatterBlocks(count, area, sizeFn, mat, colorFn) {
     const spots = [];
@@ -352,6 +322,7 @@ export function buildTrack(def, renderer) {
       const near = distTrack(x, z) < 80;
       return { w: 16 + Math.random() * 26, d: 16 + Math.random() * 26, h: (near ? 18 : 30) + Math.random() * (near ? 45 : 150) };
     }, windowMaterial(0.32), (c) => c.setHSL(0.62 + Math.random() * 0.1, 0.15, 0.5 + Math.random() * 0.4));
+    citySpots = spots;
     const beacons = new THREE.InstancedMesh(new THREE.SphereGeometry(0.9, 8, 6), new THREE.MeshBasicMaterial({ color: hdr('#ff2a2a', 6) }), Math.max(1, spots.length));
     spots.forEach((s, i) => { m4.compose(new THREE.Vector3(s.x, s.h + 1, s.z), q.identity(), s.h > 90 ? one : zero); beacons.setMatrixAt(i, m4); });
     scene.add(beacons);
@@ -364,39 +335,13 @@ export function buildTrack(def, renderer) {
       const d = distTrack(x, z); if (d > 160 || Math.hypot(x - cx, z - cz) > landR - 30) return null;
       return { w: 12 + Math.random() * 14, d: 10 + Math.random() * 12, h: 5 + Math.random() * 9 };
     }, windowMaterial(0.18, '#e9e2d4'), (c) => c.setHSL(0.08 + Math.random() * 0.05, 0.3, 0.75 + Math.random() * 0.2));
-    // palms
-    const trunkG = new THREE.CylinderGeometry(0.18, 0.32, 9, 6); trunkG.translate(0, 4.5, 0);
-    const leafG = new THREE.ConeGeometry(3.6, 2.2, 7, 1, true); leafG.translate(0, 9, 0);
-    const trunks = [], n = Math.floor(LEN / 18);
-    const trunkM = new THREE.InstancedMesh(trunkG, new THREE.MeshStandardMaterial({ color: 0x6b4a2b, roughness: 0.9 }), n);
-    const leafM = new THREE.InstancedMesh(leafG, new THREE.MeshStandardMaterial({ color: 0x2f6b2a, roughness: 0.8, side: THREE.DoubleSide }), n);
-    for (let k = 0; k < n; k++) {
-      const i = Math.floor((k * N) / n + Math.random() * 6) % N, side = Math.random() < 0.5 ? 1 : -1;
-      const p = P[i], l = L[i], off = WALL + 4 + Math.random() * 10;
-      const x = p.x + l.x * side * off, z = p.z + l.z * side * off;
-      if (!clearOfTrack(x, z, -4)) { m4.makeScale(0, 0, 0); trunkM.setMatrixAt(k, m4); leafM.setMatrixAt(k, m4); continue; }
-      const s = 0.8 + Math.random() * 0.5;
-      m4.compose(new THREE.Vector3(x, Math.max(0, p.y - 1.5 - (off - WALL) * 0.8), z), q.setFromEuler(new THREE.Euler((Math.random() - 0.5) * 0.15, Math.random() * 6, (Math.random() - 0.5) * 0.15)), new THREE.Vector3(s, s, s));
-      trunkM.setMatrixAt(k, m4); leafM.setMatrixAt(k, m4);
-      trunks.push(k);
-    }
-    trunkM.castShadow = leafM.castShadow = false;
-    scene.add(trunkM, leafM);
-    // hills in the distance
-    const hillM = new THREE.MeshStandardMaterial({ color: 0x5a4a3a, roughness: 1, flatShading: true });
-    for (let k = 0; k < 14; k++) {
-      const a = (k / 14) * Math.PI * 2, r = landR * (0.95 + Math.random() * 0.3);
-      const h = new THREE.Mesh(new THREE.ConeGeometry(80 + Math.random() * 120, 50 + Math.random() * 120, 7), hillM);
-      h.position.set(cx + Math.cos(a) * r, 10, cz + Math.sin(a) * r);
-      scene.add(h);
-    }
+    // palms, terrain, rocks and grass come from scenery.js
     billboards(['APEX', 'SUNSET RUN', 'NITRO', 'COAST'], ['#ff8a3d', '#ffd23f', '#00e5ff', '#ff2bd6'], 2.2);
   }
 
   function buildDocks() {
     // container stacks
-    const corr = canvasTex(256, 64, (g, w, h) => { g.fillStyle = '#fff'; g.fillRect(0, 0, w, h); g.fillStyle = 'rgba(0,0,0,.25)'; for (let x = 0; x < w; x += 8) g.fillRect(x, 0, 3, h); g.fillStyle = 'rgba(0,0,0,.4)'; g.fillRect(0, 0, w, 3); g.fillRect(0, h - 3, w, 3); });
-    const cMat = new THREE.MeshStandardMaterial({ map: corr, roughness: 0.6, metalness: 0.4 });
+    const cMat = containerMaterial();
     const pal = ['#c0392b', '#1f6fb2', '#e67e22', '#27ae60', '#8e44ad', '#f1c40f', '#7f8c8d', '#16a085'];
     const units = [];
     for (let tries = 0; tries < 3000 && units.length < 900; tries++) {
@@ -480,6 +425,8 @@ export function buildTrack(def, renderer) {
     scene.add(g);
   }
 
+  const scn = enhance({ scene, th, def, tr, cx, cz, LEN, WALL, landR, distTrack, glowTex, ground, water: waterMesh, citySpots });
+
   // environment map for reflections, built from this theme's sky
   const env = new THREE.Scene();
   const envSky = new THREE.Mesh(new THREE.SphereGeometry(100, 32, 16), new THREE.MeshBasicMaterial({ map: skyTex, side: THREE.BackSide }));
@@ -501,7 +448,7 @@ export function buildTrack(def, renderer) {
 
   const wet = { road: roadMat };
   return {
-    ...tr, scene, sun, hemi, theme: th, wet,
+    ...tr, scene, sun, hemi, theme: th, wet, update: scn.update,
     setWet(on) {
       // puddles: a roughness map with mirror-smooth patches
       roadMat.roughnessMap = on ? puddleMap() : null; roadMat.needsUpdate = true;

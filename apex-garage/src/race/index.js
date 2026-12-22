@@ -553,6 +553,7 @@ export function createRace(ctx) {
     const sun = W.track.sun;
     sun.position.set(s.x + sun.userData.dir.x * 120, s.y + sun.userData.dir.y * 120, s.z + sun.userData.dir.z * 120);
     sun.target.position.set(s.x, s.y, s.z);
+    W.track.update?.(dt);
   }
 
   /* ───────── visuals ───────── */

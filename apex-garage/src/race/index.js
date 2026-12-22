@@ -468,9 +468,9 @@ export function createRace(ctx) {
     const intro = race.phase === 'countdown' && race.intro < race.introDur && !forceMode;
     const mode = forceMode ?? (intro ? 'intro' : race.phase === 'finished' && race.endT < 3.2 ? 'orbit' : CAMS[camMode]);
     dir.set(sh, 0, ch);
-    if (spd > 5 && s.u > 0) { want.set(s.vx / spd, 0, s.vz / spd); dir.lerp(want, r.p.bike ? 0.15 : 0.32).normalize(); }
+    if (spd > 5 && s.u > 0) { want.set(s.vx / spd, 0, s.vz / spd); dir.lerp(want, r.p.bike ? 0.15 : s.drifting ? 0.72 : 0.32).normalize(); }
     // look-ahead: lead the camera into the corner using the yaw rate (+ free-look)
-    const lead = clamp((s.r || 0) * 0.17, -0.22, 0.22) + freeLook.yaw;
+    const lead = clamp((s.r || 0) * (s.drifting ? 0.06 : 0.17), -0.22, 0.22) + freeLook.yaw;
     if (lead) { const c = Math.cos(lead), n = Math.sin(lead), x = dir.x; dir.x = x * c + dir.z * n; dir.z = dir.z * c - x * n; }
     let roll = 0, fovBase = 62;
     const back = !!lastInp?.back;
@@ -529,6 +529,8 @@ export function createRace(ctx) {
       }
       camera.position.set(s.x + camOff.x, s.y + camOff.y, s.z + camOff.z);
       if (r.p.bike) roll = (s.lean || 0) * 0.28;
+      else if (s.drifting && r.isPlayer) roll += -(s.driftSide || 0) * (s.driftAngle || 0) * 0.07 * Math.min(1, (s.driftT || 0) * 3);
+      if (s.drifting && r.isPlayer) trauma = Math.max(trauma, 0.08 + (s.driftAngle || 0) * 0.14);
     }
     // trauma shake: smooth sin-noise, quadratic falloff (impacts + a little speed/nitro rumble)
     const onCar = mode !== 'TV' && mode !== 'orbit' && mode !== 'intro';
@@ -547,7 +549,7 @@ export function createRace(ctx) {
     camera.lookAt(look);
     if (s.nitroOn && !prevNitro) fovKick = 7;
     prevNitro = s.nitroOn; fovKick = Math.max(0, fovKick - dt * 9);
-    const fov = !onCar ? fovBase : fovBase + (clamp(spd / r.p.vmax, 0, 1.1) * 14 + (s.nitroOn ? 6 : 0) + fovKick) * S.fovKick;
+    const fov = !onCar ? fovBase : fovBase + (clamp(spd / r.p.vmax, 0, 1.1) * 14 + (s.nitroOn ? 6 : 0) + (s.drifting ? 5 : 0) + fovKick) * S.fovKick;
     camera.fov = snap ? fov : lerp(camera.fov, fov, 1 - Math.exp(-(mode === 'TV' ? 10 : 3) * dt));
     camera.updateProjectionMatrix();
     const sun = W.track.sun;
@@ -602,7 +604,7 @@ export function createRace(ctx) {
       for (const w of wheels) {
         const x = s.x - sh * r.sz.z * 0.32 - ch * w * r.sz.x * 0.4, z = s.z - ch * r.sz.z * 0.32 + sh * w * r.sz.x * 0.4;
         W.fx.skid(x, s.y, z, heading, r.p.bike ? 0.22 : 0.3);
-        if (Math.random() < (r.isPlayer ? 0.3 : 0.1) * Math.min(1, (s.slip - 0.1) * 2.5) * (r.p.bike ? 0.4 : 1)) W.fx.smoke(x, s.y, z, s.vx, s.vz, (r.p.bike ? 0.4 : 0.6) + s.slip * 0.6);
+        if (Math.random() < (s.drifting ? 0.85 : r.isPlayer ? 0.3 : 0.1) * Math.min(1, (s.slip - 0.1) * 2.5) * (r.p.bike ? 0.4 : 1)) W.fx.smoke(x, s.y, z, s.vx, s.vz, (r.p.bike ? 0.4 : 0.6) + s.slip * 0.6);
       }
     }
     if (s.events) {

@@ -141,10 +141,11 @@ function stepCar(s, p, inp, dt) {
   // drift mode: armed by the handbrake, released once the car straightens up
   if (inp.hand && Math.abs(u) > 8) s.driftArm = 1;
   else if (Math.abs(beta) < 0.09) s.driftArm = Math.max(0, (s.driftArm || 0) - dt * 2.5);
+  if (H.drift > 0 && !s.dr) flick(s, inp, dt, Math.abs(u));
   const armed = H.drift > 0 && (s.driftArm || 0) > 0.3 && Math.abs(u) > 7;
   s.drifting = armed;
   if (armed) {
-    if (!s.dr) s.dr = { side: Math.sign(r || -s.steer || 1), b: Math.abs(beta), lowK: 0, noGas: 0 };
+    if (!s.dr) { s.dr = { side: s.flickSide || Math.sign(r || -s.steer || 1), b: Math.abs(beta), bw: 0.8, lowK: 0, noGas: 0, t: 0 }; s.flickSide = 0; }
     if (driftStep(s, p, inp, dt, u, v)) return;
   } else s.dr = null;
   // steering: speed sensitive + counter-steer assist
@@ -250,10 +251,11 @@ function stepGrip(s, p, inp, dt) {
   const beta = Math.atan2(v, Math.max(au, 1.5));
   if (inp.hand && au > 9) s.driftArm = 1;
   else if (Math.abs(beta) < 0.09) s.driftArm = Math.max(0, (s.driftArm || 0) - dt * 2.5);
+  if (H.drift > 0 && !s.dr) flick(s, inp, dt, au);
   const armed = H.drift > 0 && (s.driftArm || 0) > 0.3 && au > 7;
   s.drifting = armed;
   if (armed) {
-    if (!s.dr) s.dr = { side: Math.sign(s.r || -s.steer || 1), b: Math.abs(beta), lowK: 0, noGas: 0 };
+    if (!s.dr) { s.dr = { side: s.flickSide || Math.sign(s.r || -s.steer || 1), b: Math.abs(beta), bw: 0.8, lowK: 0, noGas: 0, t: 0 }; s.flickSide = 0; }
     if (driftStep(s, p, inp, dt, u, v)) return;
   } else s.dr = null;
 
@@ -319,6 +321,15 @@ function stepGrip(s, p, inp, dt) {
   if (s.boostT > 0) s.boostT -= dt;
 }
 
+// Scandinavian flick: a fast steering reversal at speed on the throttle throws the tail out and starts a drift
+function flick(s, inp, dt, au) {
+  const st = s.steer || 0;
+  s.stMem = (s.stMem ?? st) + (st - (s.stMem ?? st)) * (1 - Math.exp(-2 * dt));
+  if (au > 20 && inp.gas > 0.3 && inp.brake < 0.3 && Math.abs(st) > 0.6 && Math.abs(st - s.stMem) > 0.9) {
+    s.driftArm = 1; s.flickSide = -Math.sign(st); s.stMem = st;
+  }
+}
+
 // Guided drift (arcade/sport): the handbrake starts it, steering sets the angle and line,
 // throttle keeps the momentum. Returns false when the drift ends (normal physics resumes).
 function driftStep(s, p, inp, dt, u, v) {
@@ -330,16 +341,22 @@ function driftStep(s, p, inp, dt, u, v) {
   d.neutral = Math.abs(s.steer) < 0.2 && !inp.hand ? (d.neutral || 0) + dt : 0;
   if (d.neutral > 0.55) { s.driftArm = 0; s.dr = null; return false; }
   if (d.lowK > 0.22 || d.noGas > 0.45 || V < 9 || inp.brake > 0.6) { s.driftArm = 0; s.dr = null; return false; }
-  const bTarget = (0.3 + 0.36 * k + (inp.hand ? 0.14 : 0)) * (0.6 + 0.4 * H.drift);
+  d.t += dt;
+  // angle target: steering into the slide and throttle (power oversteer) widen it; speed narrows it
+  const speedF = clamp(1.3 - V / 110, 0.75, 1.15);
+  const bTarget = (0.3 + 0.42 * k + (inp.hand ? 0.14 : 0)) * (0.55 + 0.45 * H.drift) * (0.6 + 0.4 * inp.gas) * speedF;
   const bPrev = d.b;
-  d.b += clamp(bTarget - d.b, -1.6 * dt, 1.6 * dt);
+  // rear-end inertia: a spring-damper, so the tail swings out, overshoots a little and settles when you catch it
+  d.bw += ((bTarget - d.b) * 30 - d.bw * 8.6) * dt;
+  d.bw = clamp(d.bw, -2.6, 2.6);
+  d.b = clamp(d.b + d.bw * dt, 0, 1.05);
   // velocity direction turns with steering; lateral grip of a sliding car ~0.8 mu g
   const latA = p.mu * s.surf * G * 0.82 * (0.3 + 0.7 * k);
   const psi = Math.atan2(s.vx, s.vz);
   const w = (d.side * latA) / Math.max(V, 6);
   // keep speed on throttle, lose it slowly otherwise
   const engineF = engine(s, p, inp, V * Math.cos(d.b), dt);
-  const acc = Math.min(engineF / p.m, p.mu * G * 0.6) * Math.cos(d.b) - (p.cd * V * V) / p.m - (inp.hand ? 4 : 0.9) - (1 - inp.gas) * 1.6 - G * s.grade - (s.rr - 1) * 0.6;
+  const acc = Math.min(engineF / p.m, p.mu * G * 0.6) * Math.cos(d.b) - (p.cd * V * V) / p.m - (inp.hand ? 4 : 0.9) - (1 - inp.gas) * 1.6 - p.mu * s.surf * G * 0.42 * Math.sin(d.b) * (1 - 0.55 * inp.gas) - G * s.grade - (s.rr - 1) * 0.6;
   V = Math.max(0, V + acc * dt);
   const npsi = psi + w * dt;
   s.vx = Math.sin(npsi) * V; s.vz = Math.cos(npsi) * V;
@@ -349,14 +366,14 @@ function driftStep(s, p, inp, dt, u, v) {
   const sh = Math.sin(s.h), ch = Math.cos(s.h);
   s.u = s.vx * sh + s.vz * ch; s.v = s.vx * ch - s.vz * sh;
   s.ax = lerp(s.ax, acc, 1 - Math.exp(-10 * dt));
-  s.ay = V * w;
+  s.ay = V * w * (1 + 0.5 * d.b);
   s.beta = Math.atan2(s.v, Math.max(Math.abs(s.u), 1.5));
   s.delta = clamp(d.side * d.b * 0.8, -p.steerMax, p.steerMax); // wheels countersteer visually
   s.spin = inp.gas > 0.5 ? 0.3 : 0; s.lock = !!inp.hand;
   s.slip = 0.25 + d.b * 0.6;
   s.useF = s.useR = 1;
   s.wheelRot += (V * dt) / 0.34;
-  s.driftAngle = d.b; s.driftDelta = d.b - bPrev;
+  s.driftAngle = d.b; s.driftDelta = d.b - bPrev; s.driftSide = d.side; s.driftT = d.t;
   if (s.boostT > 0) s.boostT -= dt;
   return true;
 }
@@ -453,7 +470,7 @@ export function bodyMotion(s, p, dt) {
   const rough = s.surf < 0.8 ? (0.5 + au * 0.03) : s.kerb ? 1.2 : 0;
   for (let i = 0; i < n; i++) {
     // pitch: 1.7 Hz, damping 0.5; roll: 1.5 Hz, damping 0.42; heave: 2.2 Hz, damping 0.55
-    const pT = clamp(-s.ax * 0.0016, -0.045, 0.045), rT = clamp(-s.ay * 0.0032, -0.075, 0.075);
+    const pT = clamp(-s.ax * 0.0019, -0.062, 0.062), rT = clamp(-s.ay * 0.0046, -0.11, 0.11) - (s.drifting ? (s.driftDelta || 0) * 0.5 * (s.driftSide || 0) : 0);
     s.pitchW += (-(s.pitch - pT) * 114 - s.pitchW * 10.7) * h; s.pitch += s.pitchW * h;
     s.rollW += (-((s.rollV || 0) - rT) * 89 - s.rollW * 7.9) * h; s.rollV = (s.rollV || 0) + s.rollW * h;
     const noise = rough ? (Math.random() - 0.5) * rough * 260 : 0;

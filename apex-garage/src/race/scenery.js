@@ -1,6 +1,7 @@
 // Scenery realism pass for race mode: PBR facades, skyline, terrain, ocean, vegetation, port detail, clouds, road wear.
 // Everything is procedural (no downloads) and built from instanced or merged geometry to keep draw calls low.
 import * as THREE from 'three';
+import { detail } from './pbr.js';
 
 const clamp = THREE.MathUtils.clamp, lerp = THREE.MathUtils.lerp;
 export const rng = (seed) => () => { seed |= 0; seed = (seed + 0x6d2b79f5) | 0; let t = Math.imul(seed ^ (seed >>> 15), 1 | seed); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
@@ -64,7 +65,19 @@ export function facadeMaterial(lit = 0.32, facadeCol = '#16171d') {
       }
     }
   });
-  const mat = new THREE.MeshStandardMaterial({ map: albedo, roughnessMap: orm, metalnessMap: orm, roughness: 1, metalness: 1, emissiveMap: win, emissive: new THREE.Color(1.7, 1.7, 1.7), envMapIntensity: 1.1 });
+  // height map aligned with the albedo: recessed glass, raised frames/mullions/slabs, so facades catch light at grazing angles
+  const bump = tex(512, 512, (g) => {
+    g.fillStyle = '#8c8c8c'; g.fillRect(0, 0, 512, 512);
+    for (let y = 0; y < N; y++) for (let x = 0; x < N; x++) {
+      const X = x * CELL, Y = y * CELL;
+      g.fillStyle = '#c8c8c8'; g.fillRect(X, Y + CELL - 6, CELL, 6);
+      g.fillStyle = '#dcdcdc'; g.fillRect(X + 6, Y + 8, CELL - 12, 46);
+      g.fillStyle = '#383838'; g.fillRect(X + 9, Y + 11, CELL - 18, 40);
+      g.fillStyle = '#e6e6e6'; g.fillRect(X + CELL / 2 - 1, Y + 11, 2, 40);
+    }
+    for (let i = 0; i < 6000; i++) { g.fillStyle = `rgba(${r() < 0.5 ? 0 : 255},${r() < 0.5 ? 0 : 255},${r() < 0.5 ? 0 : 255},.05)`; g.fillRect(r() * 512, r() * 512, 2, 2); }
+  }, { srgb: false });
+  const mat = new THREE.MeshStandardMaterial({ map: albedo, bumpMap: bump, bumpScale: 2.2, roughnessMap: orm, metalnessMap: orm, roughness: 1, metalness: 1, emissiveMap: win, emissive: new THREE.Color(1.7, 1.7, 1.7), envMapIntensity: 1.1 });
   mat.onBeforeCompile = (sh) => {
     sh.vertexShader = sh.vertexShader.replace('#include <uv_vertex>', `#include <uv_vertex>
       #ifdef USE_INSTANCING
@@ -87,9 +100,12 @@ export function facadeMaterial(lit = 0.32, facadeCol = '#16171d') {
       #endif
       #ifdef USE_EMISSIVEMAP
         vEmissiveMapUv = buv;
+      #endif
+      #ifdef USE_BUMPMAP
+        vBumpMapUv = buv * 2.0;
       #endif`);
   };
-  return mat;
+  return detail(mat, { scale: 0.035, amp: 0.18, rough: 0.2, bump: 0.25, bumpScale: 6, grime: 0.9 });
 }
 
 /* ───────── shipping container paint, ribs, rust and ID stencil ───────── */
@@ -103,7 +119,8 @@ export function containerMaterial() {
     g.fillStyle = 'rgba(255,255,255,.85)'; g.font = '700 15px Arial'; g.fillText('APXU 482913 4', 40, 30); g.fillRect(w - 80, 26, 40, 3);
     g.fillStyle = 'rgba(0,0,0,.3)'; g.fillRect(w / 2 - 1, 8, 2, h - 16);
   });
-  return new THREE.MeshStandardMaterial({ map, roughness: 0.55, metalness: 0.5, envMapIntensity: 0.9 });
+  const bump = tex(512, 128, (g, w, h) => { g.fillStyle = '#808080'; g.fillRect(0, 0, w, h); for (let x = 0; x < w; x += 10) { g.fillStyle = '#202020'; g.fillRect(x, 6, 3, h - 12); g.fillStyle = '#e0e0e0'; g.fillRect(x + 3, 6, 2, h - 12); } }, { srgb: false });
+  return detail(new THREE.MeshStandardMaterial({ map, bumpMap: bump, bumpScale: 3, roughness: 0.55, metalness: 0.5, envMapIntensity: 0.9 }), { scale: 0.4, amp: 0.2, rough: 0.35, bump: 0.3, bumpScale: 30, grime: 0.5 });
 }
 
 /* ───────── helpers ───────── */
@@ -250,7 +267,7 @@ function cityExtras(c, spots) {
 
   // sidewalk with kerb and paving
   const pave = tex(128, 128, (g, w, h) => { g.fillStyle = '#3a3b42'; g.fillRect(0, 0, w, h); g.strokeStyle = 'rgba(0,0,0,.45)'; g.lineWidth = 2; for (let i = 0; i <= w; i += 32) { g.beginPath(); g.moveTo(i, 0); g.lineTo(i, h); g.stroke(); g.beginPath(); g.moveTo(0, i); g.lineTo(w, i); g.stroke(); } for (let i = 0; i < 700; i++) { g.fillStyle = `rgba(255,255,255,${r() * 0.05})`; g.fillRect(r() * w, r() * h, 2, 2); } });
-  const pm = new THREE.MeshStandardMaterial({ map: pave, roughness: 0.85, polygonOffset: true, polygonOffsetFactor: -1, polygonOffsetUnits: -1 });
+  const pm = detail(new THREE.MeshStandardMaterial({ map: pave, roughness: 0.85, polygonOffset: true, polygonOffsetFactor: -1, polygonOffsetUnits: -1 }), { scale: 0.08, amp: 0.25, bump: 0.8, bumpScale: 26 });
   for (const s of [1, -1]) {
     const a = s > 0 ? c.WALL + 0.2 : -c.WALL - 6.2, b = s > 0 ? c.WALL + 6.2 : -c.WALL - 0.2;
     stripMesh(c, a, b, 0.2, 0.2, pm, 4);

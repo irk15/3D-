@@ -45,6 +45,55 @@ export function createGradePass() {
   return p;
 }
 
+/* ───────── screen-space ambient occlusion (alchemy-style, depth only): contact darkening in creases, under cars, along walls ───────── */
+const AoShader = {
+  uniforms: { tDiffuse: { value: null }, tDepth: { value: null }, near: { value: 0.25 }, far: { value: 2400 }, proj: { value: new THREE.Vector2(1, 1) }, res: { value: new THREE.Vector2(1, 1) }, radius: { value: 1.6 }, strength: { value: 0.85 } },
+  vertexShader: 'varying vec2 vUv; void main(){ vUv = uv; gl_Position = projectionMatrix * modelViewMatrix * vec4(position,1.0); }',
+  fragmentShader: `#include <packing>
+    uniform sampler2D tDiffuse, tDepth; uniform float near, far, radius, strength; uniform vec2 proj, res; varying vec2 vUv;
+    float vz(vec2 uv){ return perspectiveDepthToViewZ(texture2D(tDepth, uv).x, near, far); }
+    vec3 vp(vec2 uv, float z){ return vec3((uv * 2.0 - 1.0) * vec2(-z / proj.x, -z / proj.y), z); }
+    float ign(vec2 p){ return fract(52.9829189 * fract(dot(p, vec2(0.06711056, 0.00583715)))); }
+    void main(){
+      vec4 col = texture2D(tDiffuse, vUv);
+      float d0 = texture2D(tDepth, vUv).x;
+      if (d0 > 0.99999) { gl_FragColor = col; return; }
+      float z = perspectiveDepthToViewZ(d0, near, far);
+      if (-z > 90.0) { gl_FragColor = col; return; }
+      vec3 P = vp(vUv, z);
+      vec3 n = normalize(cross(dFdx(P), dFdy(P)));
+      float rot = ign(gl_FragCoord.xy) * 6.2831853, occ = 0.0;
+      float rpx = radius * proj.y * 0.5 * res.y / -z; // world radius in pixels
+      rpx = clamp(rpx, 2.0, 90.0);
+      for (int i = 0; i < 12; i++) {
+        float t = (float(i) + 0.5) / 12.0, a = rot + float(i) * 2.399963;
+        vec2 uv = vUv + vec2(cos(a), sin(a)) * t * rpx / res;
+        vec3 S = vp(uv, vz(uv)); vec3 v = S - P; float vv = dot(v, v);
+        occ += max(0.0, dot(v, n) - 0.02 * -z * 0.05) / (vv + 0.0025) * smoothstep(radius * 2.0, radius * 0.5, sqrt(vv));
+      }
+      float ao = 1.0 - clamp(occ / 12.0 * radius * strength * 1.4, 0.0, 0.85);
+      float l = dot(col.rgb, vec3(0.2126, 0.7152, 0.0722));
+      ao = mix(ao, 1.0, smoothstep(1.2, 4.0, l)); // never darken lights and emissives
+      ao = mix(ao, 1.0, smoothstep(40.0, 90.0, -z));
+      gl_FragColor = vec4(col.rgb * ao, col.a);
+    }`
+};
+export function createAoPass(camera) {
+  const p = new ShaderPass(AoShader);
+  p.enabled = false;
+  const base = p.render.bind(p);
+  p.render = function (renderer, writeBuffer, readBuffer, dt, mask) {
+    const u = this.uniforms, sz = renderer.getDrawingBufferSize(new THREE.Vector2());
+    u.tDepth.value = readBuffer.depthTexture;
+    if (!u.tDepth.value) return;
+    u.near.value = camera.near; u.far.value = camera.far;
+    u.proj.value.set(camera.projectionMatrix.elements[0], camera.projectionMatrix.elements[5]);
+    u.res.value.copy(sz);
+    base(renderer, writeBuffer, readBuffer, dt, mask);
+  };
+  return p;
+}
+
 /* ───────── live reflections: a cube camera that follows the player ───────── */
 export function createReflections(renderer) {
   const rt = new THREE.WebGLCubeRenderTarget(128, { type: THREE.HalfFloatType, generateMipmaps: false });

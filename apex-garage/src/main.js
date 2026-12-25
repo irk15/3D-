@@ -56,7 +56,7 @@ controls.enablePan = false;
 
 const composer = new EffectComposer(
   renderer,
-  new THREE.WebGLRenderTarget(innerWidth, innerHeight, { samples: 4, type: THREE.HalfFloatType })
+  new THREE.WebGLRenderTarget(innerWidth, innerHeight, { samples: 4, type: THREE.HalfFloatType, depthTexture: new THREE.DepthTexture(innerWidth, innerHeight) })
 );
 const renderPass = new RenderPass(scene, camera);
 composer.addPass(renderPass);

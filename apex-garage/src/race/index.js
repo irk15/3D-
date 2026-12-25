@@ -9,7 +9,7 @@ import { createFx } from './fx.js';
 import { createSfx } from './sfx.js';
 import { createHud, fmt } from './hud.js';
 import * as Input from './input.js';
-import { createGradePass, createReflections, contactShadow } from './post.js';
+import { createGradePass, createReflections, contactShadow, createAoPass } from './post.js';
 import { registerScreen } from '../ui/focus.js';
 
 const STEP = 1 / 240;
@@ -36,11 +36,14 @@ export function createRace(ctx) {
   const camera = new THREE.PerspectiveCamera(62, innerWidth / innerHeight, 0.25, 2400);
   const blur = new ShaderPass(RadialBlur);
   blur.enabled = false;
+  const ao = createAoPass(camera);
   composer.insertPass(blur, 1);
+  composer.insertPass(ao, 1);
   const grade = createGradePass();
   composer.addPass(grade);
   const refl = createReflections(renderer);
   const sfx = createSfx(audio);
+  const camFwd = new THREE.Vector3();
   const hud = createHud(onAction, Input.touch);
   const api = { active: false, start, stop, update, resize, camera, autopilot: false, debug };
   api._dbg = { get grade() { return grade; }, get refl() { return refl; }, get hud() { return hud; } };
@@ -215,7 +218,7 @@ export function createRace(ctx) {
     resize();
     camOff.set(0, 0, 0);
     W.envStatic ||= W.scene.environment;
-    grade.setTheme(W.track.def.theme); grade.enabled = true;
+    grade.setTheme(W.track.def.theme); grade.enabled = true; ao.enabled = quality === 2;
     applySettings();
     race.introDur = room ? 1.6 : 2.8; race.countLen = room ? 3.5 : 6.2; race.intro = 0;
     trauma = 0; hitStop = 0; flash = 0; freeLook.yaw = freeLook.pitch = 0;
@@ -230,7 +233,7 @@ export function createRace(ctx) {
     hud.show(false);
     hud.replay(false);
     blur.enabled = false;
-    grade.enabled = false;
+    grade.enabled = false; ao.enabled = false;
     W.scene.environment = W.envStatic;
     sfx.silence();
     document.getElementById('speedlines').style.opacity = 0;
@@ -556,6 +559,7 @@ export function createRace(ctx) {
     const sun = W.track.sun;
     sun.position.set(s.x + sun.userData.dir.x * 120, s.y + sun.userData.dir.y * 120, s.z + sun.userData.dir.z * 120);
     sun.target.position.set(s.x, s.y, s.z);
+    camera.getWorldDirection(camFwd); W.track.rig(s, camFwd);
     W.track.update?.(dt);
   }
 
@@ -627,7 +631,7 @@ export function createRace(ctx) {
     quality = q;
     const pr = [0.85, 1, Math.min(devicePixelRatio, 1.5)][q];
     renderer.setPixelRatio(pr); composer.setPixelRatio(pr); composer.setSize(innerWidth, innerHeight);
-    bloom.enabled = q > 0;
+    bloom.enabled = q > 0; ao.enabled = q === 2 && api.active;
     if (W) W.track.sun.castShadow = q > 0;
   }
   function applySettings() {

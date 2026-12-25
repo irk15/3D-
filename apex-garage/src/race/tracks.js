@@ -2,6 +2,7 @@
 import * as THREE from 'three';
 import { puddles as puddleMap } from './post.js';
 import { enhance, facadeMaterial, containerMaterial } from './scenery.js';
+import { detail } from './pbr.js';
 
 export const HALF_W = 8;
 export const WALL = HALF_W + 3.2;
@@ -173,7 +174,16 @@ export function buildTrack(def, renderer) {
   sun.shadow.mapSize.set(2048, 2048);
   Object.assign(sun.shadow.camera, { left: -32, right: 32, top: 32, bottom: -32, near: 10, far: 400 });
   sun.shadow.bias = -0.0005; sun.shadow.normalBias = 0.03;
-  scene.add(hemi, sun, sun.target);
+  sun.shadow.radius = 2.5; sun.shadow.camera.far = 320;
+  // three-point rig: sun is the warm KEY (shadows); a cool FILL from the opposite side lifts the shadow side; a RIM kicker from ahead outlines the car and road
+  const RIG = { city: ['#4f8cff', 0.45, '#d070ff', 0.45], coast: ['#79a6ff', 0.55, '#ffc58a', 0.6], docks: ['#6577ff', 0.5, '#ff8a5a', 0.55] }[def.theme];
+  const fill = new THREE.DirectionalLight(RIG[0], RIG[1]), rim = new THREE.DirectionalLight(RIG[2], RIG[3]);
+  const sd = sun.userData.dir;
+  const rig = (p, f) => {
+    fill.position.set(p.x - sd.x * 70, p.y + 28, p.z - sd.z * 70); fill.target.position.set(p.x, p.y, p.z);
+    rim.position.set(p.x + f.x * 45, p.y + 16, p.z + f.z * 45); rim.target.position.set(p.x, p.y, p.z);
+  };
+  scene.add(hemi, sun, sun.target, fill, fill.target, rim, rim.target);
 
   // ground / water
   let waterMesh = null;
@@ -185,6 +195,7 @@ export function buildTrack(def, renderer) {
   }, { repeat: [80, 80] });
   const landR = def.theme === 'city' ? 1600 : span * 0.5 + 170;
   const ground = new THREE.Mesh(def.theme === 'city' ? new THREE.PlaneGeometry(3200, 3200) : new THREE.CircleGeometry(landR, 64), new THREE.MeshStandardMaterial({ map: groundTex, roughness: 0.95 }));
+  detail(ground.material, { scale: 0.03, amp: 0.3, rough: 0.3, bump: def.theme === 'coast' ? 1.1 : 0.6, bumpScale: def.theme === 'coast' ? 9 : 22 });
   ground.rotation.x = -Math.PI / 2; ground.position.set(cx, 0, cz); ground.receiveShadow = true; scene.add(ground);
   if (def.theme !== 'city') {
     const water = waterMesh = new THREE.Mesh(new THREE.PlaneGeometry(6000, 6000), new THREE.MeshStandardMaterial({ color: def.theme === 'coast' ? 0x1d4a6e : 0x101a2a, roughness: 0.12, metalness: 0.6, envMapIntensity: 1.4 }));
@@ -225,12 +236,13 @@ export function buildTrack(def, renderer) {
     for (let y = 0; y < h; y += 256) { g.fillRect(w / 3 - 4, y, 8, 120); g.fillRect(2 * w / 3 - 4, y, 8, 120); }
   });
   const roadMat = new THREE.MeshStandardMaterial({ map: asphalt, roughness: 0.62, metalness: 0.15, envMapIntensity: 0.5, polygonOffset: true, polygonOffsetFactor: -1, polygonOffsetUnits: -1 });
+  detail(roadMat, { scale: 0.045, amp: 0.2, rough: 0.35, bump: 0.7, bumpScale: 38 });
   ribbon(-HALF_W, HALF_W, 0.03, 0.03, 16, roadMat);
   const kerb = canvasTex(64, 256, (g, w, h) => { for (let y = 0; y < h; y += 64) { g.fillStyle = '#d8131f'; g.fillRect(0, y, w, 32); g.fillStyle = '#f2f2f2'; g.fillRect(0, y + 32, w, 32); } });
-  const kerbMat = new THREE.MeshStandardMaterial({ map: kerb, roughness: 0.5, polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -2 });
+  const kerbMat = detail(new THREE.MeshStandardMaterial({ map: kerb, roughness: 0.5, polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -2 }), { scale: 0.2, amp: 0.2, rough: 0.4, bump: 0.6, bumpScale: 40 });
   ribbon(HALF_W, HALF_W + 1.3, 0.05, 0.05, 8, kerbMat);
   ribbon(-HALF_W - 1.3, -HALF_W, 0.05, 0.05, 8, kerbMat);
-  const shoulderMat = new THREE.MeshStandardMaterial({ color: def.theme === 'coast' ? 0x4a4536 : 0x0f1014, roughness: 0.9, polygonOffset: true, polygonOffsetFactor: -1, polygonOffsetUnits: -1 });
+  const shoulderMat = detail(new THREE.MeshStandardMaterial({ color: def.theme === 'coast' ? 0x4a4536 : 0x0f1014, roughness: 0.9, polygonOffset: true, polygonOffsetFactor: -1, polygonOffsetUnits: -1 }), { scale: 0.05, amp: 0.25, bump: 0.8, bumpScale: 30 });
   ribbon(HALF_W + 1.3, WALL, 0.02, 0.02, 16, shoulderMat);
   ribbon(-WALL, -HALF_W - 1.3, 0.02, 0.02, 16, shoulderMat);
   // embankment from the raised road down to the ground
@@ -248,7 +260,7 @@ export function buildTrack(def, renderer) {
     g.fillStyle = def.theme === 'coast' ? '#d8131f' : '#e3c400';
     for (let x = -40; x < w; x += 40) { g.beginPath(); g.moveTo(x, 128); g.lineTo(x + 20, 104); g.lineTo(x + 34, 104); g.lineTo(x + 14, 128); g.fill(); }
   });
-  const mkWall = (col) => new THREE.MeshStandardMaterial({ map: wallMap, emissiveMap: wallEm, emissive: hdr(col, def.theme === 'coast' ? 0.9 : 2.6), roughness: 0.5, metalness: 0.4, side: THREE.DoubleSide });
+  const mkWall = (col) => detail(new THREE.MeshStandardMaterial({ map: wallMap, emissiveMap: wallEm, emissive: hdr(col, def.theme === 'coast' ? 0.9 : 2.6), roughness: 0.5, metalness: 0.4, side: THREE.DoubleSide }), { scale: 0.25, amp: 0.2, rough: 0.35, bump: 0.7, bumpScale: 24, grime: 0.6 });
   ribbon(WALL, WALL, 0, 1.15, 4, mkWall(th.wallA), { vertical: true });
   ribbon(-WALL, -WALL, 1.15, 0, 4, mkWall(th.wallB), { vertical: true });
 
@@ -448,7 +460,7 @@ export function buildTrack(def, renderer) {
 
   const wet = { road: roadMat };
   return {
-    ...tr, scene, sun, hemi, theme: th, wet, update: scn.update,
+    ...tr, scene, sun, hemi, theme: th, wet, update: scn.update, rig, fill, rim,
     setWet(on) {
       // puddles: a roughness map with mirror-smooth patches
       roadMat.roughnessMap = on ? puddleMap() : null; roadMat.needsUpdate = true;

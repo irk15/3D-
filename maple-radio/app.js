@@ -198,5 +198,15 @@ setInterval(()=>{if(view==="alarm"&&!document.hidden)rAlarm();if(view==="home"&&
   go(view);
   if(h==="np"&&P.cur)openNp();
   if(h==="edit")openEd(newAl());
+  /* widget deep link: ?play=<station name> -> one tap to start (iOS needs a gesture) */
+  const pn=new URLSearchParams(location.search).get("play");
+  const ps=pn&&S.find(x=>x.n.toLowerCase()===pn.toLowerCase());
+  if(ps){
+    const o=document.createElement("div");
+    o.style.cssText="position:fixed;inset:0;z-index:99;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;background:rgba(8,10,14,.92);color:#fff;font:600 20px system-ui;text-align:center;padding:24px";
+    o.innerHTML='<div style="width:120px;height:120px;border-radius:50%;background:#FF4D4F;display:flex;align-items:center;justify-content:center;font-size:48px">▶</div><div>Tap to play<br>'+esc(ps.n)+'</div>';
+    o.onclick=()=>{P.tune(ps);o.remove();history.replaceState(null,"",location.pathname)};
+    document.body.appendChild(o);
+  }
   if("serviceWorker" in navigator)addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}));
 })();

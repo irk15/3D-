@@ -70,7 +70,7 @@ h2{font:400 clamp(2.6rem,7vw,6rem)/1 var(--d)}
 .cap h3{font:400 clamp(1.8rem,5.5vw,5rem)/1 var(--d);text-shadow:0 2px 24px rgba(0,0,0,.6);max-width:12ch}
 .cap p{font-size:14px;text-shadow:0 1px 10px #000;margin-top:8px}
 .cap button{pointer-events:auto;background:var(--paper);color:var(--ink);border-radius:50%;width:84px;height:84px;flex:none;font:400 16px var(--d)}
-#liste{list-style:none;columns:4 260px;column-gap:28px;padding:150px clamp(16px,4vw,48px) 90px;min-height:100svh}
+#liste{list-style:none;columns:4 260px;column-gap:28px;padding:28px clamp(16px,4vw,48px) 90px;min-height:100svh}
 #liste li{break-inside:avoid;margin-bottom:34px}
 #liste button{display:block;width:100%;text-align:left}
 #liste .crop{transition:transform .4s cubic-bezier(.2,.8,.2,1),box-shadow .4s;box-shadow:0 20px 40px -22px #000}
@@ -136,6 +136,7 @@ footer .sig{width:150px}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}.about p span{opacity:1}}
 #concept{position:fixed;z-index:60;left:50%;bottom:6px;translate:-50% 0;width:max-content;max-width:calc(100% - 16px);background:#e9a23b;color:#22101c;font-size:12px;font-weight:500;line-height:1.3;text-align:center;padding:5px 14px;border-radius:99px}
 .hbar{bottom:52px}footer{padding-bottom:36px}
+#eserler.grid .tools{position:static;margin-bottom:0;padding-top:110px}
 </style>
 </head>
 <body>
@@ -235,7 +236,7 @@ function bar(){
 
 /* crop each painting out of its studio photo (all photos are 2:3) */
 const ratio=w=>(w.c[2]-w.c[0])/((w.c[3]-w.c[1])*1.5);
-const art=(w,eager)=>{const[a,b,c,d]=w.c;return `<span class="crop${w.round?' round':''}" style="aspect-ratio:${ratio(w)}"><img src="${w.imgs[0]}" alt="" ${eager?'':'loading="lazy"'} draggable="false" style="width:${1e4/(c-a)}%;left:${-100*a/(c-a)}%;top:${-100*b/(d-b)}%"></span>`};
+const art=(w,eager)=>{const[a,b,c,d]=[w.c[0]+.4,w.c[1]+.5,w.c[2]-.7,w.c[3]-.4];return `<span class="crop${w.round?' round':''}" style="aspect-ratio:${ratio(w)}"><img src="${w.imgs[0]}" alt="" ${eager?'':'loading="lazy"'} draggable="false" style="width:${1e4/(c-a)}%;left:${-100*a/(c-a)}%;top:${-100*b/(d-b)}%"></span>`};
 
 /* hero: brush the painting onto the blank canvas */
 const hero=$('.hero'),cv=$('#brush'),cx=cv.getContext('2d'),now=$('#now');
@@ -244,10 +245,10 @@ const R=(a,b)=>a+Math.random()*(b-a);
 function layout(){
  const d=Math.min(devicePixelRatio,2),W_=hero.clientWidth,H=hero.clientHeight;cv.width=W_*d;cv.height=H*d;cx.setTransform(d,0,0,d,0,0);
  const ar=ratio(W[hi]),m=W_<=780;
- let h=m?H*.54:H*.74,w=h*ar;const mw=m?W_*.86:W_*.48;if(w>mw){w=mw;h=w/ar}
+ let h=m?Math.min(H*.54,H-440):H*.74,w=h*ar;const mw=m?W_*.86:W_*.48;if(w>mw){w=mw;h=w/ar}
  box={w,h,x:m?(W_-w)/2:W_-w-W_*.07,y:m?118:(H-h)/2+12,W:W_,H};
 }
-function paintImg(){const w=W[hi],nw=img.naturalWidth,nh=img.naturalHeight,[a,b,c,d]=w.c;cx.drawImage(img,a*nw/100,b*nh/100,(c-a)*nw/100,(d-b)*nh/100,box.x,box.y,box.w,box.h)}
+function paintImg(){const w=W[hi],nw=img.naturalWidth,nh=img.naturalHeight,[a,b,c,d]=[w.c[0]+.4,w.c[1]+.8,w.c[2]-.7,w.c[3]-.4];cx.drawImage(img,a*nw/100,b*nh/100,(c-a)*nw/100,(d-b)*nh/100,box.x,box.y,box.w,box.h)}
 /* a ragged blot with flung droplets, clipped to the painting */
 function blot(x,y,r){
  if(!img.naturalWidth)return;
@@ -305,7 +306,7 @@ addEventListener('scroll',()=>{bar();fly();light()},{passive:true});
 
 function seg(id,fn){$(id).onclick=e=>{const b=e.target.closest('button');if(!b)return;[...$(id).children].forEach(c=>c.setAttribute('aria-pressed',c===b));fn(b.dataset)}}
 seg('#filter',d=>{shown=d.f==='orig'?W.filter(w=>w.o):W;build();buildList()});
-seg('#mode',d=>{const s=d.m==='salon';salon.hidden=!s;list.hidden=s;if(s){focus=-1;fly()}sec.scrollIntoView({behavior:'instant'})});
+seg('#mode',d=>{const s=d.m==='salon';salon.hidden=!s;list.hidden=s;sec.classList.toggle('grid',!s);if(s){focus=-1;fly()}sec.scrollIntoView({behavior:'instant'})});
 
 /* viewer */
 const view=$('#view'),big=$('#big'),room=$('#room'),thumbs=$('#thumbs');let cur=0,opener=null;

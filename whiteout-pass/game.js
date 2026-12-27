@@ -148,7 +148,7 @@ function fir(seed){const r=rng(seed),pos=[],nor=[],uv=[],H=15;
       for(const [p,u,v] of [[a0,0,0],[b0,.55,0],[a1,0,1],[a1,0,1],[b0,.55,0],[b1,.55,1],[b0,.55,0],[c0,1,0],[b1,.55,1],[b1,.55,1],[c0,1,0],[c1,1,1]]){
         pos.push(p.x,p.y,p.z);uv.push(u,v);const nn=V(d.x*.55,.85,d.z*.55).normalize();nor.push(nn.x,nn.y,nn.z);}}}
   const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(pos,3));g.setAttribute('normal',new THREE.Float32BufferAttribute(nor,3));g.setAttribute('uv',new THREE.Float32BufferAttribute(uv,2));return g;}
-const needleMat=new THREE.MeshStandardMaterial({map:bough,alphaTest:.42,side:THREE.DoubleSide,roughness:.95,envMapIntensity:.6});
+const needleMat=new THREE.MeshStandardMaterial({map:bough,alphaTest:.42,alphaToCoverage:true,side:THREE.DoubleSide,roughness:.95,envMapIntensity:.6});
 needleMat.onBeforeCompile=sh=>{sh.fragmentShader=sh.fragmentShader.replace('#include <normal_fragment_begin>','#include <normal_fragment_begin>\n normal=normalize(vNormal);');};
 const trunkMat=new THREE.MeshStandardMaterial({color:0x2b1d14,roughness:1});
 const trunkGeo=new THREE.CylinderGeometry(.05,.36,14,7).translate(0,7,0);

@@ -12,7 +12,7 @@ export function rng(seed){ return ()=>{ seed=seed+0x6D2B79F5|0; let t=Math.imul(
 
 export function stage({fov=62,far=2500,exposure=1}={}){
   const renderer=new THREE.WebGLRenderer({antialias:true,powerPreference:'high-performance'});
-  const pr=Math.min(devicePixelRatio,mobile?1.25:1.6);
+  const pr=Math.min(devicePixelRatio,mobile?1.5:1.75);
   renderer.setPixelRatio(pr); renderer.setSize(innerWidth,innerHeight);
   renderer.toneMapping=THREE.ACESFilmicToneMapping; renderer.toneMappingExposure=exposure;
   renderer.shadowMap.enabled=true; renderer.shadowMap.type=THREE.PCFSoftShadowMap;
@@ -20,7 +20,8 @@ export function stage({fov=62,far=2500,exposure=1}={}){
   document.body.prepend(renderer.domElement);
   const scene=new THREE.Scene();
   const camera=new THREE.PerspectiveCamera(fov,innerWidth/innerHeight,.3,far);
-  const composer=new EffectComposer(renderer);
+  // multisampled, high-precision buffer: without it the effects chain has no anti-aliasing
+  const composer=new EffectComposer(renderer,new THREE.WebGLRenderTarget(innerWidth,innerHeight,{type:THREE.HalfFloatType,samples:4}));
   composer.addPass(new RenderPass(scene,camera));
   const bloom=new UnrealBloomPass(new THREE.Vector2(innerWidth/2,innerHeight/2),.45,.5,.92);
   composer.addPass(bloom); composer.addPass(new OutputPass());

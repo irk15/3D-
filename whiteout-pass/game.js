@@ -59,7 +59,7 @@ const sky=hdr, env=new THREE.PMREMGenerator(renderer).fromEquirectangular(hdr).t
 const flatSky=new THREE.Color(0xa9c8de);
 scene.fog=new THREE.Fog(0xd8cfd2,140,1700);
 const hemi=new THREE.HemisphereLight(0xdbe8ff,0x8d93a6,1.2);scene.add(hemi);
-const sun=new THREE.DirectionalLight(0xffdcb0,2.8);sun.castShadow=true;sun.shadow.mapSize.setScalar(mobile?1024:2048);
+const sun=new THREE.DirectionalLight(0xffdcb0,2.8);sun.castShadow=true;sun.shadow.mapSize.setScalar(1024);
 Object.assign(sun.shadow.camera,{left:-60,right:60,top:60,bottom:-60,near:1,far:300});sun.shadow.bias=-.0004;sun.shadow.normalBias=.4;sun.shadow.radius=4;scene.add(sun,sun.target);
 
 // ---- subsurface scattering: light bleeding through snow when looking toward the sun
@@ -100,10 +100,10 @@ function paintTerrain(){const c=tg.attributes.color;for(let i=0;i<tp.count;i++){
   tp.needsUpdate=c.needsUpdate=true;tg.computeVertexNormals();}
 
 // ---- road: a dense strip with ruts and ploughed banks shaped in real geometry
-const XS=[];for(let x=-26;x<-11;x+=1)XS.push(x);for(let x=-11;x<-4.5;x+=.3)XS.push(x);for(let x=-4.5;x<4.5;x+=.13)XS.push(x);for(let x=4.5;x<11;x+=.3)XS.push(x);for(let x=11;x<=26;x+=1)XS.push(x);
+const XS=[];for(let x=-26;x<-11;x+=1)XS.push(x);for(let x=-11;x<-4.5;x+=.3)XS.push(x);for(let x=-4.5;x<4.5;x+=.17)XS.push(x);for(let x=4.5;x<11;x+=.3)XS.push(x);for(let x=11;x<=26;x+=1)XS.push(x);
 const RUTS=[-3.98,-2.02,2.02,3.98,-.98,.98];
 const corridor=new THREE.BufferGeometry(),flatY=[],roughY=[],rutOnly=[];
-{const N=Math.round(track.length/(mobile?1.1:.65)),pos=[],uv=[],col=[],idx=[],o={pos:V(0,0,0),tan:V(0,0,0),side:V(0,0,0)};
+{const N=Math.round(track.length/(mobile?1.3:.9)),pos=[],uv=[],col=[],idx=[],o={pos:V(0,0,0),tan:V(0,0,0),side:V(0,0,0)};
   for(let j=0;j<=N;j++){const s=track.length*j/N;track.at(s,0,o);
     for(const x of XS){const px=o.pos.x+o.side.x*x,pz=o.pos.z+o.side.z*x,d=Math.abs(x);
       const n1=simplex.noise(px*.28,pz*.28),n2=simplex.noise(px*.9,pz*.9),n3=simplex.noise(px*2.6,pz*2.6);
@@ -124,13 +124,17 @@ const snowFine=dataTex(512,(u,v)=>{const h=(a,b)=>tn(a,b,18)*.5+tn(a,b,55)*.35+t
 snowFine.repeat.set(10,3);
 const roughTex=dataTex(512,(u,v)=>{const x=u*52-26;let rut=0;for(const r of[-3.98,-2.02,2.02,3.98]){const q=Math.abs(x-r);if(q<.34)rut=Math.max(rut,1-(q/.34)**2);}const g=clamp(232-rut*(195+tn(u,v,30)*70),18,255);return[g,g,g];});
 const roadMat=glow(new THREE.MeshStandardMaterial({color:0xffffff,map:snowD,roughness:.8,vertexColors:true}));roadMat.color.setScalar(1.12);
-const road=new THREE.Mesh(corridor,roadMat);road.receiveShadow=true;road.frustumCulled=false;scene.add(road);
+{const all=corridor.index.array,P=corridor.attributes.position,step=(XS.length-1)*6*60,v=new THREE.Vector3();
+  for(let a=0;a<all.length;a+=step){const g=new THREE.BufferGeometry(),part=all.slice(a,a+step),box=new THREE.Box3();
+    for(const n of['position','uv','color','normal'])g.setAttribute(n,corridor.attributes[n]);g.setIndex(new THREE.BufferAttribute(part,1));
+    for(const i of part)box.expandByPoint(v.fromBufferAttribute(P,i));g.boundingSphere=box.getBoundingSphere(new THREE.Sphere());g.boundingSphere.radius+=6;
+    const m=new THREE.Mesh(g,roadMat);m.receiveShadow=true;scene.add(m);}}
 function shapeRoad(){const p=corridor.attributes.position,src=state.noise?roughY:flatY;for(let i=0;i<p.count;i++)p.setY(i,src[i]);p.needsUpdate=true;corridor.computeVertexNormals();}
 // keep the wide terrain under the corridor
 for(let i=0;i<tp.count;i++){const n=track.near(tp.getX(i),tp.getZ(i),2);if(n.d<24){hNoise[i]-=1.6*clamp((24-n.d)/8,0,1);hFlat[i]-=1.6*clamp((24-n.d)/8,0,1);}}
 
 // ---- frozen lake: true mirror under thin ice
-const mirror=new Reflector(new THREE.CircleGeometry(LAKE.r,64),{textureWidth:mobile?512:1024,textureHeight:mobile?512:1024,color:0x8796a8,clipBias:.003});
+const mirror=new Reflector(new THREE.CircleGeometry(LAKE.r,64),{textureWidth:512,textureHeight:512,color:0x8796a8,clipBias:.003});
 mirror.rotation.x=-Math.PI/2;mirror.position.set(LAKE.x,0,LAKE.z);scene.add(mirror);
 const crack=dataTex(512,(u,v)=>{const c=Math.abs(tn(u,v,7)),q=c<.012?90:0,n=clamp(tn(u,v,3)*90,0,90);return[150+q/2+n,175+q/3+n,200+q/4+n];},true);crack.repeat.set(5,5);
 const ice=new THREE.Mesh(new THREE.CircleGeometry(LAKE.r,64),new THREE.MeshStandardMaterial({map:crack,transparent:true,opacity:.38,roughness:.12,depthWrite:false}));
@@ -150,10 +154,10 @@ const bough=(()=>{const W=twigC.width,H=twigC.height,k=document.createElement('c
   g.globalCompositeOperation='source-atop';
   for(let i=0;i<900;i++){const x=r()*760,y=256+(r()-.5)*360*(1-x/1100),rad=3+r()*15;const gr=g.createRadialGradient(x,y,0,x,y,rad);gr.addColorStop(0,'rgba(236,243,255,.95)');gr.addColorStop(1,'rgba(225,235,250,0)');g.fillStyle=gr;g.beginPath();g.arc(x,y,rad,0,7);g.fill();}
   const t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;t.anisotropy=8;return t;})();
-function fir(seed){const r=rng(seed),pos=[],nor=[],uv=[],H=15;
-  const tiers=mobile?16:24;
-  for(let i=0;i<tiers;i++){const t=i/(tiers-1),y=1.6+t*(H-2.2),len=3.7*(1-t)**.8+.45,n=mobile?6:8;
-    for(let k=0;k<n;k++){const a=k/n*6.283+i*1.7+r()*.6,l=len*(.75+r()*.45),wd=l*.5,droop=.34+r()*.22-t*.25;
+function fir(seed,far){const r=rng(seed),pos=[],nor=[],uv=[],H=15;
+  const tiers=far?9:mobile?14:18;
+  for(let i=0;i<tiers;i++){const t=i/(tiers-1),y=1.6+t*(H-2.2),len=3.7*(1-t)**.8+.45,n=far?5:mobile?6:7;
+    for(let k=0;k<n;k++){const a=k/n*6.283+i*1.7+r()*.6,l=len*(.75+r()*.45),wd=l*(far?.8:.56),droop=.34+r()*.22-t*.25;
       const d=V(Math.cos(a),0,Math.sin(a)),sd=V(-d.z,0,d.x);
       const pt=(f,w,dy)=>V(0,y+dy,0).addScaledVector(d,f*l).addScaledVector(sd,w);
       // two segments so the bough sags
@@ -165,11 +169,16 @@ const needleMat=new THREE.MeshStandardMaterial({color:0xc4d0dc,map:bough,alphaTe
 needleMat.onBeforeCompile=sh=>{sh.fragmentShader=sh.fragmentShader.replace('#include <normal_fragment_begin>','#include <normal_fragment_begin>\n normal=normalize(vNormal);');};
 const trunkMat=new THREE.MeshStandardMaterial({map:barkD,normalMap:barkN,color:0x8a7a70,roughness:1});
 const trunkGeo=new THREE.CylinderGeometry(.05,.36,14,7).translate(0,7,0);
-const forest=[0,1,2].map(v=>{const list=treeSpots.filter((_,i)=>i%3===v);return{list,a:new THREE.InstancedMesh(fir(v*5+1),needleMat,list.length),b:new THREE.InstancedMesh(trunkGeo,trunkMat,list.length)};});
-for(const f of forest){f.a.castShadow=f.a.receiveShadow=true;scene.add(f.a,f.b);}
+const CELL=90,cells=new Map();
+treeSpots.forEach((t,i)=>{const k=`${i%3},${Math.floor(t.x/CELL)},${Math.floor(t.z/CELL)}`;if(!cells.has(k))cells.set(k,[]);cells.get(k).push(t);});
+const firs=[0,1,2].map(v=>[fir(v*5+1),fir(v*5+1,true)]);
+const forest=[...cells].map(([k,list])=>{const [v,cx,cz]=k.split(',').map(Number),n=list.length;
+  const a=new THREE.InstancedMesh(firs[v][0],needleMat,n),lo=new THREE.InstancedMesh(firs[v][1],needleMat,n),b=new THREE.InstancedMesh(trunkGeo,trunkMat,n);
+  lo.instanceMatrix=b.instanceMatrix=a.instanceMatrix;a.castShadow=a.receiveShadow=true;scene.add(a,lo,b);return{list,a,lo,b,x:(cx+.5)*CELL,z:(cz+.5)*CELL};});
+function detail(){const p=camera.position;for(const f of forest){const d=Math.hypot(f.x-p.x,f.z-p.z),near=d<(mobile?110:150);f.a.visible=near;f.lo.visible=!near&&d<900;f.b.visible=d<260;}}
 const M=new THREE.Matrix4(),Q=new THREE.Quaternion(),UP=V(0,1,0);
-function placeTrees(){for(const f of forest){f.list.forEach((t,i)=>{const y=state.noise?t.y:ground(t.x,t.z).flat;const k=t.s*(.55+((i*7)%11)*.075);M.compose(V(t.x,y,t.z),Q.setFromAxisAngle(UP,i*2.4),V(k,k*(.85+(i%7)*.07),k));f.a.setMatrixAt(i,M);f.b.setMatrixAt(i,M);});
-  for(const m of[f.a,f.b]){m.instanceMatrix.needsUpdate=true;m.computeBoundingSphere();}}}
+function placeTrees(){for(const f of forest){f.list.forEach((t,i)=>{const y=state.noise?t.y:ground(t.x,t.z).flat;const k=t.s*(.55+((i*7)%11)*.075);M.compose(V(t.x,y,t.z),Q.setFromAxisAngle(UP,i*2.4),V(k,k*(.85+(i%7)*.07),k));f.a.setMatrixAt(i,M);});
+  f.a.instanceMatrix.needsUpdate=true;for(const m of[f.a,f.lo,f.b])m.computeBoundingSphere();}}
 let rockMesh;boulder.scene.updateMatrixWorld(true);boulder.scene.traverse(o=>{if(o.isMesh&&!rockMesh)rockMesh=o;});
 const rg=rockMesh.geometry.clone().applyMatrix4(rockMesh.matrixWorld);rg.computeBoundingBox();{const bb=rg.boundingBox,c=bb.getCenter(V(0,0,0)),k=2/Math.max(bb.max.x-bb.min.x,bb.max.z-bb.min.z);rg.translate(-c.x,-c.y,-c.z).scale(k,k,k);}
 const rockMat=rockMesh.material;rockMat.onBeforeCompile=sh=>{sh.vertexShader='varying vec3 wN;\n'+sh.vertexShader.replace('#include <beginnormal_vertex>','#include <beginnormal_vertex>\n wN=normalize(mat3(modelMatrix*instanceMatrix)*objectNormal);');
@@ -268,7 +277,7 @@ cars[0].s=420;cars[0].x=0;
 const me=cars[0];
 const spray=particles(scene,mobile?900:2400,{size:.2,color:0xf2f6ff,opacity:.9});
 const puffTex=dataTex(128,(u,v)=>{const d=Math.hypot(u-.5,v-.5)*2,n=fbm(u*7,v*7,4);const a=clamp((1-d)*1.5+n*.6-.25,0,1)*clamp((1-d)*3,0,1)*255;return[a,a,a];});
-const powder=(()=>{const N=mobile?260:700,list=[],m=new THREE.SpriteMaterial({alphaMap:puffTex,color:0xf4f6ff,transparent:true,depthWrite:false});const group=new THREE.Group();scene.add(group);
+const powder=(()=>{const N=mobile?160:320,list=[],m=new THREE.SpriteMaterial({alphaMap:puffTex,color:0xf4f6ff,transparent:true,depthWrite:false});const group=new THREE.Group();scene.add(group);
   for(let i=0;i<N;i++){const sp=new THREE.Sprite(m.clone());sp.visible=false;group.add(sp);list.push({sp,v:V(0,0,0),l:0,T:1});}let n=0;
   return{group,emit(p,vx,vy,vz){const q=list[n++%N];q.sp.position.copy(p);q.v.set(vx,vy,vz);q.T=q.l=.5+R()*.6;q.sp.material.rotation=R()*6.3;q.sp.visible=true;},
     update(dt){for(const q of list){if(q.l<=0)continue;q.l-=dt;if(q.l<=0){q.sp.visible=false;continue;}q.v.multiplyScalar(1-dt*2.4);q.v.y-=dt*1.5;q.sp.position.addScaledVector(q.v,dt);const a=1-q.l/q.T;q.sp.scale.setScalar(.6+a*3.6);q.sp.material.opacity=.5*(1-a)*Math.min(1,a*7);}}};})();
@@ -326,15 +335,17 @@ function update(dt){
   camPos.copy(me.m.position).addScaledVector(o.tan,-(portrait?7.6:7));camPos.y+=portrait?3.5:2.8;
   camera.position.lerp(camPos,1-Math.exp(-dt*9));look.copy(me.m.position).addScaledVector(o.tan,10);look.y+=1.5;camera.lookAt(look);
   sun.target.position.copy(me.m.position);sun.position.copy(me.m.position).addScaledVector(sunDir,120);
-  camera.updateMatrixWorld();sunView.value.copy(sunDir).transformDirection(camera.matrixWorldInverse);
+  camera.updateMatrixWorld();detail();sunView.value.copy(sunDir).transformDirection(camera.matrixWorldInverse);
   film.blur.value=fx.motion?clamp((me.v-18)/240,0,.2):0;
   snd.update(me.v);
   const place=1+cars.filter(c=>!c.me&&(c.done&&me.done?c.done<me.done:c.done?true:c.s>me.s)).length;
   hud.innerHTML=`<b>P${place}</b> of 4<br>Lap ${clamp(Math.floor((me.s-420)/track.length)+1,1,LAPS)} of ${LAPS}<br><b>${Math.round(me.v*2.237)}</b> mph`;
   msg.textContent=clock<0?Math.ceil(-clock):clock<1?'Go':finished?`Finished P${place}. ${mobile?'Tap':'Press R'} to race again`:'';
 }
+composer.renderTarget1.samples=composer.renderTarget2.samples=2;
+let res=Math.min(devicePixelRatio,1.25),slow=0;const setRes=()=>{renderer.setPixelRatio(res);composer.setPixelRatio(res);};setRes();addEventListener('resize',setRes);
 renderer.setAnimationLoop(()=>{const now=performance.now(),dt=Math.min((now-last)/1000,.05);last=now;if(window.__paused)return;update(dt);draw();
-  frames++;ft+=dt;if(ft>.5){stats.textContent=`${Math.round(frames/ft)} fps, ${renderer.info.render.calls} draw calls`;frames=ft=0;}});
+  frames++;ft+=dt;if(ft>.5){stats.textContent=`${Math.round(frames/ft)} fps, ${renderer.info.render.calls} draw calls`;if(frames/ft<45&&res>.7){if(++slow>3){res=Math.max(.7,res-.15);setRes();slow=0;}}else slow=0;frames=ft=0;}});
 function draw(){renderer.info.reset();composer.render();}
 window.__draw=draw;
 window.__jump=(s)=>{const at=s<0?track.length+s:s;cars.forEach((c,i)=>{c.s=at+(i?i*7:0);c.v=45});clock=1;};

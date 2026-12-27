@@ -1,0 +1,2 @@
+Sky, textures and boulder from Poly Haven (https://polyhaven.com), CC0:
+snowy_field, snow_02, rock_face_03, pine_bark, fir_tree_01 (twig textures), boulder_01.

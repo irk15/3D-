@@ -91,7 +91,7 @@ textarea#essay{min-height:280px}
  <h2>Reminders on your iPhone</h2>
  <p class="dim">Adds a daily alert for each mission to your Calendar, so Jarvis reaches you when the app is closed. Add it again only after changing times.</p>
  <button class="go" id="ics" style="width:100%;margin-top:10px">Add reminders to Calendar</button>
- <h2>Voice</h2><button id="voice" style="width:100%"></button>
+ <h2>Voice</h2><button id="voice" style="width:100%"></button><div class="states" id="voices"></div>
 </section>
 </main>
 <nav><button data-v="now" class="on">Now</button><button data-v="ielts">IELTS</button><button data-v="day">Day</button><button data-v="you">You</button></nav>
@@ -114,7 +114,16 @@ const put=()=>{try{localStorage.setItem('jarvis2',JSON.stringify(S))}catch(e){}}
 const key=(d=new Date())=>d.toLocaleDateString('en-CA');
 const toMin=s=>+s.slice(0,2)*60+ +s.slice(3);
 const fmt=s=>Math.floor(s/60)+':'+String(s%60).padStart(2,'0');
-const say=t=>{if(S.voice&&self.speechSynthesis){speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.rate=.9;speechSynthesis.speak(u)}};
+/* Studio voices: recorded clips, same voices as Lightly. Phone voice is the fallback. */
+const VOICES=[['george','George','Deep, steady British man'],['michael','Michael','Warm, grounded man'],['fable','Fable','Storyteller, British man'],['nicole','Aria','Soft, calm woman'],['heart','Heart','Warm, kind woman'],['emma','Emma','British, gentle woman'],['device','Phone voice','Your iPhone’s own voice']];
+const lh=t=>{let x=5381;for(let i=0;i<t.length;i++)x=((x*33)^t.charCodeAt(i))>>>0;return x.toString(16)};
+const player=new Audio();let unlocked=false;
+const device=t=>{if(!self.speechSynthesis)return;const u=new SpeechSynthesisUtterance(t);u.rate=.9;speechSynthesis.speak(u)};
+const hush=()=>{player.pause();self.speechSynthesis&&speechSynthesis.cancel()};
+const say=t=>{if(!S.voice)return;hush();const v=S.voiceId||'george';if(v==='device')return device(t);
+ player.muted=false;player.src='audio/'+v+'/'+lh(t)+'.mp3';player.play().catch(e=>{if(e.name!=='AbortError')device(t)})};
+/* iPhone only lets sound start from a tap, so wake the player on the first one. */
+addEventListener('pointerdown',()=>{if(unlocked)return;unlocked=true;player.muted=true;player.src='data:audio/wav;base64,UklGRiYAAABXQVZFZm10IBAAAAABAAEAQB8AAIA+AAACABAAZGF0YQIAAAAAAA==';player.play().catch(()=>{})},true);
 const buzz=n=>navigator.vibrate&&navigator.vibrate(n);
 function today(){if(S.day!==key()){S.day=key();S.done={};put()}const w=new Date().getDay()%6;return S.blocks.filter(b=>w||!b.wd).sort((a,b)=>toMin(a.s)-toMin(b.s))}
 function current(){const n=new Date(),now=n.getHours()*60+n.getMinutes(),open=today().filter(b=>!S.done[b.id]);
@@ -150,7 +159,7 @@ $('c').onkeydown=e=>{if(e.key==='Enter'&&current())start(current())};
 /* Full-screen moments */
 let tick,lock;
 function open(title,line,mode){clearInterval(tick);$('otitle').textContent=title;$('oline').textContent=line;$('clock').textContent='';$('obody').replaceChildren();views.oc.mode=mode||'focus';views.oc.p=0;$('over').style.display='flex';say(line)}
-function shut(){clearInterval(tick);$('over').style.display='none';speechSynthesis&&speechSynthesis.cancel();try{lock.release()}catch(e){}draw()}
+function shut(){clearInterval(tick);$('over').style.display='none';hush();try{lock.release()}catch(e){}draw()}
 function buttons(...list){const r=el('div',null,'row');list.forEach(([t,f,go])=>{const b=el('button',t,go?'go':'');b.onclick=f;r.append(b)});$('obody').append(r)}
 function countdown(sec,onTick,onEnd){const end=Date.now()+sec*1000;const run=()=>{const l=Math.max(0,Math.ceil((end-Date.now())/1000));$('clock').textContent=fmt(l);views.oc.p=1-l/sec;onTick&&onTick(sec-l);if(!l){clearInterval(tick);buzz([90,60,90]);onEnd()}};tick=setInterval(run,250);run()}
 async function wake(){try{lock=await navigator.wakeLock.request('screen')}catch(e){}}
@@ -209,7 +218,8 @@ function draw(){const c=current(),h=new Date().getHours();
  const u=S.urges,top=f=>{const m={};u.forEach(x=>m[f(x)]=(m[f(x)]||0)+1);return Object.entries(m).sort((a,b)=>b[1]-a[1])[0][0]};
  $('urges').textContent=u.length?u.filter(x=>x.passed).length+' of '+u.length+' passed. They come most around '+top(x=>new Date(x.t).getHours())+':00, usually when the reason is “'+top(x=>x.trigger)+'”.':'Tap “I want a hit” when one comes. After a few, you will see when and why they happen.';
  $('rules').replaceChildren();S.rules.forEach(([a,b],i)=>line($('rules'),'If I '+a+', I will '+b,'remove').onclick=()=>{S.rules.splice(i,1);put();draw()});
- $('voice').textContent='Jarvis voice is '+(S.voice?'on':'off')}
+ $('voice').textContent='Jarvis voice is '+(S.voice?'on':'off');
+ $('voices').replaceChildren(...VOICES.map(([id,name,about])=>{const b=el('button',null,id===(S.voiceId||'george')?'on':'');b.style.borderRadius='16px';b.append(el('div',name),el('small',about,'dim'));b.onclick=()=>{S.voiceId=id;S.voice=true;put();draw();say('I am with you, Rohit. One thing at a time.')};return b}))}
 function times(){$('times').replaceChildren(...S.blocks.map(b=>{const d=el('div',null,'line');const s=el('input');s.type='time';s.value=b.s;s.style.width='125px';const m=el('input');m.type='number';m.min=1;m.value=b.m;m.style.width='76px';s.setAttribute('aria-label',b.t+' start');m.setAttribute('aria-label',b.t+' minutes');s.onchange=()=>{if(s.value){b.s=s.value;put();draw()}};m.onchange=()=>{b.m=Math.max(1,+m.value||1);put()};d.append(el('b',b.t),s,m);return d}))}
 $('radd').onclick=()=>{const a=$('rif').value.replace(/^if i\s*/i,'').trim(),b=$('rthen').value.replace(/^i will\s*/i,'').trim();if(a&&b){S.rules.push([a,b]);$('rif').value=$('rthen').value='';put();draw()}};
 $('voice').onclick=()=>{S.voice=!S.voice;put();draw()};

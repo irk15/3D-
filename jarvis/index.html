@@ -4,51 +4,54 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<meta name="theme-color" content="#11143a">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="theme-color" content="#d5d8d6">
 <title>Jarvis</title>
 <link rel="manifest" href="manifest.json">
 <link rel="apple-touch-icon" href="icon.png">
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,300;12..96,500;12..96,700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#11143a;--deep:#0b0d29;--ink:#f6f2ea;--dim:#a3a6d0;--gold:#ffc46b;--coral:#ff7a68;--mint:#7ce8c3;--line:#ffffff1f}
+:root{--case:#d5d8d6;--face:#f7f8f6;--ink:#15181a;--dim:#565d61;--go:#ff5314;--calm:#2440d8;--done:#0b7a52;--line:#15181a;--hair:#15181a2e;--gold:var(--ink);--mint:var(--done);--coral:var(--go)}
 *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
-html{background:#0b0d29}
-body{background:radial-gradient(120% 70% at 50% 0,#222774,var(--bg) 50%,var(--deep)) fixed;color:var(--ink);font:16px/1.5 'Bricolage Grotesque',system-ui,sans-serif;min-height:100vh}
-main{max-width:480px;margin:auto;padding:calc(16px + env(safe-area-inset-top)) 20px calc(100px + env(safe-area-inset-bottom))}
+html{background:var(--case)}
+body{color:var(--ink);font:16px/1.45 Archivo,system-ui,sans-serif;min-height:100vh}
+main{max-width:480px;margin:auto;padding:calc(16px + env(safe-area-inset-top)) 18px calc(96px + env(safe-area-inset-bottom))}
 section{display:none}section.on{display:block}
-h1{font-size:32px;line-height:1.1;font-weight:700;letter-spacing:-.02em}
-h2{font-size:19px;font-weight:500;margin:30px 0 10px}
-p.dim,.dim{color:var(--dim)}
+h1{font-size:36px;line-height:1;font-weight:800;font-stretch:118%;letter-spacing:-.02em;margin:4px 0 8px}
+h2{font-size:17px;font-weight:700;margin:30px 0 10px;padding-top:12px;border-top:2px solid var(--line)}
+.dim{color:var(--dim)}
 button,input,textarea,select{font:inherit;color:inherit}
-button{cursor:pointer;background:none;border:1px solid var(--line);border-radius:999px;padding:12px 18px}
-button.go{background:var(--gold);border-color:var(--gold);color:#1a1440;font-weight:700}
-button.on{border-color:var(--gold);color:var(--gold)}
-button:focus-visible{outline:2px solid var(--mint);outline-offset:2px}
-input,textarea{width:100%;background:#0003;border:1px solid var(--line);border-radius:14px;padding:12px;color-scheme:dark}
+button{cursor:pointer;background:var(--face);border:1.5px solid var(--line);border-radius:7px;padding:13px 12px;font-weight:600;box-shadow:0 3px 0 var(--line);margin-bottom:3px}
+button:active{transform:translateY(3px);box-shadow:0 0 0 var(--line)}
+button.go{background:var(--go)}
+button.on{background:var(--ink);color:var(--face)}button.on small{color:var(--case)}
+button:focus-visible,input:focus-visible,textarea:focus-visible,canvas:focus-visible{outline:3px solid var(--calm);outline-offset:2px}
+input,textarea{width:100%;background:var(--face);border:1.5px solid var(--line);border-radius:4px;padding:12px}
 .row{display:flex;gap:10px}.row>*{flex:1;min-width:0}
-.line{display:flex;gap:14px;align-items:baseline;padding:13px 0;border-bottom:1px solid var(--line)}
-.line b{flex:1;font-weight:500}.line span{color:var(--dim);font-variant-numeric:tabular-nums}
-.line.done b{color:var(--mint);text-decoration:line-through}
-#core{position:relative;height:330px;margin:0 -20px}
-#core canvas{width:100%;height:100%;display:block;touch-action:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
-#holdtxt{position:absolute;inset:0;display:grid;place-content:center;text-align:center;pointer-events:none;font-weight:500}
+.line{display:flex;gap:14px;align-items:baseline;padding:13px 0;border-bottom:1px solid var(--hair)}
+.line b{flex:1;font-weight:600}.line span{color:var(--dim);font-variant-numeric:tabular-nums}
+.line.done b{color:var(--done);text-decoration:line-through}
+#promise{margin-top:14px;font-weight:600}
+.chain{display:grid;grid-template-columns:repeat(14,1fr);gap:4px;margin-top:8px}
+.chain i{aspect-ratio:1;border:1.5px solid var(--line);border-radius:2px}.chain i.kept{background:var(--done)}.chain i.missed{background:var(--go)}
+#core{margin-top:16px}
+#core canvas{width:100%;height:320px;display:block;touch-action:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;border-radius:8px}
+#holdtxt{text-align:center;font-weight:600;margin-top:6px}
 .states{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}
-nav{position:fixed;bottom:0;left:0;right:0;display:flex;justify-content:center;gap:6px;padding:10px 12px calc(10px + env(safe-area-inset-bottom));background:#0b0d29f2;z-index:2}
-nav button{border:0;flex:1;max-width:120px;padding:10px 0}
-#over{position:fixed;inset:0;z-index:5;background:var(--deep);display:none;flex-direction:column;padding:calc(20px + env(safe-area-inset-top)) 22px calc(20px + env(safe-area-inset-bottom));overflow:auto}
-#over canvas{width:100%;height:320px;flex:none}
-#clock{text-align:center;font-size:60px;font-weight:300;font-variant-numeric:tabular-nums}
-#oline{text-align:center;color:var(--dim);min-height:3em;margin-bottom:12px}
+nav{position:fixed;bottom:0;left:0;right:0;display:flex;justify-content:center;padding:0 0 env(safe-area-inset-bottom);background:var(--case);border-top:2px solid var(--line);z-index:2}
+nav button{flex:1;max-width:120px;border:0;border-radius:0;background:none;box-shadow:none;margin:0;padding:17px 0;border-top:5px solid transparent}
+nav button.on{background:none;color:var(--ink);border-top-color:var(--go)}
+#over{position:fixed;inset:0;z-index:5;background:var(--case);display:none;flex-direction:column;padding:calc(20px + env(safe-area-inset-top)) 20px calc(20px + env(safe-area-inset-bottom));overflow:auto}
+#over canvas{width:100%;height:320px;flex:none;display:none}
+#clock{font-size:76px;line-height:1.1;font-weight:800;font-stretch:125%;font-variant-numeric:tabular-nums;text-align:center}
+#oline{text-align:center;font-weight:600;min-height:3em;margin-bottom:12px}
 #obody{margin-top:auto}#obody>*{margin-top:10px}
 textarea#essay{min-height:280px}
-.q{font-size:19px;margin:16px 0 12px}
-.check{color:var(--dim)}.check.ok{color:var(--mint)}
-.chain{display:flex;gap:5px;margin-top:8px}.chain i{flex:1;height:8px;border-radius:4px;background:var(--line)}.chain i.kept{background:var(--mint)}.chain i.missed{background:var(--coral)}
-#promise{margin-top:14px}
-.bars{display:flex;gap:8px;align-items:flex-end;height:90px}
-.bars div{flex:1;background:var(--gold);border-radius:6px 6px 0 0;min-height:3px}
-.days{display:flex;gap:8px;color:var(--dim);font-size:13px}.days span{flex:1;text-align:center}
+.q{font-size:19px;font-weight:600;margin:16px 0 12px}
+.check{color:var(--dim)}.check.ok{color:var(--done);font-weight:600}
+.bars{display:flex;gap:8px;align-items:flex-end;height:90px;border-bottom:2px solid var(--line)}
+.bars div{flex:1;background:var(--ink);min-height:0}
+.days{display:flex;gap:8px;color:var(--dim);font-size:13px;margin-top:4px}.days span{flex:1;text-align:center}
 </style>
 </head>
 <body>
@@ -58,7 +61,7 @@ textarea#essay{min-height:280px}
  <h1 id="title"></h1>
  <p class="dim" id="why"></p>
  <div id="promise"><p id="pline"></p><div class="chain" id="chain"></div></div>
- <div id="core"><canvas id="c" tabindex="0" aria-label="Hold to start the current mission"></canvas><div id="holdtxt">Hold to<br>pull your mind in</div></div>
+ <div id="core"><canvas id="c" tabindex="0" aria-label="Hold to start the current mission"></canvas><div id="holdtxt">Press and hold the dial to start</div></div>
  <h2>Where is your head right now?</h2>
  <div class="states">
   <button data-s="work">Stuck on work</button>
@@ -152,26 +155,27 @@ function gate(){if($('over').style.display==='flex'||Date.now()<snooze||document
  const why=el('input');why.placeholder='Not now? Write the real reason';$('obody').append(why);
  buttons(['Skip for 30 min',()=>{if(why.value.trim().length<10){why.value='';why.placeholder='Write a real reason, one full sentence';why.focus();return}S.skips.unshift({d:key(),b:b.t,why:why.value.trim()});S.skips=S.skips.slice(0,30);put();snooze=Date.now()+18e5;shut()}],['Start 2 minutes',()=>start(b),1])}
 
-/* The core: scattered dots are your mind. They gather as the day gets done. */
-const N=520,dots=Array.from({length:N},(_,i)=>({a:Math.random()*7,r:Math.random(),o:i/N,sp:.2+Math.random()}));
-const views={c:{pull:0},oc:{pull:1,mode:'focus',p:0}};
+/* The dial: the coloured wedge is the time. It shrinks as you work. */
+const views={c:{h:0},oc:{mode:'focus',p:0,m:10}};
 function paint(id,t){const cv=$(id),w=cv.clientWidth,h=cv.clientHeight;if(!w)return;const d=Math.min(devicePixelRatio,2);
  if(cv.width!==Math.round(w*d)){cv.width=Math.round(w*d);cv.height=Math.round(h*d)}
- const g=cv.getContext('2d'),v=views[id];g.setTransform(d,0,0,d,0,0);g.clearRect(0,0,w,h);g.globalCompositeOperation='lighter';
- const breathe=v.mode==='urge'?(()=>{const s=t/1000%14;return s<4?.6+.4*s/4:s<8?1:1-.4*(s-8)/6})():1+.03*Math.sin(t/900);
- const R=Math.min(w,h)*.36*breathe;
- dots.forEach((p,i)=>{const ang=p.a+t/1000*p.sp*(.12+.25*(1-v.pull));
-  const r=R*(1+(p.r-.5)*.14),k=v.pull,
-   far=Math.min(w,h)*(.08+.42*Math.sqrt((p.o*97)%1)),drift=p.a+t/1000*p.sp*(i%2?.18:-.18),lx=w/2+Math.cos(drift)*far*1.15,ly=h/2+Math.sin(drift*1.01)*far;
-  const x=lx+(w/2+Math.cos(ang)*r-lx)*k,y=ly+(h/2+Math.sin(ang)*r-ly)*k,filled=v.mode==='focus'&&((ang+Math.PI/2)%(2*Math.PI))/(2*Math.PI)<v.p;
-  g.fillStyle=v.mode==='urge'?'#ff7a68':filled?'#7ce8c3':i%9===0?'#f6f2ea':'#ffc46b';
-  g.globalAlpha=.25+.6*p.r;g.beginPath();g.arc(x,y,filled?2.4:1+p.o*1.3,0,7);g.fill()});
- g.globalAlpha=1}
+ const g=cv.getContext('2d'),v=views[id];g.setTransform(d,0,0,d,0,0);g.clearRect(0,0,w,h);
+ const R=Math.min(w,h)/2-6,cx=w/2,cy=h/2,A=-Math.PI/2,T=Math.PI*2;
+ const disc=(r,fill)=>{g.beginPath();g.arc(cx,cy,r,0,T);g.fillStyle=fill;g.fill()};
+ const wedge=(r,part,fill)=>{g.beginPath();g.moveTo(cx,cy);g.arc(cx,cy,r,A,A+T*Math.min(1,part));g.fillStyle=fill;g.fill()};
+ disc(R,'#f7f8f6');g.lineWidth=2;g.strokeStyle='#15181a';g.stroke();
+ g.fillStyle='#15181a';g.font='700 13px Archivo,sans-serif';g.textAlign='center';g.textBaseline='middle';
+ for(let i=0;i<60;i++){const a=A+i/60*T,big=i%5===0;g.lineWidth=big?2:1;g.beginPath();g.moveTo(cx+Math.cos(a)*(R-8),cy+Math.sin(a)*(R-8));g.lineTo(cx+Math.cos(a)*(R-(big?18:13)),cy+Math.sin(a)*(R-(big?18:13)));g.stroke();
+  if(big)g.fillText(i,cx+Math.cos(a)*(R-31),cy+Math.sin(a)*(R-31))}
+ const r=R-44;
+ if(v.mode==='urge'){const s=t/1000%14,k=s<4?.6+.4*s/4:s<8?1:1-.4*(s-8)/6;disc(r*k,'#2440d8')}
+ else if(id==='oc'){v.p>=1?disc(r,'#0b7a52'):wedge(r,Math.min(1,v.m/60)*(1-v.p),'#ff5314')}
+ else{const c=current();c?wedge(r,c.m/60,'#ff5314'):disc(r,'#0b7a52');if(v.h>0)wedge(r,v.h,'#15181a')}
+ disc(17,'#d5d8d6');g.lineWidth=2;g.stroke();disc(4,'#15181a')}
 const still=matchMedia('(prefers-reduced-motion:reduce)').matches;
 let holding=0;
-(function loop(t){const list=today(),base=list.length?list.filter(b=>S.done[b.id]).length/list.length*.8:0;
- const h=holding?Math.min(1,(Date.now()-holding)/1600):0;views.c.pull+=(Math.max(base,h)-views.c.pull)*.08;
- if($('over').style.display==='flex')paint('oc',still?0:t);else paint('c',still?0:t);
+(function loop(t){const h=holding?Math.min(1,(Date.now()-holding)/1600):0;views.c.h=h;
+ if($('over').style.display==='flex')paint('oc',still?0:t);else if($('now').classList.contains('on'))paint('c',still?0:t);
  if(h>=1){holding=0;buzz(80);start(current())}
  requestAnimationFrame(loop)})(0);
 $('c').onpointerdown=()=>{if(current()){holding=Date.now();buzz(20)}};
@@ -181,13 +185,14 @@ $('c').onkeydown=e=>{if(e.key==='Enter'&&current())start(current())};
 
 /* Full-screen moments */
 let tick,lock;
-function open(title,line,mode){clearInterval(tick);$('otitle').textContent=title;$('oline').textContent=line;$('clock').textContent='';$('obody').replaceChildren();views.oc.mode=mode||'focus';views.oc.p=0;$('over').style.display='flex';say(line)}
+function open(title,line,mode){clearInterval(tick);$('otitle').textContent=title;$('oline').textContent=line;$('clock').textContent='';$('obody').replaceChildren();views.oc.mode=mode||'focus';views.oc.p=0;$('oc').style.display=mode==='urge'&&!title.endsWith('is waiting')?'block':'none';$('over').style.display='flex';say(line)}
 function shut(){clearInterval(tick);$('over').style.display='none';hush();try{lock.release()}catch(e){}draw()}
 function buttons(...list){const r=el('div',null,'row');list.forEach(([t,f,go])=>{const b=el('button',t,go?'go':'');b.onclick=f;r.append(b)});$('obody').append(r)}
-function countdown(sec,onTick,onEnd){const end=Date.now()+sec*1000;const run=()=>{const l=Math.max(0,Math.ceil((end-Date.now())/1000));$('clock').textContent=fmt(l);views.oc.p=1-l/sec;onTick&&onTick(sec-l);if(!l){clearInterval(tick);buzz([90,60,90]);onEnd()}};tick=setInterval(run,250);run()}
+function countdown(sec,onTick,onEnd){views.oc.m=sec/60;$('oc').style.display='block';const end=Date.now()+sec*1000;const run=()=>{const l=Math.max(0,Math.ceil((end-Date.now())/1000));$('clock').textContent=fmt(l);views.oc.p=1-l/sec;onTick&&onTick(sec-l);if(!l){clearInterval(tick);buzz([90,60,90]);onEnd()}};tick=setInterval(run,250);run()}
+function showDone(){views.oc.p=1;$('oc').style.display='block'}
 async function wake(){try{lock=await navigator.wakeLock.request('screen')}catch(e){}}
 function log(sec){const m=Math.round(sec/60);if(m){S.mins[key()]=(S.mins[key()]||0)+m;put()}}
-function finish(b){S.done[b.id]=1;put();const n=current();open('Done. That was you.',n?'Next is '+n.t+'. Stand up and take one breath first.':'Your whole day is complete.');views.oc.p=1;buttons([n?'Back to my day':'Close',shut,1])}
+function finish(b){S.done[b.id]=1;put();const n=current();open('Done. That was you.',n?'Next is '+n.t+'. Stand up and take one breath first.':'Your whole day is complete.');showDone();buttons([n?'Back to my day':'Close',shut,1])}
 /* Start small: 2 minutes, then choose to keep going. */
 function start(b){if(!b)return;if(b.id==='work'){open('You are at work','Nothing to start here. Do the next work task, only that one.');buttons(['Okay',shut,1]);return}
  if(b.id==='reset')return dump();
@@ -206,7 +211,7 @@ function think(){open('Put the loop outside your head','What are you thinking ab
 /* Urge: delay it, then record honestly. */
 function urge(){wake();open('Ride it for 10 minutes','You do not have to say no. Only wait.','urge');
  const why=el('div',null,'states');let trigger='Bored';['Bored','Stressed','Habit','Tired'].forEach(n=>{const b=el('button',n,n===trigger?'on':'');b.onclick=()=>{trigger=n;[...why.children].forEach(x=>x.className=x===b?'on':'')};why.append(b)});$('obody').append(why);
- const end=passed=>{S.urges.push({t:Date.now(),trigger,passed});put();if(passed){open('It passed','You waited, and you chose. That gets easier each time.');views.oc.p=1}else{open('Noted, no guilt','One moment does not cancel the day. Come back with the next small thing.')}buttons(['Back',shut,1])};
+ const end=passed=>{S.urges.push({t:Date.now(),trigger,passed});put();if(passed){open('It passed','You waited, and you chose. That gets easier each time.');views.oc.mode='focus';showDone()}else{open('Noted, no guilt','One moment does not cancel the day. Come back with the next small thing.')}buttons(['Back',shut,1])};
  buttons(['I gave in',()=>end(false)],['It passed',()=>end(true),1]);
  countdown(600,s=>{const p=s%14;$('oline').textContent=p<4?'Breathe in':p<8?'Hold':'Breathe out slowly'},()=>{$('oline').textContent='10 minutes done. Do you still want it?';say('Ten minutes done.')})}
 function tired(){open('Do the smallest version','Drink water and stand by a window for one minute.');countdown(60,null,()=>{$('oline').textContent='Now just 2 minutes of the mission. Then decide.'});buttons(['Rest instead',shut],['Start 2 minutes',()=>current()?start(current()):shut(),1])}
@@ -232,7 +237,7 @@ function line(box,a,b,cls){const d=el('div',null,'line '+(cls||''));d.append(el(
 function draw(){const c=current(),h=new Date().getHours();
  $('hello').textContent=(h<12?'Good morning':h<17?'Good afternoon':'Good evening')+', Rohit';
  $('title').textContent=c?c.t:'Your day is complete';$('why').textContent=c?c.why:'Rest without guilt.';
- $('holdtxt').style.display=c?'grid':'none';
+ $('holdtxt').style.display=c?'block':'none';
  $('list').replaceChildren();today().forEach(b=>line($('list'),b.t,b.s,S.done[b.id]?'done':'').onclick=()=>{S.done[b.id]?delete S.done[b.id]:S.done[b.id]=1;put();draw()});
  $('ideas').replaceChildren();S.ideas.forEach((v,i)=>line($('ideas'),v,'remove').onclick=()=>{S.ideas.splice(i,1);put();draw()});if(!S.ideas.length)$('ideas').append(el('p','New ideas you park will wait here.','dim'));
  const days=[...Array(7)].map((_,i)=>{const d=new Date();d.setDate(d.getDate()-6+i);return d}),vals=days.map(d=>S.mins[key(d)]||0),max=Math.max(60,...vals);

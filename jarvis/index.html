@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="theme-color" content="#11143a">
+<title>Jarvis</title>
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="icon.png">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,300;12..96,500;12..96,700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#11143a;--deep:#0b0d29;--ink:#f6f2ea;--dim:#a3a6d0;--gold:#ffc46b;--coral:#ff7a68;--mint:#7ce8c3;--line:#ffffff1f}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html{background:#0b0d29}
+body{background:radial-gradient(120% 70% at 50% 0,#222774,var(--bg) 50%,var(--deep)) fixed;color:var(--ink);font:16px/1.5 'Bricolage Grotesque',system-ui,sans-serif;min-height:100vh}
+main{max-width:480px;margin:auto;padding:calc(16px + env(safe-area-inset-top)) 20px calc(100px + env(safe-area-inset-bottom))}
+section{display:none}section.on{display:block}
+h1{font-size:32px;line-height:1.1;font-weight:700;letter-spacing:-.02em}
+h2{font-size:19px;font-weight:500;margin:30px 0 10px}
+p.dim,.dim{color:var(--dim)}
+button,input,textarea,select{font:inherit;color:inherit}
+button{cursor:pointer;background:none;border:1px solid var(--line);border-radius:999px;padding:12px 18px}
+button.go{background:var(--gold);border-color:var(--gold);color:#1a1440;font-weight:700}
+button.on{border-color:var(--gold);color:var(--gold)}
+button:focus-visible{outline:2px solid var(--mint);outline-offset:2px}
+input,textarea{width:100%;background:#0003;border:1px solid var(--line);border-radius:14px;padding:12px;color-scheme:dark}
+.row{display:flex;gap:10px}.row>*{flex:1;min-width:0}
+.line{display:flex;gap:14px;align-items:baseline;padding:13px 0;border-bottom:1px solid var(--line)}
+.line b{flex:1;font-weight:500}.line span{color:var(--dim);font-variant-numeric:tabular-nums}
+.line.done b{color:var(--mint);text-decoration:line-through}
+#core{position:relative;height:330px;margin:0 -20px}
+#core canvas{width:100%;height:100%;display:block;touch-action:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+#holdtxt{position:absolute;inset:0;display:grid;place-content:center;text-align:center;pointer-events:none;font-weight:500}
+.states{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}
+nav{position:fixed;bottom:0;left:0;right:0;display:flex;justify-content:center;gap:6px;padding:10px 12px calc(10px + env(safe-area-inset-bottom));background:#0b0d29f2;z-index:2}
+nav button{border:0;flex:1;max-width:120px;padding:10px 0}
+#over{position:fixed;inset:0;z-index:5;background:var(--deep);display:none;flex-direction:column;padding:calc(20px + env(safe-area-inset-top)) 22px calc(20px + env(safe-area-inset-bottom));overflow:auto}
+#over canvas{width:100%;height:320px;flex:none}
+#clock{text-align:center;font-size:60px;font-weight:300;font-variant-numeric:tabular-nums}
+#oline{text-align:center;color:var(--dim);min-height:3em;margin-bottom:12px}
+#obody{margin-top:auto}#obody>*{margin-top:10px}
+textarea#essay{min-height:280px}
+.q{font-size:19px;margin:16px 0 12px}
+.check{color:var(--dim)}.check.ok{color:var(--mint)}
+.bars{display:flex;gap:8px;align-items:flex-end;height:90px}
+.bars div{flex:1;background:var(--gold);border-radius:6px 6px 0 0;min-height:3px}
+.days{display:flex;gap:8px;color:var(--dim);font-size:13px}.days span{flex:1;text-align:center}
+</style>
+</head>
+<body>
+<main>
+<section id="now" class="on">
+ <p class="dim" id="hello"></p>
+ <h1 id="title"></h1>
+ <p class="dim" id="why"></p>
+ <div id="core"><canvas id="c" tabindex="0" aria-label="Hold to start the current mission"></canvas><div id="holdtxt">Hold to<br>pull your mind in</div></div>
+ <h2>Where is your head right now?</h2>
+ <div class="states">
+  <button data-s="work">Stuck on work</button>
+  <button data-s="think">Overthinking</button>
+  <button data-s="urge">I want a hit</button>
+  <button data-s="tired">Too tired</button>
+ </div>
+ <button id="changed" style="width:100%;margin-top:10px">I suddenly want to do something else</button>
+</section>
+<section id="ielts">
+ <h1>IELTS writing</h1>
+ <p class="dim">General Training. Aim for 7.5 or higher.</p>
+ <div class="row" style="margin-top:16px"><button id="t1">Task 1 letter</button><button id="t2">Task 2 essay</button></div>
+ <p class="q" id="prompt"></p>
+ <textarea id="essay" placeholder="Write one bad sentence. You can fix it later."></textarea>
+ <div id="checks" style="margin:10px 0"></div>
+ <div class="row"><button class="go" id="timed">Start timer</button><button id="next">New question</button></div>
+ <button id="copy" style="width:100%;margin-top:10px">Copy for feedback from Claude</button>
+</section>
+<section id="day">
+ <h1>Your day</h1>
+ <div id="list"></div>
+ <h2>Ideas you parked</h2><div id="ideas"></div>
+</section>
+<section id="you">
+ <h1>Your patterns</h1>
+ <h2>Focus minutes, last 7 days</h2><div class="bars" id="bars"></div><div class="days" id="days"></div>
+ <h2>Urges</h2><p id="urges" class="dim"></p>
+ <h2>If this happens, I do this</h2><div id="rules"></div>
+ <div class="row" style="margin-top:10px"><input id="rif" placeholder="If I…"><input id="rthen" placeholder="I will…"></div>
+ <button id="radd" style="width:100%;margin-top:8px">Add rule</button>
+ <h2>Times and length</h2><div id="times"></div>
+ <h2>Reminders on your iPhone</h2>
+ <p class="dim">Adds a daily alert for each mission to your Calendar, so Jarvis reaches you when the app is closed. Add it again only after changing times.</p>
+ <button class="go" id="ics" style="width:100%;margin-top:10px">Add reminders to Calendar</button>
+ <h2>Voice</h2><button id="voice" style="width:100%"></button>
+</section>
+</main>
+<nav><button data-v="now" class="on">Now</button><button data-v="ielts">IELTS</button><button data-v="day">Day</button><button data-v="you">You</button></nav>
+<div id="over"><h1 id="otitle"></h1><canvas id="oc"></canvas><div id="clock"></div><p id="oline"></p><div id="obody"></div></div>
+<script>
+const $=id=>document.getElementById(id);
+const el=(tag,text,cls)=>{const e=document.createElement(tag);if(text!=null)e.textContent=text;if(cls)e.className=cls;return e};
+const BLOCKS=[
+ {id:'work',t:'Office',s:'09:00',m:480,why:'Just be there. Evening is already planned.',wd:1},
+ {id:'reset',t:'Close the work tab',s:'17:45',m:8,why:'Get work out of your head before anything else.'},
+ {id:'ielts',t:'IELTS writing',s:'18:00',m:40,why:'Promise only 2 minutes. Write one sentence.'},
+ {id:'move',t:'Small workout',s:'18:45',m:20,why:'Shoes on. One set counts.'},
+ {id:'cook',t:'Cook and eat',s:'19:15',m:60,why:'Phone stays in another room.'},
+ {id:'sleep',t:'Wind down',s:'22:30',m:20,why:'Pick tomorrow’s question, then screens off.'}];
+const Q={t1:['You bought a product that stopped working. Write a letter to the shop. Describe it, explain the problem and say what you want done.','Write to your manager asking for time off. Say when, why and how your work will be covered.','A friend is visiting your city. Write a letter suggesting places, when to go and what to bring.','Write to your landlord about a problem at home. Describe it, how it affects you and what should happen.','You left a bag on a train. Write to the company. Describe the bag, the journey and what you want them to do.','A neighbour helped you while you were away. Write to thank them, say what happened and suggest meeting.'],
+ t2:['Some people think working from home benefits everyone. To what extent do you agree or disagree?','Many people spend too much time on their phones. What are the causes and what can be done?','Some believe people should cook at home, others prefer ready meals. Discuss both views and give your opinion.','Is it better to have one career for life or to change jobs often? Give your opinion with examples.','Public transport should be free. Do the advantages outweigh the disadvantages?','Young people are leaving small towns for big cities. Why is this, and is it a positive development?']};
+let S={day:'',done:{},blocks:BLOCKS,ideas:[],rules:[['reach home','put my bag down and open Jarvis before the sofa'],['want to smoke','drink water and wait 10 minutes first'],['change my mind','park the idea and finish this block']],urges:[],mins:{},voice:true,task:'t2',q:{t1:0,t2:0},drafts:{}};
+try{Object.assign(S,JSON.parse(localStorage.getItem('jarvis2'))||{})}catch(e){}
+const put=()=>{try{localStorage.setItem('jarvis2',JSON.stringify(S))}catch(e){}};
+const key=(d=new Date())=>d.toLocaleDateString('en-CA');
+const toMin=s=>+s.slice(0,2)*60+ +s.slice(3);
+const fmt=s=>Math.floor(s/60)+':'+String(s%60).padStart(2,'0');
+const say=t=>{if(S.voice&&self.speechSynthesis){speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.rate=.9;speechSynthesis.speak(u)}};
+const buzz=n=>navigator.vibrate&&navigator.vibrate(n);
+function today(){if(S.day!==key()){S.day=key();S.done={};put()}const w=new Date().getDay()%6;return S.blocks.filter(b=>w||!b.wd).sort((a,b)=>toMin(a.s)-toMin(b.s))}
+function current(){const n=new Date(),now=n.getHours()*60+n.getMinutes(),open=today().filter(b=>!S.done[b.id]);
+ return open.find(b=>b.id==='work'&&now>=toMin(b.s)&&now<toMin(b.s)+b.m)||open.find(b=>b.id!=='work'&&toMin(b.s)<=now)||open.find(b=>toMin(b.s)>now)}
+
+/* The core: scattered dots are your mind. They gather as the day gets done. */
+const N=520,dots=Array.from({length:N},(_,i)=>({a:Math.random()*7,r:Math.random(),o:i/N,sp:.2+Math.random()}));
+const views={c:{pull:0},oc:{pull:1,mode:'focus',p:0}};
+function paint(id,t){const cv=$(id),w=cv.clientWidth,h=cv.clientHeight;if(!w)return;const d=Math.min(devicePixelRatio,2);
+ if(cv.width!==Math.round(w*d)){cv.width=Math.round(w*d);cv.height=Math.round(h*d)}
+ const g=cv.getContext('2d'),v=views[id];g.setTransform(d,0,0,d,0,0);g.clearRect(0,0,w,h);g.globalCompositeOperation='lighter';
+ const breathe=v.mode==='urge'?(()=>{const s=t/1000%14;return s<4?.6+.4*s/4:s<8?1:1-.4*(s-8)/6})():1+.03*Math.sin(t/900);
+ const R=Math.min(w,h)*.36*breathe;
+ dots.forEach((p,i)=>{const ang=p.a+t/1000*p.sp*(.12+.25*(1-v.pull));
+  const r=R*(1+(p.r-.5)*.14),k=v.pull,
+   far=Math.min(w,h)*(.08+.42*Math.sqrt((p.o*97)%1)),drift=p.a+t/1000*p.sp*(i%2?.18:-.18),lx=w/2+Math.cos(drift)*far*1.15,ly=h/2+Math.sin(drift*1.01)*far;
+  const x=lx+(w/2+Math.cos(ang)*r-lx)*k,y=ly+(h/2+Math.sin(ang)*r-ly)*k,filled=v.mode==='focus'&&((ang+Math.PI/2)%(2*Math.PI))/(2*Math.PI)<v.p;
+  g.fillStyle=v.mode==='urge'?'#ff7a68':filled?'#7ce8c3':i%9===0?'#f6f2ea':'#ffc46b';
+  g.globalAlpha=.25+.6*p.r;g.beginPath();g.arc(x,y,filled?2.4:1+p.o*1.3,0,7);g.fill()});
+ g.globalAlpha=1}
+const still=matchMedia('(prefers-reduced-motion:reduce)').matches;
+let holding=0;
+(function loop(t){const list=today(),base=list.length?list.filter(b=>S.done[b.id]).length/list.length*.8:0;
+ const h=holding?Math.min(1,(Date.now()-holding)/1600):0;views.c.pull+=(Math.max(base,h)-views.c.pull)*.08;
+ if($('over').style.display==='flex')paint('oc',still?0:t);else paint('c',still?0:t);
+ if(h>=1){holding=0;buzz(80);start(current())}
+ requestAnimationFrame(loop)})(0);
+$('c').onpointerdown=()=>{if(current()){holding=Date.now();buzz(20)}};
+$('c').onpointerup=$('c').onpointerleave=$('c').onpointercancel=()=>holding=0;
+$('c').oncontextmenu=e=>e.preventDefault();
+$('c').onkeydown=e=>{if(e.key==='Enter'&&current())start(current())};
+
+/* Full-screen moments */
+let tick,lock;
+function open(title,line,mode){clearInterval(tick);$('otitle').textContent=title;$('oline').textContent=line;$('clock').textContent='';$('obody').replaceChildren();views.oc.mode=mode||'focus';views.oc.p=0;$('over').style.display='flex';say(line)}
+function shut(){clearInterval(tick);$('over').style.display='none';speechSynthesis&&speechSynthesis.cancel();try{lock.release()}catch(e){}draw()}
+function buttons(...list){const r=el('div',null,'row');list.forEach(([t,f,go])=>{const b=el('button',t,go?'go':'');b.onclick=f;r.append(b)});$('obody').append(r)}
+function countdown(sec,onTick,onEnd){const end=Date.now()+sec*1000;const run=()=>{const l=Math.max(0,Math.ceil((end-Date.now())/1000));$('clock').textContent=fmt(l);views.oc.p=1-l/sec;onTick&&onTick(sec-l);if(!l){clearInterval(tick);buzz([90,60,90]);onEnd()}};tick=setInterval(run,250);run()}
+async function wake(){try{lock=await navigator.wakeLock.request('screen')}catch(e){}}
+function log(sec){const m=Math.round(sec/60);if(m){S.mins[key()]=(S.mins[key()]||0)+m;put()}}
+function finish(b){S.done[b.id]=1;put();const n=current();open('Done. That was you.',n?'Next is '+n.t+'. Stand up and take one breath first.':'Your whole day is complete.');views.oc.p=1;buttons([n?'Back to my day':'Close',shut,1])}
+/* Start small: 2 minutes, then choose to keep going. */
+function start(b){if(!b)return;if(b.id==='work'){open('You are at work','Nothing to start here. Do the next work task, only that one.');buttons(['Okay',shut,1]);return}
+ if(b.id==='reset')return dump();
+ wake();const small=Math.min(2,b.m);open(b.t,'Only '+small+' minutes. You may stop after that.');let spent=0;
+ countdown(small*60,s=>spent=s,()=>{log(small*60);$('oline').textContent='You started. That was the hard part.';say('You started. Keep going?');$('obody').replaceChildren();
+  buttons(['Stop here',shut],['Keep going',()=>{const rest=Math.max(1,b.m-small);$('obody').replaceChildren();$('oline').textContent=b.why;let s2=0;countdown(rest*60,s=>s2=s,()=>{log(rest*60);finish(b)});buttons(['Stop',()=>{log(s2);shut()}],['I finished',()=>{log(s2);finish(b)},1])},1])});
+ buttons(['Leave',()=>{log(spent);shut()}])}
+/* Stuck on work: write the open loop down. */
+function dump(){open('Close the work tab','What is still open from work? Write it, so your mind can drop it.');
+ const a=el('textarea');a.placeholder='Unfinished things…';const b=el('input');b.placeholder='First thing I will do about it tomorrow';$('obody').append(a,b);
+ buttons(['Leave',shut],['Closed until tomorrow',()=>{if(a.value.trim()||b.value.trim())S.ideas.unshift('Work: '+[b.value,a.value].filter(Boolean).join(' / '));finish(S.blocks.find(x=>x.id==='reset'))},1])}
+/* Overthinking: shrink it to one physical action. */
+function think(){open('Put the loop outside your head','What are you thinking about? One line is enough.');
+ const a=el('input');a.placeholder='I keep thinking about…';const b=el('input');b.placeholder='One thing my hands can do about it';$('obody').append(a,b,el('p','If there is nothing your hands can do, it can wait.','dim'));
+ buttons(['Leave',shut],['Park it',()=>{if(a.value.trim())S.ideas.unshift(a.value+(b.value?' → '+b.value:''));put();current()?start(current()):shut()},1])}
+/* Urge: delay it, then record honestly. */
+function urge(){wake();open('Ride it for 10 minutes','You do not have to say no. Only wait.','urge');
+ const why=el('div',null,'states');let trigger='Bored';['Bored','Stressed','Habit','Tired'].forEach(n=>{const b=el('button',n,n===trigger?'on':'');b.onclick=()=>{trigger=n;[...why.children].forEach(x=>x.className=x===b?'on':'')};why.append(b)});$('obody').append(why);
+ const end=passed=>{S.urges.push({t:Date.now(),trigger,passed});put();if(passed){open('It passed','You waited, and you chose. That gets easier each time.');views.oc.p=1}else{open('Noted, no guilt','One moment does not cancel the day. Come back with the next small thing.')}buttons(['Back',shut,1])};
+ buttons(['I gave in',()=>end(false)],['It passed',()=>end(true),1]);
+ countdown(600,s=>{const p=s%14;$('oline').textContent=p<4?'Breathe in':p<8?'Hold':'Breathe out slowly'},()=>{$('oline').textContent='10 minutes done. Do you still want it?';say('Ten minutes done.')})}
+function tired(){open('Do the smallest version','Drink water and stand by a window for one minute.');countdown(60,null,()=>{$('oline').textContent='Now just 2 minutes of the mission. Then decide.'});buttons(['Rest instead',shut],['Start 2 minutes',()=>current()?start(current()):shut(),1])}
+document.querySelectorAll('[data-s]').forEach(b=>b.onclick=()=>({work:dump,think,urge,tired})[b.dataset.s]());
+$('changed').onclick=()=>{const c=current();open('New idea? Keep it.','Write it here. It will still be there after '+(c?c.t:'today')+'.');const a=el('input');a.placeholder='Now I want to…';$('obody').append(a);buttons(['Cancel',shut],['Park it and go back',()=>{if(a.value.trim()){S.ideas.unshift(a.value.trim());put()}shut()},1])};
+
+/* IELTS */
+const qk=()=>S.task+(S.q[S.task]%Q[S.task].length);
+function ielts(){$('prompt').textContent=Q[S.task][S.q[S.task]%Q[S.task].length];$('essay').value=S.drafts[qk()]||'';$('t1').className=S.task==='t1'?'on':'';$('t2').className=S.task==='t2'?'on':'';checks()}
+function checks(){const t=$('essay').value,n=(t.match(/\S+/g)||[]).length,para=t.split(/\n\s*\n|\n/).filter(x=>x.trim()).length,need=S.task==='t1'?150:250;
+ const list=[[n>=need,n+' of '+need+' words'],[para>=(S.task==='t1'?3:4),para+' paragraphs, aim for '+(S.task==='t1'?'3 or more':'4 or more')]];
+ if(S.task==='t1')list.push([/dear\s/i.test(t),'Opens with “Dear …”'],[/(sincerely|faithfully|regards|best wishes)/i.test(t),'Has a sign-off']);
+ else list.push([/(in conclusion|to conclude|overall|to sum up)/i.test(t),'Has a clear conclusion'],[/(for example|for instance|such as)/i.test(t),'Gives an example']);
+ $('checks').replaceChildren(...list.map(([ok,s])=>el('div',(ok?'✓ ':'○ ')+s,'check'+(ok?' ok':''))))}
+$('essay').oninput=()=>{S.drafts[qk()]=$('essay').value;put();checks()};
+['t1','t2'].forEach(k=>$(k).onclick=()=>{S.task=k;put();ielts()});
+$('next').onclick=()=>{S.q[S.task]++;put();ielts()};
+let et;$('timed').onclick=()=>{clearInterval(et);const min=S.task==='t1'?20:40,end=Date.now()+min*60000;wake();et=setInterval(()=>{const l=Math.max(0,Math.ceil((end-Date.now())/1000));$('timed').textContent=fmt(l);if(!l){clearInterval(et);$('timed').textContent='Time is up';log(min*60);say('Time is up')}},250)};
+$('copy').onclick=async()=>{try{await navigator.clipboard.writeText('Mark this IELTS General Training '+(S.task==='t1'?'Task 1':'Task 2')+' answer against the band criteria. My target is 7.5+. Give the band for each criterion and my 3 biggest fixes.\n\nQuestion: '+$('prompt').textContent+'\n\nAnswer:\n'+$('essay').value);$('copy').textContent='Copied';setTimeout(()=>$('copy').textContent='Copy for feedback from Claude',1500)}catch(e){$('essay').select()}};
+
+/* Screens */
+function line(box,a,b,cls){const d=el('div',null,'line '+(cls||''));d.append(el('b',a),el('span',b));box.append(d);return d}
+function draw(){const c=current(),h=new Date().getHours();
+ $('hello').textContent=(h<12?'Good morning':h<17?'Good afternoon':'Good evening')+', Rohit';
+ $('title').textContent=c?c.t:'Your day is complete';$('why').textContent=c?c.why:'Rest without guilt.';
+ $('holdtxt').style.display=c?'grid':'none';
+ $('list').replaceChildren();today().forEach(b=>line($('list'),b.t,b.s,S.done[b.id]?'done':'').onclick=()=>{S.done[b.id]?delete S.done[b.id]:S.done[b.id]=1;put();draw()});
+ $('ideas').replaceChildren();S.ideas.forEach((v,i)=>line($('ideas'),v,'remove').onclick=()=>{S.ideas.splice(i,1);put();draw()});if(!S.ideas.length)$('ideas').append(el('p','New ideas you park will wait here.','dim'));
+ const days=[...Array(7)].map((_,i)=>{const d=new Date();d.setDate(d.getDate()-6+i);return d}),vals=days.map(d=>S.mins[key(d)]||0),max=Math.max(60,...vals);
+ $('bars').replaceChildren(...vals.map(v=>{const b=el('div');b.style.height=v/max*100+'%';b.title=v+' min';return b}));
+ $('days').replaceChildren(...days.map((d,i)=>el('span',d.toLocaleDateString('en',{weekday:'short'})+' '+vals[i])));
+ const u=S.urges,top=f=>{const m={};u.forEach(x=>m[f(x)]=(m[f(x)]||0)+1);return Object.entries(m).sort((a,b)=>b[1]-a[1])[0][0]};
+ $('urges').textContent=u.length?u.filter(x=>x.passed).length+' of '+u.length+' passed. They come most around '+top(x=>new Date(x.t).getHours())+':00, usually when the reason is “'+top(x=>x.trigger)+'”.':'Tap “I want a hit” when one comes. After a few, you will see when and why they happen.';
+ $('rules').replaceChildren();S.rules.forEach(([a,b],i)=>line($('rules'),'If I '+a+', I will '+b,'remove').onclick=()=>{S.rules.splice(i,1);put();draw()});
+ $('voice').textContent='Jarvis voice is '+(S.voice?'on':'off')}
+function times(){$('times').replaceChildren(...S.blocks.map(b=>{const d=el('div',null,'line');const s=el('input');s.type='time';s.value=b.s;s.style.width='125px';const m=el('input');m.type='number';m.min=1;m.value=b.m;m.style.width='76px';s.setAttribute('aria-label',b.t+' start');m.setAttribute('aria-label',b.t+' minutes');s.onchange=()=>{if(s.value){b.s=s.value;put();draw()}};m.onchange=()=>{b.m=Math.max(1,+m.value||1);put()};d.append(el('b',b.t),s,m);return d}))}
+$('radd').onclick=()=>{const a=$('rif').value.replace(/^if i\s*/i,'').trim(),b=$('rthen').value.replace(/^i will\s*/i,'').trim();if(a&&b){S.rules.push([a,b]);$('rif').value=$('rthen').value='';put();draw()}};
+$('voice').onclick=()=>{S.voice=!S.voice;put();draw()};
+$('ics').onclick=()=>{const d=key().replace(/-/g,''),ev=S.blocks.map(b=>['BEGIN:VEVENT','UID:jarvis-'+b.id+'@jarvis','DTSTAMP:'+d+'T000000Z','DTSTART:'+d+'T'+b.s.replace(':','')+'00','DURATION:PT'+b.m+'M','RRULE:FREQ='+(b.wd?'WEEKLY;BYDAY=MO,TU,WE,TH,FR':'DAILY'),'SUMMARY:Jarvis: '+b.t,'DESCRIPTION:'+b.why,'BEGIN:VALARM','TRIGGER:PT0M','ACTION:DISPLAY','DESCRIPTION:'+b.t,'END:VALARM','END:VEVENT'].join('\r\n'));
+ const a=el('a');a.href=URL.createObjectURL(new Blob([['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Jarvis//EN',...ev,'END:VCALENDAR'].join('\r\n')],{type:'text/calendar'}));a.download='jarvis.ics';a.click()};
+document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>{document.querySelectorAll('nav button,section').forEach(x=>x.classList.remove('on'));b.classList.add('on');$(b.dataset.v).classList.add('on');draw();scrollTo(0,0)});
+draw();times();ielts();setInterval(draw,30000);
+if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
+</script>
+</body>
+</html>

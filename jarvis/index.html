@@ -44,6 +44,8 @@ nav button{border:0;flex:1;max-width:120px;padding:10px 0}
 textarea#essay{min-height:280px}
 .q{font-size:19px;margin:16px 0 12px}
 .check{color:var(--dim)}.check.ok{color:var(--mint)}
+.chain{display:flex;gap:5px;margin-top:8px}.chain i{flex:1;height:8px;border-radius:4px;background:var(--line)}.chain i.kept{background:var(--mint)}.chain i.missed{background:var(--coral)}
+#promise{margin-top:14px}
 .bars{display:flex;gap:8px;align-items:flex-end;height:90px}
 .bars div{flex:1;background:var(--gold);border-radius:6px 6px 0 0;min-height:3px}
 .days{display:flex;gap:8px;color:var(--dim);font-size:13px}.days span{flex:1;text-align:center}
@@ -55,6 +57,7 @@ textarea#essay{min-height:280px}
  <p class="dim" id="hello"></p>
  <h1 id="title"></h1>
  <p class="dim" id="why"></p>
+ <div id="promise"><p id="pline"></p><div class="chain" id="chain"></div></div>
  <div id="core"><canvas id="c" tabindex="0" aria-label="Hold to start the current mission"></canvas><div id="holdtxt">Hold to<br>pull your mind in</div></div>
  <h2>Where is your head right now?</h2>
  <div class="states">
@@ -78,18 +81,20 @@ textarea#essay{min-height:280px}
 <section id="day">
  <h1>Your day</h1>
  <div id="list"></div>
+ <button id="report" style="width:100%;margin-top:14px">Send my day to someone</button>
  <h2>Ideas you parked</h2><div id="ideas"></div>
 </section>
 <section id="you">
  <h1>Your patterns</h1>
  <h2>Focus minutes, last 7 days</h2><div class="bars" id="bars"></div><div class="days" id="days"></div>
  <h2>Urges</h2><p id="urges" class="dim"></p>
+ <h2>Why you skipped</h2><div id="skips"></div>
  <h2>If this happens, I do this</h2><div id="rules"></div>
  <div class="row" style="margin-top:10px"><input id="rif" placeholder="If I…"><input id="rthen" placeholder="I will…"></div>
  <button id="radd" style="width:100%;margin-top:8px">Add rule</button>
  <h2>Times and length</h2><div id="times"></div>
  <h2>Reminders on your iPhone</h2>
- <p class="dim">Adds a daily alert for each mission to your Calendar, so Jarvis reaches you when the app is closed. Add it again only after changing times.</p>
+ <p class="dim">Adds daily Calendar alerts. IELTS and workout ring three times: on time, 10 and 30 minutes later. If you added them before, delete those first.</p>
  <button class="go" id="ics" style="width:100%;margin-top:10px">Add reminders to Calendar</button>
  <h2>Voice</h2><button id="voice" style="width:100%"></button><div class="states" id="voices"></div>
 </section>
@@ -128,6 +133,24 @@ const buzz=n=>navigator.vibrate&&navigator.vibrate(n);
 function today(){if(S.day!==key()){S.day=key();S.done={};put()}const w=new Date().getDay()%6;return S.blocks.filter(b=>w||!b.wd).sort((a,b)=>toMin(a.s)-toMin(b.s))}
 function current(){const n=new Date(),now=n.getHours()*60+n.getMinutes(),open=today().filter(b=>!S.done[b.id]);
  return open.find(b=>b.id==='work'&&now>=toMin(b.s)&&now<toMin(b.s)+b.m)||open.find(b=>b.id!=='work'&&toMin(b.s)<=now)||open.find(b=>toMin(b.s)>now)}
+
+/* The promise: 2 real minutes of IELTS and of movement, every day. Only doing it counts, ticking does not. */
+const MUST=['ielts','move'];
+S.kept=S.kept||{};S.skips=S.skips||[];S.since=S.since||key();put();
+const isKept=k=>MUST.every(id=>S.kept[k]&&S.kept[k][id]);
+function keep(id){if(!MUST.includes(id))return;const k=key();(S.kept[k]=S.kept[k]||{})[id]=1;put()}
+const ago=n=>{const d=new Date();d.setDate(d.getDate()-n);return key(d)};
+function promise(){const left=MUST.filter(id=>!(S.kept[key()]||{})[id]).map(id=>id==='ielts'?'IELTS':'workout'),slipped=ago(1)>=S.since&&!isKept(ago(1));
+ $('pline').textContent=!left.length?'Promise kept today.':(slipped?'Yesterday slipped. Never miss twice. ':'Today’s promise: ')+'2 minutes of '+left.join(' and ')+'.';
+ $('pline').style.color=!left.length?'var(--mint)':slipped?'var(--coral)':'';
+ $('chain').replaceChildren(...[...Array(14)].map((_,i)=>{const k=ago(13-i),x=el('i',null,isKept(k)?'kept':k<key()&&k>=S.since?'missed':'');x.title=k;return x}))}
+/* The gate: opening the app late puts the missed promise in your face. */
+let snooze=0;
+function gate(){if($('over').style.display==='flex'||Date.now()<snooze||document.hidden)return;const n=new Date(),now=n.getHours()*60+n.getMinutes();
+ const b=today().find(x=>MUST.includes(x.id)&&!(S.kept[key()]||{})[x.id]&&!S.done[x.id]&&now>=toMin(x.s)+10);if(!b)return;
+ open(b.t+' is waiting','It is time, Rohit. Just 2 minutes.','urge');$('clock').textContent=(now-toMin(b.s))+' min';
+ const why=el('input');why.placeholder='Not now? Write the real reason';$('obody').append(why);
+ buttons(['Skip for 30 min',()=>{if(why.value.trim().length<10){why.value='';why.placeholder='Write a real reason, one full sentence';why.focus();return}S.skips.unshift({d:key(),b:b.t,why:why.value.trim()});S.skips=S.skips.slice(0,30);put();snooze=Date.now()+18e5;shut()}],['Start 2 minutes',()=>start(b),1])}
 
 /* The core: scattered dots are your mind. They gather as the day gets done. */
 const N=520,dots=Array.from({length:N},(_,i)=>({a:Math.random()*7,r:Math.random(),o:i/N,sp:.2+Math.random()}));
@@ -169,7 +192,7 @@ function finish(b){S.done[b.id]=1;put();const n=current();open('Done. That was y
 function start(b){if(!b)return;if(b.id==='work'){open('You are at work','Nothing to start here. Do the next work task, only that one.');buttons(['Okay',shut,1]);return}
  if(b.id==='reset')return dump();
  wake();const small=Math.min(2,b.m);open(b.t,'Only '+small+' minutes. You may stop after that.');let spent=0;
- countdown(small*60,s=>spent=s,()=>{log(small*60);$('oline').textContent='You started. That was the hard part.';say('You started. Keep going?');$('obody').replaceChildren();
+ countdown(small*60,s=>spent=s,()=>{log(small*60);keep(b.id);$('oline').textContent='You started. That was the hard part.';say('You started. Keep going?');$('obody').replaceChildren();
   buttons(['Stop here',shut],['Keep going',()=>{const rest=Math.max(1,b.m-small);$('obody').replaceChildren();$('oline').textContent=b.why;let s2=0;countdown(rest*60,s=>s2=s,()=>{log(rest*60);finish(b)});buttons(['Stop',()=>{log(s2);shut()}],['I finished',()=>{log(s2);finish(b)},1])},1])});
  buttons(['Leave',()=>{log(spent);shut()}])}
 /* Stuck on work: write the open loop down. */
@@ -198,7 +221,7 @@ function checks(){const t=$('essay').value,n=(t.match(/\S+/g)||[]).length,para=t
  if(S.task==='t1')list.push([/dear\s/i.test(t),'Opens with “Dear …”'],[/(sincerely|faithfully|regards|best wishes)/i.test(t),'Has a sign-off']);
  else list.push([/(in conclusion|to conclude|overall|to sum up)/i.test(t),'Has a clear conclusion'],[/(for example|for instance|such as)/i.test(t),'Gives an example']);
  $('checks').replaceChildren(...list.map(([ok,s])=>el('div',(ok?'✓ ':'○ ')+s,'check'+(ok?' ok':''))))}
-$('essay').oninput=()=>{S.drafts[qk()]=$('essay').value;put();checks()};
+$('essay').oninput=()=>{S.drafts[qk()]=$('essay').value;if(($('essay').value.match(/\S+/g)||[]).length>=50)keep('ielts');put();checks()};
 ['t1','t2'].forEach(k=>$(k).onclick=()=>{S.task=k;put();ielts()});
 $('next').onclick=()=>{S.q[S.task]++;put();ielts()};
 let et;$('timed').onclick=()=>{clearInterval(et);const min=S.task==='t1'?20:40,end=Date.now()+min*60000;wake();et=setInterval(()=>{const l=Math.max(0,Math.ceil((end-Date.now())/1000));$('timed').textContent=fmt(l);if(!l){clearInterval(et);$('timed').textContent='Time is up';log(min*60);say('Time is up')}},250)};
@@ -218,15 +241,19 @@ function draw(){const c=current(),h=new Date().getHours();
  const u=S.urges,top=f=>{const m={};u.forEach(x=>m[f(x)]=(m[f(x)]||0)+1);return Object.entries(m).sort((a,b)=>b[1]-a[1])[0][0]};
  $('urges').textContent=u.length?u.filter(x=>x.passed).length+' of '+u.length+' passed. They come most around '+top(x=>new Date(x.t).getHours())+':00, usually when the reason is “'+top(x=>x.trigger)+'”.':'Tap “I want a hit” when one comes. After a few, you will see when and why they happen.';
  $('rules').replaceChildren();S.rules.forEach(([a,b],i)=>line($('rules'),'If I '+a+', I will '+b,'remove').onclick=()=>{S.rules.splice(i,1);put();draw()});
+ promise();
+ $('skips').replaceChildren(...(S.skips.length?S.skips.slice(0,8).map(x=>{const d=el('div',null,'line');d.append(el('b',x.why),el('span',x.b));return d}):[el('p','No skips logged.','dim')]));
  $('voice').textContent='Jarvis voice is '+(S.voice?'on':'off');
  $('voices').replaceChildren(...VOICES.map(([id,name,about])=>{const b=el('button',null,id===(S.voiceId||'george')?'on':'');b.style.borderRadius='16px';b.append(el('div',name),el('small',about,'dim'));b.onclick=()=>{S.voiceId=id;S.voice=true;put();draw();say('I am with you, Rohit. One thing at a time.')};return b}))}
 function times(){$('times').replaceChildren(...S.blocks.map(b=>{const d=el('div',null,'line');const s=el('input');s.type='time';s.value=b.s;s.style.width='125px';const m=el('input');m.type='number';m.min=1;m.value=b.m;m.style.width='76px';s.setAttribute('aria-label',b.t+' start');m.setAttribute('aria-label',b.t+' minutes');s.onchange=()=>{if(s.value){b.s=s.value;put();draw()}};m.onchange=()=>{b.m=Math.max(1,+m.value||1);put()};d.append(el('b',b.t),s,m);return d}))}
+$('report').onclick=async()=>{const k=key(),had=S.kept[k]||{},text='My day, '+k+'\nIELTS: '+(had.ielts?'done':'NOT done')+'\nWorkout: '+(had.move?'done':'NOT done')+'\nFocus minutes: '+(S.mins[k]||0);
+ try{if(navigator.share)await navigator.share({text});else{await navigator.clipboard.writeText(text);$('report').textContent='Copied'}}catch(e){}};
 $('radd').onclick=()=>{const a=$('rif').value.replace(/^if i\s*/i,'').trim(),b=$('rthen').value.replace(/^i will\s*/i,'').trim();if(a&&b){S.rules.push([a,b]);$('rif').value=$('rthen').value='';put();draw()}};
 $('voice').onclick=()=>{S.voice=!S.voice;put();draw()};
-$('ics').onclick=()=>{const d=key().replace(/-/g,''),ev=S.blocks.map(b=>['BEGIN:VEVENT','UID:jarvis-'+b.id+'@jarvis','DTSTAMP:'+d+'T000000Z','DTSTART:'+d+'T'+b.s.replace(':','')+'00','DURATION:PT'+b.m+'M','RRULE:FREQ='+(b.wd?'WEEKLY;BYDAY=MO,TU,WE,TH,FR':'DAILY'),'SUMMARY:Jarvis: '+b.t,'DESCRIPTION:'+b.why,'BEGIN:VALARM','TRIGGER:PT0M','ACTION:DISPLAY','DESCRIPTION:'+b.t,'END:VALARM','END:VEVENT'].join('\r\n'));
+$('ics').onclick=()=>{const d=key().replace(/-/g,''),ev=S.blocks.map(b=>['BEGIN:VEVENT','UID:jarvis-'+b.id+'@jarvis','DTSTAMP:'+d+'T000000Z','DTSTART:'+d+'T'+b.s.replace(':','')+'00','DURATION:PT'+b.m+'M','RRULE:FREQ='+(b.wd?'WEEKLY;BYDAY=MO,TU,WE,TH,FR':'DAILY'),'SUMMARY:Jarvis: '+b.t,'DESCRIPTION:'+b.why,...(MUST.includes(b.id)?[0,10,30]:[0]).flatMap(m=>['BEGIN:VALARM','TRIGGER:PT'+m+'M','ACTION:DISPLAY','DESCRIPTION:'+b.t,'END:VALARM']),'END:VEVENT'].join('\r\n'));
  const a=el('a');a.href=URL.createObjectURL(new Blob([['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Jarvis//EN',...ev,'END:VCALENDAR'].join('\r\n')],{type:'text/calendar'}));a.download='jarvis.ics';a.click()};
 document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>{document.querySelectorAll('nav button,section').forEach(x=>x.classList.remove('on'));b.classList.add('on');$(b.dataset.v).classList.add('on');draw();scrollTo(0,0)});
-draw();times();ielts();setInterval(draw,30000);
+draw();times();ielts();gate();setInterval(()=>{draw();gate()},30000);document.addEventListener('visibilitychange',()=>{if(!document.hidden){draw();gate()}});
 if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
 </script>
 </body>

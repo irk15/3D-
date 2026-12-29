@@ -52,6 +52,8 @@ textarea#essay{min-height:280px}
 .bars{display:flex;gap:8px;align-items:flex-end;height:90px;border-bottom:2px solid var(--line)}
 .bars div{flex:1;background:var(--ink);min-height:0}
 .days{display:flex;gap:8px;color:var(--dim);font-size:13px;margin-top:4px}.days span{flex:1;text-align:center}
+#spoken{font-size:28px;line-height:1.25;font-weight:700;font-stretch:112%;margin:26px 0 8px;min-height:5em}
+#who{min-height:1.5em;margin-bottom:12px}
 </style>
 </head>
 <body>
@@ -82,6 +84,13 @@ textarea#essay{min-height:280px}
  <div class="row"><button class="go" id="timed">Start timer</button><button id="next">New question</button></div>
  <button id="copy" style="width:100%;margin-top:10px">Copy for feedback from Claude</button>
 </section>
+<section id="switch">
+ <h1>Switch your mind</h1>
+ <p class="dim">Pick what you need. Put your earphones in and close your eyes.</p>
+ <div class="states" id="tracks"></div>
+ <p id="spoken" aria-live="polite"></p><p class="dim" id="who"></p>
+ <button id="quiet" style="width:100%;display:none">Stop</button>
+</section>
 <section id="day">
  <h1>Your day</h1>
  <div id="list"></div>
@@ -103,7 +112,7 @@ textarea#essay{min-height:280px}
  <h2>Voice</h2><button id="voice" style="width:100%"></button><div class="states" id="voices"></div>
 </section>
 </main>
-<nav><button data-v="now" class="on">Now</button><button data-v="ielts">IELTS</button><button data-v="day">Day</button><button data-v="you">You</button></nav>
+<nav><button data-v="now" class="on">Now</button><button data-v="switch">Switch</button><button data-v="ielts">IELTS</button><button data-v="day">Day</button><button data-v="you">You</button></nav>
 <div id="over"><h1 id="otitle"></h1><canvas id="oc"></canvas><div id="clock"></div><p id="oline"></p><div id="obody"></div></div>
 <script>
 const $=id=>document.getElementById(id);
@@ -129,7 +138,7 @@ const lh=t=>{let x=5381;for(let i=0;i<t.length;i++)x=((x*33)^t.charCodeAt(i))>>>
 const player=new Audio();let unlocked=false;
 const device=t=>{if(!self.speechSynthesis)return;const u=new SpeechSynthesisUtterance(t);u.rate=.9;speechSynthesis.speak(u)};
 const hush=()=>{player.pause();self.speechSynthesis&&speechSynthesis.cancel()};
-const say=t=>{if(!S.voice)return;hush();const v=S.voiceId||'george';if(v==='device')return device(t);
+const say=t=>{if(!S.voice)return;player.onended=player.onerror=null;hush();const v=S.voiceId||'george';if(v==='device')return device(t);
  player.muted=false;player.src='audio/'+v+'/'+lh(t)+'.mp3';player.play().catch(e=>{if(e.name!=='AbortError')device(t)})};
 /* iPhone only lets sound start from a tap, so wake the player on the first one. */
 addEventListener('pointerdown',()=>{if(unlocked)return;unlocked=true;player.muted=true;player.src='data:audio/wav;base64,UklGRiYAAABXQVZFZm10IBAAAAABAAEAQB8AAIA+AAACABAAZGF0YQIAAAAAAA==';player.play().catch(()=>{})},true);
@@ -233,6 +242,24 @@ $('next').onclick=()=>{S.q[S.task]++;put();ielts()};
 let et;$('timed').onclick=()=>{clearInterval(et);const min=S.task==='t1'?20:40,end=Date.now()+min*60000;wake();et=setInterval(()=>{const l=Math.max(0,Math.ceil((end-Date.now())/1000));$('timed').textContent=fmt(l);if(!l){clearInterval(et);$('timed').textContent='Time is up';log(min*60);say('Time is up')}},250)};
 $('copy').onclick=async()=>{try{await navigator.clipboard.writeText('Mark this IELTS General Training '+(S.task==='t1'?'Task 1':'Task 2')+' answer against the band criteria. My target is 7.5+. Give the band for each criterion and my 3 biggest fixes.\n\nQuestion: '+$('prompt').textContent+'\n\nAnswer:\n'+$('essay').value);$('copy').textContent='Copied';setTimeout(()=>$('copy').textContent='Copy for feedback from Claude',1500)}catch(e){$('essay').select()}};
 
+/* Switch: lines spoken one after another over a low, soft tone. */
+const TRACKS=[["start", "Start now", [["Your brain is waiting for a mood. It does not need one. Move first."], ["One minute of doing beats one hour of planning to do."], ["The sharpest version of you is not somewhere else. It begins with the next line you write."], ["No longer talk about the kind of person you ought to be. Be one.", "Marcus Aurelius"], ["Do not solve the whole evening. Solve the next two minutes."], ["While we are postponing, life speeds by.", "Seneca"], ["Stand up. Open the page. Begin badly. Begin now."]]], ["think", "Stop overthinking", [["A thought is not an order. Let it pass through."], ["You are running the same scene again. It has no new information."], ["Clarity does not come before action. It comes out of action."], ["Nothing is so fatiguing as the eternal hanging on of an uncompleted task.", "William James"], ["Pick one. A good choice made now is worth more than a perfect one made never."], ["Your mind is a powerful engine. Give it one road."], ["Close every tab in your head but this one."]]], ["urge", "Beat the craving", [["The craving is loud because it is short. Outlast it."], ["You do not want the hit. You want to feel different. There are better doors."], ["Every time you wait, the old pattern gets a little weaker."], ["Cheap excitement now, or a sharper mind tonight. You are the one choosing."], ["Breathe out slowly. The wave has a top, and then it falls."], ["Nothing can bring you peace but yourself.", "Ralph Waldo Emerson"], ["Stay where you are for ten breaths. That is all the strength you need."]]], ["sharp", "Sharpen me", [["Attention is your real talent. Spend it like money."], ["Geniuses are not doing ten things. They are doing one thing completely."], ["Such as are your habitual thoughts, such also will be the character of your mind.", "Marcus Aurelius"], ["Read one page as if it holds the answer."], ["First say to yourself what you would be, and then do what you have to do.", "Epictetus"], ["Difficulty is not a stop sign. It is the feeling of getting better."], ["Today, leave one thing finished. Watch what that does to you."]]]];
+let run=0,pad=null,actx=null;
+function drone(on){if(pad){const{g,o}=pad;g.gain.setTargetAtTime(0,actx.currentTime,.4);o.forEach(x=>x.stop(actx.currentTime+2));pad=null}
+ if(!on)return;const C=self.AudioContext||self.webkitAudioContext;if(!C)return;actx=actx||new C();actx.resume();const g=actx.createGain();g.gain.value=0;g.gain.setTargetAtTime(.035,actx.currentTime,1.5);g.connect(actx.destination);
+ pad={g,o:[110,164.8,220.4].map(f=>{const o=actx.createOscillator();o.frequency.value=f;o.connect(g);o.start();return o})}}
+function quiet(){run++;hush();player.onended=player.onerror=null;drone(false);$('quiet').style.display='none';$('spoken').textContent=$('who').textContent=''}
+function listen(lines){quiet();const me=run;drone(true);$('quiet').style.display='block';
+ let i=0;const next=()=>{if(me!==run)return;const l=lines[i++];if(!l){drone(false);$('quiet').style.display='none';return}
+  const[text,by]=l;$('spoken').textContent=text;$('who').textContent=by||'';let moved=false;
+  const go=()=>{if(!moved&&me===run){moved=true;setTimeout(next,1400)}};
+  const phone=()=>{if(me!==run)return;if(!self.speechSynthesis)return setTimeout(go,4000);const u=new SpeechSynthesisUtterance(text);u.rate=.88;u.onend=u.onerror=go;speechSynthesis.speak(u)};
+  const v=S.voiceId||'george';if(v==='device')return phone();
+  player.muted=false;player.onended=go;player.onerror=()=>{player.onerror=null;phone()};player.src='audio/'+v+'/'+lh(text)+'.mp3';player.play().catch(e=>{if(e.name!=='AbortError')phone()})};
+ next()}
+$('tracks').replaceChildren(...TRACKS.map(([id,name,lines])=>{const b=el('button',name);b.onclick=()=>listen(lines);return b}));
+$('quiet').onclick=quiet;
+
 /* Screens */
 function line(box,a,b,cls){const d=el('div',null,'line '+(cls||''));d.append(el('b',a),el('span',b));box.append(d);return d}
 function draw(){const c=current(),h=new Date().getHours();
@@ -258,7 +285,7 @@ $('radd').onclick=()=>{const a=$('rif').value.replace(/^if i\s*/i,'').trim(),b=$
 $('voice').onclick=()=>{S.voice=!S.voice;put();draw()};
 $('ics').onclick=()=>{const d=key().replace(/-/g,''),ev=S.blocks.map(b=>['BEGIN:VEVENT','UID:jarvis-'+b.id+'@jarvis','DTSTAMP:'+d+'T000000Z','DTSTART:'+d+'T'+b.s.replace(':','')+'00','DURATION:PT'+b.m+'M','RRULE:FREQ='+(b.wd?'WEEKLY;BYDAY=MO,TU,WE,TH,FR':'DAILY'),'SUMMARY:Jarvis: '+b.t,'DESCRIPTION:'+b.why,...(MUST.includes(b.id)?[0,10,30]:[0]).flatMap(m=>['BEGIN:VALARM','TRIGGER:PT'+m+'M','ACTION:DISPLAY','DESCRIPTION:'+b.t,'END:VALARM']),'END:VEVENT'].join('\r\n'));
  const a=el('a');a.href=URL.createObjectURL(new Blob([['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Jarvis//EN',...ev,'END:VCALENDAR'].join('\r\n')],{type:'text/calendar'}));a.download='jarvis.ics';a.click()};
-document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>{document.querySelectorAll('nav button,section').forEach(x=>x.classList.remove('on'));b.classList.add('on');$(b.dataset.v).classList.add('on');draw();scrollTo(0,0)});
+document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>{if(b.dataset.v!=='switch')quiet();document.querySelectorAll('nav button,section').forEach(x=>x.classList.remove('on'));b.classList.add('on');$(b.dataset.v).classList.add('on');draw();scrollTo(0,0)});
 draw();times();ielts();gate();setInterval(()=>{draw();gate()},30000);document.addEventListener('visibilitychange',()=>{if(!document.hidden){draw();gate()}});
 if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
 </script>

@@ -103,6 +103,7 @@ for(const b of B){b.front=-1;if(!b.r||b.k===7)continue;const[cx,cz,an,w,d]=b.r[0
     for(let u=-L/2-1.6;u<=L/2+1.6;u+=.5){const x=cx+ox*(D/2+off)+tx*u,z=cz+oz*(D/2+off)+tz*u;if(clear(x,z)&&!(at(x,z)&WALL)&&Math.abs(u-gate)>car){run?(run.c=x,run.d=z,run.n++):run={a:x,b:z,c:x,d:z,n:0}}else flush()}flush();
     for(let u=-L/2;u<=L/2;u+=.5)put(cx+ox*(D/2+off)+tx*u,cz+oz*(D/2+off)+tz*u,WALL);
     if(road&&car>3){const x=cx+ox*(D/2+off-2.3)+tx*gate,z=cz+oz*(D/2+off-2.3)+tz*gate;if(off>4.4&&clear(x,z)&&clear(x+ox*1.8,z+oz*1.8)&&clear(x-ox*1.8,z-oz*1.8))props.push(['car',x,z,Math.atan2(oz,ox)])}
+    if(b.k===0&&road&&i===b.front&&off>1){const x=cx+ox*(D/2+off)+tx*gate,z=cz+oz*(D/2+off)+tz*gate;if(clear(x,z))props.push(['entry',x,z,Math.atan2(oz,ox),off,car>3?1:0]);if(off>1.6&&rnd()<.42){const u=gate+(rnd()<.5?-1:1)*(car+.9),bx=cx+ox*(D/2+.55)+tx*u,bz=cz+oz*(D/2+.55)+tz*u;if(clear(bx,bz)&&Math.abs(u)<L/2)props.push(['bike',bx,bz,Math.atan2(tz,tx)])}}
     if(b.k===0)for(let n=0;n<3;n++)if(rnd()<(road?.62:.34)){const u=(rnd()-.5)*L,q=Math.max(.5,off-.7),x=cx+ox*(D/2+q)+tx*u,z=cz+oz*(D/2+q)+tz*u;if(clear(x,z)&&off>1.1){trees.push([x,z,off>2.6&&rnd()<.5?(rnd()<.45?1:rnd()<.5?2:3):4,.75+rnd()*.5]);put(x,z,TREE)}}
   })}
 console.log('walls',walls.length);
@@ -134,6 +135,7 @@ for(const n of N){const t=n.t,[x,z]=n.p;const K=t.highway==='traffic_signals'?'s
   const d=roadDir(x,z);if(['signal','zebra','stop','gate'].includes(K)){if(!d||d.d>4)continue;props.push([K,x,z,d.an,d.r.w,t.direction==='backward'?1:0])}else props.push([K,x,z,d?d.an:0,d?d.d:0])}
 for(const l of LU)if(l.k==='parking'&&l.a>120){const R=rects(l.ring);if(!R)continue;for(const[cx,cz,an,w,d]of R.r){const c=Math.cos(an),s=Math.sin(an);for(let v=-d/2+2.8;v<d/2-2;v+=(Math.round((v+d/2)/5.4)%3===1?5.4:5.6))for(let u=-w/2+1.5;u<w/2-1;u+=2.6)if(rnd()<.42){const x=cx+u*c-v*s,z=cz+u*s+v*c;if(clear(x,z,BLD|WAT|RAIL)&&clear(x-s*2,z+c*2,BLD)&&clear(x+s*2,z-c*2,BLD))props.push(['car',x,z,an+Math.PI/2])}}}
 for(const b of B)if((b.k===3||b.k===0&&rnd()<.018)&&b.front>=0&&rnd()<.5){const[cx,cz,an,w,d]=b.r[0],i=b.front,n=[[0,1,d,w],[1,0,w,d],[0,-1,d,w],[-1,0,w,d]][i],c=Math.cos(an),s=Math.sin(an),ox=n[0]*c-n[1]*s,oz=n[0]*s+n[1]*c,u=(n[3]/2-1)*(rnd()<.5?1:-1),x=cx+ox*(n[2]/2+.5)-oz*u,z=cz+oz*(n[2]/2+.5)+ox*u;if(clear(x,z,ROAD|BLD))props.push(['vend',x,z,Math.atan2(oz,ox),0])}
+for(const r of roads)if(['residential','unclassified'].includes(r.h))for(const q of[r.p[0],r.p.at(-1)])if((deg.get(key(q))||0)===3&&rnd()<.22)for(let a=rnd()*6.28,n=0;n<14;n++,a+=.449){const x=q[0]+Math.cos(a)*3.6,z=q[1]+Math.sin(a)*3.6;if(clear(x,z)&&inB(x,z)&&!(at(x,z)&WALL)){props.push(['mirror',x,z,Math.atan2(q[1]-z,q[0]-x)]);break}}
 // ---------- ground meshes per tile and layer
 const T=560,tiles={};const tkey=(x,z)=>Math.floor(x/T)+','+Math.floor(z/T);const tl=(x,z)=>{const k=tkey(x,z);return tiles[k]||(tiles[k]=Array.from({length:6},()=>({v:[],i:[]})))};
 const COL={base:0,paddy:1,wood:2,parking:3,pitch:4,school:5,park:6,grass:7,holy:8,grave:9,yard:10,earth:11,lot:12,pool:13,road:14,edge:15,white:16,yellow:17,ballast:18,rail:19,canal:20,path:21,green:22,main:23};

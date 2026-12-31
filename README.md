@@ -29,3 +29,4 @@ Static HTML, CSS, and JavaScript. Three.js is bundled; its license is included i
 - [Penthouse Real Walk (photo-projected 3D)](https://irk15.github.io/3D-/penthouse-real/): walk freely through a 3D model of the penthouse with the 14 listing photos projected onto the walls, floors and furniture. Experimental: sharpest near the original photo positions. Needs a decent GPU.
 
 - [Bumper Brawl](https://irk15.github.io/3D-/bumper-brawl/): online rooftop bumper-car brawl for up to 8 players with room codes, voice chat, bots and touch controls. Three.js and PeerJS vendored in the folder.
+- [Furutone Days](https://irk15.github.io/3D-/furutone-days/): walk, cycle or fly through the real Kasukabe, Saitama, with 33,148 buildings from OpenStreetMap, moving trains, baked light for morning, evening and night, a hand-painted look, and labels for real places linked to Crayon Shin-chan (unofficial). Touch controls included.

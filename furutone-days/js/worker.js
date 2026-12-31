@@ -236,9 +236,231 @@ function holy(m,b,near){const[k,H,fr,rs]=b,r=rng(rs[0]*3+rs[1]*7|0),wd=pick(r,WO
 const lantern=(m,p)=>{const f=frame(p[0],p[2],0),c=[166,166,156];box(m,f,-.35,.35,0,.2,-.35,.35,c,4);rod(m,[p[0],.2,p[2]],[p[0],1.1,p[2]],.13,.13,c,4,6);box(m,f,-.28,.28,1.1,1.2,-.28,.28,c,4);box(m,f,-.18,.18,1.2,1.55,-.18,.18,c,4);box(m,f,-.36,.36,1.55,1.68,-.36,.36,mul(c,.9),4);box(m,f,-.12,.12,1.68,1.9,-.12,.12,c,4)};
 function prism(m,b,near){const[k,H,,,rg]=b,n=rg.length/2,r=rng(rg[0]*7+rg[1]*5|0),wall=pick(r,k===8?[[222,220,212]]:WALLS);let a=0,cx=0,cz=0;for(let i=0;i<n;i++){const j=(i+1)%n;a+=rg[i*2]*rg[j*2+1]-rg[j*2]*rg[i*2+1];cx+=rg[i*2]/n;cz+=rg[i*2+1]/n}const s=Math.sign(a);for(let i=0;i<n;i++){const j=(i+1)%n,p=[rg[i*2],rg[i*2+1]],q=[rg[j*2],rg[j*2+1]],l=Math.hypot(q[0]-p[0],q[1]-p[1])||1,nx=(q[1]-p[1])/l*s,nz=-(q[0]-p[0])/l*s;m.q([p[0],0,p[1]],[q[0],0,q[1]],[q[0],H,q[1]],[p[0],H,p[1]],[nx,0,nz],wall,k<2?L.face:L.flats,.8,.95);m.q([p[0],H,p[1]],[q[0],H,q[1]],[cx,H+(k===0?1.4:0),cz],[cx,H+(k===0?1.4:0),cz],[0,1,0],[120,118,112],L.slate,.95)}}
 function canopy(m,b){const[k,H,,rs]=b,f=frame(rs[0],rs[1],rs[2]),w=rs[3],d=rs[4];box(m,f,-w/2,w/2,H,H+.2,-d/2,d/2,[214,216,212],L.metal);for(const x of[-1,1])for(const z of[-1,1])box(m,f,x*(w/2-.3)-.08,x*(w/2-.3)+.08,0,H,z*(d/2-.3)-.08,z*(d/2-.3)+.08,[190,192,190])}
-function building(m,b,near){if(!b[3])return prism(m,b,near);[house,shed,flats,shop,school,shed,holy,canopy,station][b[0]](m,b,near)}
+function building(m,b,near){if(b[5]?.district)return districtHouse(m,b,near);if(!b[3])return prism(m,b,near);[house,shed,flats,shop,school,shed,holy,canopy,station][b[0]](m,b,near)}
 function station(m,b,near){const[k,H,fr,rs]=b,wall=[228,224,212];for(let i=0;i<rs.length;i+=5){const f=frame(rs[i],rs[i+1],rs[i+2]),w=rs[i+3],d=rs[i+4];wallsOf(m,f,w,d,H,wall,near?L.clad:L.flats,near);roof(m,f,w,d,H,'flat',0,[90,110,120],L.metal,wall,1,near);if(near){const r=rng(i+5);for(let s=0;s<4;s++){const g=side(f,s,w,d);for(let x=-g.len/2+2;x<g.len/2-1;x+=3.4)win(m,g,x,.5,2.6,2.1,r,{sash:SASH[1]});box(m,g,-g.len/2,g.len/2,2.9,3.1,0,1.8,[80,120,112],L.metal,'b')}}}}
+// Authored suburban home kit. Each lot is an original design with a real
+// three-dimensional roof profile, layered eaves, a garden and front entry.
+const DIST_PALETTES=[
+  [0xfff5e4,0xb75748,0xf1d9a4,0xeee3d2], // terracotta / ivory
+  [0xfff8ea,0x457ab4,0xdeb984,0xf6eee2], // cool glazed tile
+  [0xf3e7ca,0x986350,0xdbcaab,0xf0e8d7],
+  [0xe5ebdc,0x527a7a,0xc6d5ad,0xf1e7d5],
+  [0xffeed2,0x655c79,0xdbc499,0xece6d9],
+  [0xf8f0e7,0xa76043,0xd9bb96,0xf4e8d8],
+  [0xf5e7b9,0x8e5046,0xe8cb97,0xf9f1df],
+  [0xe6edf0,0x527795,0xd4d6ce,0xf5f1e8]
+].map(a=>a.map(hx));
+const DIST_GREEN=[103,161,86],DIST_DARK=[67,106,67],DIST_METAL=[107,127,136],DIST_STONE=[212,202,180];
+function districtPatch(m,f,x0,x1,z0,z1,col,l=0,y=.035){if(x1<=x0||z1<=z0)return;m.q(f(x0,y,z1),f(x1,y,z1),f(x1,y,z0),f(x0,y,z0),[0,1,0],col,l)}
+// Rounded, readable volumes rather than tiny billboard leaves on the street.
+function shrub(m,f,x,z,rx,ry,rz,c,near,y0=0){let K=near?9:6,N=near?5:3;const p=(i,j)=>{const a=i/K*6.283185,b=-Math.PI*.5+j/N*Math.PI,cb=Math.cos(b);return f(x+Math.cos(a)*cb*rx,y0+ry+Math.sin(b)*ry*.97,z+Math.sin(a)*cb*rz)};for(let j=0;j<N;j++)for(let i=0;i<K;i++){const a=(i+.5)/K*6.283185,b=-Math.PI*.5+(j+.5)/N*Math.PI,n=f.n(Math.cos(a)*Math.cos(b),Math.sin(b),Math.sin(a)*Math.cos(b));m.q(p(i,j),p(i+1,j),p(i+1,j+1),p(i,j+1),n,mul(c,.93+.045*Math.sin(i*1.9+j)),L.hedge,.94)}}
+function planter(m,g,x,y,z,r,near){
+  const c=[179,116,75];rod(m,g(x,y,z),g(x,y+.28,z),.19,.25,c,L.plaster,near?8:5);
+  shrub(m,g,x,z,.32,.22,.29,pick(r,[[101,160,90],[88,136,77],[145,179,89]]),near,y+.22);
+  if(near)for(let j=0;j<3;j++)shrub(m,g,x+(j-1)*.14,z+.04,.085,.07,.085,pick(r,[[218,113,144],[218,171,104],[156,158,211],[248,231,206]]),false,y+.55);
+}
+function districtSlider(m,g,x,y,w,h,r,sash,rc,opt={}){
+  if(w<.6||h<.6)return;
+  // Thick sills, blue glass, sliding panels and exterior shutter pockets.
+  const c=[98,107,115],a=x-w/2,b=x+w/2;
+  m.q(g(a-.075,y-.07,.025),g(b+.075,y-.07,.025),g(b+.075,y+h+.07,.025),g(a-.075,y+h+.07,.025),g.out,c,0,.9);
+  win(m,g,x,y,w,h,r,{sash});
+  if(opt.curtain)curtains(m,g,x,y,w,h,r);
+  box(m,g,a-.075,b+.075,y-.075,y-.02,.035,.155,sash,0,'b');
+  if(w>2.4)for(const e of[-1,1])box(m,g,x+e*w*.25-.025,x+e*w*.25+.025,y+.025,y+h-.025,.07,.09,sash,0,'btu');
+  if(opt.shutter){const e=opt.shutter,sw=Math.min(.53,w*.18),a0=x+e*(w*.5+sw*.5+.09);box(m,g,a0-sw*.5,a0+sw*.5,y-.035,y+h+.04,.02,.115,[219,186,124],L.shutter,'b')}
+  if(opt.shade){const a0=a-.18,b0=b+.18,Y=y+h+.11;
+    m.q(g(a0,Y,.43),g(b0,Y,.43),g(b0,Y+.18,0),g(a0,Y+.18,0),g.n(0,.93,.36),rc,L.kawara,.96);
+    box(m,g,a0,b0,Y-.07,Y,.38,.45,mul(rc,.76),0,'b')}
+}
+function districtBalcony(m,g,x,y,w,z,wall,trim,variant,near){
+  const l=x-w*.5,r=x+w*.5;
+  box(m,g,l-.06,r+.06,y-.14,y,0,z,wall,L.plaster,'b',.88);
+  // Low plaster parapet with a real opening rather than a floating rectangular box.
+  const end=.45;
+  if(variant%2===0){
+    for(const b of[[l,l+end],[r-end,r]])box(m,g,b[0],b[1],y,y+.82,z-.11,z,wall,L.plaster,'b');
+    for(const a of[l,r-.09])box(m,g,a,a+.09,y,y+.77,0,z,wall,L.plaster,'b');
+    box(m,g,l+end,r-end,y,y+.25,z-.075,z,wall,L.plaster,'b');
+  }else{
+    for(const a of[l,r-.07])box(m,g,a,a+.07,y,y+.83,0,z,trim,0,'b');
+    box(m,g,l,r,y+.04,y+.11,z-.05,z+.01,trim,0,'b');
+  }
+  box(m,g,l,r,y+.80,y+.86,z-.05,z+.025,trim,0,'b');
+  if(near)for(let a=l+.14;a<r-.1;a+=.22)box(m,g,a-.014,a+.014,y+.09,y+.82,z-.032,z+.004,trim,0,'tu');
+}
+function districtGate(m,f,x,z,near,accent){
+  for(const s of[-1,1]){
+    const a=x+s*.86;
+    box(m,f,a-.15,a+.15,0,1.28,z-.14,z+.14,accent,L.plaster,'',.85);
+    box(m,f,a-.18,a+.18,1.28,1.35,z-.18,z+.18,[218,197,153],0);
+    if(near){
+      // Panel turned into the garden: visitors can walk through the opening.
+      const q=f(a,0,z-.12),g=frame(q[0],q[2],f.an+s*.40);
+      for(let j=0;j<4;j++){const v=(j+.5)*.17;box(m,g,s*.07-.02,s*.07+.02,.13,1.02,-v-.016,-v+.016,DIST_METAL,0,'tu')}
+      for(const y of[.13,.97])box(m,g,-.026,.026,y,y+.05,-.70,0,DIST_METAL,0,'b');
+    }
+  }
+  box(m,f,x-.86-.15,x-.86+.15,1.02,1.15,z+.141,z+.165,[156,91,59],0);
+  box(m,f,x+.86-.11,x+.86+.11,.83,1.02,z+.14,z+.23,[145,116,81],0);
+  box(m,f,x+.86-.10,x+.86+.10,.97,1.0,z+.23,z+.245,[234,223,196],0);
+}
+function districtCarport(m,f,x,z,near){
+  const left=x-1.48,right=x+1.48,front=z-.35,back=z-5.7;
+  const c=[165,201,219],steel=[114,140,148],C=[88,113,131],Y=2.52,D=.23;
+  m.q(f(left,Y,front),f(right,Y-D,front),f(right,Y-D,back),f(left,Y,back),f.n(.075,.99,0),c,L.metal,1);
+  m.q(f(left,Y-.06,front),f(right,Y-D-.06,front),f(right,Y-D-.06,back),f(left,Y-.06,back),f.n(-.075,-.99,0),mul(c,.85),L.metal,.9);
+  for(const a of[left,right])for(const b of[front+.02,back-.03]){
+    box(m,f,a-.042,a+.042,0,a===left?Y-.06:Y-D-.06,b-.045,b+.045,steel,0,'u');
+    box(m,f,a-.09,a+.09,0,.10,b-.09,b+.09,[182,179,171],L.concrete,'u');
+  }
+  for(const a of[left,right])box(m,f,a-.04,a+.04,a===left?Y-.085:Y-D-.085,a===left?Y+.04:Y-D+.04,back-.04,front+.04,C,0);
+  if(near)for(let z0=back;z0<=front;z0+=.56)rod(m,f(left,Y+.017,z0),f(right,Y-D+.017,z0),.028,.028,C,0,4);
+}
+function districtLot(m,f,w,d,M,palette,near,r){
+  const [left,right,back,front]=M.plot,park=M.parking,entry=M.entry,pk=M.pk;
+  districtPatch(m,f,left+.13,right-.13,back+.15,front-.12,[143,186,105],L.plaster);
+  // Low garden retaining strip and a generous paved walk.
+  districtPatch(m,f,entry-.63,entry+.63,d*.5,front-.10,[206,193,166],L.concrete,.055);
+  if(near){for(let y=d*.5+.4;y<front-.18;y+=.67)box(m,f,entry-.61,entry+.61,.055,.063,y-.017,y+.017,[173,168,149],0,'ublr');}
+  districtGate(m,f,entry,front,near,[236,214,157]);
+  if(park){
+    districtPatch(m,f,pk-1.52,pk+1.52,front-6.15,front-.03,[191,189,181],L.concrete,.042);
+    if(near){for(const s of[-1,1])districtPatch(m,f,pk+s*.75-.23,pk+s*.75+.23,front-5.95,front-.1,[209,207,195],L.concrete,.047)}
+    districtCarport(m,f,pk,front,near);
+  }
+  // Garden planting frames the windows and gate instead of covering the house.
+  const gardenA=park>0?left+.65:park<0?entry+1.15:left+.63;
+  const gardenB=park>0?entry-1.15:right-.7;
+  const c=pick(r,[[104,158,83],[97,148,83],[118,170,94]]);
+  if(gardenB>gardenA+.4){
+    for(let x=gardenA;x<=gardenB;x+=.7){const v=.57+r()*.21;
+      shrub(m,f,x,front-.48,.50,v,.50,c,near);
+      if(near&&r()<.29){const accent=pick(r,[[207,132,162],[172,171,216],[242,219,160]]);
+        for(let j=0;j<3;j++)shrub(m,f,x+(j-1)*.15,front-.58,.09,.06,.09,accent,false,v*1.75);}
+    }
+  }
+  const side=park===1?-1:1;
+  for(let z=d*.5+.85;z<front-1.0;z+=.88)shrub(m,f,side*(w*.5-.22),z,.53,.45+r()*.18,.55,DIST_GREEN,near);
+  if(near){for(let j=0;j<3;j++)planter(m,f,entry+(park===1?-1:1)*(1.20+j*.52),0,d*.5+.50,r,true);
+    if(!park||M.hero){
+      // Simple garden bench and laundry pole; their locations vary by lot.
+      const x=park===1?left+.95:right-.95;
+      box(m,f,x-.50,x+.50,.39,.45,d*.5+.7,d*.5+1.08,[161,123,80],L.wood);
+      for(const e of[-1,1])box(m,f,x+e*.37-.035,x+e*.37+.035,0,.39,d*.5+.72,d*.5+1.05,[102,101,92],0,'u');
+    }
+  }
+}
+function districtHouse(m,b,near){
+  const [k,H,front,rs,up,M]=b,[cx,cz,an,w,d]=rs,f=frame(cx,cz,an),V=M.variant,r=rng((cx*97+cz*307)|0);
+  const [wall,rc,accent,trim]=DIST_PALETTES[M.palette%DIST_PALETTES.length],old=V===2||V===4;
+  if(M.community){
+    wallsOf(m,f,w,d,H,wall,L.plaster,near);
+    roof(m,f,w,d,H,'hip',.36,rc,L.kawara,wall,L.plaster,near,.78);
+    const g=side(f,0,w,d);
+    if(near){for(let x=-w/2+2.3;x<w/2-1.1;x+=3.5)districtSlider(m,g,x,.67,2.45,2.18,r,trim,rc,{curtain:true});
+      doorway(m,g,0,r,false,trim,wall,rc,L.kawara,true);
+      for(let x=-w/2+1;x<w/2;x+=2.5)planter(m,g,x,0,.6,r,true);
+      for(let i=1;i<4;i++){const q=side(f,i,w,d);for(let x=-q.len/2+2;x<q.len/2-1;x+=3.4)districtSlider(m,q,x,.85,2.4,1.9,r,trim,rc);}}
+    return;
+  }
+  const single=V===5,baseH=single?H:2.78,storyRise=V===1?.83:V===3?.96:1.14;
+  if(!single){
+    // The lower roof is wide enough to read from an eye-level camera. The
+    // upstairs is genuinely smaller and offset, not a tall rectangular box.
+    const frontSet=d*(V===0?.29:V===3?.25:.23),backSet=d*(V===3?.12:.105),
+      leftSet=w*(V===2?.23:.145),rightSet=w*(V===4?.22:.14);
+    const uw=w-leftSet-rightSet,ud=d-frontSet-backSet,p=f((leftSet-rightSet)*.5,0,(backSet-frontSet)*.5),u=frame(p[0],p[2],an);
+    wallsOf(m,f,w,d,baseH,wall,L.plaster,near);
+    apron(m,f,w,d,[frontSet,rightSet,backSet,leftSet],baseH,storyRise,rc,L.kawara,wall,near);
+    const Y=baseH+storyRise-.04;
+    for(let j=0;j<4;j++){
+      const g=side(u,j,uw,ud),a=g.len*.5;
+      m.q(g(-a,Y,0),g(a,Y,0),g(a,H,0),g(-a,H,0),g.out,j===2&&V===4?accent:wall,L.plaster,.91,1);
+      if(near){const W=Math.min(2.75,g.len*.46),h=Math.max(.83,Math.min(1.40,H-Y-.38)),y=Y+.22;
+        if(j===0&&g.len>4.4){
+          const x=V===2?-.7:0;
+          districtSlider(m,g,x,y,W,h,r,trim,rc,{curtain:true,shutter:V===0?1:0});
+          if(g.len-W>1.8)districtSlider(m,g,x+(V===2?1:-1)*(W*.5+.70),y+.25,.92,h-.25,r,trim,rc,{curtain:false});
+          districtBalcony(m,g,x,Y+.12,Math.min(g.len-.3,V===0?3.60:3.25),.87,wall,trim,V,true);
+        } else{
+          const count=g.len>5.1?2:1;
+          for(let k=0;k<count;k++)districtSlider(m,g,(k+.5)*g.len/count-a,y+.14,Math.min(1.85,g.len/count*.68),h-.15,r,trim,rc,{curtain:true,shutter:V===4?-1:0});
+        }
+      }else if(j===0&&g.len>3.4)districtBalcony(m,g,0,Y+.12,Math.min(g.len-.3,3.4),.87,wall,trim,V,false);
+    }
+    // Red and blue hip roofs are substantial true meshes with ridge caps.
+    const topType=(V===1||V===4)?'gable':'hip',pitch=V===1?.49:V===3?.53:.55;
+    roof(m,u,uw,ud,H,topType,pitch,rc,L.kawara,wall,L.plaster,near,.72);
+    if(near&&!LITE){
+      const ridge=H+Math.min(uw,ud)*pitch/2+.17,pp=u(0,ridge,0);
+      rod(m,pp,[pp[0],ridge+1.4,pp[2]],.018,.018,[136,138,137],0,4);
+      for(let i=0;i<4;i++)rod(m,u(-.43+i*.045,ridge+1.35-i*.22,0),u(.43-i*.045,ridge+1.35-i*.22,0),.012,.012,[153,155,151],0,4);
+    }
+  }else{
+    wallsOf(m,f,w,d,H,wall,L.plaster,near);
+    roof(m,f,w,d,H,'hip',.53,rc,L.kawara,wall,L.plaster,near,.75);
+  }
+  // For certain variants, a wide front-facing secondary gable visually
+  // overlaps the skirt. Different street silhouettes remain intentional.
+  const g=side(f,0,w,d);
+  if(V===2||V===4){
+    const x=V===2?-.63:.75,wide=w*.73;
+    porchRoof(m,g,x,wide,baseH-.12,1.10,.88,rc,near);
+  }else if(V===1){
+    const a=M.entry-1.3,z=M.entry+1.3,Y=2.43;
+    m.q(g(a,Y,1.08),g(z,Y,1.08),g(z,Y+.38,0),g(a,Y+.38,0),g.n(0,.94,.35),rc,L.kawara);
+    if(near)box(m,g,a,z,Y-.10,Y,1.04,1.12,trim,0,'b');
+  }
+  if(near){
+    const x=M.entry;
+    doorway(m,g,x,r,true,trim,wall,rc,L.kawara,false);
+    const wL=x+w*.5-1.53,wR=w*.5-x-1.53;
+    if(wL>1.25){const X=-w*.5+wL*.5+.25,W=Math.min(wL,2.65);
+      districtSlider(m,g,X,.40,W,1.74,r,trim,rc,{curtain:true,shade:V===5,shutter:W>1.8?-1:0});
+      box(m,g,X-W*.5-.14,X+W*.5+.14,.17,.23,.13,.57,[157,116,72],L.wood,'b');}
+    if(wR>1.25){const X=w*.5-wR*.5-.25,W=Math.min(wR,2.85);
+      districtSlider(m,g,X,.40,W,1.74,r,trim,rc,{curtain:true,shade:V===5,shutter:W>1.8?1:0});
+      box(m,g,X-W*.5-.14,X+W*.5+.14,.17,.23,.13,.57,[157,116,72],L.wood,'b');}
+    for(let j=1;j<4;j++){
+      const q=side(f,j,w,d),n=Math.max(1,Math.floor(q.len/2.75)),a=q.len*.5;
+      for(let i=0;i<n;i++){const X=(i+.5)*q.len/n-a,wide=j===2||i===0;
+        districtSlider(m,q,X,wide?.48:.88,Math.min(q.len/n*.74,wide?2.2:1.40),wide?1.72:1.03,r,trim,rc,{curtain:wide,shade:single,shutter:old&&i===0?1:0});}
+      if(j===1||j===3)acu(m,q,q.len*.5-.58,0,r);
+    }
+    for(const j of[-1,1])rod(m,g(j*(w*.5-.14),.15,.09),g(j*(w*.5-.14),baseH-.10,.09),.032,.032,[146,143,133],0,4);
+  }
+  districtLot(m,f,w,d,M,[wall,rc,accent,trim],near,r);
+}
+function districtPark(m,x,z,an,w,d,near){
+  const f=frame(x,z,an),A=Math.min(w,22)*.5,B=Math.min(d,19)*.5,c=[221,199,156];
+  districtPatch(m,f,-A,A,-B,B,c,L.gravel||L.plaster,.04);
+  // Timber pergola, swing, compact slide and sandbox. Entirely original layout.
+  const X=-A*.55,Z=-B*.33,R=[216,87,65],T=[98,158,160],Y=[238,194,94];
+  for(const s of[-1,1])for(const q of[-1,1])rod(m,f(X+s*1.9,0,Z+q*.85),f(X+s*1.65,2.6,Z),.045,.045,T,0,6);
+  rod(m,f(X-1.90,2.6,Z),f(X+1.90,2.6,Z),.06,.06,R,0,6);
+  for(const a of[-.80,.80]){for(const e of[-.25,.25])rod(m,f(X+a+e,2.56,Z),f(X+a+e,.66,Z),.012,.012,[133,139,136],0,4);box(m,f,X+a-.31,X+a+.31,.61,.68,Z-.17,Z+.17,Y,0);}
+  const sx=A*.5,sz=B*.35;box(m,f,sx-.56,sx+.56,1.64,1.77,sz-.5,sz+.5,Y,0);
+  for(const q of[-1,1])for(const s of[-1,1])rod(m,f(sx+q*.49,0,sz+s*.45),f(sx+q*.49,2.25,sz+s*.45),.045,.045,R,0,6);
+  m.q(f(sx-.43,.16,sz+3.05),f(sx+.43,.16,sz+3.05),f(sx+.43,1.74,sz+.45),f(sx-.43,1.74,sz+.45),f.n(0,.87,.50),[125,174,190],L.metal);
+  for(const s of[-1,1])rod(m,f(sx+s*.45,.20,sz+3.05),f(sx+s*.45,1.83,sz+.45),.04,.04,T,0,6);
+  for(let y=.28;y<1.7;y+=.26){const z0=sz-.50-(1.73-y)*.45;rod(m,f(sx-.47,y,z0),f(sx+.47,y,z0),.027,.027,R,0,4)}
+  const bx=-A*.48,bz=B*.48;districtPatch(m,f,bx-2,bx+2,bz-1.5,bz+1.5,[225,191,132],L.plaster,.05);
+  for(const v of[-1,1]){box(m,f,bx-2,bx+2,0,.2,bz+v*1.5-.075,bz+v*1.5+.075,[164,123,83],L.wood,'u');box(m,f,bx+v*2-.075,bx+v*2+.075,0,.2,bz-1.5,bz+1.5,[164,123,83],L.wood,'u');}
+  if(near)for(let i=0;i<5;i++)shrub(m,f,A-1.1,B-1.4-i*.8,.50,.39,.50,DIST_GREEN,true);
+}
+
 function wall(m,w){const[x0,z0,x1,z1,st,sd]=w,D=Math.hypot(x1-x0,z1-z0);if(D<.6)return;const f=frame((x0+x1)/2,(z0+z1)/2,Math.atan2(z1-z0,x1-x0)),a=D/2,r=rng(sd*1e5|0);
+  if(st>=5){
+    const c=st===5?pick(r,[[238,217,165],[235,216,172],[230,224,199]]):st===6?[203,207,191]:[190,198,185];
+    const h=st===5?.90:st===6?.82:.48;
+    box(m,f,-a,a,0,.19,-.105,.105,[186,184,170],L.concrete,'u',.82);
+    box(m,f,-a,a,.19,h,-.10,.10,c,st===6?L.block:L.plaster,'u',.9);
+    box(m,f,-a-.025,a+.025,h,h+.075,-.132,.132,mul(c,.94),0,'u');
+    if(st===5){for(let x=-a+.7;x<a-.15;x+=1.7)box(m,f,x-.035,x+.035,.20,h,-.105,.105,mul(c,.91),0,'tu')}
+    if(st===7){const K=[114,140,129];for(let x=-a;x<=a;x+=.46)box(m,f,x-.022,x+.022,h+.07,1.12,-.015,.015,K,0,'tu');box(m,f,-a,a,1.08,1.13,-.029,.029,K,0)}
+    return;
+  }
   if(st===0){const h=.98+sd*.37;box(m,f,-a,a,0,h,-.075,.075,mul([225,213,178],.91+sd*.10),L.block,'t',.86);box(m,f,-a-.02,a+.02,h,h+.07,-.095,.095,[178,176,168],0)}
   else if(st===1){box(m,f,-a,a,0,1.1+sd*.5,-.32,.32,mul([105,159,91],.85+sd*.3),L.hedge,'',.6)}
   else if(st===2){box(m,f,-a,a,0,.55,-.075,.075,[200,196,188],L.block,'',.75);const c=pick(r,[[222,226,224],[110,84,66],[92,110,104]]);box(m,f,-a,a,1.12,1.17,-.02,.02,c);box(m,f,-a,a,.66,.7,-.02,.02,c);for(let x=-a;x<=a;x+=.16)box(m,f,x-.011,x+.011,.55,1.15,-.011,.011,c,0,'tu')}
@@ -252,6 +474,7 @@ function car(m,x,z,an,sd,near){const r=rng(sd),f=frame(x,z,an),c=pick(r,CARS),ke
   for(const s of[1,-1]){box(m,f,(a+t0)/2-.05,(a+t0)/2+.05,bh,h-.02,s*(W-.02)-.02,s*(W-.02)+.02,c);for(const e of[1,-1]){const q=p(e*l*.62,.3,s*(w-.06)),o=f.n(0,0,s*.09);const K=9;for(let i=0;i<K;i++){const A=i/K*6.283,B=(i+1)/K*6.283,P=(A,R,k)=>[q[0]+f.c*Math.cos(A)*R+o[0]*k,.3+Math.sin(A)*R,q[2]+f.s*Math.cos(A)*R+o[2]*k];m.q(P(A,.3,-1),P(B,.3,-1),P(B,.3,1),P(A,.3,1),[0,1,0],[40,40,42],0,.6);m.q([q[0]+o[0],.3,q[2]+o[2]],P(A,.3,1),P(B,.3,1),[q[0]+o[0],.3,q[2]+o[2]],f.n(0,0,s),i%3?[60,60,62]:[180,182,184],0,.8)}}box(m,f,l-.01,l+.03,.62,.8,s*(w-.32)-.13,s*(w-.32)+.13,[250,246,226]);box(m,f,-l-.03,-l+.01,.62,.82,s*(w-.2)-.1,s*(w-.2)+.1,[196,44,36])}
   box(m,f,l,l+.05,.28,.48,-w*.95,w*.95,mul(c,.8));box(m,f,l+.04,l+.06,.4,.52,-.17,.17,kei?[240,206,70]:[244,244,240]);m.q(p(-l,.02,-w),p(l,.02,-w),p(l,.02,w),p(-l,.02,w),[0,1,0],[60,60,66],0,.4)}
 const PR={
+ districtPark,
  yard(m,x,z,an,off,ln,n){if(!n)return;const f=frame(x,z,an),r=rng(x*19+z*23|0),a=ln/2,g=mul([128,172,84],.92+r()*.16);m.q(f(.35,.035,a),f(off,.035,a),f(off,.035,-a),f(.35,.035,-a),[0,1,0],g,L.plaster,1);box(m,f,.29,.35,0,.07,-a,a,[196,190,178],L.concrete,'u');
   if(off>1.9)for(let i=0,u=-a+.5;u<a-.3&&i<9;i++,u+=.68)box(m,f,.62+Math.sin(i*1.3+x)*.1-.2,.62+Math.sin(i*1.3+x)*.1+.2,.03,.075,u-.24,u+.24,[186,182,172],L.concrete,'u');
   if(off>2.1&&ln>3.4&&f.n(1,0,0)[2]>.3&&r()<.6){const q=1.35,b=Math.min(a-.4,1.5),c=[206,210,212];for(const e of[-1,1]){rod(m,f(q,0,e*b),f(q,1.75,e*b),.028,.028,c,0,5);box(m,f,q-.19,q+.19,0,.12,e*b-.19,e*b+.19,[176,174,168],L.concrete,'u');rod(m,f(q-.16,1.72,e*b),f(q+.16,1.72,e*b),.018,.018,c,0,4)}for(const e of[-.12,.12])rod(m,f(q+e,1.77,-b-.3),f(q+e,1.77,b+.3),.017,.017,[120,170,190],0,4);for(let u=-b+.2;u<b-.5;){const k=.3+r()*.5;if(r()<.72)box(m,f,q+.11,q+.135,1.75-.45-r()*.45,1.75,u,u+k,pick(r,FUTON));u+=k+.12}}},
@@ -289,6 +512,7 @@ function prep(){const split=(a,mx,fn)=>{for(let i=0;i+3<a.length;i+=2){const D=M
 const SF={r:(m,s,n)=>rail(m,s,n),m:mast,d:(m,s)=>deck(m,s),b:bridge,p:(m,s,n)=>platf(m,s[0],n),o:(m,s,n)=>pole(m,s[0],n),w(m,s,n){if(!n)return;const[p,q]=s;for(const[dy,o]of[[.02,-.8],[.02,.35],[.02,.8],[-.63,-.3],[-.63,.8],[-2.4,.1]]){const h=p=>8.6+p[3]*1.4-.06+dy,e=(p)=>[p[0]-Math.sin(p[2])*o,p[1]+Math.cos(p[2])*o],a=e(p),b=e(q);let l=null;for(let i=0;i<=7;i++){const t=i/7,c=[a[0]+(b[0]-a[0])*t-m.cx,h(p)+(h(q)-h(p))*t-.9*4*t*(1-t)*.75,a[1]+(b[1]-a[1])*t-m.cz];if(l)m.wire.push(...l,...c);l=c}}}};
 const TT=[[.34,.48,.28],[.36,.5,.28],[.25,.4,.27],[.22,.38,.28],[.34,.48,.28],[.38,.52,.31]];
 function blob(m,t){const[x,z,k,s]=t;if(k===4||k===7)return;const h=[6.4,3.8,4.4,8.4,1,5.8][k]*s,r=[2.5,1.4,1.3,1.6,.6,2.7][k]*s,y0=[2,1.3,.9,1,0,1.9][k]*s,c=TT[k].map(v=>v*255*(.88+((x*7+z*3)%1+1)%1*.24)),K=5,mid=y0+(h-y0)*(k===3?.18:.42);const P=i=>{const a=i/K*6.283+x;return[x+Math.cos(a)*r,mid,z+Math.sin(a)*r]};for(let i=0;i<K;i++){const a=P(i),b=P(i+1),n=[(a[0]+b[0]-2*x)/2/r*.8,.55,(a[2]+b[2]-2*z)/2/r*.8];m.q(a,b,[x,h,z],[x,h,z],n,c,L.hedge,.85,1.05);m.q(b,a,[x,y0,z],[x,y0,z],[n[0],-.3,n[2]],mul(c,.8),L.hedge,.75,.6)}const b=frame(x,z,0);box(m,b,-.12*s,.12*s,0,mid,-.12*s,.12*s,[96,78,60],0,'tu')}
-function build(k,near){const[i,j]=k.split(',').map(Number),m=new Mesh((i+.5)*CH,(j+.5)*CH),c=city[k]||{b:[],w:[],t:[],p:[]};for(const b of c.b)building(m,b,near);if(near)for(const w of c.w)wall(m,w);else for(const t of c.t)blob(m,t);for(const p of c.p)PR[p[0]]?.(m,p[1],p[2],p[3],p[4],p[5],near);for(const s of stat[k]||[])SF[s[0]](m,s.slice(1),near);const o=m.out();if(near){const t=c.t.flat(),g=c.g||[];for(let n=0;n<g.length;n+=2){const h=(g[n]*7.13+g[n+1]*3.7)%1;t.push(i*CH+g[n]/10,j*CH+g[n+1]/10,h>.94?4:6,h>.94?.6+h*.3:1.3+h*1.3)}o.trees=new Float32Array(t)}else o.trees=null;return o}
-onmessage=e=>{const d=e.data;if(d.init){Promise.all([fetch(d.init+'city.json').then(r=>r.json()),d.net]).then(([c,n])=>{city=c;net=n;featured=d.featured||null;prep();const s=new Set([...Object.keys(c),...Object.keys(stat)]);postMessage({ready:[...s]})}).catch(x=>postMessage({error:String(x)}));return}
+function build(k,near){const[i,j]=k.split(',').map(Number),m=new Mesh((i+.5)*CH,(j+.5)*CH),c=city[k]||{b:[],w:[],t:[],p:[]};for(const b of c.b)building(m,b,near);for(const w of c.w)if(near||w[4]>=5)wall(m,w);if(!near)for(const t of c.t)blob(m,t);for(const p of c.p)PR[p[0]]?.(m,p[1],p[2],p[3],p[4],p[5],near);for(const s of stat[k]||[])SF[s[0]](m,s.slice(1),near);const o=m.out();if(near){const t=c.t.flat(),g=c.g||[];for(let n=0;n<g.length;n+=2){const h=(g[n]*7.13+g[n+1]*3.7)%1;t.push(i*CH+g[n]/10,j*CH+g[n+1]/10,h>.94?4:6,h>.94?.6+h*.3:1.3+h*1.3)}o.trees=new Float32Array(t)}else o.trees=null;return o}
+onmessage=e=>{const d=e.data;if(d.init){Promise.all([d.city?Promise.resolve(d.city):fetch(d.init+'city.json').then(r=>r.json()),d.net]).then(([c,n])=>{city=c;net=n;featured=d.featured||null;prep();const s=new Set([...Object.keys(c),...Object.keys(stat)]);postMessage({ready:[...s]})}).catch(x=>postMessage({error:String(x)}));return}
   LITE=d.lite;const o=build(d.k,d.near);postMessage({k:d.k,near:d.near,o},[o.P.buffer,o.N.buffer,o.C.buffer,o.sg.buffer,o.wire.buffer])};
+

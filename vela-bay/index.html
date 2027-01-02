@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Vela Bay</title>
+<meta name="claude:search" content="Vela Bay is an open-world 3D driving game set in a detailed coastal city. Pick the red supercar or the green flat-twin motorcycle, then roam downtown, the beach and pier, the harbour bridge and a mountain road, by day, at sunset or at night, with traffic, pedestrians and ten landmarks to find. Free roam, city driving, sandbox racer.">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Saira+Condensed:wght@500;700&family=Saira:wght@400;500;600&display=swap">
+<style>
+:root{--ink:#fff;--hot:#ff4b2b;--pane:rgba(12,16,22,.62);--l:env(safe-area-inset-left);--r:env(safe-area-inset-right);--t:env(safe-area-inset-top);--b:env(safe-area-inset-bottom)}
+*{box-sizing:border-box;margin:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%;overflow:hidden;background:#0d1a26;color:var(--ink);font:500 16px/1.4 Saira,system-ui,sans-serif;touch-action:none;user-select:none;-webkit-user-select:none;color-scheme:dark}
+canvas{display:block}#gl{position:fixed;inset:0;width:100%;height:100%}
+button{font:600 16px/1 Saira,system-ui,sans-serif;color:inherit;background:var(--pane);border:0;border-radius:12px;min-height:44px;min-width:44px;padding:0 16px;cursor:pointer;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+button:focus-visible{outline:3px solid #fff;outline-offset:2px}button[aria-pressed=true]{background:#fff;color:#10161d}
+h1,h2,.num{font-family:"Saira Condensed",Saira,sans-serif;font-weight:700;line-height:1}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<canvas id="gl" aria-label="Vela Bay city, 3D view"></canvas>
+
+<style>
+#load{position:fixed;inset:0;display:flex;flex-direction:column;justify-content:flex-end;padding:24px calc(24px + var(--r)) calc(40px + var(--b)) calc(24px + var(--l));background:linear-gradient(#16324a,#c9765a 62%,#1a2029 62.2%);transition:opacity .6s;z-index:9}
+#load h1{font-size:clamp(56px,14vw,128px)}#load p{max-width:34ch;margin:8px 0 20px}
+#bar{height:6px;border-radius:3px;background:rgba(255,255,255,.25);overflow:hidden;max-width:420px}#bar i{display:block;height:100%;width:0;background:#fff}
+</style>
+<div id="load"><h1>Vela Bay</h1><p id="msg">Loading the city</p><div id="bar"><i></i></div></div>
+
+<style>
+#menu{position:fixed;inset:0;pointer-events:none;display:flex;flex-direction:column;justify-content:space-between;padding:calc(18px + var(--t)) calc(20px + var(--r)) calc(18px + var(--b)) calc(20px + var(--l))}
+#menu>*{pointer-events:auto}#menu h1{font-size:clamp(40px,7vw,76px);text-shadow:0 2px 24px rgba(0,0,0,.45);pointer-events:none}
+#pick{display:flex;flex-wrap:wrap;gap:10px;align-items:flex-end;justify-content:space-between}
+.col{display:flex;flex-direction:column;gap:10px}.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+#kinds button{padding:12px 18px;text-align:left;min-width:148px}#kinds small{display:block;font:500 14px/1.2 Saira,sans-serif;opacity:.8;margin-top:6px}
+#kinds b{font:700 24px/1 "Saira Condensed",sans-serif}
+.sw{width:44px;min-width:44px;padding:0;border-radius:50%;border:3px solid rgba(255,255,255,.35)}.sw[aria-pressed=true]{border-color:#fff;background:inherit}
+#go{background:var(--hot);font:700 26px/1 "Saira Condensed",sans-serif;min-height:64px;padding:0 44px}
+</style>
+<section id="menu" hidden>
+  <h1>Vela Bay</h1>
+  <div id="pick">
+    <div class="col">
+      <div class="row" id="kinds"></div>
+      <div class="row" id="paints"></div>
+      <div class="row" id="times"></div>
+    </div>
+    <div class="row"><button id="doors">Open it up</button><button id="go">Drive</button></div>
+  </div>
+</section>
+
+<style>
+#hud{position:fixed;inset:0;pointer-events:none}#hud button{pointer-events:auto}
+#top{position:absolute;top:calc(12px + var(--t));right:calc(12px + var(--r));display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end;max-width:min(430px,62vw)}#top button{padding:0 12px;font-size:15px}
+#mini{position:absolute;top:calc(12px + var(--t));left:calc(12px + var(--l));width:132px;height:132px;border-radius:50%;overflow:hidden;box-shadow:0 0 0 3px rgba(255,255,255,.75);pointer-events:auto;padding:0;background:#1f4f66}
+#mini canvas{width:100%;height:100%}
+#dial{position:absolute;right:calc(20px + var(--r));bottom:calc(16px + var(--b));width:190px;height:150px}
+#toast{position:absolute;left:50%;top:20%;transform:translateX(-50%);text-align:center;text-shadow:0 2px 16px rgba(0,0,0,.7);opacity:0;transition:opacity .4s;width:min(90vw,560px)}#toast b{display:block;font:700 40px/1.05 "Saira Condensed",sans-serif}
+#touch{display:none}
+body.touch #touch{display:block}body.touch #dial{right:50%;transform:translateX(50%) scale(.78);transform-origin:50% 100%;bottom:calc(6px + var(--b))}
+#stick{position:absolute;left:calc(18px + var(--l));bottom:calc(22px + var(--b));width:min(44vw,190px);height:96px;border-radius:48px;background:var(--pane);pointer-events:auto;touch-action:none}
+#stick i{position:absolute;left:50%;top:50%;width:72px;height:72px;margin:-36px;border-radius:50%;background:#fff;opacity:.92}
+.ped{position:absolute;border-radius:18px;background:var(--pane);touch-action:none;padding:0}
+#gas{right:calc(16px + var(--r));bottom:calc(22px + var(--b));width:84px;height:124px;background:rgba(255,75,43,.82)}#brk{right:calc(108px + var(--r));bottom:calc(22px + var(--b));width:76px;height:88px}#drift{right:calc(108px + var(--r));bottom:calc(118px + var(--b));width:76px;height:48px}
+.ped.on{background:#fff!important;color:#10161d}
+@media (orientation:portrait){body.touch #dial{bottom:calc(168px + var(--b));}#stick{width:42vw}#brk{right:calc(104px + var(--r));width:66px}#drift{right:calc(104px + var(--r));width:66px;padding:0}#mini{width:104px;height:104px}}
+#keys{position:absolute;left:calc(16px + var(--l));bottom:calc(14px + var(--b));font-size:14px;text-shadow:0 1px 6px #000;opacity:.9}body.touch #keys{display:none}
+</style>
+<section id="hud" hidden>
+  <button id="mini" aria-label="Open the map"><canvas width="264" height="264"></canvas></button>
+  <div id="top"><button id="swap">Bike</button><button id="cam">Camera</button><button id="time">Sunset</button><button id="snd">Sound on</button><button id="reset">Reset</button><button id="home">Garage</button></div>
+  <canvas id="dial" width="380" height="300" aria-hidden="true"></canvas>
+  <div id="toast" role="status"><b></b><span></span></div>
+  <div id="keys">Arrows or WASD to drive, Space to drift, C camera, V swap, T time, M map, H horn, R reset</div>
+  <div id="touch"><div id="stick" aria-label="Steer"><i></i></div><button class="ped" id="drift">Drift</button><button class="ped" id="brk">Brake</button><button class="ped" id="gas">Gas</button></div>
+</section>
+
+<style>
+#map{position:fixed;inset:0;background:rgba(8,14,20,.86);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:calc(12px + var(--t)) 12px calc(12px + var(--b));z-index:5}
+#map canvas{max-width:100%;max-height:calc(100% - 110px);border-radius:14px;touch-action:none}#map h2{font-size:28px}
+</style>
+<section id="map" hidden><h2>Tap a landmark to travel there</h2><canvas width="1100" height="990"></canvas><button id="mapx">Back to driving</button></section>
+
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.180.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.180.0/examples/jsm/"}}</script>
+<script type="module" src="js/main.js"></script>
+</body>
+</html>
